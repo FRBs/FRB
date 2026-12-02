@@ -70,10 +70,14 @@ Euclid
 
 The ESA Euclid mission provides deep imaging of the Universe
 to study dark energy and dark matter through weak gravitational lensing
-and galaxy clustering. The Q1 (March 2025) public data release includes
+and galaxy clustering. The DR1 public data release includes
 VIS-band and NISP near-infrared (J, H, Y) photometry, morphological parameters,
-and optional spectroscopy (NISP red). Coverage includes three deep fields (EDF North, EDF Fornax, EDF South).
-Data is queried from the mer_catalogue table providing multi-band photometry and source morphology.
+and optional spectroscopy (NISP). It covers about 1900 deg^2 of the Wide Survey
+and the Euclid Deep Fields (North, Fornax, South).
+DR1 splits the MER catalogue into Wide Survey and Deep Field tables (``MER_TABLES``);
+``get_catalog`` queries each and keeps the one that covers the position (most sources),
+recorded in ``catalog.meta['table']``. The Q1 release is still available with
+``get_catalog(tables=['q1.mer_catalogue'])``. Images are cutouts of the DR1 VIS mosaics.
 
 Pan-STARRS
 ++++++++++

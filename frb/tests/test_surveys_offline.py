@@ -250,13 +250,29 @@ def test_euclid_spectra_exist_no_datalinks(monkeypatch):
     assert list(has_spec) == [False, False]
 
 
+def test_euclid_spectra_exist_prefix_and_batches(monkeypatch):
+    """IDs go to the archive as '<release> <id>', at most DATALINK_MAX_IDS per request"""
+    calls = []
+
+    def fake_get_datalinks(ids=None):
+        calls.append(list(ids))
+        hits = [i for i in ids if int(i.split()[1]) % 2 == 0]   # even IDs have spectra
+        return Table({'ID': hits}) if hits else None
+    monkeypatch.setattr(euclid.Euclid, 'get_datalinks', fake_get_datalinks)
+    n = 2 * euclid.DATALINK_MAX_IDS + 3
+    has_spec = euclid.Euclid_Survey(COORD, RADIUS).spectra_exist(np.arange(n))
+    assert [len(c) for c in calls] == [euclid.DATALINK_MAX_IDS, euclid.DATALINK_MAX_IDS, 3]
+    assert all(i.startswith(euclid.EUCLID_RELEASE + ' ') for c in calls for i in c)
+    assert list(has_spec) == [i % 2 == 0 for i in range(n)]
+
+
 def test_euclid_get_spectrum(monkeypatch, tmp_path):
     srvy = euclid.Euclid_Survey(COORD, RADIUS)
     folder = str(tmp_path / 'spectra')
     seen = {}
 
-    def fake_get_spectrum(source_id=None, output_file=None, verbose=False):
-        seen['output_file'] = output_file
+    def fake_get_spectrum(source_id=None, schema=None, output_file=None, verbose=False):
+        seen.update(output_file=output_file, source_id=source_id, schema=schema)
         return [os.path.join(folder, 'SPECTRA_RGS.fits')]
     monkeypatch.setattr(euclid.Euclid, 'get_spectrum', fake_get_spectrum)
 
@@ -265,6 +281,8 @@ def test_euclid_get_spectrum(monkeypatch, tmp_path):
     files = srvy.get_spectrum(123, output_folder=folder)
     assert files == [os.path.join(folder, 'SPECTRA_RGS.fits')]
     assert os.path.isdir(folder) and seen['output_file'].startswith(folder)
+    # astroquery builds file names from source_id, so it must be a string
+    assert seen['source_id'] == '123' and seen['schema'] == euclid.EUCLID_RELEASE
 
     # No spectrum, or a failure: an empty list
     monkeypatch.setattr(srvy, 'spectra_exist', lambda ids: np.array([False]))
