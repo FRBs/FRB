@@ -1,14 +1,21 @@
 """
 Methods related to Euclid survey queries via astroquery.esa.euclid
 
-Provides access to Euclid Q1 data release through the ESA Euclid Archive,
+Provides access to the Euclid DR1 data release through the ESA Euclid Archive,
 including photometry (VIS+NIR), morphology, and optional spectroscopy.
+
+DR1 splits the MER catalogue into separate tables for the Wide Survey and the
+Euclid Deep Fields (``MER_TABLES``). They do not share sources, so
+:meth:`Euclid_Survey.get_catalog` queries each of them and keeps the one with
+the most sources around the position, i.e. the table that covers it. The Q1
+release (``q1`` schema) can still be queried by setting ``tables``.
 """
 
 import warnings
 import signal
 import os
 import shutil
+import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
 from types import FrameType
@@ -69,8 +76,18 @@ def _query_timeout(timeout_seconds: int | float | None) -> Iterator[None]:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, previous_handler)
 
+# Data release (archive schema) and its tables
+EUCLID_RELEASE = 'dr1'
+# MER catalogues of DR1: Wide Survey, Deep Fields (deep and wide processing); disjoint
+MER_TABLES = (f'{EUCLID_RELEASE}.mer_catalogue_wide_survey',
+              f'{EUCLID_RELEASE}.mer_catalogue_deep_survey',
+              f'{EUCLID_RELEASE}.mer_catalogue_deep_mode',
+              f'{EUCLID_RELEASE}.mer_catalogue_wide_mode')
+MOSAIC_TABLE = f'{EUCLID_RELEASE}.mosaic_product'
+DATALINK_MAX_IDS = 50     # the archive refuses longer datalink requests
+
 # Define the data model for Euclid photometry
-# Main source: catalogue.mer_catalogue (MER = Multi-band Extraction Reduction)
+# Main source: the MER catalogues (MER = Multi-band Extraction Reduction), see MER_TABLES
 photom = {}
 photom['Euclid'] = {}
 Euclid_bands = ['VIS', 'J', 'H', 'Y']
@@ -92,10 +109,13 @@ photom['Euclid']['dec'] = 'declination'
 photom['Euclid']['Euclid_ellipticity'] = 'ellipticity'
 photom['Euclid']['Euclid_kron_radius'] = 'kron_radius'
 photom['Euclid']['Euclid_segmentation_area'] = 'segmentation_area'
+# Quality: 1 = spurious detection (common in DR1/Q1; cut on it if needed)
+photom['Euclid']['Euclid_spurious_flag'] = 'spurious_flag'
 
 # Columns of the catalog that are not floats; used for the schema of empty catalogs
 schema_dtypes = {}
-schema_dtypes['Euclid'] = {'Euclid_ID': int, 'Euclid_segmentation_area': int}
+schema_dtypes['Euclid'] = {'Euclid_ID': int, 'Euclid_segmentation_area': int,
+                           'Euclid_spurious_flag': int}
 
 _EUCLID_FLUX_SCALE = 1e-6 / 3630.7805
 
@@ -141,8 +161,9 @@ class Euclid_Survey(surveycoord.SurveyCoord):
     Class to handle queries on the Euclid survey database.
     
     Queries the ESA Euclid Archive for photometry and optional spectroscopy
-    from the Q1 (March 2025) public data release. Primary data source is the
-    mer_catalogue table which contains VIS+NIR photometry and morphology.
+    from the DR1 public data release. Primary data source are the MER
+    catalogue tables (``MER_TABLES``), which contain VIS+NIR photometry and
+    morphology.
 
     Args:
         coord (astropy.coordinates.SkyCoord): Coordinate for surveying around
@@ -165,11 +186,15 @@ class Euclid_Survey(surveycoord.SurveyCoord):
         self.survey = 'Euclid'
 
     def get_catalog(self, query_fields: list[str] | None = None,
-                    timeout: int | float = 120, check_spectra: bool = False) -> Table:
+                    timeout: int | float = 120, check_spectra: bool = False,
+                    tables: list[str] | tuple[str, ...] | None = None) -> Table:
         """
         Query Euclid for all objects within a given radius of input coordinates.
 
-        Queries the mer_catalogue table for photometry and morphology.
+        Queries the MER catalogue tables for photometry and morphology, and
+        keeps the table with the most sources in the search area (the DR1
+        tables are disjoint: Wide Survey and Deep Fields). The table used is
+        stored in ``catalog.meta['table']``.
         Optionally searches for associated spectroscopy if photometry is found.
 
         Args:
@@ -183,6 +208,10 @@ class Euclid_Survey(surveycoord.SurveyCoord):
                 If True, check for associated spectra for photometric sources
                 (see :meth:`spectra_exist`) and add the boolean column
                 'Euclid_has_spectrum'. Default: False.
+            tables (list of str, optional):
+                Fully qualified MER catalogue tables to query.
+                Default: ``MER_TABLES`` (DR1). E.g. ``['q1.mer_catalogue']``
+                for the Q1 release.
 
         Returns:
             astropy.table.Table:
@@ -204,28 +233,32 @@ class Euclid_Survey(surveycoord.SurveyCoord):
                 'flux_h_sersic', 'fluxerr_h_sersic',
                 'flux_y_sersic', 'fluxerr_y_sersic',
                 'ellipticity', 'kron_radius', 'segmentation_area',
-                'vis_det', 'det_quality_flag'
+                'vis_det', 'det_quality_flag', 'spurious_flag'
             ]
+        if tables is None:
+            tables = MER_TABLES
 
-        # Use cone_search for efficient regional query
-        # Note: cone_search returns results with 'dist' column showing angular distance
         if self.verbose:
-            print(f"Querying Euclid mer_catalogue around {self.coord.ra.deg:.4f}, {self.coord.dec.deg:.4f}")
+            print(f"Querying Euclid MER catalogues around {self.coord.ra.deg:.4f}, {self.coord.dec.deg:.4f}")
             print(f"Search radius: {self.radius.to(u.arcmin).value:.2f} arcmin")
 
-        # Perform cone search
-        # By default, Euclid.cone_search uses table_name='catalogue.mer_catalogue'
-        with _query_timeout(timeout):
-            job = Euclid.cone_search(
-                coordinate=self.coord,
-                radius=self.radius,
-                columns=query_fields,
-                async_job=True
+        # Plain ADQL cone search on each table. (Euclid.cone_search defaults to
+        # catalogue.mer_catalogue, which the archive no longer serves.)
+        photom_catalog, used_table = None, None
+        for table in tables:
+            query = (
+                f"SELECT {', '.join(query_fields)} FROM {table} "
+                "WHERE 1=CONTAINS(POINT('ICRS', right_ascension, declination), "
+                f"CIRCLE('ICRS', {self.coord.ra.deg:.8f}, {self.coord.dec.deg:.8f}, "
+                f"{self.radius.to(u.deg).value:.8f}))"
             )
-
-        # Get results
-        with _query_timeout(timeout):
-            photom_catalog = job.get_results()
+            with _query_timeout(timeout):
+                result = Euclid.launch_job_async(query, verbose=False).get_results()
+            if self.verbose:
+                print(f"  {table}: {0 if result is None else len(result)} sources")
+            if result is not None and len(result) > 0 and (
+                    photom_catalog is None or len(result) > len(photom_catalog)):
+                photom_catalog, used_table = result, table
 
         if photom_catalog is None or len(photom_catalog) == 0:
             self.catalog = catalog_utils.ensure_empty_schema(
@@ -233,6 +266,7 @@ class Euclid_Survey(surveycoord.SurveyCoord):
             )
             self.catalog.meta['radius'] = self.radius
             self.catalog.meta['survey'] = self.survey
+            self.catalog.meta['table'] = None
             if self.verbose:
                 print("No sources found in Euclid.")
             self.validate_catalog()
@@ -252,6 +286,7 @@ class Euclid_Survey(surveycoord.SurveyCoord):
         # Add metadata
         self.catalog.meta['radius'] = self.radius
         self.catalog.meta['survey'] = self.survey
+        self.catalog.meta['table'] = used_table
 
         if self.verbose:
             print(f"Found {len(self.catalog)} sources in Euclid")
@@ -289,15 +324,19 @@ class Euclid_Survey(surveycoord.SurveyCoord):
         if ncat>100:
             warnings.warn(f"Checking spectra for {ncat} sources may take a long time. Consider limiting to a smaller subset.")
 
-        # Run a get_datalink query
-        result = Euclid.get_datalinks(ids = euclid_ids)
+        # Run get_datalinks queries. The archive expects "<release> <source_id>"
+        # (plain IDs match nothing) and at most DATALINK_MAX_IDS IDs per request.
+        prefix = f'{EUCLID_RELEASE} '
+        ids = [f'{prefix}{int(i)}' for i in euclid_ids]
+        unique_ids = set()
+        for start in range(0, len(ids), DATALINK_MAX_IDS):
+            result = Euclid.get_datalinks(ids=ids[start:start + DATALINK_MAX_IDS])
+            if result is not None and len(result) > 0:
+                unique_ids.update(int(str(uid).replace(prefix, ''))
+                                  for uid in np.unique(result['ID']) if str(uid).startswith(prefix))
+        unique_ids = list(unique_ids)
 
-        unique_ids = []
-        if result is not None and len(result) > 0:
-            unique_ids = np.unique(result['ID'])
-            unique_ids = [uid.replace('sedm ', '') for uid in unique_ids]  # Clean up IDs
-        
-        has_spec = np.isin(euclid_ids, unique_ids)
+        has_spec = np.isin(np.asarray(euclid_ids, dtype=np.int64), unique_ids)
         return has_spec
 
     def get_spectrum(self, euclid_id: int, output_folder: str | None = None,
@@ -338,7 +377,7 @@ class Euclid_Survey(surveycoord.SurveyCoord):
                 output_folder = str(euclid_id) # Use ID as folder name to avoid collisions
             os.makedirs(output_folder, exist_ok=True)
             with _query_timeout(timeout):
-                files = Euclid.get_spectrum(source_id=euclid_id,
+                files = Euclid.get_spectrum(source_id=str(euclid_id), schema=EUCLID_RELEASE,
                                             output_file=os.path.join(output_folder, 'spectrum.fits'),
                                             verbose=False)
             return [] if files is None else list(files)
@@ -389,16 +428,18 @@ class Euclid_Survey(surveycoord.SurveyCoord):
         if verbose:
             print(f"Attempting to retrieve Euclid cutout: {imsize.to(u.arcmin).value:.2f} arcmin")
 
-        # Query for a VIS mosaic that intersects the requested region.
-        # Euclid.get_cutout works on MER mosaics, so we fetch one matching file path.
+        # Query for VIS background-subtracted mosaics containing the position
+        # (DEEP processing preferred, then the newest).
+        # Euclid.get_cutout works on MER mosaics, so we fetch their file paths and
+        # use the first one the cutout service can serve (it fails on some tiles).
         half_size = 0.5 * imsize
-        radius_deg = half_size.to(u.deg).value
         query = (
-            "SELECT TOP 1 file_path, file_name, tile_index "
-            "FROM q1.mosaic_product "
-            "WHERE instrument_name='VIS' "
-            f"AND INTERSECTS(CIRCLE({self.coord.ra.deg:.8f}, {self.coord.dec.deg:.8f}, {radius_deg:.8f}), fov)=1 "
-            "ORDER BY creation_date DESC"
+            "SELECT TOP 20 file_path, file_name, tile_index, processing_mode "
+            f"FROM {MOSAIC_TABLE} "
+            "WHERE instrument_name='VIS' AND filter_name='VIS' "
+            "AND product_type='DpdMerBksMosaic' "
+            f"AND 1=CONTAINS(POINT('ICRS', {self.coord.ra.deg:.8f}, {self.coord.dec.deg:.8f}), fov) "
+            "ORDER BY processing_mode ASC, creation_date DESC"
         )
 
         if verbose:
@@ -416,42 +457,52 @@ class Euclid_Survey(surveycoord.SurveyCoord):
             self.cutout_hdr = None
             return None, None
 
-        file_path = f"{mosaic_table['file_path'][0]}/{mosaic_table['file_name'][0]}"
-        tile_index = str(mosaic_table['tile_index'][0])
-        with _query_timeout(timeout):
-            cutout_paths = Euclid.get_cutout(
-                file_path=file_path,
-                instrument='VIS',
-                id=tile_index,
-                coordinate=self.coord,
-                radius=half_size,
-                output_file=output_file,
-                verbose=False
-            )
-
-        if cutout_paths is None or len(cutout_paths) == 0:
-            if verbose:
-                print("Euclid.get_cutout returned no files")
-            self.cutout = None
-            self.cutout_hdr = None
-            return None, None
-
-        cutout_file = cutout_paths[0]
-        with fits.open(cutout_file) as hdul:
-            self.cutout = hdul[0].data
-            self.cutout_hdr = hdul[0].header.copy()
-
-        # Astroquery writes to a temporary path when output_file is not set.
-        # We keep data in memory but remove that on-disk temp artifact.
-        if output_file is None:
+        # Download into a private temporary folder (removed below), so that failed
+        # attempts leave nothing behind (astroquery would create temp_* folders in
+        # the current directory); the cutout is then moved to output_file if given.
+        tmpdir = tempfile.mkdtemp(prefix='frb_euclid_')
+        cutout_paths, tried = None, set()
+        for row in mosaic_table:
+            file_path = f"{row['file_path']}/{row['file_name']}"
+            if file_path in tried:          # the table lists some products more than once
+                continue
+            tried.add(file_path)
             try:
-                if os.path.isfile(cutout_file):
-                    os.remove(cutout_file)
-                parent_dir = os.path.dirname(cutout_file)
-                if parent_dir and os.path.basename(parent_dir).startswith('temp_'):
-                    shutil.rmtree(parent_dir, ignore_errors=True)
-            except OSError:
-                pass
+                with _query_timeout(timeout):
+                    cutout_paths = Euclid.get_cutout(
+                        file_path=file_path,
+                        instrument='VIS',
+                        id=str(row['tile_index']),
+                        coordinate=self.coord,
+                        radius=half_size,
+                        output_file=os.path.join(tmpdir, f"cutout_{len(tried)}.fits"),
+                        verbose=False
+                    )
+            except Exception as e:
+                if verbose:
+                    print(f"Cutout from tile {row['tile_index']} failed: {e}")
+                cutout_paths = None
+            if cutout_paths:
+                if verbose:
+                    print(f"Cutout from tile {row['tile_index']} ({row['processing_mode']})")
+                break
+
+        try:
+            if cutout_paths is None or len(cutout_paths) == 0:
+                if verbose:
+                    print("Euclid.get_cutout returned no files")
+                self.cutout = None
+                self.cutout_hdr = None
+                return None, None
+
+            cutout_file = cutout_paths[0]
+            with fits.open(cutout_file) as hdul:
+                self.cutout = hdul[0].data.copy()
+                self.cutout_hdr = hdul[0].header.copy()
+            if output_file is not None:
+                shutil.move(cutout_file, output_file)
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
 
         self.cutout_size = imsize
             
