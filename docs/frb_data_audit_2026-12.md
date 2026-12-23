@@ -14,8 +14,8 @@ Every FRB JSON (183) and host JSON (104) in `frb/data` was checked against the l
 | Redshift corrected | 4 |
 | P(O\|x) corrected or added (`public_hosts.csv`, `FRBs_base.csv`) | 4 |
 | RM added or replaced (Scott+25) | 33 |
-| FRBs added | 31 (section 4) |
-| Host JSONs added | 29 (section 4) |
+| FRBs added | 53 (section 4) |
+| Host JSONs added | 44 (section 4) |
 
 For the existing hosts, photometry, stellar masses and the other CIGALE/pPXF/galfit products are untouched; no key was added to or removed from any existing host JSON. The new hosts (section 4) carry only literature photometry and derived quantities.
 
@@ -128,9 +128,28 @@ These follow from the corrections above and were recomputed, not edited.
 | [Gordon+25](https://arxiv.org/abs/2506.06453) (CRAFT) | 20240203C, 20240312D, 20240525A, 20240615B, 20241027B | | | |
 | [Dong+26](https://arxiv.org/abs/2609.28629) and [arXiv:2610.07325](https://arxiv.org/abs/2610.07325) (CHIME Outriggers) | 20250227A, 20250316A | | | |
 | [Cassanelli+23](https://arxiv.org/abs/2307.09502) (CHIME + TONE VLBI) | 20210603A (z 0.1772) | | | `cassanelli2023_derived.csv` (log M\* = 10.93 ± 0.04) |
+| [Bhardwaj+24](https://arxiv.org/abs/2310.10018) (CHIME baseband) | 20181220A, 20181223C, 20190418A, 20190425A | | | `bhardwaj2024_derived.csv` |
+| [McKinven+25](https://arxiv.org/abs/2402.09304) (CHIME) | 20221022A (MCG+14-02-011) | | | |
+| [Li+25](https://arxiv.org/abs/2503.04727) (CHIME) | 20220529A (repeater) | | | `li2025_derived.csv` |
+| [Rajwade+24](https://arxiv.org/abs/2407.02173) (MeerTRAP) | 20220717A | 20220905A (crowded field, no host) | | |
+| [Hanmer+25](https://arxiv.org/abs/2502.10153) (MeerTRAP) | | 20230808F (z = 0.3472; two-galaxy pair, PATH 0.59 / 0.37, no single host) | | |
+| [Shannon+24](https://arxiv.org/abs/2408.02083) (CRAFT ICS) | | 20210407E (DM 1785) | | |
+| [Gordon+25](https://arxiv.org/abs/2506.06453) (second use) | | | 20240318A (z 0.112 and host position added to the existing FRB) | |
+| [Dial+26b](https://arxiv.org/abs/2609.21177) (CRAFT HTR2) | | 20240807A (z 0.2098), 20250106B (z 0.3475), 20260110C (no z), 20260608D (z 0.113); no host positions published | | |
+| [Dial+26](https://arxiv.org/abs/2607.00505) (ASKAP) | 20250613A (repeater, z 0.0987, P = 0.954) | | | `dial2026_derived.csv` |
+| [Caleb+26](https://arxiv.org/abs/2508.01648) (MeerTRAP, JWST) | 20240304B (z 2.148, P = 0.975) | | | `caleb2026_photom.csv`, `caleb2026_derived.csv` |
+| [Glowacki+26](https://arxiv.org/abs/2605.06766) (CRACO) | | 20251019A (hostless: P(U\|x) = 0.99, J > 24.4) | | |
 
-The four new `Literature` tables are listed in `all_refs.csv`. Notes on individual entries:
+The new `Literature` tables are listed in `all_refs.csv`. Notes on individual entries:
 
+- **Bhardwaj+24 hosts carry no PATH value.** The paper declines to use PATH and reports chance-coincidence probabilities instead (P_cc 3e-4 to 0.08, one host per localization region), so `P(O|x)` is left blank for these four hosts. They are therefore excluded from any `P_Ox > 0.8` cut. Positions are the 1σ baseband ellipses (RA/Dec σ of 12-34″); host JSON offsets are 28-45″ for that reason. Stellar masses and SFRs are the paper's Prospector values.
+- **20220717A.** The FRB position is the published table value (19:33:13.0 -19:17:15.8 ± 0.9″). The paper quotes a 0.6″ offset to the host (PSO J293.3038-19.2876), the JSON gives 1.3″; the TNS entry (19:33:12.92 -19:17:15.30) is closer to the host. Not changed.
+- **20230808F** has a spectroscopic z but two candidate hosts at the same redshift (PATH 0.59 and 0.37), so it is FRB-only.
+- **20220529A** ellipse (0.3″) and DM (249.4) are from Li+25 Table 1; the host is the Li+25 PATH association (P = 0.999).
+- **CRAFT HTR2 (Dial+26b).** The redshifts of 20240807A and 20250106B carry "in prep" footnotes in the paper (Wang et al.; Gordon et al.), so they are not yet backed by a host paper. No host position or P(O|x) is given, so these are FRB-only. 20260110C is the name used in the paper and is not in TNS (no FRB 202601xx/202602xx record exists); the FLIMFLAM watchlist calls it 20260110A. The 20240807A position is the paper's (1.8″ from the TNS entry).
+- **20260608D** is called 20260608A in the FLIMFLAM tracker (same position and z; the tracker DM of 327 should be 331.05). Like 20260110C it is not in TNS. Observed RMs from the HTR2 polarisation table were added for 20250106B, 20260110C and 20260608D.
+- **20240304B** DM is the scattering-corrected value (2458.20), fluence and RM are from Caleb+26 Table 1; the host is the 97.5% PATH candidate in NIRCam F200W; photometry and the FAST++ stellar mass are the paper's.
+- **20250613A** is a repeater (two bursts in Dial+26; CRAFT HTR2 lists 20251026B at the same position, a later burst of this repeater, so no separate FRB was added). 20251019A: 1σ matched-filter ellipse, DM as quoted in the text (1277, no error).
 - **20230814A / 20230814B.** TNS has two records: 20230814A (DSA-110, 22:23:53.900 +73:01:33.30, DM 696.35) and 20230814B (3.4° position, DM 696.41, 0.3 s earlier in time, i.e. the same burst reported with the beam-level position). The repository FRB is the TNS A record. Connor+25 (host table) calls the source 20230814A; Verdi+26 and Ocker+26 call it 20230814B/"C/B". The entry keeps the name 20230814A and gets the Connor+25 host (z = 0.553, P(O|x) = 0.99); Verdi+26 gives z = 0.5535. No separate 20230814B entry was created.
 - **20221203A** is kept (see section 1).
 - **Leung+25 burst names.** Leung+25 lists 20231128A and 20231204A as bursts of the known repeaters 20191106C and 20190303A (same position, z and DM). The repository already has them under the repeater names (`refs` contains `burst:FRB20231128A` / `burst:FRB20231204A`), so they were not added again.
@@ -138,19 +157,19 @@ The four new `Literature` tables are listed in `all_refs.csv`. Notes on individu
 - **Verdi+26 vs repository.** Only 20220204A (z 0.4000 vs 0.4012) and 20221012A (DM 442.20 vs 441.08) differ; the repository follows the association papers (Sharma+24, Law+24), so nothing was changed.
 - **MeerKAT hosts.** P(O|x) > 0.9 hosts only; 20230827E (0.008), 20231010A (0.52) and 20231210F (0.81) are FRB-only. 20230306F, 20230413C, 20231007C and 20231204B have arcminute SeeKAT localizations (ellipse axes of 50–68″). The 68% semi-axes in `ee_a`/`ee_b` are the quoted RA/Dec errors, with θ = 90° when RA is the larger error and 0° otherwise.
 - **CRAFT (Gordon+25).** FRB and host positions and 68% ellipses (a_Total, b_Total) are from Gordon+25; z from the same paper and the CRAFT table of [arXiv:2610.13062](https://arxiv.org/abs/2610.13062). DMs come from TNS (20240203C: 454, 20240312D: 330, 20240615B: 200.96; no uncertainty) or the CRAFT burst table of [arXiv:2609.21177](https://arxiv.org/abs/2609.21177) (20240525A: 491.23, 20241027B: 323.00).
-- **Outriggers.** 20250227A and 20250316A are the two with a published FRB position (Dong+26 / arXiv:2610.07325) and DM (Dong+26 Table 3). Dong+26 lists five further new dwarf-host FRBs (20250206A, 20250410E, 20250507A, 20250515A, 20250704A) with FRB positions only to the nearest second of RA, too coarse for the repository, so they were not added.
+- **Outriggers.** 20250227A and 20250316A are the two with a published FRB position (Dong+26 / arXiv:2610.07325) and DM (Dong+26 Table 3). All five further new dwarf-host FRBs in Dong+26 (20250206A, 20250410E, 20250507A, 20250515A, 20250704A) are included, with P(O|x), spectroscopic or photometric z as given in the paper (z not independently verified), DM and RM from its Table 3, and host positions from its photometry table. Their FRB positions are rounded to 1 s / 1″ in the paper (the CHIME/FRB Outriggers catalogue is in prep), so the RA rounding is carried as a circular 68% systematic ellipse of 3.7-5.1″ (`ee_a_sys = ee_b_sys`, 0.34 × 15″ × cos Dec); host offsets are therefore good only to a few arcsec (20250515A is 10″ from its host centre, a large bright galaxy). Replace the positions when the catalogue appears.
 - Host P(O|x) for CRAFT/Cassanelli hosts is blank (not reported with PATH).
 
 ## 5. Files and how they were regenerated
 
 | File | Change |
 |---|---|
-| `frb/data/FRBs/FRBs_base.csv` | DM, position, z, RM and refs corrections above; 31 rows appended (section 4) |
-| `frb/data/Galaxies/public_hosts.csv` | 29 hosts appended (section 4); 20240201A host coordinate; 20171020A and 20240114A P(O\|x)/z; z for 20220610A, 20231230D, 20240117B; P(O\|x) for 20181112A, 20190611B |
+| `frb/data/FRBs/FRBs_base.csv` | DM, position, z, RM and refs corrections above; 53 rows appended (section 4) |
+| `frb/data/Galaxies/public_hosts.csv` | 44 hosts appended (section 4); 20240201A host coordinate; 20171020A and 20240114A P(O\|x)/z; z for 20220610A, 20231230D, 20240117B; P(O\|x) for 20181112A, 20190611B |
 | `frb/data/Galaxies/Literature/shannon2024_photom.csv` | 20240201A coordinate moved with the host. Literature photometry is matched to the host within 1″, so without this the host loses its VLT photometry. Magnitudes unchanged |
-| `frb/data/FRBs/FRB*.json` (66 changed, 31 new) | `frb_build FRBs --frb <names>` |
-| `frb/data/Galaxies/<FRB>/FRB<FRB>_host.json` (29 new) | `frb_build Hosts --frb <name> --options skip_surveys` |
-| `frb/data/Galaxies/Literature/` | new `deller2026_photom.csv`, `deller2026_derived.csv`, `pastormarazuela2025_photom.csv`, `pastormarazuela2025_derived.csv`, `cassanelli2023_derived.csv`, each added to `all_refs.csv` |
+| `frb/data/FRBs/FRB*.json` (67 changed, 53 new) | `frb_build FRBs --frb <names>` |
+| `frb/data/Galaxies/<FRB>/FRB<FRB>_host.json` (44 new) | `frb_build Hosts --frb <name> --options skip_surveys` |
+| `frb/data/Galaxies/Literature/` | new `deller2026_photom.csv`, `deller2026_derived.csv`, `pastormarazuela2025_photom.csv`, `pastormarazuela2025_derived.csv`, `cassanelli2023_derived.csv`, `bhardwaj2024_derived.csv`, `li2025_derived.csv`, `dial2026_derived.csv`, `caleb2026_photom.csv`, `caleb2026_derived.csv`, each added to `all_refs.csv` |
 | `Galaxies/20240201A/FRB20240201A_host.json` | `frb_build Hosts --frb 20240201A --options skip_surveys` |
 | 12 other host JSONs | only `ra_FRB`, `dec_FRB`, `offsets` and (for the three z changes) the `redshift` block were refreshed through `FRBHost.from_dict` |
 
