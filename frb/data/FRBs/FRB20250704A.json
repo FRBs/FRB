@@ -1,0 +1,37 @@
+{
+    "DM": {
+        "unit": "pc / cm3",
+        "value": 356.4452
+    },
+    "DMISM": {
+        "unit": "pc / cm3",
+        "value": 87.9249904217024
+    },
+    "FRB": "FRB20250704A",
+    "RM": {
+        "unit": "rad / m2",
+        "value": -96.7
+    },
+    "RM_err": {
+        "unit": "rad / m2",
+        "value": 0.03
+    },
+    "cosmo": "Planck18",
+    "dec": 24.96,
+    "eellipse": {
+        "a": 0.26,
+        "a_sys": 4.6,
+        "b": 0.07,
+        "b_sys": 4.6,
+        "cl": 68.0,
+        "cl_sys": 68.0,
+        "theta": 11.6,
+        "theta_sys": 11.6
+    },
+    "ra": 108.45,
+    "refs": [
+        "Dong2026"
+    ],
+    "repeater": false,
+    "z": 0.113
+}

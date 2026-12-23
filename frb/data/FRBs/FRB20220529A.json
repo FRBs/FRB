@@ -1,0 +1,29 @@
+{
+    "DM": {
+        "unit": "pc / cm3",
+        "value": 249.4
+    },
+    "DMISM": {
+        "unit": "pc / cm3",
+        "value": 40.13599861483256
+    },
+    "DM_err": {
+        "unit": "pc / cm3",
+        "value": 3.5
+    },
+    "FRB": "FRB20220529A",
+    "cosmo": "Planck18",
+    "dec": 20.632388889,
+    "eellipse": {
+        "a": 0.3,
+        "b": 0.3,
+        "cl": 68.0,
+        "theta": 90.0
+    },
+    "ra": 19.104225,
+    "refs": [
+        "Li2025"
+    ],
+    "repeater": true,
+    "z": 0.1839
+}

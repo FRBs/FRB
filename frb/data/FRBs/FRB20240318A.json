@@ -39,7 +39,9 @@
     "ra": 150.393157959,
     "refs": [
         "Shannon2024",
-        "Scott2025"
+        "Scott2025",
+        "Gordon2025"
     ],
-    "repeater": false
+    "repeater": false,
+    "z": 0.112
 }
