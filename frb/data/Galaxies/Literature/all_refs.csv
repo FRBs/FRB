@@ -41,3 +41,8 @@ leung2025b_cigale_derived.csv,csv,Leung2025b_CIGALE,arXiv:2507.16816
 leung2025b_nedlvs_derived.csv,csv,Leung2025b_NEDLVS,arXiv:2507.16816
 bhardwaj2021b_photom.csv,csv,Bhardwaj2021b,10.3847/2041-8213/ac223b
 bhardwaj2021b_derived.csv,csv,Bhardwaj2021b,10.3847/2041-8213/ac223b
+pastormarazuela2025_photom.csv,csv,PastorMarazuela2025,arXiv:2507.05982
+pastormarazuela2025_derived.csv,csv,PastorMarazuela2025,arXiv:2507.05982
+cassanelli2023_derived.csv,csv,Cassanelli2023,arXiv:2307.09502
+deller2026_photom.csv,csv,Deller2026,arXiv:2612.26082
+deller2026_derived.csv,csv,Deller2026,arXiv:2612.26082
