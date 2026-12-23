@@ -1,0 +1,43 @@
+{
+    "FRB": "FRB20210912A",
+    "cosmo": "Planck18",
+    "dec": -30.405416666666664,
+    "dec_FRB": -30.405458333,
+    "derived": {
+        "Mstar": 17378000.0,
+        "Mstar_loerr": 12010000.0,
+        "Mstar_ref": "Deller2026",
+        "Mstar_uperr": 24310000.0,
+        "SFR_SED": 0.004,
+        "SFR_SED_err": 0.013,
+        "SFR_SED_ref": "Deller2026"
+    },
+    "offsets": {
+        "ang_avg": 0.42137862114304503,
+        "ang_avg_err": 0.2185709342242484,
+        "ang_best": 0.19808061323498127,
+        "ang_best_err": 0.31246640399148584,
+        "physical": NaN,
+        "physical_err": NaN
+    },
+    "photom": {
+        "EBV": 0.0133,
+        "JWST_F200W": 29.594949715052312,
+        "JWST_F200W_err": 0.4,
+        "JWST_F200W_flux": 5.27254273263277e-06,
+        "JWST_F200W_flux_err": 1.942476527733489e-06,
+        "JWST_F200W_ref": "Deller2026",
+        "JWST_F322W2": 29.15785121652351,
+        "JWST_F322W2_err": 0.25,
+        "JWST_F322W2_flux": 7.886049661844666e-06,
+        "JWST_F322W2_flux_err": 1.8158300393974262e-06,
+        "JWST_F322W2_ref": "Deller2026"
+    },
+    "ra": 350.7934583333333,
+    "ra_FRB": 350.793416667,
+    "redshift": {
+        "z": NaN,
+        "z_FRB": NaN,
+        "z_spec": NaN
+    }
+}
