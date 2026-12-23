@@ -14,11 +14,11 @@
     "FRB": "FRB20180924B",
     "RM": {
         "unit": "rad / m2",
-        "value": 22.0
+        "value": 17.3
     },
     "RM_err": {
         "unit": "rad / m2",
-        "value": 2.0
+        "value": 0.8
     },
     "cosmo": "Planck18",
     "dec": -40.90002778,
@@ -72,7 +72,8 @@
         "Bannister2019",
         "Bhandari2020",
         "Day2020",
-        "Day2021"
+        "Day2021",
+        "Scott2025"
     ],
     "repeater": false,
     "z": 0.3212

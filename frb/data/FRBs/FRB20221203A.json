@@ -1,11 +1,15 @@
 {
     "DM": {
         "unit": "pc / cm3",
-        "value": 602.25
+        "value": 602.34
     },
     "DMISM": {
         "unit": "pc / cm3",
         "value": 81.91513087284547
+    },
+    "DM_err": {
+        "unit": "pc / cm3",
+        "value": 0.04
     },
     "FRB": "FRB20221203A",
     "cosmo": "Planck18",
@@ -18,7 +22,7 @@
     },
     "ra": 315.129542,
     "refs": [
-        "Sharma24"
+        "Ocker2026"
     ],
     "repeater": false
 }

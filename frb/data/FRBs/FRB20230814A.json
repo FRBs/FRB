@@ -5,7 +5,7 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 100.82515193844463
+        "value": 100.82515193844459
     },
     "FRB": "FRB20230814A",
     "cosmo": "Planck18",
@@ -20,5 +20,6 @@
     "refs": [
         "Connor24"
     ],
-    "repeater": true
+    "repeater": true,
+    "z": 0.553
 }
