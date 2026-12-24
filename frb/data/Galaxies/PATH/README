@@ -16,3 +16,10 @@ scale0.5.csv -- Generated on 2022-03-04 by JXP
 
 Update on 2023-Feb-15 by JXP to account for PATH normalization error
 Update on 2024-Nov-07 by JXP for larger sample
+
+Update on 2026-Dec-24 (data audit, PR #243): adopted.csv rebuilt for all 38 FRBs
+  astropath 5ebcfa1 and photutils 3.2.0; theta = exp, max=6, scale=0.5
+  P(U) set per FRB from the localizing experiment and imaging depth
+    (Andersen+26, Table 3; frb/associate/pu_prior.py); the P_U column is the prior used
+  FRB20121102A, FRB20180916B and FRB20201124A use posterior_method='local'
+    (mas localizations are not resolved by the fixed grid)
