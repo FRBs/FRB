@@ -2,7 +2,7 @@
 
 Every FRB JSON (183) and host JSON (104) in `frb/data` was checked against the literature, and the errors found were corrected in the source tables. The JSONs were then regenerated.
 
-**Reference rule.** A value is checked against the *survey paper that reports the host association* (the one giving PATH / P(O|x)), not against later compilation tables, which sometimes disagree with it. The survey papers are [Shannon+25](https://arxiv.org/abs/2408.02083), [Leung+25](https://arxiv.org/abs/2502.11217), [Sharma+24](https://arxiv.org/abs/2409.16964), [Connor+25](https://arxiv.org/abs/2409.16952), [Law+24](https://arxiv.org/abs/2307.03344), [Muller+25](https://arxiv.org/abs/2506.20774) and a few single-FRB papers. FRB coordinates come from the papers that report the host follow-up. RMs come from [Scott+25](https://arxiv.org/abs/2505.17497).
+**Reference rule.** A value is checked against the *survey paper that reports the host association* (the one giving PATH / P(O|x)), not against later compilation tables, which sometimes disagree with it. The survey papers are [Shannon+25](https://doi.org/10.1017/pasa.2025.8), [Leung+25](https://doi.org/10.3847/1538-4365/addbda), [Sharma+24](https://doi.org/10.1038/s41586-024-08074-9), [Connor+25](https://doi.org/10.1038/s41550-025-02566-y), [Law+24](https://doi.org/10.3847/1538-4357/ad3736), [Muller+25](https://doi.org/10.3847/1538-4357/ae5060) and a few single-FRB papers. FRB coordinates come from the papers that report the host follow-up. RMs come from [Scott+25](https://doi.org/10.1017/pasa.2025.10103).
 
 ## Summary
 
@@ -25,51 +25,56 @@ Grouped by quantity. Positions are J2000 (ICRS); DMs are in pc cm⁻³.
 
 | FRB | Quantity | Old | New | Source | Note |
 |---|---|---|---|---|---|
-| 20190611B | DM | 332.63 ± 0.04 | 322.2 ± 0.2 | [Shannon+25](https://arxiv.org/abs/2408.02083) | Old value was the Day+20 DM |
-| 20231223C | DM | 179.542175 ± 0 | 165.8 ± 0 | [Leung+25](https://arxiv.org/abs/2502.11217) |  |
-| 20190303A | DM | 222 ± 0 | 221.0 ± 0 | [Leung+25](https://arxiv.org/abs/2502.11217) |  |
-| 20191106C | DM | 332.4 ± 0 | 331.6 ± 0 | [Leung+25](https://arxiv.org/abs/2502.11217) |  |
-| 20230203A | DM | 417.302 ± 0 | 420.1 ± 0 | [Leung+25](https://arxiv.org/abs/2502.11217) |  |
-| 20230222A | DM | 708.442 ± 0 | 706.1 ± 0 | [Leung+25](https://arxiv.org/abs/2502.11217) |  |
-| 20230703A | DM | 290.745 ± 0 | 291.3 ± 0 | [Leung+25](https://arxiv.org/abs/2502.11217) |  |
-| 20231005A | DM | 188.842789 ± 0 | 189.4 ± 0 | [Leung+25](https://arxiv.org/abs/2502.11217) |  |
-| 20231202A | DM | 437.128601 ± 0 | 437.7 ± 0 | [Leung+25](https://arxiv.org/abs/2502.11217) |  |
-| 20190608B | DM | 340.05 ± 0.6 | 339.5 ± 0.5 | [Shannon+25](https://arxiv.org/abs/2408.02083) | Old value was the Day+20 fit |
-| 20190711A | DM | 587.9 ± 1 | 594.6 ± 0.5 | [Shannon+25](https://arxiv.org/abs/2408.02083) | Old value ≈ structure-optimised DM of Scott+25 (587.7) |
-| 20190714A | DM | 504.13 ± 0.1 | 504.7 ± 0.3 | [Shannon+25](https://arxiv.org/abs/2408.02083) |  |
-| 20210117A | DM | 728.95 ± 0.1 | 730.0 ± 1 | [Shannon+25](https://arxiv.org/abs/2408.02083) |  |
-| 20211203C | DM | 635 ± 1 | 636.2 ± 0.4 | [Shannon+25](https://arxiv.org/abs/2408.02083) |  |
-| 20211212A | DM | 209 ± 1 | 206.0 ± 5 | [Shannon+25](https://arxiv.org/abs/2408.02083) |  |
-| 20220105A | DM | 580 ± 1 | 583.0 ± 2 | [Shannon+25](https://arxiv.org/abs/2408.02083) |  |
-| 20221012A | DM | 442.2 | 441.08 | [Law+24](https://arxiv.org/abs/2307.03344) |  |
-| 20210807D | DM | 251.3 ± 1 | 251.9 ± 0.2 | [Shannon+25](https://arxiv.org/abs/2408.02083) |  |
-| 20210807D | FRB position | 19:56:53.14 −00:45:44.50 | 19:56:53.07 −00:45:44.10 | [Shannon+25](https://arxiv.org/abs/2408.02083) |  |
-| 20220726A | FRB position | 04:55:46.93 +69:55:46.30 | 04:55:46.96 +69:55:44.80 | [Sharma+24](https://arxiv.org/abs/2409.16964) |  |
-| 20221101B | FRB position | 22:48:51.79 +70:40:53.40 | 22:48:51.89 +70:40:52.20 | [Sharma+24](https://arxiv.org/abs/2409.16964) |  |
-| 20221116A | FRB position | 01:24:50.63 +72:39:13.50 | 01:24:50.45 +72:39:14.10 | [Sharma+24](https://arxiv.org/abs/2409.16964) |  |
-| 20230307A | FRB position | 11:51:07.58 +71:41:42.47 | 11:51:07.52 +71:41:44.30 | [Sharma+24](https://arxiv.org/abs/2409.16964) |  |
-| 20231230D | FRB position | 07:55:02.59 +08:30:50.77 | 07:55:02.63 +08:30:51.80 | [Muller+25](https://arxiv.org/abs/2506.20774) | Host position had been entered as the FRB position |
-| 20240117B | FRB position | 03:35:30.60 −15:51:08.30 | 03:35:30.69 −15:51:07.60 | [Muller+25](https://arxiv.org/abs/2506.20774) | Host position had been entered as the FRB position |
-| 20240208A | FRB position | 10:36:55.02 +00:57:11.41 | 10:36:55.02 −00:57:11.40 | [Shannon+25](https://arxiv.org/abs/2408.02083) | Dec sign error (1.9° off) |
-| 20200120E | FRB position | 09:57:54.68 +68:49:08.00 | 09:57:54.70 +68:49:00.85 | [Kirsten+22](https://arxiv.org/abs/2105.11445) | EVN position; Dec had `00.8` typed as `08.0`. Error ellipse 0.4″ → 1.3 mas. Host (M81) unchanged |
-| 20220610A | z | 1.016 | 1.017 | [Muller+25](https://arxiv.org/abs/2506.20774) |  |
-| 20231230D | z | 0.506 | 0.505 | [Muller+25](https://arxiv.org/abs/2506.20774) |  |
-| 20240117B | z | 0.644 | 0.643 | [Muller+25](https://arxiv.org/abs/2506.20774) |  |
-| 20240201A | Host position | 09:59:37.72 +14:05:14.10 | 09:59:37.48 +14:05:19.40 | [Gordon+25](https://arxiv.org/abs/2506.06453) | Old (Shannon+25 PATH table) position is on blank sky, 6″ from the galaxy centre |
-| 20181112A | P(O|x) | 0.886 | 0.927 | [Shannon+25](https://arxiv.org/abs/2408.02083) |  |
-| 20190611B | P(O|x) | 0.805 | 0.980 | [Shannon+25](https://arxiv.org/abs/2408.02083) |  |
-| 20171020A | FRB localization | 22:15:18.55 −19:40:11.2, 600″ circle | 22:14:32 −19:48:54, ellipse 1008″ × 720″, PA 35° | [Lee-Waddell+23](https://arxiv.org/abs/2305.17960) | Revised 68% region (0.28° × 0.20°). `LeeWaddell2023` added to `refs`; host P(O\|x) 0 → 0.9845 from the same paper. The host (Mahony+18 position) now lies 1109″ from the centre, just outside the semi-major axis |
-| 20210410D | DM | 575.0 ± 1 | 578.78 ± 2 | [Caleb+23](https://arxiv.org/abs/2302.09754) |  |
-| 20190520B | DM | 1210.3 ± 0.8 | 1204.7 ± 4.0 | [Niu+22](https://arxiv.org/abs/2110.07418) |  |
-| 20240114A | z | 0.130287 | 0.1306 ± 0.0002 | [Bhardwaj+25](https://arxiv.org/abs/2502.05587) | FRB table, `public_hosts.csv` and host JSON |
-| 20190208A | FRB ellipse | 0.26″ × 0.26″ | 0.13″ × 0.13″ | [Hewitt+24](https://arxiv.org/abs/2410.17044) | The paper quotes ±260 mas as a conservative 2σ contour; the repository stores 68% (`cl = 68`), so the linear size was halved |
+| 20190611B | DM | 332.63 ± 0.04 | 322.2 ± 0.2 | [Shannon+25](https://doi.org/10.1017/pasa.2025.8) | Old value was the Day+20 DM |
+| 20231223C | DM | 179.542175 ± 0 | 165.8 ± 0 | [Leung+25](https://doi.org/10.3847/1538-4365/addbda) |  |
+| 20190303A | DM | 222 ± 0 | 221.0 ± 0 | [Leung+25](https://doi.org/10.3847/1538-4365/addbda) |  |
+| 20191106C | DM | 332.4 ± 0 | 331.6 ± 0 | [Leung+25](https://doi.org/10.3847/1538-4365/addbda) |  |
+| 20230203A | DM | 417.302 ± 0 | 420.1 ± 0 | [Leung+25](https://doi.org/10.3847/1538-4365/addbda) |  |
+| 20230222A | DM | 708.442 ± 0 | 706.1 ± 0 | [Leung+25](https://doi.org/10.3847/1538-4365/addbda) |  |
+| 20230703A | DM | 290.745 ± 0 | 291.3 ± 0 | [Leung+25](https://doi.org/10.3847/1538-4365/addbda) |  |
+| 20231005A | DM | 188.842789 ± 0 | 189.4 ± 0 | [Leung+25](https://doi.org/10.3847/1538-4365/addbda) |  |
+| 20231202A | DM | 437.128601 ± 0 | 437.7 ± 0 | [Leung+25](https://doi.org/10.3847/1538-4365/addbda) |  |
+| 20190608B | DM | 340.05 ± 0.6 | 339.5 ± 0.5 | [Shannon+25](https://doi.org/10.1017/pasa.2025.8) | Old value was the Day+20 fit |
+| 20190711A | DM | 587.9 ± 1 | 594.6 ± 0.5 | [Shannon+25](https://doi.org/10.1017/pasa.2025.8) | Old value ≈ structure-optimised DM of Scott+25 (587.7) |
+| 20190714A | DM | 504.13 ± 0.1 | 504.7 ± 0.3 | [Shannon+25](https://doi.org/10.1017/pasa.2025.8) |  |
+| 20210117A | DM | 728.95 ± 0.1 | 730.0 ± 1 | [Shannon+25](https://doi.org/10.1017/pasa.2025.8) |  |
+| 20211203C | DM | 635 ± 1 | 636.2 ± 0.4 | [Shannon+25](https://doi.org/10.1017/pasa.2025.8) |  |
+| 20211212A | DM | 209 ± 1 | 206.0 ± 5 | [Shannon+25](https://doi.org/10.1017/pasa.2025.8) |  |
+| 20220105A | DM | 580 ± 1 | 583.0 ± 2 | [Shannon+25](https://doi.org/10.1017/pasa.2025.8) |  |
+| 20221012A | DM | 442.2 | 441.08 | [Law+24](https://doi.org/10.3847/1538-4357/ad3736) |  |
+| 20210807D | DM | 251.3 ± 1 | 251.9 ± 0.2 | [Shannon+25](https://doi.org/10.1017/pasa.2025.8) |  |
+| 20210807D | FRB position | 19:56:53.14 −00:45:44.50 | 19:56:53.07 −00:45:44.10 | [Shannon+25](https://doi.org/10.1017/pasa.2025.8) |  |
+| 20220726A | FRB position | 04:55:46.93 +69:55:46.30 | 04:55:46.96 +69:55:44.80 | [Sharma+24](https://doi.org/10.1038/s41586-024-08074-9) |  |
+| 20221101B | FRB position | 22:48:51.79 +70:40:53.40 | 22:48:51.89 +70:40:52.20 | [Sharma+24](https://doi.org/10.1038/s41586-024-08074-9) |  |
+| 20221116A | FRB position | 01:24:50.63 +72:39:13.50 | 01:24:50.45 +72:39:14.10 | [Sharma+24](https://doi.org/10.1038/s41586-024-08074-9) |  |
+| 20230307A | FRB position | 11:51:07.58 +71:41:42.47 | 11:51:07.52 +71:41:44.30 | [Sharma+24](https://doi.org/10.1038/s41586-024-08074-9) |  |
+| 20231230D | FRB position | 07:55:02.59 +08:30:50.77 | 07:55:02.63 +08:30:51.80 | [Muller+25](https://doi.org/10.3847/1538-4357/ae5060) | Host position had been entered as the FRB position |
+| 20240117B | FRB position | 03:35:30.60 −15:51:08.30 | 03:35:30.69 −15:51:07.60 | [Muller+25](https://doi.org/10.3847/1538-4357/ae5060) | Host position had been entered as the FRB position |
+| 20240208A | FRB position | 10:36:55.02 +00:57:11.41 | 10:36:55.02 −00:57:11.40 | [Shannon+25](https://doi.org/10.1017/pasa.2025.8) | Dec sign error (1.9° off) |
+| 20200120E | FRB position | 09:57:54.68 +68:49:08.00 | 09:57:54.70 +68:49:00.85 | [Kirsten+22](https://doi.org/10.1038/s41586-021-04354-w) | EVN position; Dec had `00.8` typed as `08.0`. Error ellipse 0.4″ → 1.3 mas. Host (M81) unchanged |
+| 20220610A | z | 1.016 | 1.017 | [Muller+25](https://doi.org/10.3847/1538-4357/ae5060) |  |
+| 20231230D | z | 0.506 | 0.505 | [Muller+25](https://doi.org/10.3847/1538-4357/ae5060) |  |
+| 20240117B | z | 0.644 | 0.643 | [Muller+25](https://doi.org/10.3847/1538-4357/ae5060) |  |
+| 20240201A | Host position | 09:59:37.72 +14:05:14.10 | 09:59:37.48 +14:05:19.40 | [Gordon+25](https://doi.org/10.3847/1538-4357/ae0298) | Old (Shannon+25 PATH table) position is on blank sky, 6″ from the galaxy centre |
+| 20181112A | P(O|x) | 0.886 | 0.927 | [Shannon+25](https://doi.org/10.1017/pasa.2025.8) |  |
+| 20190611B | P(O|x) | 0.805 | 0.980 | [Shannon+25](https://doi.org/10.1017/pasa.2025.8) |  |
+| 20171020A | FRB localization | 22:15:18.55 −19:40:11.2, 600″ circle | 22:14:32 −19:48:54, ellipse 1008″ × 720″, PA 35° | [Lee-Waddell+23](https://doi.org/10.1017/pasa.2023.27) | Revised 68% region (0.28° × 0.20°). `LeeWaddell2023` added to `refs`; host P(O\|x) 0 → 0.9845 from the same paper. The host (Mahony+18 position) now lies 1109″ from the centre, just outside the semi-major axis |
+| 20210410D | DM | 575.0 ± 1 | 578.78 ± 2 | [Caleb+23](https://doi.org/10.1093/mnras/stad1839) |  |
+| 20190520B | DM | 1210.3 ± 0.8 | 1204.7 ± 4.0 | [Niu+22](https://doi.org/10.1038/s41586-022-04755-5) |  |
+| 20240114A | z | 0.130287 | 0.1306 ± 0.0002 | [Chen+25](https://doi.org/10.3847/2041-8213/adadfd) | FRB table, `public_hosts.csv` and host JSON |
+| 20190614D | DM | 959 ± 1 | 959.2 ± 5 | [Law+20](https://doi.org/10.3847/1538-4357/aba4ac) | Value and error as printed in the paper's Table 1 |
+| 20230216A | DM | 828.289 | 828.0 | Connor+25 (DSA-110 sample table; also Verdi+26) | The old value is in no paper. `Connor24` added to `refs` |
+| 20231230D | FRB ellipse | 0.689″ × 0.446″, PA 0° | 0.71″ × 0.44″, PA 90° | [Gordon+25](https://doi.org/10.3847/1538-4357/ae0298) | Total ellipse (statistical + astrometric tie), as for the other Gordon+25 FRBs. `Gordon2025` added as first ref (Muller+25 defers to it for the localization) |
+| 20240117B | FRB ellipse | 0.697″ × 0.472″, PA 0° | 1.29″ × 0.73″, PA 90° | [Gordon+25](https://doi.org/10.3847/1538-4357/ae0298) | As above. The old ellipse is in neither Gordon+25 nor Muller+25. Host offset uncertainty rebuilt: 0.52″ → 0.95″ |
+| 20201124A | FRB position, ellipse | 05:08:03.5077 +26:03:38.504, 4 × 4 mas | 05:08:03.5073 +26:03:38.5049, 4.5 × 3.6 mas, PA 90° | [Nimmo+22](https://doi.org/10.3847/2041-8213/ac540f) | EVN. Old position was the Marcote+21 ATel (14603). `telescope` MeerKAT → EVN; `Nimmo2022` added to `refs`. Host offset becomes 0.705″, as in Nimmo+22 (705 ± 26 mas)|
+| 20190208A | FRB ellipse | 0.26″ × 0.26″ | 0.13″ × 0.13″ | [Hewitt+24](https://doi.org/10.3847/2041-8213/ad8ce1) | The paper quotes ±260 mas as a conservative 2σ contour; the repository stores 68% (`cl = 68`), so the linear size was halved |
 | 20221203A | DM, refs | 602.25, `Connor24` | 602.34 ± 0.04, `Ocker2026` | [Ocker+26](https://arxiv.org/abs/2611.28250) | Kept, not removed: the same position and DM appear for "20221203B/A" in the CHIME/DSA-110 co-detection paper. Reference corrected from the unpublished `Connor24` entry |
 
 The source paper was appended to `refs` in `FRBs_base.csv` where it was missing. Where Shannon+25 quotes a DM uncertainty, it replaces `DM_err`.
 
 ## 2. Rotation measures
 
-RMs from [Scott+25](https://arxiv.org/abs/2505.17497) for every CRAFT FRB in that paper that is in the repository (33 FRBs). `Scott2025` was added to `refs`. Scott+25 calls 20191228A "20191228B". Units are rad m⁻².
+RMs from [Scott+25](https://doi.org/10.1017/pasa.2025.10103) for every CRAFT FRB in that paper that is in the repository (33 FRBs). `Scott2025` was added to `refs`. Scott+25 calls 20191228A "20191228B". Units are rad m⁻².
 
 | FRB | Old | New | FRB | Old | New |
 |---|---|---|---|---|---|
@@ -118,27 +123,27 @@ These follow from the corrections above and were recomputed, not edited.
 | Source | New FRBs (host JSON created) | New FRBs, FRB-only | Hosts added for existing FRBs | Literature table |
 |---|---|---|---|---|
 | [Deller+26](https://arxiv.org/abs/2612.26082) (JWST, ASKAP) | none new: 20210912A position/ellipse revised to 23:23:10.420 −30:24:19.65, 0.31″ × 0.30″, P(O\|x) = 0.987 | | 20210912A (no spectroscopic z; z left blank) | `deller2026_photom.csv` (JWST F200W 29.60 ± 0.40, F322W2 29.16 ± 0.25 AB), `deller2026_derived.csv` (Prospector: log M\* = 7.24 +0.38/−0.51, SFR = 0.004 +0.013/−0.003 M☉/yr) |
-| [Pastor-Marazuela+25](https://arxiv.org/abs/2507.05982) (MeerKAT) | 20220222C, 20220224C, 20230125D, 20230503E, 20230613A, 20230814F, 20230907D, 20231020B | 20230306F, 20230413C, 20230827E, 20231007C, 20231010A, 20231204B, 20231210F | | `pastormarazuela2025_photom.csv` (DESI-DR10 griz, WISE W1–W4), `pastormarazuela2025_derived.csv` (CIGALE M\*, SFR; upper limits omitted) |
-| [Driessen+24](https://arxiv.org/abs/2302.09787) | | 20210405I (z = 0.066) | | |
-| [Pastor-Marazuela+25b](https://arxiv.org/abs/2505.08372) | | 20240619D (repeater; DM from DM_phase on burst U3) | | |
+| [Pastor-Marazuela+25](https://doi.org/10.1093/mnras/staf2144) (MeerKAT) | 20220222C, 20220224C, 20230125D, 20230503E, 20230613A, 20230814F, 20230907D, 20231020B | 20230306F, 20230413C, 20230827E, 20231007C, 20231010A, 20231204B, 20231210F | | `pastormarazuela2025_photom.csv` (DESI-DR10 griz, WISE W1–W4), `pastormarazuela2025_derived.csv` (CIGALE M\*, SFR; upper limits omitted) |
+| [Driessen+24](https://doi.org/10.1093/mnras/stad3329) | | 20210405I (z = 0.066) | | |
+| [Pastor-Marazuela+25b](https://doi.org/10.1093/mnras/staf793) | | 20240619D (repeater; DM from DM_phase on burst U3) | | |
 | [Verdi+26](https://arxiv.org/abs/2609.30616) (DSA-110) | | 20230913G, 20240104A, 20240203D, 20240224A (positions, z, DM; hosts were imaged but no host coordinates are published) | | |
 | [Ocker+26](https://arxiv.org/abs/2611.28250) (CHIME × DSA-110) | | 20230325C (no z), 20240122E (no z) | | |
-| [Connor+25](https://arxiv.org/abs/2409.16952) (DSA-110) | | | 20220831A, 20230521B, 20230814A, 20231220A, 20240119A, 20240123A, 20240213A, 20240215A, 20240229A (z, host position, P(O\|x)) | |
-| [Leung+25](https://arxiv.org/abs/2502.11217) (CHIME) | | | 20231007B, 20231025C, 20231202A (no z) | |
-| [Gordon+25](https://arxiv.org/abs/2506.06453) (CRAFT) | 20240203C, 20240312D, 20240525A, 20240615B, 20241027B | | | |
-| [Dong+26](https://arxiv.org/abs/2609.28629) and [arXiv:2610.07325](https://arxiv.org/abs/2610.07325) (CHIME Outriggers) | 20250227A, 20250316A | | | |
-| [Cassanelli+23](https://arxiv.org/abs/2307.09502) (CHIME + TONE VLBI) | 20210603A (z 0.1772) | | | `cassanelli2023_derived.csv` (log M\* = 10.93 ± 0.04) |
-| [Bhardwaj+24](https://arxiv.org/abs/2310.10018) (CHIME baseband) | 20181220A, 20181223C, 20190418A, 20190425A | | | `bhardwaj2024_derived.csv` |
+| [Connor+25](https://doi.org/10.1038/s41550-025-02566-y) (DSA-110) | | | 20220831A, 20230521B, 20230814A, 20231220A, 20240119A, 20240123A, 20240213A, 20240215A, 20240229A (z, host position, P(O\|x)) | |
+| [Leung+25](https://doi.org/10.3847/1538-4365/addbda) (CHIME) | | | 20231007B, 20231025C, 20231202A (no z) | |
+| [Gordon+25](https://doi.org/10.3847/1538-4357/ae0298) (CRAFT) | 20240203C, 20240312D, 20240525A, 20240615B, 20241027B | | | |
+| [Dong+26](https://arxiv.org/abs/2609.28629) and [doi:10.3847/2041-8213/aec554](https://doi.org/10.3847/2041-8213/aec554) (CHIME Outriggers) | 20250227A, 20250316A | | | |
+| [Cassanelli+23](https://doi.org/10.1038/s41550-024-02357-x) (CHIME + TONE VLBI) | 20210603A (z 0.1772) | | | `cassanelli2023_derived.csv` (log M\* = 10.93 ± 0.04) |
+| [Bhardwaj+24](https://doi.org/10.3847/2041-8213/ad64d1) (CHIME baseband) | 20181220A, 20181223C, 20190418A, 20190425A | | | `bhardwaj2024_derived.csv` |
 | [McKinven+25](https://arxiv.org/abs/2402.09304) (CHIME) | 20221022A (MCG+14-02-011) | | | |
-| [Li+25](https://arxiv.org/abs/2503.04727) (CHIME) | 20220529A (repeater) | | | `li2025_derived.csv` |
-| [Rajwade+24](https://arxiv.org/abs/2407.02173) (MeerTRAP) | 20220717A | 20220905A (crowded field, no host) | | |
-| [Hanmer+25](https://arxiv.org/abs/2502.10153) (MeerTRAP) | | 20230808F (z = 0.3472; two-galaxy pair, PATH 0.59 / 0.37, no single host) | | |
-| [Shannon+24](https://arxiv.org/abs/2408.02083) (CRAFT ICS) | | 20210407E (DM 1785) | | |
-| [Gordon+25](https://arxiv.org/abs/2506.06453) (second use) | | | 20240318A (z 0.112 and host position added to the existing FRB) | |
+| [Li+25](https://doi.org/10.1126/science.adq3225) (CHIME) | 20220529A (repeater) | | | `li2025_derived.csv` |
+| [Rajwade+24](https://doi.org/10.1093/mnras/stae1652) (MeerTRAP) | 20220717A | 20220905A (crowded field, no host) | | |
+| [Hanmer+25](https://doi.org/10.1093/mnras/staf289) (MeerTRAP) | | 20230808F (z = 0.3472; two-galaxy pair, PATH 0.59 / 0.37, no single host) | | |
+| [Shannon+24](https://doi.org/10.1017/pasa.2025.8) (CRAFT ICS) | | 20210407E (DM 1785) | | |
+| [Gordon+25](https://doi.org/10.3847/1538-4357/ae0298) (second use) | | | 20240318A (z 0.112 and host position added to the existing FRB) | |
 | [Dial+26b](https://arxiv.org/abs/2609.21177) (CRAFT HTR2) | | 20240807A (z 0.2098), 20250106B (z 0.3475), 20260110C (no z), 20260608D (z 0.113); no host positions published | | |
 | [Dial+26](https://arxiv.org/abs/2607.00505) (ASKAP) | 20250613A (repeater, z 0.0987, P = 0.954) | | | `dial2026_derived.csv` |
-| [Caleb+26](https://arxiv.org/abs/2508.01648) (MeerTRAP, JWST) | 20240304B (z 2.148, P = 0.975) | | | `caleb2026_photom.csv`, `caleb2026_derived.csv` |
-| [Glowacki+26](https://arxiv.org/abs/2605.06766) (CRACO) | | 20251019A (hostless: P(U\|x) = 0.99, J > 24.4) | | |
+| [Caleb+26](https://doi.org/10.1126/science.adz2675) (MeerTRAP, JWST) | 20240304B (z 2.148, P = 0.975) | | | `caleb2026_photom.csv`, `caleb2026_derived.csv` |
+| [Glowacki+26](https://doi.org/10.1017/pasa.2026.10262) (CRACO) | | 20251019A (hostless: P(U\|x) = 0.99, J > 24.4) | | |
 
 The new `Literature` tables are listed in `all_refs.csv`. Notes on individual entries:
 
@@ -173,26 +178,28 @@ The new `Literature` tables are listed in `all_refs.csv`. Notes on individual en
 | `Galaxies/20240201A/FRB20240201A_host.json` | `frb_build Hosts --frb 20240201A --options skip_surveys` |
 | 12 other host JSONs | only `ra_FRB`, `dec_FRB`, `offsets` and (for the three z changes) the `redshift` block were refreshed through `FRBHost.from_dict` |
 
-Why not a full `frb_build Hosts`: it re-queries the public surveys. In a test rebuild with unmodified inputs it failed for 20200120E (galfit file missing from `$FRB_GDB`) and 20240117B/20240201A (NOIRLab Data Lab "too many clients"), and for 20231230D it silently dropped the SDSS photometry. A blanket host rebuild would therefore change data that this audit did not touch.
+**Decision: no blanket `frb_build Hosts` rebuild.** It re-queries the public surveys, so it would change data this audit did not touch. In a test rebuild with unmodified inputs it failed for 20200120E (galfit file missing from `$FRB_GDB`) and 20240117B/20240201A (NOIRLab Data Lab "too many clients"), and for 20231230D it silently dropped the SDSS photometry. A targeted rebuild of the affected hosts (above) was used instead.
 
 Every existing FRB and host JSON was diffed against the previous commit; only the fields listed here changed. `test_frb`, `test_frbhosts`, `test_offset`, `test_dmism`, `test_frbrm` and `test_galaxies` pass.
 
 ## 6. Checked but not changed
 
-- **20220204A host position.** Sharma+24 (Supplementary Table 1) gives a host position identical to the FRB position; so does 20221219A. The repository host is 0.12″ from the only Pan-STARRS galaxy within 5″ of the FRB and matches the published cutout, so the paper is wrong here, not the repository. The R.A./Dec. axis labels of Sharma+24 Supplementary Fig. 6 also disagree with its table for several panels (20220204A by ≈12′). Do not read coordinates off that figure.
+- **20220204A host position.** Sharma+24 (Supplementary Table 1) gives a host position identical to the FRB position; so does 20221219A. The repository host is 0.12″ from the only Pan-STARRS galaxy within 5″ of the FRB and matches the published cutout, so the paper is wrong here, not the repository. **Decision: the repository host position is left as is.** The R.A./Dec. axis labels of Sharma+24 Supplementary Fig. 6 also disagree with its table for several panels (20220204A by ≈12′). Do not read coordinates off that figure.
 - **20230718A z.** Repository 0.0359 vs 0.035 in Shannon+25: rounding in the paper, not a conflict.
 - **FRBs in no survey table** (20121102A, 20171020A, 20180814A, 20180916B, 20181030A, 20181119A, 20190208A, 20190417A, 20190520B, 20190523A, 20190614D, 20210410D, 20220912A, 20221101A, 20221203A, 20240114A, 20240209A) were checked against their discovery papers; the differences are fixed in section 1. 20190614D photometric redshifts were left alone (their errors cover the repository values).
 
-## 7. Other problems found (not fixed in this PR)
+## 7. Other problems found
 
-| Where | Problem |
-|---|---|
-| `frb/builds/build_path.py` (~l. 137) | `P_U` is set to P(O\|x), so the `P_U` column of `PATH/adopted.csv` is a copy of P(O\|x) |
-| `Galaxies/PATH/adopted.csv` | the FRB20200906A row is split by a stray line break |
-| `public_hosts.csv` vs `adopted.csv` | P(O\|x) differs for 20190523A, 20191001A, 20210410D, 20221106A, 20240310A; `public_hosts.csv` has P(O\|x) = 0 for 20230718A |
-| `Galaxies/20190614D/` | host file uses the old FRB key `190614` |
-| host JSONs 20190208A, 20231020A | redshift is NaN |
-| `FRBs_base.csv` vs JSON | 20221101A JSON lists `Sharma24` but the CSV does not, so a rebuild would drop it |
-| [Ocker+26](https://arxiv.org/abs/2611.28250) burst-properties table | 20220726B/A and 20230712H/A are listed at the TNS ±3.4° placeholder positions (05:00:25.389 +71:36:06.54 and 11:22:50.688 +71:46:45.75), 1.7° and 1.3° from the Sharma+24 PATH positions, but with the Sharma+24 error ellipses. This looks like a copy error. The repository keeps Sharma+24. The same table gives z = 0.3610 for 20220726A (Sharma+24 and repository: 0.3619) |
+Status as of 2026-12-24, after review of the PR.
+
+| Where | Problem | Status |
+|---|---|---|
+| `frb/builds/build_path.py` (~l. 137) | `P_U` was set to P(O\|x), so the `P_U` column of `PATH/adopted.csv` was a copy of P(O\|x) | Code fixed: the column now records the prior P(U) used, including a per-FRB `PU` override. `adopted.csv` itself has not been regenerated |
+| `Galaxies/PATH/adopted.csv` | the FRB20200906A row was split by a stray line break (and gave a spurious `1.0` row) | Fixed; the file has 38 rows |
+| `public_hosts.csv` vs `adopted.csv` | P(O\|x) differs for 20181112A, 20190523A, 20190611B, 20191001A, 20210410D, 20221106A, 20240310A; `public_hosts.csv` has P(O\|x) = 0 for 20230718A | Open. `adopted.csv` is stale (P(U) = 0 era); see `frb_data_discrepancies.md`, section 7 |
+| `Galaxies/20190614D/` | host file used the old FRB key `190614` | File renamed to `FRB20190614D_host.json` and key set to `FRB20190614D`. Host rebuilt with Planck18 (new `public_hosts.csv` row, `law2020_photom.ascii`, `parse_cigale` SFH fix); photo-z block kept from the old JSON |
+| host JSONs 20190208A, 20231020A | redshift is NaN | Expected: no published redshift for either host (Hewitt+24: host too faint; Leung+25: silver association, Lick z = 0.0455 commented out of the table) |
+| `FRBs_base.csv` vs JSON | 20221101A JSON listed `Sharma24` but the CSV did not; the FRB appears only in Sherman+23 | Fixed: JSON rebuilt, `refs = [Sherman23]` |
+| [Ocker+26](https://arxiv.org/abs/2611.28250) burst-properties table | 20220726B/A and 20230712H/A are listed at the TNS ±3.4° placeholder positions (05:00:25.389 +71:36:06.54 and 11:22:50.688 +71:46:45.75), 1.7° and 1.3° from the Sharma+24 PATH positions, but with the Sharma+24 error ellipses. This looks like a copy error. The repository keeps Sharma+24. The same table gives z = 0.3610 for 20220726A (Sharma+24 and repository: 0.3619) | Not a repository problem: the paper is wrong. No change |
 | `frb/surveys/panstarrs.py` | FITS cutouts (`fitscut.cgi … format=fits`) now return HTTP 400; PNG/JPG still work |
 | `frb/surveys/delve.py`, `vista.py`, `decals.py` comment | SIA URLs point at the retired `datalab.noao.edu`; the DELVE service on `datalab.noirlab.edu` is now `delve_dr3` |
