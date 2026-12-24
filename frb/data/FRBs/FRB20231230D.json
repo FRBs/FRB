@@ -11,13 +11,14 @@
     "cosmo": "Planck18",
     "dec": 8.514388889,
     "eellipse": {
-        "a": 0.689,
-        "b": 0.446,
+        "a": 0.71,
+        "b": 0.44,
         "cl": 68.0,
-        "theta": 0.0
+        "theta": 90.0
     },
     "ra": 118.760958333,
     "refs": [
+        "Gordon2025",
         "Muller25"
     ],
     "repeater": false,

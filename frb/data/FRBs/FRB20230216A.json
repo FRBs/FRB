@@ -1,11 +1,11 @@
 {
     "DM": {
         "unit": "pc / cm3",
-        "value": 828.289
+        "value": 828.0
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 37.7997811446619
+        "value": 37.79978114466189
     },
     "FRB": "FRB20230216A",
     "cosmo": "Planck18",
@@ -18,7 +18,8 @@
     },
     "ra": 156.472167,
     "refs": [
-        "Sharma24"
+        "Sharma24",
+        "Connor24"
     ],
     "repeater": false,
     "z": 0.531

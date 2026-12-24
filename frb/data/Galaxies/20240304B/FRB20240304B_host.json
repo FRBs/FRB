@@ -4,10 +4,10 @@
     "dec": 11.81295277777778,
     "dec_FRB": 11.813016667,
     "derived": {
-        "Mstar": 7762500.0,
-        "Mstar_loerr": 176700.0,
+        "Mstar": 8550700.0,
+        "Mstar_loerr": 403620.0,
         "Mstar_ref": "Caleb2026",
-        "Mstar_uperr": 1150000.0
+        "Mstar_uperr": 548470.0
     },
     "offsets": {
         "ang_avg": 0.5224413991136938,
