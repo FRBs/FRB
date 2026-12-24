@@ -1,4 +1,3 @@
-import warnings
 import numpy as np
 from matplotlib import pyplot as plt
 
@@ -226,8 +225,8 @@ class FRBAssociate(path.PATH):
 
         # Add coords
         coords = astropy_wcs.utils.pixel_to_skycoord(
-            self.candidates['xcentroid'],
-            self.candidates['ycentroid'],
+            self.candidates['x_centroid'],
+            self.candidates['y_centroid'],
             self.wcs)
         # Insist on ICRS
         coords = coords.transform_to('icrs')
@@ -246,7 +245,7 @@ class FRBAssociate(path.PATH):
             self.candidates = self.candidates[cut_seps]
 
         # Half light
-        self.candidates['ang_size'] = self.candidates['semimajor_sigma'] * plate_scale
+        self.candidates['ang_size'] = self.candidates['semimajor_axis'] * plate_scale
 
     def photometry(self, ZP, ifilter, radius=3., show=False, outfile=None):
         """
@@ -287,9 +286,9 @@ class FRBAssociate(path.PATH):
         # Apertures
         apertures = []
         for obj in self.cat:
-            position = np.transpose((obj.xcentroid, obj.ycentroid))
-            a = obj.semimajor_sigma.value * radius
-            b = obj.semiminor_sigma.value * radius
+            position = np.transpose((obj.x_centroid, obj.y_centroid))
+            a = obj.semimajor_axis.value * radius
+            b = obj.semiminor_axis.value * radius
             theta = obj.orientation.to(units.rad).value
             apertures.append(EllipticalAperture(position, a, b, theta=theta))
         self.apertures = apertures
@@ -357,30 +356,16 @@ class FRBAssociate(path.PATH):
         self.kernel.normalize()
 
         # Segment
-        try:
-            self.segm = detect_sources(self.hdu.data, self.thresh_img,
-                                             npixels=npixels, 
-                                             kernel=self.kernel)
-        except TypeError:
-            warnings.warn("Support for older photutils versions will be deprecated. Upgrade to >1.8", category=DeprecationWarning)
-            convolved_data = convolve(self.hdu.data, self.kernel)
-            self.segm = detect_sources(convolved_data, self.thresh_img,
-                                             npixels=npixels)
+        convolved_data = convolve(self.hdu.data, self.kernel)
+        self.segm = detect_sources(convolved_data, self.thresh_img,
+                                   n_pixels=npixels)
 
         # Debelnd?
         if deblend:
-            try:
-                segm_deblend = deblend_sources(self.hdu.data, self.segm,
-                                                     npixels=npixels,
-                                                     kernel=self.kernel,
-                                                     nlevels=32,
-                                                     contrast=0.001)
-            except TypeError:
-                warnings.warn("Support for older photutils versions will be deprecated. Upgrade to >1.8", category=DeprecationWarning)
-                segm_deblend = deblend_sources(convolved_data, self.segm,
-                                                     npixels=npixels,
-                                                     nlevels=32,
-                                                     contrast=0.001)
+            segm_deblend = deblend_sources(convolved_data, self.segm,
+                                           n_pixels=npixels,
+                                           n_levels=32,
+                                           contrast=0.001)
             self.orig_segm = self.segm.copy()
             self.segm = segm_deblend
 
@@ -565,7 +550,7 @@ def run_individual(config, prior:dict=None, show=False,
         ZP = config['ZP'] if 'ZP' in config.keys() else frbA.header['ZP']
         frbA.photometry(ZP, config['filter'], show=show)
         if verbose:
-            print(frbA.photom[['xcentroid', 'ycentroid', config['filter']]])
+            print(frbA.photom[['x_centroid', 'y_centroid', config['filter']]])
 
         #embed(header='threshold 546 frbassociate')
         # Candidates
@@ -627,7 +612,7 @@ def run_individual(config, prior:dict=None, show=False,
     # Calculate p(O_i|x)
     frbA.calc_posteriors(posterior_method, 
                          box_hwidth=frbA.max_radius,
-                         max_radius=frbA.max_radius, # For unseen prior
+                         survey_radius=frbA.max_radius, # For unseen prior
                          debug=debug)
 
     # Reverse Sort

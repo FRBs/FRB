@@ -2,16 +2,16 @@
     "FRB": "FRB20200120E",
     "cosmo": "Planck18",
     "dec": 69.06529472222222,
-    "dec_FRB": 68.81888889,
+    "dec_FRB": 68.816903583,
     "derived": {
         "M_r": -19.78,
-        "M_r_err": 0.1,
+        "M_r_err": -999.0,
         "M_r_ref": "Bhardwaj2021",
         "Mstar": 72000000000.0,
         "Mstar_err": 17000000000.0,
         "Mstar_ref": "Bhardwaj2021",
-        "SFR_nebular": 0.89,
-        "SFR_nebular_err": 0.27,
+        "SFR_nebular": 0.6,
+        "SFR_nebular_err": 0.2,
         "SFR_nebular_ref": "Bhardwaj2021",
         "u-r": 2.773,
         "u-r_err": 0.004,
@@ -34,18 +34,18 @@
         "reff_kpc_err": 0.39976560568078384
     },
     "offsets": {
-        "ang_avg": 1169.8412288669606,
-        "ang_avg_err": 0.3999970504228014,
-        "ang_best": 1169.8411604826115,
-        "ang_best_err": 0.3999970562683684,
-        "physical": 20.08408531779488,
-        "physical_err": 0.006867235720827694
+        "ang_avg": 1175.3597153813412,
+        "ang_avg_err": 0.0012593093571003442,
+        "ang_best": 1175.3597153806843,
+        "ang_best_err": 0.0012593093571005155,
+        "physical": 20.17882905835373,
+        "physical_err": 2.1620094611024e-05
     },
     "photom": {
         "EBV": 0.0689
     },
     "ra": 148.8882208333333,
-    "ra_FRB": 149.4778333,
+    "ra_FRB": 149.477913958,
     "redshift": {
         "z": 0.0008,
         "z_FRB": 0.0008,

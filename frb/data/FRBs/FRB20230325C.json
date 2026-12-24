@@ -1,0 +1,28 @@
+{
+    "DM": {
+        "unit": "pc / cm3",
+        "value": 912.469
+    },
+    "DMISM": {
+        "unit": "pc / cm3",
+        "value": 65.94785261273891
+    },
+    "DM_err": {
+        "unit": "pc / cm3",
+        "value": 0.001
+    },
+    "FRB": "FRB20230325C",
+    "cosmo": "Planck18",
+    "dec": 74.200102778,
+    "eellipse": {
+        "a": 1.6,
+        "b": 1.0,
+        "cl": 68.0,
+        "theta": 90.0
+    },
+    "ra": 88.189291667,
+    "refs": [
+        "Ocker2026"
+    ],
+    "repeater": false
+}

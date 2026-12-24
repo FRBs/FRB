@@ -15,6 +15,7 @@ except ModuleNotFoundError:
 else:
     from frb.associate import frbassociate
     from frb.associate import frbs
+    from frb.associate import pu_prior
 
 from frb.frb import FRB
 from frb.galaxies import hosts
@@ -56,7 +57,7 @@ def run(frb_list:list,
     Returns:
         pandas.DataFrame:  Table of PATH values and a bit more
     """
-    good_frb, PATH_O, PATH_Ox, RAs, Decs = [], [], [], [], []
+    good_frb, PATH_O, PATH_Ox, PATH_U, RAs, Decs = [], [], [], [], [], []
     ang_sizes, separations, sep_err = [], [], []
     skipped = []
     #for frb, host_coord in zip(frb_list, host_coords):
@@ -75,6 +76,8 @@ def run(frb_list:list,
         iprior = prior.copy()
         if 'PU' in config.keys():
             iprior['U'] = config['PU']
+        elif iprior['U'] is None:
+            iprior['U'] = pu_prior.get_PU(frb_name.upper(), config)
 
         # Run me
         frbA = frbassociate.run_individual(
@@ -89,6 +92,7 @@ def run(frb_list:list,
         # Save for table
         good_frb.append(frb_name.upper())
         PATH_Ox.append(frbA.candidates.P_Ox.values[0])
+        PATH_U.append(iprior['U'])  # The prior P(U) used, incl. any per-FRB 'PU' override
         PATH_O.append(frbA.candidates.P_O.values[0])
         RAs.append(frbA.candidates.ra.values[0])
         Decs.append(frbA.candidates.dec.values[0])
@@ -100,7 +104,7 @@ def run(frb_list:list,
         # Write the full candidate table for each FRB?
         if write:
             # Add P_U
-            frbA.candidates['P_U'] = prior['U']
+            frbA.candidates['P_U'] = iprior['U']
             # Drop coords
             frbA.candidates.drop(columns=['coords'], inplace=True)
             outfile = os.path.join(files('frb'), 'data', 'Galaxies', 
@@ -119,6 +123,7 @@ def run(frb_list:list,
                 good_frb.insert(good_idx, frb_name)
                 PATH_O.insert(good_idx, 0.)
                 PATH_Ox.insert(good_idx, 0.)
+                PATH_U.insert(good_idx, 0.)
                 RAs.insert(good_idx, 0.)
                 Decs.insert(good_idx, 0.)
                 ang_sizes.insert(good_idx, 0.)
@@ -134,7 +139,7 @@ def run(frb_list:list,
     df['ang_size'] = ang_sizes
     df['P_O'] = PATH_O
     df['P_Ox'] = PATH_Ox
-    df['P_U'] = PATH_Ox
+    df['P_U'] = PATH_U
     df['separation'] = separations
 
     for frb_name in skipped:
@@ -178,8 +183,8 @@ def main(options:str=None, frb:str=None):
                         max=priors['adopted']['theta']['max'], 
                         scale=0.5)
     prior['theta'] = theta_new
-    prior['U'] = 0.1
-    print("Using new prior with scale=0.5 and P(U) = 0.1")
+    prior['U'] = None  # Set per FRB from the survey and depth (pu_prior.py); the PU= option overrides
+    print("Using new prior with scale=0.5 and P(U) from Andersen+26")
 
     # Parse optionsd
     write_indiv = False

@@ -8,6 +8,14 @@
         "value": 27.01968641732365
     },
     "FRB": "FRB20200430A",
+    "RM": {
+        "unit": "rad / m2",
+        "value": 195.3
+    },
+    "RM_err": {
+        "unit": "rad / m2",
+        "value": 0.7
+    },
     "cosmo": "Planck18",
     "dec": 12.376328889,
     "eellipse": {
@@ -27,7 +35,8 @@
     "ra": 229.706454167,
     "refs": [
         "Bhandari2021",
-        "Day2021"
+        "Day2021",
+        "Scott2025"
     ],
     "repeater": false,
     "z": 0.1608

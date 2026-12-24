@@ -1,0 +1,21 @@
+{
+    "FRB": "FRB20231202A",
+    "cosmo": "Planck18",
+    "dec": 38.632866666666665,
+    "dec_FRB": 38.633278,
+    "offsets": {
+        "ang_avg": 10.971938471943217,
+        "ang_avg_err": 7.7616994517676865,
+        "ang_best": 1.623875642119653,
+        "ang_best_err": 12.150319215967116,
+        "physical": NaN,
+        "physical_err": NaN
+    },
+    "ra": 65.03062499999999,
+    "ra_FRB": 65.030388,
+    "redshift": {
+        "z": NaN,
+        "z_FRB": NaN,
+        "z_spec": NaN
+    }
+}

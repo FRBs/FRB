@@ -541,13 +541,14 @@ class FRBGalaxy(object):
                 sfh_tab = Table.read(sfh_file)
             except:
                 warnings.warn("Invalid SFH file. Skipping mass-weighted age.")
-                return
-            mass = simpson(sfh_tab['SFR'], x=sfh_tab['time']) # M_sun/yr *Myr
-            # Computed mass weighted age
-            t_mass = simpson(sfh_tab['SFR']*sfh_tab['time'], x=sfh_tab['time'])/mass # Myr
-            # Store
-            if ('age_mass' not in self.derived.keys()) or (overwrite):
-                cigale['age_mass'] = t_mass
+                sfh_tab = None
+            if sfh_tab is not None:
+                mass = simpson(sfh_tab['SFR'], x=sfh_tab['time']) # M_sun/yr *Myr
+                # Computed mass weighted age
+                t_mass = simpson(sfh_tab['SFR']*sfh_tab['time'], x=sfh_tab['time'])/mass # Myr
+                # Store
+                if ('age_mass' not in self.derived.keys()) or (overwrite):
+                    cigale['age_mass'] = t_mass
 
         # Fill Derived
         for key, item in cigale.items():

@@ -1,0 +1,25 @@
+{
+    "DM": {
+        "unit": "pc / cm3",
+        "value": 518.7
+    },
+    "DMISM": {
+        "unit": "pc / cm3",
+        "value": 73.69341213776516
+    },
+    "FRB": "FRB20230913G",
+    "cosmo": "Planck18",
+    "dec": 70.792766667,
+    "eellipse": {
+        "a": 0.8,
+        "b": 0.5,
+        "cl": 68.0,
+        "theta": 90.0
+    },
+    "ra": 305.037166667,
+    "refs": [
+        "Verdi2026"
+    ],
+    "repeater": false,
+    "z": 0.3024
+}

@@ -290,7 +290,7 @@ valid_derived_photom = [
     'Mtotal',          # Total mass; linear in Msun; Prospector
     'Mstar',           # Stellar mass; linear in Msun. The method is set by Mstar_ref:
                       #   Prospector -- Gordon2023, Bhardwaj2021b, Michilli2023, Ibik2024a,
-                      #     Moroianu2025, Ravi2023, Bhardwaj2025, Eftekhari2024
+                      #     Moroianu2025, Ravi2023, Bhardwaj2025, Eftekhari2024, Caleb2026
                       #   A method suffix on the ref overrides this list,
                       #     e.g. Leung2025b_CIGALE, Leung2025b_NEDLVS, Michilli2023_SDSS
                       #   Other refs (e.g. Mahony2018, Bhardwaj2021): as given in that paper
