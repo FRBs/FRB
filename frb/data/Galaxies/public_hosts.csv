@@ -11,6 +11,7 @@ FRB,Coord,P_Ox,z,Projects,References,CIGALE_photom,Spectrum,ppxf_cuts,Galfit_fil
 20190608B,22h16m04.90s -07d53m56.0s,1,0.1177805,"CRAFT,CRAFT,F4,F4,CRAFT","Bhandari2019,Heintz2020,mannings2021,gordon2023,shannon2024",,SDSS,,WFC3_F160W,,TE,"""offsets"": ang_avg_err and physical_err do not match Mannings+20.",,,
 20190611B,21h22m58.277s -79d23m50.09s,0.9799,0.37780,"CRAFT,Realfast,F4,CRAFT","Heintz2020,Bhandari2021,gordon2023,shannon2024",,FORS2,"0.,6400.;9300.,20000",GMOS_i,,JC,,,,
 20190711A,21h57m40.60s -80d21m29.25s,1.00000,0.52172,"CRAFT,F4,F4,CRAFT","Heintz2020,mannings2021,gordon2023,shannon2024",,,,WFC3_F160W,,AG,,,,
+20190614D,04h20m17.713s +73d42m22.882s,,0.5905395143161448,Realfast,Law2020,,,,,,,,,,
 20190714A,12h15m55.0941s -13d01m16.004s,1.00000,0.23650,"CRAFT,Realfast,F4,F4,CRAFT","Heintz2020,Bhandari2021,mannings2021,gordon2023,shannon2024",,LRISr,,WFC3_F160W,,VD,"Offset, photom, and derived sections have slightly but noticeable differences between new and old JSON files. positions, neblines, and redshifts match with lit. M_star does not match Mannings2021 but does match Bhandari2021",,,
 20191001A,21h33m24.44s -54d44m54.65s,0.99945,0.23400,"CRAFT,F4,F4,CRAFT,CRAFT","Heintz2020,mannings2021,gordon2023,shannon2024,Woodland2023",,GMOS-S,"7150., 7300.; 7580, 7750.; 6675., 6725.",GeMSGSAOI_Kshort,,KEH,,,,
 20191228A,22h57m43.405s -29d35m39.1344s,0.9999999964,0.2432,"Realfast,CRAFT","Bhandari2021,shannon2024",,LRISr,"3000., 5000.;6675., 6725.;7580, 7750.",VLT-FORS2_I,Hbeta,CN,,,,
