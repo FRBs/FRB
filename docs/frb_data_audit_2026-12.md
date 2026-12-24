@@ -63,7 +63,7 @@ Grouped by quantity. Positions are J2000 (ICRS); DMs are in pc cm⁻³.
 | 20190520B | DM | 1210.3 ± 0.8 | 1204.7 ± 4.0 | [Niu+22](https://doi.org/10.1038/s41586-022-04755-5) |  |
 | 20240114A | z | 0.130287 | 0.1306 ± 0.0002 | [Chen+25](https://doi.org/10.3847/2041-8213/adadfd) | FRB table, `public_hosts.csv` and host JSON |
 | 20190614D | DM | 959 ± 1 | 959.2 ± 5 | [Law+20](https://doi.org/10.3847/1538-4357/aba4ac) | Value and error as printed in the paper's Table 1 |
-| 20230216A | DM | 828.289 | 828.0 | Connor+25 (DSA-110 sample table; also Verdi+26) | The old value is in no paper. `Connor24` added to `refs` |
+| 20230216A | DM | 828.289 | 828.0 | Verdi+26 (Connor+25 prints the same) | The old value is in no paper. `Verdi2026` added to `refs` |
 | 20231230D | FRB ellipse | 0.689″ × 0.446″, PA 0° | 0.71″ × 0.44″, PA 90° | [Gordon+25](https://doi.org/10.3847/1538-4357/ae0298) | Total ellipse (statistical + astrometric tie), as for the other Gordon+25 FRBs. `Gordon2025` added as first ref (Muller+25 defers to it for the localization) |
 | 20240117B | FRB ellipse | 0.697″ × 0.472″, PA 0° | 1.29″ × 0.73″, PA 90° | [Gordon+25](https://doi.org/10.3847/1538-4357/ae0298) | As above. The old ellipse is in neither Gordon+25 nor Muller+25. Host offset uncertainty rebuilt: 0.52″ → 0.95″ |
 | 20201124A | FRB position, ellipse | 05:08:03.5077 +26:03:38.504, 4 × 4 mas | 05:08:03.5073 +26:03:38.5049, 4.5 × 3.6 mas, PA 90° | [Nimmo+22](https://doi.org/10.3847/2041-8213/ac540f) | EVN. Old position was the Marcote+21 ATel (14603). `telescope` MeerKAT → EVN; `Nimmo2022` added to `refs`. Host offset becomes 0.705″, as in Nimmo+22 (705 ± 26 mas)|
