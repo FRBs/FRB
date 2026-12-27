@@ -48,6 +48,135 @@ Prepare an additional CSV file that they will modify to confirm the mapping.
 If you have any additional questions, put them in the Q&A/Planning section below.
 Use Opus 5.5.  Log your work.
 
+3. Ok, thanks for the CSV files.  We are going to work on them now.
+Please give us instructions of what we need to do so that you can reconcile
+the two databases afterwards.
+Put these in the Instructions section below.
+Use Opus 5.6.  Log your work.
+
+## Instructions
+
+For Xavier, Tarraneh and Matteo. Background for every item is in `website/link_sheet_and_repo.md` (called "the doc" below).
+
+At this stage we agree on **what each column and reference code means**. Please don't resolve individual discrepancies yet: once the mapping is agreed, Claude will produce the list of differences, with a recommendation for each, and you will decide them then.
+
+### What to hand back
+
+1. `website/link_sheet_refs.csv`, filled in (Step 1).
+2. `website/link_sheet_and_repo.csv`, filled in (Step 2).
+3. The answers in Step 3, written in this file.
+4. The four sheet tabs, only if the Google Sheet has changed since the export of 2026-10-22/23 (Step 4).
+
+### Rules for editing the two CSVs
+
+- Fill in only the last columns: `confirm` and everything to its right. Claude reads back only those columns, plus the ones that identify the row (`sheet_code`, or `tab` and `sheet_column`).
+- Don't rename, add or delete columns or rows, and keep the file names. Save as CSV (UTF-8).
+- Excel and Google Sheets may turn entries such as `1/1` in the agreement column into dates. That does no harm.
+- Work in one shared copy, or split the rows between you, so that there is one final version of each file.
+- `confirm` takes one of three values:
+
+| `confirm` | Meaning | What Claude will do |
+|---|---|---|
+| `Y` | The draft is right | Use it |
+| `N` | The draft is wrong; the right value is in the `correct_...` column | Use your correction |
+| blank | Not checked, or not sure (say why in `comment`) | Mapping file: use the draft and mark the results provisional. Reference file: treat the code as having no repo match |
+
+### Step 1. `link_sheet_refs.csv` (most important)
+
+Magnitudes are matched through the reference codes, so an error here affects many comparisons.
+
+**1a. Which repo code is the same paper?** Use `Y` if `proposed_repo_code` is the same paper. Otherwise use `N` and put the right code in `correct_repo_code`, or `none` if the paper is not in the repo. Where several codes are proposed, separated by `;`, use `N` and list the right ones, unless all of them are the same paper.
+
+These rows need a decision. The suggestions come from comparing the paper links and the FRBs that cite each code; they have not been checked against the papers.
+
+| Sheet code | Draft proposal | Suggested answer | Why |
+|---|---|---|---|
+| `Connor2024` | `Connor2023` | **N**, `Connor24` | **The draft is wrong.** `Connor24` is on the same FRBs as the sheet's `Connor2024`; `Connor2023` is on two others |
+| `Bhardwaj2024a` | `Bhardwaj2025;bhardwaj2025` | N, `none` | Different paper links |
+| `Ravi2022` | `Ravi2023;ravi2023` | N, `none` | Different paper links |
+| `Eftekhari2023` | `Eftekhari2024;eftekhari2024` | N, `none` | Different paper links; the repo one is `Eftekhari2025` in the sheet |
+| `Gordon2025` | `gordon2024` | N, `none` | The repo uses `gordon2024` only for 20220610A |
+| `Tian2025` | `Tian2024` | N, `none` | The sheet code is an ATel |
+| `Bhandari2020a` | four codes | N, `Bhandari2020` | `Bhandari2020b` has its own row; `Bhandari2021` is `Bhandari2022` in the sheet |
+| `Bhandari2022` | `Bhandari2021;Bhandari2023` | N, `Bhandari2021` | `Bhandari2023` has its own row |
+| `Ibik2024` | three codes | N, `Ibik2024a;ibik2024a` | `Ibik2024b` is on a different FRB (20190417A) |
+| `Hewitt2024b` | three codes | N, `Hewitt2024;hewitt2024` | `Hewitt2023` is on a different FRB (20220912A) |
+| `Muller2026` | `Muller2025;muller2025` | N, `Muller2025;muller2025;Muller25` | The draft missed the `Muller25` spelling |
+| `Sharma2024` | `sharma2024` | N, `Sharma2024;sharma2024;Sharma24` | The draft missed two spellings |
+| `Sherman2024` | none | N, `Sherman23` | Probably the same paper; please check |
+| `CHIME2025` | none | N, `Leung+2025` | Probably the same catalogue; please check |
+| `Shannon2025`, `Law2024`, `Kirsten2022`, `Ravi2023b`, `Eftekhari2025`, `Shah2025`, `Moroianu2026` | year or suffix differs | Y | Probably preprint year vs publication year. `Shannon2025` has the same arXiv number on both sides |
+
+For the other rows:
+- **Exact, case-only and survey matches:** a quick look, then `Y`.
+- **No proposal:** leave blank, unless you know the paper is in the repo under another code.
+- **Never used (`n_used` = 0, 25 codes):** skip.
+- **Typos and variants** (`Lee-Waddel2023`, `Bruni25`, `Chen25`, `Xu22`, `CHME2025`, `PanSTARRs`, ...): give the correct sheet code in `comment`. You may also fix them in the Google Sheet (Step 4).
+
+**1b. Are the magnitudes corrected for Galactic extinction?** This matters for each code that has a `-mag` entry in `used_in`. Put one of these in `correct_mag_convention`: `observed`, `corrected`, `mixed` (say which hosts or bands in `comment`) or `unknown`. Please don't write "as published": we need to know which of the two the paper published.
+
+- **Draft to check:** `Sharma2024`, `Bassa2017`, `Niu2022` (observed); `Gordon2023`, `Heintz2020`, `Caleb2023`, `Bhandari2023` (corrected). If the draft is right, leave `correct_mag_convention` blank.
+- **No draft, please fill in:** `Shannon2025`, `CHIME2025`, `Connor2024`, `Bhandari2022`, `Muller2026`, `Law2024`, `Ibik2024`, `Ibik2024a`, `Bhandari2020a`, `Ryder2023`, `Hewitt2024b`, `Shah2025`.
+- **Surveys, please fill in:** `PanSTARRS`, `Legacy Survey`, `DES-DR2`, `SDSS`, `2MASS`, `2MASS-XSC`. Say in `comment` which magnitude type (PSF, Kron, model, aperture) and data release you used. **`PanSTARRS` matters most:** the draft says `observed`, but 32 of 39 values fit neither convention.
+- **Papers not in the repo** (for example `Pastor-Marazuela2026`): optional.
+
+A `Y` or `N` in `confirm` refers to the repo code (1a) only.
+
+### Step 2. `link_sheet_and_repo.csv`
+
+Use `Y` if the sheet column and `repo_key` are the same quantity and `conversion` is right. Otherwise use `N` and describe the right mapping in `correct_mapping`. If a quantity should not be compared, use `N` and write `do not compare`. If you want another tolerance, write it in `comment`, for example `tolerance: 0.1 mag`.
+
+Most rows are routine. These need a real answer, because the draft is a guess or is incomplete:
+
+| Tab | Rows | What we need to know |
+|---|---|---|
+| `FRBhosts` | `Semiaxis_a`, `Semiaxis_b`, `PosAngle` | What was measured, how, and the zero point and direction of the angle |
+| `FRBhosts` | `Reff`, `Reff_kpc` | Where each comes from; are they the same measurement? |
+| `FRBhosts` | `err_RA`, `err_Dec` | Statistical only, or combined with the astrometric error? |
+| `FRBhosts` | `OII_flux`, `ref_line_flux` | Is [OII] the sum of the doublet? Are the fluxes corrected for Galactic extinction, and for which references? |
+| `FRB_observed_parameters` | `FRB_semi_a`, `FRB_semi_b`, `FRB_PA` | Statistical, or statistical and systematic? Confidence level? Angle east of north? |
+| `Hosts_derived_parameters` | `Mstar_UL`, `SFR-Neb_UL-Dust` | What the flags mean, and what `?` and `0` mean |
+| `Hosts_derived_parameters` | `err_logMstar`, `err_SFR-SED`, `err_Z-gas` | How an asymmetric published error becomes one number |
+
+The magnitude rows are the same for all eight bands. Fill in the three *g* rows; for the other bands, write `as g` in `comment` unless they differ.
+
+### Step 3. Answers that don't fit in a CSV
+
+Please write after each `>A.` The numbers are those of section 11 of the doc. Q3 to Q8 are covered by Steps 1 and 2.
+
+- **Q1. Special values.** What does each of these mean, and does it depend on the tab: `999`, `99`, `-99`, `-999`, `-1` (in `P_host`), `0` in an error column, `0` in an angle column, `?`
+>A.
+- **Q2. Asymmetric errors.** The general rule, if there is one (mean, larger, other).
+>A.
+- **Q9. 20240304A.** Is its redshift photometric (sheet) or spectroscopic (repo)?
+>A.
+- **Q10. Offsets.** Which one should the website show: `calc_ang_off` or `Offset_ang`?
+>A.
+- **Q11. The 59 FRBs that are only in the sheet** (section 10 of the doc). The default is to propose all of group A (38) for the repo. List any that should be left out, and which of groups B (10), C (10) and D (1) should be included.
+>A.
+- **New: 20230814A or 20230814B?** The doc lists 20230814B (`Connor2024`) as missing from the repo. The repo has 20230814A, also from `Connor24` (DM = 696.35, RA 335.97475, Dec +73.02591). Are they the same FRB, and if so, which name is right?
+>A.
+
+### Step 4. The Google Sheet
+
+You may fix clear typos in the sheet while you work, but please don't change values to match the repo: we would lose the record of the difference. If anything in the sheet changes, export **all four tabs** again when you finish, so that they are from the same moment. Keep the same file names, put them in `/mnt/tank/Astronomy/FRBs/website/`, and note the export date here.
+
+>Export date (or "unchanged since October"):
+
+If you add a new reference code to the sheet, tell us here; it won't have a row in `link_sheet_refs.csv`.
+
+### When you are done
+
+If time is short, do them in this order: Step 1a table, Step 1b, Step 3, then the Step 2 table. The remaining rows can stay blank.
+
+- [ ] `link_sheet_refs.csv` is in `website/`: Step 1a table decided, Step 1b filled in
+- [ ] `link_sheet_and_repo.csv` is in `website/`: Step 2 table answered
+- [ ] Step 3 answered
+- [ ] Sheet exported again, or marked unchanged
+- [ ] Xavier has committed the files
+
+Then add a new prompt asking Claude to read these files and do the comparison. Run it on `profx`, where the sheet exports are. Claude will first check the files and ask about anything unclear or contradictory, then compare the two sides without changing either, and write the report of differences and candidate hosts for your decisions.
+
 ## Q&A
 
 ### Planning
@@ -166,3 +295,14 @@ Wrote `website/link_sheet_and_repo.md`, and generated `website/link_sheet_and_re
   None of the 16 that are in `FRBs_base.csv` has a z there. Questions are renumbered to §11; a new Q11 asks about groups B, C and D.
 
 Changed: `frb/builds/build_hosts.py` (comment only), `frb/builds/build_hosts_web.py`, `website/link_sheet_and_repo.md`, `website/link_sheet_and_repo.csv`. Nothing committed.
+
+### Prompt 3: Instructions for the reviewers (2026-12-27, Claude Opus 5.6)
+
+Wrote the Instructions section: how to fill in the two CSVs, which rows need a decision, the questions to answer in this file, and when to export the sheet again. Both CSVs were still unfilled. Worked on the laptop, where `/mnt/tank` (the sheet exports) is not available, so the checks used only the repo and the two CSVs.
+
+Compared the draft reference matches with the codes in the FRB JSONs, `public_hosts.csv`, the host JSONs and `all_refs.csv`. Problems found in the prompt 2 draft:
+- **Two-digit years were missed** (`Connor24`, `Sharma24`, `Muller25`, `Sherman23`). As a result, the proposal `Connor2024` = `Connor2023` is wrong, in `link_sheet_refs.csv` and in section 8 of the doc; it should be `Connor24`.
+- **Several "year within 1" proposals look like different papers** (`Bhardwaj2024a`, `Ravi2022`, `Eftekhari2023`, `Gordon2025`, `Tian2025`), judging by their links or FRBs.
+- **20230814B**, listed as sheet-only, may be the repo's 20230814A (`Connor24`). Not confirmed; asked in Step 3.
+
+The suggested corrections are in the Step 1a table. The two CSVs and the doc were left unchanged, because the reviewers are editing the CSVs now. The papers were not opened. Only this file was changed; nothing was committed.
