@@ -145,17 +145,17 @@ The magnitude rows are the same for all eight bands. Fill in the three *g* rows;
 Please write after each `>A.` The numbers are those of section 11 of the doc. Q3 to Q8 are covered by Steps 1 and 2.
 
 - **Q1. Special values.** What does each of these mean, and does it depend on the tab: `999`, `99`, `-99`, `-999`, `-1` (in `P_host`), `0` in an error column, `0` in an angle column, `?`
->A.
+>A.  Empty values mean no measurement.  The others are not will understood
 - **Q2. Asymmetric errors.** The general rule, if there is one (mean, larger, other).
->A.
+>A. The Sheet uses the largest when incoroporating an asymmetric error.  We will use the Repo values
 - **Q9. 20240304A.** Is its redshift photometric (sheet) or spectroscopic (repo)?
->A.
+>A. Spectroscopic
 - **Q10. Offsets.** Which one should the website show: `calc_ang_off` or `Offset_ang`?
->A.
+>A. `calc_ang_off`
 - **Q11. The 59 FRBs that are only in the sheet** (section 10 of the doc). The default is to propose all of group A (38) for the repo. List any that should be left out, and which of groups B (10), C (10) and D (1) should be included.
->A.
+>A. Check again after Sunil's PR
 - **New: 20230814A or 20230814B?** The doc lists 20230814B (`Connor2024`) as missing from the repo. The repo has 20230814A, also from `Connor24` (DM = 696.35, RA 335.97475, Dec +73.02591). Are they the same FRB, and if so, which name is right?
->A.
+>A.  The Repo should be updated to change 20230814A to 20230814B
 
 ### Step 4. The Google Sheet
 
