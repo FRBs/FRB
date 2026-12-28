@@ -1,0 +1,25 @@
+{
+    "DM": {
+        "unit": "pc / cm3",
+        "value": 128.2
+    },
+    "DMISM": {
+        "unit": "pc / cm3",
+        "value": 48.41606059329655
+    },
+    "FRB": "FRB20190425A",
+    "cosmo": "Planck18",
+    "dec": 21.576388889,
+    "eellipse": {
+        "a": 12.0,
+        "b": 11.0,
+        "cl": 68.0,
+        "theta": 0.0
+    },
+    "ra": 255.675,
+    "refs": [
+        "Bhardwaj2024"
+    ],
+    "repeater": false,
+    "z": 0.03122
+}

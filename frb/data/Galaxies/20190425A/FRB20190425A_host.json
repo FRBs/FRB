@@ -1,0 +1,30 @@
+{
+    "FRB": "FRB20190425A",
+    "cosmo": "Planck18",
+    "dec": 21.5767,
+    "dec_FRB": 21.576388889,
+    "derived": {
+        "Mstar": 18197000000.0,
+        "Mstar_loerr": 3742600000.0,
+        "Mstar_ref": "Bhardwaj2024",
+        "Mstar_uperr": 4190200000.0,
+        "SFR_SED": 1.6,
+        "SFR_SED_err": 1.2,
+        "SFR_SED_ref": "Bhardwaj2024"
+    },
+    "offsets": {
+        "ang_avg": 43.59750815483732,
+        "ang_avg_err": 10.800729472924841,
+        "ang_best": 41.86170525846688,
+        "ang_best_err": 10.939322138156246,
+        "physical": 27.025080235267065,
+        "physical_err": 7.0622077308547055
+    },
+    "ra": 255.6625,
+    "ra_FRB": 255.675,
+    "redshift": {
+        "z": 0.03122,
+        "z_FRB": 0.03122,
+        "z_spec": 0.03122
+    }
+}

@@ -66,6 +66,7 @@ updates = dict(
     cand_bright=15.,
     cand_separation=10*units.arcsec,
     plate_scale = 0.1459 * units.arcsec,
+    posterior_method='local',  # mas localization; 'fixed' grid cannot resolve it
 )
 FRB20121102A = base_config | updates
 
@@ -84,6 +85,7 @@ updates = dict(
     cand_bright=15.,
     cand_separation=20*units.arcsec,
     plate_scale = 0.1616 * units.arcsec,
+    posterior_method='local',  # mas localization; 'fixed' grid cannot resolve it
 )
 FRB20180916B = base_config | updates
 
@@ -335,6 +337,7 @@ updates = dict(
     cand_bright=17.,
     cand_separation=10*units.arcsec,
     plate_scale = 0.250 * units.arcsec,
+    posterior_method='local',  # mas localization; 'fixed' grid cannot resolve it
 )
 FRB20201124A = base_config | updates
 #

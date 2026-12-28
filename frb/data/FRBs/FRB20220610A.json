@@ -14,7 +14,7 @@
     "FRB": "FRB20220610A",
     "RM": {
         "unit": "rad / m2",
-        "value": 215.0
+        "value": 217.0
     },
     "RM_err": {
         "unit": "rad / m2",
@@ -39,8 +39,10 @@
     "ra": 351.0732625,
     "refs": [
         "Ryder2023",
-        "Shannon2024"
+        "Shannon2024",
+        "Scott2025",
+        "Muller25"
     ],
     "repeater": false,
-    "z": 1.016
+    "z": 1.017
 }

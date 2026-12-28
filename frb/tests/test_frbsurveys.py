@@ -426,7 +426,11 @@ def test_euclid():
     euclid_tbl = euclid_srvy.get_catalog(check_spectra=True, timeout=30)
 
     assert isinstance(euclid_tbl, Table)
-    assert len(euclid_tbl) == 155
+    # DR1: EDF-North is in the Deep Field tables (wide-depth processing)
+    assert euclid_tbl.meta['table'] == 'dr1.mer_catalogue_wide_mode'
+    assert len(euclid_tbl) == 316
+    assert 'Euclid_spurious_flag' in euclid_tbl.colnames
+    assert np.any(euclid_tbl['Euclid_has_spectrum'])
     _assert_masked_photometry(euclid_tbl)
     assert euclid_tbl.meta['survey'] == 'Euclid'
     assert 'ra' in euclid_tbl.colnames

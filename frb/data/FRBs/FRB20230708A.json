@@ -5,13 +5,21 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 59.77958712255504
+        "value": 59.77958712255502
     },
     "DM_err": {
         "unit": "pc / cm3",
         "value": 0.05
     },
     "FRB": "FRB20230708A",
+    "RM": {
+        "unit": "rad / m2",
+        "value": -7.5
+    },
+    "RM_err": {
+        "unit": "rad / m2",
+        "value": 0.4
+    },
     "cosmo": "Planck18",
     "dec": -55.35627,
     "eellipse": {
@@ -30,7 +38,8 @@
     },
     "ra": 303.115541667,
     "refs": [
-        "Shannon2024"
+        "Shannon2024",
+        "Scott2025"
     ],
     "repeater": false,
     "z": 0.105

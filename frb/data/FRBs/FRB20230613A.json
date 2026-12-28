@@ -1,0 +1,29 @@
+{
+    "DM": {
+        "unit": "pc / cm3",
+        "value": 483.51
+    },
+    "DMISM": {
+        "unit": "pc / cm3",
+        "value": 31.112746848495966
+    },
+    "DM_err": {
+        "unit": "pc / cm3",
+        "value": 0.01
+    },
+    "FRB": "FRB20230613A",
+    "cosmo": "Planck18",
+    "dec": -27.052780556,
+    "eellipse": {
+        "a": 0.52,
+        "b": 0.4,
+        "cl": 68.0,
+        "theta": 0.0
+    },
+    "ra": 356.852708333,
+    "refs": [
+        "PastorMarazuela2025"
+    ],
+    "repeater": false,
+    "z": 0.3923
+}

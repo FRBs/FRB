@@ -5,20 +5,21 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 121.55822024791668
+        "value": 121.55732218083013
     },
     "FRB": "FRB20221116A",
     "cosmo": "Planck18",
-    "dec": 72.65375,
+    "dec": 72.653916667,
     "eellipse": {
         "a": 1.0,
         "b": 1.0,
         "cl": 68.0,
         "theta": 90.0
     },
-    "ra": 21.2109583,
+    "ra": 21.210208333,
     "refs": [
-        "Sharma24"
+        "Sharma24",
+        "Verdi2026"
     ],
     "repeater": false,
     "z": 0.2764
