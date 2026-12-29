@@ -11,10 +11,12 @@ import pytest
 
 from astropy import units
 from astropy.coordinates import SkyCoord
+from astropy.table import Table
 
 from frb.scripts import build
 from frb.builds import build_hosts
 from frb.galaxies import frbgalaxy
+from frb.galaxies import hosts
 from frb.frb import FRB
 
 remote_data = pytest.mark.skipif(os.getenv('FRB_GDB') is None,
@@ -80,9 +82,9 @@ def test_keep_photom(monkeypatch, tmp_path):
                 assert np.isclose(old[key], new[key], rtol=1e-6), (name, key)
 
     # P_Ox is written only when there is one
-    build_hosts.main(['20240203C'], options='keep_photom', out_path=str(tmp_path))
+    build_hosts.main(['20240318A'], options='keep_photom', out_path=str(tmp_path))
     assert host_json('20230718A', tmp_path)['path']['P_Ox'] > 0.
-    assert 'P_Ox' not in host_json('20240203C', tmp_path).get('path', {})
+    assert 'P_Ox' not in host_json('20240318A', tmp_path).get('path', {})
 
 
 def test_keep_photom_moved_host():
@@ -95,3 +97,32 @@ def test_keep_photom_moved_host():
     with pytest.raises(ValueError):
         build_hosts.load_survey_photom(
             'FRB20230718A', coord.directional_offset_by(0*units.deg, 1*units.arcsec))
+
+
+def test_bad_em_lines(monkeypatch, tmp_path):
+    """ A bad line is removed; the build stops if its pPXF file is not found """
+    monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))
+    host_tbl = hosts.load_host_tbl()
+    row = host_tbl[host_tbl.FRB == '20200906A'].iloc[0].copy()
+    row['Galfit_filter'] = np.nan  # Needs a file
+    assert row.Bad_EM_lines == 'Hbeta'
+
+    # A pPXF file with the line fluxes of the Repo, in a folder with another name
+    ppxf_tbl = Table({'name': ['Halpha', 'Hbeta'],
+                      'flux': [6.49e-16, 4.25e-16], 'err': [7e-18, 1.4e-17]})
+    ppxf_tbl.meta = dict(EBV=0., METALS=-1.2, LOGMSTAR=10.)
+    old_folder = tmp_path / 'Realfast' / 'Bhandari2021'
+    old_folder.mkdir(parents=True)
+    ppxf_tbl.write(old_folder / 'HG20200906A_DEIMOS_ppxf.ecsv', format='ascii.ecsv')
+    with pytest.raises(ValueError, match='pPXF file: NOT FOUND.*Bhandari2022'):
+        build_hosts.run(row, keep_photom=True, out_path=str(tmp_path))
+    assert not (tmp_path / 'FRB20200906A_host.json').exists()
+
+    # Rename the folder to the reference of public_hosts.csv
+    old_folder.rename(tmp_path / 'Realfast' / 'Bhandari2022')
+    build_hosts.run(row, keep_photom=True, out_path=str(tmp_path))
+    new = host_json('20200906A', tmp_path)
+    assert 'Halpha' in new['neb_lines']
+    assert 'Hbeta' not in new['neb_lines'] and 'Hbeta_err' not in new['neb_lines']
+    assert 'AV_nebular' not in new['derived']
+    assert np.isclose(new['derived']['SFR_nebular'], 1.60, atol=0.01)

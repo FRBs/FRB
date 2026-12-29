@@ -576,9 +576,21 @@ def run(host_input:pandas.core.series.Series,
     # Remove bad lines
     if isinstance(host_input.Bad_EM_lines, str):
         lines = host_input.Bad_EM_lines.split(',')
+        # A missing line means that its source (usually the pPXF file) was not
+        #   read.  Stop, or the host would be written without its lines
+        missing = [line for line in lines if line not in Host.neb_lines.keys()]
+        if len(missing) > 0:
+            folders = [os.path.join(db_path, project, ref)
+                       for project, ref in zip(project_list, ref_list)]
+            raise ValueError(
+                f"{file_root}: Bad_EM_lines {missing} not among the lines read: "
+                f"{[key for key in Host.neb_lines.keys() if not key.endswith(('_err', '_ref'))]}. "
+                f"pPXF file: {ppxf_results_file if found_ppxf else 'NOT FOUND'}. "
+                f"Folders searched: {folders}; "
+                f"not on disk: {[item for item in folders if not os.path.isdir(item)]}")
         for line in lines:
             Host.neb_lines.pop(line)
-            Host.neb_lines.pop(line+'_err')
+            Host.neb_lines.pop(line+'_err', None)
 
     # AV
     if 'Halpha' in Host.neb_lines.keys() and 'Hbeta' in Host.neb_lines.keys():

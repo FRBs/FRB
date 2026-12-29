@@ -203,6 +203,8 @@ def records():
 
         # 3. z ----------------------------------------------------------------
         sz, rz = num(h['z']), num(ph['z'])
+        # The reference of this value; without one, the list of the host
+        zrefs = ph['z_ref'] or rrefs
 
         def why():
             d = abs(sz - rz)
@@ -219,11 +221,11 @@ def records():
                 return 'different measurement', t + ': repo had 1.016 until 2026-12-23, and its reference list also has gordon2024'
             if n == '20231230D':
                 return 'unknown', t + ': repo had 0.506 until 2026-12-23; its reference is now muller2026'
-            sp = same(h['ref_z'], rrefs)
-            if sp and len(split_refs(rrefs)) > 1:
+            sp = same(h['ref_z'], zrefs)
+            if sp and len(split_refs(zrefs)) > 1:
                 return 'different measurement', t + ': the repo list has the sheet paper and others; not a rounding'
             return 'unknown', t + ': not a rounding'
-        simple('z', sz, rz, PH + 'z', h['ref_z'], rrefs,
+        simple('z', sz, rz, PH + 'z', h['ref_z'], zrefs,
                '' if None in (sz, rz) else round(sz - rz, 6),
                None not in (sz, rz) and abs(sz - rz) <= TOL['z'] + EPS, '1e-4', why,
                sheet_err=h['err_z'])
@@ -232,11 +234,13 @@ def records():
         zj = j.get('redshift', {})
         rv = 'n' if num(zj.get('z_spec')) is not None else 'y' if num(zj.get('z_phot')) is not None else None
         sv = h['is_zphot'].lower() or None
-        simple('is_zphot', sv, rv, HJ + 'redshift', h['ref_z'], rrefs, '', sv == rv, 'exact',
+        simple('is_zphot', sv, rv, HJ + 'redshift', h['ref_z'], zrefs, '', sv == rv, 'exact',
                lambda: ('unknown', ''))
 
         # 5. P_host -------------------------------------------------------------
         sP, rP, bP = num(h['P_host']), num(ph['P_Ox']), num(b.get('P(O|x)'))
+        # The reference of this value; without one, the list of the host
+        prefs = ph['P_Ox_ref'] or rrefs
 
         def why():
             if n in P_NOTE:
@@ -246,11 +250,11 @@ def records():
             hit = [f for f, v in paths.get(n, []) if abs(v - rP) < 6e-5]
             if hit:
                 t = "repo value is the repo's own PATH run (PATH/%s)" % hit[0]
-                if same(h['ref_P_host'], rrefs):
+                if same(h['ref_P_host'], prefs):
                     return 'different measurement', t + ', sheet value is attributed to %s' % h['ref_P_host']
                 return 'unknown', t + ', sheet value is from %s' % h['ref_P_host']
-            return 'unknown', 'sheet from %s, repo refs %s' % (h['ref_P_host'], rrefs)
-        simple('P_host', sP, rP, PH + 'P_Ox', h['ref_P_host'], rrefs,
+            return 'unknown', 'sheet from %s, repo refs %s' % (h['ref_P_host'], prefs)
+        simple('P_host', sP, rP, PH + 'P_Ox', h['ref_P_host'], prefs,
                '' if None in (sP, rP) else round(sP - rP, 4),
                None not in (sP, rP) and abs(sP - rP) <= TOL['p_host'] + EPS, '0.01', why,
                base_POx='' if bP is None else bP,

@@ -24,7 +24,7 @@ Claude checks and recommends. A human makes each final decision.
 |---|---|
 | `reconcile_report.md` | What was compared and found. Read this first |
 | `reconcile_differences.csv` | 271 differences: `priority`, values and references of both sides, `likely_cause`, `recommendation`, `confidence`, `fix_where`, `reason`, and `verdict`, `decision`, `decided_by`, `note` copied from the decisions file |
-| `reconcile_decisions.csv` | 102 rows, one per Priority 1 and Priority 2 difference: the checks against the papers and the decisions. Filled in by hand; the script only reads it (added by Setup, prompt 1) |
+| `reconcile_decisions.csv` | 126 rows: one per Priority 1 and Priority 2 difference (102), 23 more Marnoch2026 hosts added in Priority 2, prompt 2c, and the redshift of 20240119A (QP25): the checks against the papers and the decisions. Filled in by hand; the script only reads it (added by Setup, prompt 1) |
 | `reconcile_ingest.csv` | 445 values that only one side has, with a `suggested_action` |
 | `reconcile_papers.csv` | 80 papers: DOI or link, how many open rows each settles, the PDF name to use, `have_pdf` |
 | `reconcile_website.py`, `reconcile_lib/` | The script that writes the four files above, and its modules |
@@ -65,7 +65,7 @@ The script and its modules were moved from `prompts/` to `website/` after they w
 ### Papers
 
 - **PDFs:** Xavier downloads them to `~/Astronomy/FRB/website/papers/`, named as in the `pdf` column of `reconcile_papers.csv` (for example `Shannon2025.pdf`). More will be added over time.
-- **There on 2026-12-28:** Bhandari2022, Glowacki2024, Gordon2023, Gordon2025, Marnoch2026, Scott2025, Shannon2025, Sharma2024, Sherman2024, Tendulkar2017.
+- **There on 2026-12-29:** Bannister2019, Bhandari2020a, Bhandari2022, Bhardwaj2024, CHIME2025, Connor2025 (arXiv v2), Dial2026, Glowacki2024, Gordon2023, Gordon2025, Heintz2020, Ibik2024, Koss2022, Marnoch2026, Muller2026, Pastor-Marazuela2026, Rajwade2022, Rajwade2024, Ryder2023, Scott2025, Shannon2025, Sharma2024, Sherman2024, Tendulkar2017.
 - **A row is settled only from a paper that Claude has read.** If the PDF is missing, the row stays open and the PDF is listed as needed.
 - **The Repo lists references per FRB or per host, not per number.** So a Repo value may come from any paper in its list, or from the Repo's own analysis (PATH runs, pPXF, Galfit, CIGALE).
 
@@ -181,6 +181,10 @@ The last line must be `RM 59.9`. In the report, only 20200906A should have flags
 
 If all is well, commit the 4 FRB JSONs and the 6 host JSONs (not the report), and push.
 
+7. All but `20200906A` worked.  That needs a fix of some sort.  
+It failed on a bad key.  Please see if you can figure out why 
+Use Opus.  Log your work.
+
 ### Priority 2
 
 Work through one quantity at a time. In each prompt: read the PDFs that are available, record the paper value and its location in `website/reconcile_decisions.csv`, give a verdict (`keep repo`, `keep sheet`, `neither`, or `still open` with the PDF that is needed), and change no Repo data.
@@ -191,8 +195,43 @@ Use Opus. Log your work.
 2. **P_host, part 2.** Reconstruct where the Repo's `P_Ox` comes from for the same 11 hosts and for the four other open P_host rows (20190523A, 20201123A, 20240310A, 20250613A): the PATH tables in the Repo, the priors, and the papers in each host's list. Then recommend, host by host, which value the website should show.
 Use Opus. Log your work.
 
-3. **Redshifts (8 rows).** Check each against the papers of both sides. Two of them (20220610A, 20231230D) changed in the Repo on 2026-12-23 (commit a7773e2e); find out why.
+2b. **Adopt Marnoch2026** I have decided to adopt the Marnoch2026 P(O|x) values.  
+Please update the decisions file with the appropriate verdicts.
+Use my initials "JXP" for the decided_by column.
+Let me know if there are other `P_host` values to reconcile.
+I have downloaded the additional PDF files requested for QP12 (and answered QP10 and QP11).
+Also note that we wish to track the Reference of the `P(O|x)` value in the 
+JSON host files.  If this is an issue, discuss it with me in the `Q&A/Priority 2` section.
 Use Opus. Log your work.
+
+2c. **Update public_hosts.csv** Read my answers to QP13-QP16 and act accordingly.
+Use Opus. Log your work.
+
+2d. **Closing out P(O|x) for now**  I have answered Q17.  
+Read my answer and act accordingly.  We will then move on to redshifts.
+Let me know which papers need to be downloaded for that prompt.
+Use Opus. Log your work.
+
+3. **Redshifts (8 rows).** Check each against the papers of both sides. Two of them (20220610A, 20231230D) changed in the Repo on 2026-12-23 (commit a7773e2e); find out why.
+For 20250316A, use Dong2026.  For M81, I suspect there isn't a well defined
+redshift at the differences we see.
+Use Opus. Log your work.
+
+3b. I have read your analysis and answered the questions you posed.  I wish for
+you to update the decisions file and any others.  
+I also wish to now track the origin of the redshifts for these and the other
+hosts in the `public_hosts.csv` file.  Similar to `P(O|x)`.
+Discuss that with me in the `Q&A/Priority 2` section before proceeding.
+Use Opus. Log your work.
+
+3c. I have read your newest analysis and answered the questions you posed
+in `Q&A/Priority 2`.  
+I have also downloaded several of the papers with the most redshifts
+you were missing.  Check those.  Then modify `public_hosts.csv`.
+If any issues arise, continue the discussion in the Q&A.
+Use Opus. Log your work.
+
+### Priority 2 continues
 
 4. **Host positions (12 rows).** These are the shifts above 0.5″ that are not sheet typos, including 20231229A (12″), 20221022A (6.8″), 20181030A (4.6″) and 20171020A (4.6″). For each, find the position in the papers, and say whether the difference matters for the offset and for P_host.
 Use Opus. Log your work.
@@ -209,7 +248,12 @@ Use Opus. Log your work.
 8. **Line fluxes, SFR and E(B-V) (14 rows).** Line fluxes of 20180301A and 20201124A; SFR from the SED of 20221027A and 20221029A (both cite Sharma2024); nebular SFR of 20180301A and 20191228A; and E(B-V) of 20220912A, 20240310A and 20221027A, which needs a new IRSA query at the host position, not a paper.
 Use Opus. Log your work.
 
-9. I have filled in my decisions for Priority 2 in `website/reconcile_decisions.csv`. Apply the changes that I approved, run `reconcile_website.py` again, and report what is still open and what I need to rebuild on `profx`.
+9. I have filled in my decisions for Priority 2 in `website/reconcile_decisions.csv`. Then:
+(i) apply the changes that I approved. The `P_Ox` values are already in `public_hosts.csv` (prompt 2c), and the redshifts in both tables (prompt 3b); the P(O|x) of FRB20250613A in `FRBs_base.csv` (0.954 to 0.999) is not;
+(ii) write the reference of P(O|x) to the host JSONs (QP16): `build_hosts.py` copies the column `P_Ox_ref` of `public_hosts.csv` into `path`, as `"path": {"P_Ox": 0.761, "P_Ox_ref": "Marnoch2026"}`, and stops if a host has a `P_Ox` and no `P_Ox_ref`. In `valid_path` (`frb/galaxies/defs.py`), replace the unused `PATH_Ref` by `P_Ox_ref`. Add a test;
+(ii-b) do the same for the redshifts (QP21, QP22): `build_hosts.py` writes `z_ref` and `z_type` of `public_hosts.csv` into `redshift`, and stops if a host has a `z` and no `z_ref`. It calls `set_z` with `'phot'` when `z_type` is `phot`, and with `z_err` where there is one; now it always uses `'spec'`. `eff` (M81) is treated like `spec`, so that the physical offset is still computed. Add the new keys to `valid_z`. `set_z` gives no physical offset for a photometric redshift; say what that means for 20240119A and 20240229A. Add a test;
+(iii) run `reconcile_website.py` again, and report what is still open;
+(iv) write the commands to rebuild **all** hosts on `profx`, and the FRB JSONs that changed. Include the folder names to check first (Priority 1, prompt 7), and say which hosts moved too far for `--keep-photom`.
 Use Opus. Log your work.
 
 ### Missing data
@@ -542,13 +586,653 @@ Step 2 differs a little from your description ("update any values"). If the buil
 
 No new questions.
 
+#### Answers to prompt 7 (2026-12-28, Claude Opus 5.6)
+
+**Why it failed.** The build did not find the pPXF file of this host, so it had no `Hbeta` to remove.
+
+1. The build reads the pPXF file from `$FRB_GDB/<Project>/<Reference>/`. We renamed the reference `Bhandari2021` to `Bhandari2022` in `public_hosts.csv`, so it now looks in `Realfast/Bhandari2022/`.
+2. On `profx` the folder is probably still `Realfast/Bhandari2021/` (you planned to rename it; QL3 in `prompts_compare.md`). **I can't see `profx`, so step (a) below has to confirm this.**
+3. A missing pPXF file is only a printed line, "No pPXF file to read". The build went on, and stopped at `Bad_EM_lines` = `Hbeta`, which we added in prompt 3.
+
+On the laptop, the committed code gives the same `KeyError: 'Hbeta'` when a pPXF file is in the folder with the old name. With the folder renamed, the host builds, with SFR 1.60 and no `Hbeta`.
+
+The crash was useful: without the `Hbeta` entry, the host would have been written without any of its pPXF lines.
+
+**What I changed.** The build still stops in this case, but the error now names the missing line, the folders searched, and those not on disk. I did not make it skip the missing line, because that would lose the other lines. A new test, `test_bad_em_lines`, covers both cases.
+
+**What you need to do.** Commit and push the changes on the laptop. Then, on `profx`:
+
+```bash
+cd <FRB repo on profx>
+conda activate astro
+git pull
+export FRB_GDB=/mnt/tank/Astronomy/Galaxy_DB
+
+# (a) Which folders still have the old name? (Changes nothing)
+while read old new; do
+    [ -d "$FRB_GDB/$old" ] && echo "$old -> $new  (new exists: $([ -d "$FRB_GDB/$new" ] && echo yes || echo no))"
+done <<EOF
+Realfast/Bhandari2021 Realfast/Bhandari2022
+CRAFT/Bhandari2019 CRAFT/Bhandari2020
+CRAFT/shannon2024 CRAFT/shannon2025
+CRAFT/Shannon2024 CRAFT/Shannon2025
+CRAFT/muller2025 CRAFT/muller2026
+CHIME/ibik2024a CHIME/ibik2024
+CHIME/Kirsten2021 CHIME/Kirsten2022
+CHIME/eftekhari2024 CHIME/eftekhari2025
+CHIME/hewitt2024 CHIME/hewitt2024b
+CHIME/moroianu2025 CHIME/moroianu2026
+CHIME/ravi2023 CHIME/ravi2023b
+EOF
+ls $FRB_GDB/Realfast/Bhandari202*/HG20200906A*
+
+# (b) If (a) lists Realfast/Bhandari2021 with "new exists: no", rename it
+mv -n $FRB_GDB/Realfast/Bhandari2021 $FRB_GDB/Realfast/Bhandari2022
+
+# (c) Rebuild the host
+python prompts/rebuild_pr_hosts.py --hosts 20200906A --keep-photom --report rebuild_report_20200906A.md
+cat rebuild_report_20200906A.md
+```
+
+- **If (a) says "new exists: yes"**, do not run the `mv`: it would put the old folder inside the new one. Compare the contents first.
+- **If (a) does not list `Realfast/Bhandari2021`**, my explanation is wrong or incomplete. Send me the output of (a).
+- **Expected in (c):** SFR 0.426 to 1.603, and the flags `lost_neb_lines` (Hbeta) and `lost_derived` (AV_nebular). Any other flag is a problem: do not commit the host.
+- If the build then stops on the Galfit file, the cause is probably the same, with `CRAFT/shannon2024`; rename that folder too.
+
+**Other hosts at risk.** Rename the other folders that (a) lists before you rebuild any of these 16 hosts. They use pPXF, CIGALE or Galfit results, and have a renamed reference: 20180301A, 20180924B, 20181112A, 20190102C, 20190523A, 20190608B, 20190611B, 20190711A, 20190714A, 20191001A, 20191228A, 20200120E, 20200430A, 20210807D, 20211127I, 20211212A. A missing pPXF or CIGALE file does not stop the build; the driver flags the lost values. The five hosts that you rebuilt are not affected.
+
+No new questions.
+
 ### Priority 2
+
+#### Answers to prompt 1 (2026-12-28, Claude Opus 5.6)
+
+**Result.** The sheet copies Marnoch2026 correctly for 10 of the 11 hosts. The 11th, 20231230A, is a sheet error: the paper does not contain this FRB, and 0.992 is its value for 20231230**D**.
+
+| Host | Paper = sheet | Repo now | Repo `adopted.csv` | Verdict |
+|---|---|---|---|---|
+| 20181112A | 0.761 | 0.927 | 0.879 | still open |
+| 20190102C | 0.981 | 1.000 | 1.000 | still open |
+| 20190611B | 0.803 | 0.980 | 0.970 | still open |
+| 20190711A | 0.935 | 1.000 | 0.956 | still open |
+| 20191228A | 0.987 | 1.000 | 0.969 | still open |
+| 20220501C | 0.984 | 1.000 | 1.000 | still open |
+| 20220918A | 0.973 | 1.000 | 0.999 | still open |
+| 20231230A | not in the paper (sheet: 0.992) | 0.918 | no row | **keep repo** |
+| 20240117B | 0.984 | 1.000 | no row | still open |
+| 20240201A | 0.989 | 1.000 | 0.994 | still open |
+| 20240210A | 0.954 | 1.000 | 0.959 | still open |
+
+- **Why "still open":** the paper confirms the number in the sheet, not that it is the better one. Prompt 2 compares it with the origin of the Repo value.
+- **`adopted.csv`** is the Repo's PATH run of 2026-12-24, with P(U) from Andersen et al. (2026). `public_hosts.csv` does not use it for these hosts.
+
+**How the paper derived the values**
+
+The values are in Table 1 (p. 5). The text (Sect. 2, p. 4) says only that PATH (Aggarwal et al. 2021) was run on the VLT/FORS2 images. It gives no P(U), prior, search radius or PATH version. The rest of this table comes from the authors' public code (`craft-optical-followup`, tag `v0.6dev-marnoch+2026`) and data, so these are the defaults of the code, not statements of the paper.
+
+| Item | Setting | Source |
+|---|---|---|
+| PATH version | Not given. Run through `frbassociate.py` of this Repo | code |
+| P(O) | `inverse` (weight 1 / number density at the galaxy magnitude) | code |
+| Offset prior | Exponential, scale 0.5, maximum 6 (as Shannon2025) | code |
+| P(U) | 0.1. The code also runs 0, 0.2 and a calculated value, but stores the 0.1 run as the host result | code |
+| Candidates | Segmentation of the FORS2 image itself (not a survey catalogue); sources brighter than 17 mag removed; corrected for Galactic extinction | code |
+| Search radius | 40" by default (Repo: 10" for most hosts) | code |
+| Image | FORS2 g, I or R. Table 1 lists the band of the Galfit fit, which is by default the PATH image | paper, code |
+| FRB localisation | Day et al. (2021) for 20181112A, 20190102C and 20190611B; the CRAFT "CELEBI spreadsheet" for the others. Statistical and systematic errors are combined, and the astrometric error of the image is added | data, code |
+
+The FRB positions are the same as in the Repo, within 0.2", for the nine hosts that are in the authors' table under the same name.
+
+**Test of these settings.** The authors' data include the FORS2 images of five other hosts. I ran PATH on them with the settings above:
+
+| Host | Paper | My run, P(U) = 0.1 | P(U) = 0 |
+|---|---|---|---|
+| 20190714A | 0.999 | 0.999 | 1.000 |
+| 20191001A | 0.997 | 0.996 | 0.998 |
+| 20200906A | 0.998 | 0.998 | 1.000 |
+| 20210320C | 0.999 | 0.999 | 1.000 |
+| 20210807D | 0.972 | 0.927 | 0.968 |
+
+Four of five agree within 0.001; 20210807D does not, and I did not find out why. So P(U) = 0.1 is well supported but not proven. None of the 11 hosts could be tested, because their images are not public.
+
+**Why the paper and the Repo differ**
+
+- **P(U).** The Repo values for these hosts come mostly from runs with P(U) = 0 (`scale0.5.csv`, and Shannon2025 Tables C1 and C2). With one plausible galaxy, P(U) = 0 forces P_host to 1. This is the main reason for the many 1.000s.
+- **Search radius and image.** A 40" field has more candidates, which share the prior, and the band or image can differ. I could not separate these effects for the 11 hosts.
+- **Size of the effect.** For eight of the ten hosts the association is secure either way (0.93 or more). Only 20181112A (0.761) and 20190611B (0.803) fall below 0.9. With 0.761, 20181112A would also fail the `P_Ox` > 0.8 cut in `mag_dm.py` and `r_vs_dm.py`.
+- **20181112A.** The paper itself says that newer priors (James et al. 2026) raise it to about 0.95, so 0.761 is already out of date.
+
+**A Repo error, for prompt 2.** The 1.000 of 20240201A does not belong to the host. The row in `scale0.5.csv`, and in Shannon2025 Table C2, is a source of magnitude 26.2 that lies 6.4" from the host. `adopted.csv` has the right galaxy, with 0.994.
+
+**Also checked:** the three sheet-only P_host values from this paper (20240203C 0.991, 20240525A 0.998, 20240615B 0.999; Missing data) agree with Table 1.
+
+#### Questions
+
+- **QP9. P(U) of Marnoch2026.** Could you ask Lachlan Marnoch which P(U), search radius and image the `P(O|x)` of Table 1 used? His photometry table has columns for P(U) and the image (`path_pu`, `path_img`), but it is not in the public data. This is not needed to start prompt 2.
+>A.
+
+#### Answers to prompt 2 (2026-12-28, Claude Opus 5.6)
+
+**Result.** I recommend that the website shows the values of `PATH/adopted.csv`, the Repo's own PATH run of 2026-12-24, for the hosts that have one. For 11 of the 15 hosts the verdict is therefore `neither`: both the Repo and the sheet value would be replaced. One row is `keep repo`, and three stay open because a PDF is missing. This depends on your answer to QP10.
+
+| Host | Repo now | Sheet | **Show** | Verdict |
+|---|---|---|---|---|
+| 20181112A | 0.9274 | 0.761 | **0.8790** | neither |
+| 20190102C | 1.0000 | 0.981 | **0.9997** | neither |
+| 20190523A | 0.8407 | 0.815 | **0.7926** | neither |
+| 20190611B | 0.9799 | 0.803 | **0.9704** | neither |
+| 20190711A | 1.0000 | 0.935 | **0.9559** | neither |
+| 20191228A | 1.0000 | 0.987 | **0.9687** | neither |
+| 20220501C | 1.0000 | 0.984 | **0.9999** | neither |
+| 20220918A | 0.9999 | 0.973 | **0.9986** | neither |
+| 20240201A | 1.0000 | 0.989 | **0.9944** | neither |
+| 20240210A | 1.0000 | 0.954 | **0.9595** | neither |
+| 20240310A | 0.9994 | 0.988 | **0.9991** | neither |
+| 20201123A | 0.8371 | 0.915 | 0.8139, provisional | still open: Rajwade2022 |
+| 20240117B | 0.9999 | 0.984 | 0.984, provisional | still open: Muller2026 |
+| 20250613A | 0.954 | 0.999 | 0.954, provisional | still open: Dial2026 |
+| 20231230A | 0.9176 | 0.992 (wrong FRB) | **0.9176** | keep repo; CHIME2025 would confirm it |
+
+**Where the Repo values come from**
+
+| Source | Hosts |
+|---|---|
+| `PATH/scale0.5.csv`, your run of 2024-11-05, P(U) = 0 | 20190102C, 20190523A, 20190711A, 20191228A, 20220501C, 20220918A, 20240201A, 20240210A, 20240310A |
+| The same file, but P(U) = 0.1 | 20201123A |
+| Shannon2025, Table C1, P(U) = 0; entered in the data audit of 2026-12-23 | 20181112A (0.886 before), 20190611B (0.805 before) |
+| Typed in by hand from the paper cited; no PATH run in the Repo | 20231230A, 20240117B, 20250613A |
+
+All the PATH runs use the `inverse` magnitude prior and an exponential offset prior with a maximum of 6. They differ in the offset scale, P(U), the image and the FRB position.
+
+**Why `adopted.csv`**
+
+- **P(U) is not zero.** With P(U) = 0, a host that is the only candidate gets 1.000 whatever its offset. `adopted.csv` takes P(U) from Andersen et al. (2026) for each survey and image depth: 0.01 for ASKAP with deep images, 0.07 for DSA, 0.1 for 20201123A. You already chose P(U) = 0.1 over 0 for 20190110C and 20200223B (Q3 in `prompts/add_frbs.md`).
+- **It uses the current FRB positions.** 20190711A moved by 1.2" in July 2024, and its host offset is now 1.4" and not 0.5". Bhandari2022 and Shannon2025 used the old position.
+- **It has the right galaxy for 20240201A.** The `scale0.5.csv` row is a faint source 6.4" away.
+- **One method for all 38 hosts**, which can be run again. Marnoch2026 covers 34 hosts and does not state its settings.
+
+**How much P(U) matters.** I recomputed P_host from the Repo's candidate tables (scale 0.5, 10" radius):
+
+| Host | P(U) = 0 | 0.01 | 0.1 | Marnoch2026 |
+|---|---|---|---|---|
+| 20181112A | 0.897 | 0.883 | 0.765 | 0.761 |
+| 20190611B | 0.974 | 0.971 | 0.943 | 0.803 |
+| 20190711A | 0.958 | 0.956 | 0.944 | 0.935 |
+| 20191228A | 1.000 | 0.976 | 0.785 | 0.987 |
+| 20240210A | 1.000 | 0.966 | 0.718 | 0.954 |
+
+The other five hosts with a table stay above 0.95 in all three columns. The 0.803 of 20190611B cannot be explained by P(U). It is close to your 2024-11-05 run (0.805), so it probably comes from the image or the candidate list.
+
+**Two things in the sources that you should know**
+
+- **`public_hosts.csv` is not a list of published values**, although `docs/frb_data_audit_2026-12.md` says so. Most entries for these hosts are the unrounded numbers of `scale0.5.csv`. Published values differ, for example 0.9884 in Shannon2025 for 20240310A against 0.9994 here.
+- **Shannon2025 mixes two offset priors.** The text says that scale 0.5 is used throughout. But several rows of its Tables C1 and C2 match your 2024-11-05 run with scale 1, and not the one with 0.5: 20210320C, 20220918A (0.9965), 20221106A (0.9708), 20230526A (0.9970) and 20240310A (0.9884).
+
+**The four rows that are not in Marnoch2026**
+
+- **20190523A.** The sheet's 0.815 is correct for Bhandari2022 (Table A2), which used scale 1 and P(U) = 0. The new value, 0.793, falls below the `P_Ox` > 0.8 cut of `mag_dm.py` and `r_vs_dm.py`, so this host would leave those samples. Bhandari2022 also left it out of its sample (P < 0.9).
+- **20240310A.** The sheet is correct for Shannon2025 (Table C2). All values agree that the host is secure.
+- **20201123A.** The candidate list and the localisation map are in the Repo, so I ran it here: 0.814 with P(U) = 0.1, 0.871 with 0.05 and 0.930 with 0. I could not reproduce 0.915.
+- **20250613A.** Both sides cite Dial2026 with different values, and only the paper can settle it.
+
+**What I did not check:** the P(U) values of `pu_prior.py` against the paper of Andersen et al. (2026), and the image runs of `adopted.csv`, because the images are only on `profx`.
+
+#### Questions
+
+- **QP10. Which rule for P_host on the website?** (a) The values of `adopted.csv` where they exist, otherwise the published value; or (b) the value published in the association paper. I recommend (a). It reverses a decision of the data audit, which kept `adopted.csv` out of `public_hosts.csv`, so please check with Sunil. With (b), the sheet is right for 20190523A and 20240310A, and Shannon2025 would give P(U) = 0 values for the other nine.
+>A.  Adopted is generated by the PATH code.  But, I am now deprecating its use.
+Where possible, we will adopt the literature values.
+
+- **QP11. The other hosts of `adopted.csv`.** With (a), shall I change all 38 hosts and not only the 12 above? I recommend yes, otherwise the column mixes two methods. Most change by less than 0.004. The larger changes are 20180301A (1.000 to 0.965), 20180916B (1.000 to 0.918), 20190608B (1.000 to 0.996), 20210807D (1.000 to 0.984) and 20211127I (1.000 to 0.990). None falls below 0.9.
+>A.  See above; let us avoid `adopted.csv` altogether if we can.
+
+- **QP12. PDFs.** Could you download Rajwade2022, Muller2026, Dial2026 and CHIME2025? They settle the last three rows and confirm 20231230A.
+>A.
+
+#### Answers to prompt 2b (2026-12-28, Claude Opus 5.6)
+
+**Marnoch2026 is adopted.** The 11 open rows with a Marnoch2026 value now have `decision` = `approve` and `decided_by` = `JXP`. These verdicts replace those of prompt 2, and `adopted.csv` is no longer proposed anywhere.
+
+| Host | Repo now | New |
+|---|---|---|
+| 20181112A | 0.927 | 0.761 |
+| 20190102C | 1.000 | 0.981 |
+| 20190611B | 0.980 | 0.803 |
+| 20190711A | 1.000 | 0.935 |
+| 20191228A | 1.000 | 0.987 |
+| 20220501C | 1.000 | 0.984 |
+| 20220918A | 1.000 | 0.973 |
+| 20240117B | 1.000 | 0.984 |
+| 20240201A | 1.000 | 0.989 |
+| 20240210A | 1.000 | 0.954 |
+| 20240310A | 0.999 | 0.998 (the sheet has 0.988, from Shannon2025, so the verdict is `neither`) |
+
+**One consequence:** 20181112A falls below the `P_Ox` > 0.8 cut of `mag_dm.py` and `r_vs_dm.py` and leaves those samples. 20190611B passes only just.
+
+**The other four rows.** The new PDFs settle all of them. I did not sign these for you, because Marnoch2026 does not cover them (QP13).
+
+| Host | Repo now | Sheet | Paper | Verdict |
+|---|---|---|---|---|
+| 20190523A | 0.841 | 0.815 | 0.8154: Bhandari2022, Table A2 | keep sheet |
+| 20201123A | 0.837 | 0.915 | 0.915: Rajwade2022, Table 3 | keep sheet |
+| 20250613A | 0.954 | 0.999 | Dial2026, Sect. 2.2.1, has both: 0.954 from the DESI image with P(U) = 0.2, and 0.999 from a deeper SOAR image | keep sheet |
+| 20231230A | 0.918 | 0.992 | 0.918: CHIME2025, Table 1 | keep repo |
+
+**Are there other `P_host` values to reconcile? Yes.** They were not in the decisions file, because the two sides agree within the tolerance (0.01), or only one side has a value.
+
+1. **23 more hosts in Marnoch2026** (QP14):
+   - 20 have another value in the Repo: 20180924B 0.990, 20190608B 0.992, 20190714A 0.999, 20191001A 0.997, 20200430A 0.998, 20200906A 0.998, 20210117A 0.993, 20210320C 0.999, 20210807D 0.972, 20211127I 0.998, 20211203C 0.998, 20211212A 0.997, 20220105A 0.957, 20220725A 0.999, 20221106A 0.995, 20230708A 0.997, 20230902A 0.999, 20231226A 0.996, 20231230D 0.992, 20240304A 0.994. The Repo has 0.996 to 1.000 for all of them. For eight of them the sheet cites Shannon2025 or Muller2026 instead: 20210320C, 20210807D, 20220105A, 20220725A, 20221106A, 20230708A, 20230902A, 20231230D.
+   - 3 are blank in the Repo: 20240203C 0.991, 20240525A 0.998, 20240615B 0.999.
+2. **7 hosts whose Repo value is an unpublished PATH run** (`scale0.5.csv`), and which are not in Marnoch2026 (QP15):
+
+   | Host | Repo now | Published |
+   |---|---|---|
+   | 20121102A | 1.0 | 1.0000 (Bhandari2022) |
+   | 20180301A | 0.9999999977 | 0.9993 (Bhandari2022) |
+   | 20180916B | 1.0 | 1.0000 (Bhandari2022) |
+   | 20201124A | 1.0 | 1.0000 (Shannon2025) |
+   | 20210410D | 0.9956501685 | Not found. The sheet cites Gordon2023 for 0.996, but that paper says only that P is at least 0.9 |
+   | 20220610A | 1 | 1.0000 (Shannon2025); 100% (Muller2026) |
+   | 20230526A | 0.9999741496 | 0.9970 (Shannon2025); 99.99% (Muller2026) |
+
+3. **Blank in the Repo, with a value in the sheet:** 20190614D 0.583 (confirmed: 0.5825 in Bhandari2022, Table A2), 20240312D 0.990 (Jahns-Schindler2026), 20190425A 0.790 (Bhardwaj2024a), 20181030A 1.000 (Bhardwaj2021b) and 20210603A 1.000 (no reference). Do not ingest the last three without a check: the Repo notes say that Bhardwaj2024a and Bhardwaj2021b did not run PATH.
+4. **Small differences that need a PDF:** 20171020A (0.9845; sheet 0.980, Lee-Waddell2023), 20190417A (1.0; sheet 0.995, Ibik2024a), 20190520B (0.9984; sheet 1.000, Niu2022), 20220529A (0.999 from Li2025; sheet 0.990 from Dong2026).
+5. **No action:**
+   - All 30 Sharma2024 hosts agree with the paper exactly; the sheet has rounded values.
+   - The CHIME2025 hosts of its Table 1 and of its silver sample that I compared (21) agree with the paper.
+   - 20190110C and 20200223B were your decision (P(U) = 0.1).
+
+**A larger sheet error for 20231230A.** The sheet also gives this FRB the four line fluxes of 20231230**D** (Muller2026, Table 2). `reconcile_ingest.csv` lists them as "ingest from paper" for 20231230A. They must go to 20231230D, and its Hβ value of 13.6 is an upper limit. This matters for Missing data, prompt 2.
+
+**The reference of `P(O|x)` in the host JSONs**
+
+This is not a problem, and little code is needed. I changed nothing yet.
+
+- **Today:** `public_hosts.csv` has `P_Ox` but no reference for it, and the build has only a comment, "Reference would go here". The list of allowed keys already has `PATH_Ref`, which nothing uses.
+- **Proposal:**
+  1. A new column `P_Ox_ref` in `public_hosts.csv`, next to `P_Ox`, with one reference code per host.
+  2. The build writes it to the JSON next to the value: `"path": {"P_Ox": 0.761, "P_Ox_ref": "Marnoch2026"}`. I prefer `P_Ox_ref` to `PATH_Ref`, because all other references in the JSON end in `_ref`.
+  3. The build stops if a host has a `P_Ox` and no reference.
+- **Why not use `References`:** that list does not say which paper gave which number. It also needs a matching `Projects` entry, and is used to find folders in `$FRB_GDB`. With a separate column, Marnoch2026 does not have to be added there.
+- **What needs a decision:** only 3 of the 148 host JSONs have a `path` section now. Adding it to the rest means a rebuild of all hosts, or a small script that writes only the `path` section. I recommend the script: it runs on the laptop, needs no `$FRB_GDB` and no survey queries, and avoids the folder names that broke 20200906A.
+- **Filling the column:** I can fill it for most hosts from the papers above and from the sheet's `ref_P_host`. I would mark those that I could not check against a PDF.
+
+#### Questions
+
+- **QP13. The four rows above.** Do you approve the verdicts? For 20250613A I recommend 0.999, because the image is deeper.
+>A. Yes, I approve those verdicts.  Sign with my initials.
+
+- **QP14. The other 23 Marnoch2026 hosts.** Shall I apply the Marnoch2026 values to them as well? I recommend yes. I read "adopt the Marnoch2026 values" that way, but these hosts have no row in the decisions file.
+>A. Yes, apply the Marnoch2026 values to them as well.
+
+- **QP15. The 7 unpublished PATH values.** Shall I replace them with the published values in the table? For 20230526A I recommend 0.9999 (Muller2026), which used scale 0.5. For 20210410D, keep 0.9957 with the reference "FRB repo (PATH)", or look in Caleb2023?
+>A.  Ignore those for now
+
+- **QP16. `P_Ox_ref`.** Do you agree with the column, the JSON key, and the script that writes only the `path` section? If so, I would do it together with prompt 9, when the values change.
+>A.  Yes, update prompt 9 to include this, but assume that we will re-run on all hosts so we don't need to write only the `path` section.  Do update the `public_hosts.csv` now.
+
+#### Answers to prompt 2c (2026-12-28, Claude Opus 5.6)
+
+**`public_hosts.csv` is updated.** 37 values of `P_Ox` changed, and there is a new column `P_Ox_ref` next to it. No other column changed.
+
+| Hosts | New `P_Ox` | `P_Ox_ref` |
+|---|---|---|
+| 34 hosts: the 11 of prompt 2b and the 23 of QP14 | Table 1 of the paper | `Marnoch2026` |
+| 20190523A | 0.8154 | `Bhandari2022` |
+| 20201123A | 0.915 | `Rajwade2022` |
+| 20250613A | 0.999 | `Dial2026` |
+
+- **QP13:** the four rows are signed `approve`, `JXP`. 20231230A keeps its value (reference `Leung+2025`).
+- **QP14:** I added 23 signed rows to the decisions file, so that your approval is on record there. It now has 125 rows.
+- **QP15:** the seven values are unchanged, and their `P_Ox_ref` is blank.
+- **QP16:** prompt 9 now includes the JSON key, the check in the build, and the rebuild of all hosts. I did not change `build_hosts.py` for this.
+
+**The new column.** Of the 138 hosts with a `P_Ox`, 129 have a reference. The codes are those of `FRBs_base.csv`.
+
+| | Hosts | References |
+|---|---|---|
+| Value checked against the PDF | 92 | Marnoch2026 (34), Sharma2024 (30), Leung+2025 (23), and one each from Bhandari2022, Rajwade2022, Rajwade2024, Glowacki2024 and Dial2026 |
+| Not checked, no PDF. From the sheet, the Repo's reference list or the notes in `prompts/add_frbs.md` and `docs/` | 37 | Connor2025 (9), PastorMarazuela2025 (8), Dong2026 (7), Ibik2024 (20190110C, 20200223B), LeeWaddell2023 (20171020A), Kirsten2022 (20200120E), Moroianu2026 (20190417A), Ravi2023b (20220912A), Tian2024 (20240114A), Shah2025 (20240209A), Hewitt2024b (20190208A), Deller2026 (20210912A), McKinven2025 (20221022A), Li2025 (20220529A), Caleb2026 (20240304B) |
+| Blank | 9 | The seven of QP15, 20190520B and 20180814A (QP17) |
+
+**Things to know**
+
+- **20250613A differs between two files for now:** 0.999 in `public_hosts.csv` and 0.954 in `FRBs_base.csv`. You asked for `public_hosts.csv` only, so the second is in prompt 9.
+- **The sample of `mag_dm.py` and `r_vs_dm.py`** (`P_Ox` > 0.8): 20181112A leaves it. 20240203C, 20240525A and 20240615B now pass this cut; before, they had no `P_Ox`.
+- **Three P_host rows still differ from the sheet**, all by your decision: 20210807D (0.972; sheet 1.000), 20220105A (0.957; sheet 0.998) and 20231230A (0.918; sheet 0.992, the wrong FRB).
+- **Two small code changes** that the new data needed: `reconcile_lib/cmp_host.py` now uses `P_Ox_ref` as the Repo reference of P_host, and `test_keep_photom` uses 20240318A as its host without a `P_Ox`, because 20240203C now has one.
+
+#### Questions
+
+- **QP17. The nine hosts without a reference.** In prompt 9 the build will stop for them. I recommend these codes, with no change to the values:
+  - `FRB_PATH` ("unpublished PATH run of the FRB Repo") for the seven hosts of QP15: 20121102A, 20180301A, 20180916B, 20201124A, 20210410D, 20220610A, 20230526A.
+  - `Michilli_priv` for 20180814A: the 0.34 came from Dr. Michilli, and is not in Michilli2023.
+  - 20190520B (0.9984): I could not find its source. You entered it on 2025-03-24 (commit f28709c8), in place of a 0. Do you remember where it is from? The sheet has 1.000 from Niu2022.
+>A. `FRB_PATH` is fine.  `Michilli_priv` is good.  Use `FRB_PATH` for 20190520B; I believe I estimated it from my own image.
+
+#### Answers to prompt 2d (2026-12-28, Claude Opus 5.6)
+
+**P(O|x) is closed for now.** All 138 hosts with a `P_Ox` in `public_hosts.csv` have a `P_Ox_ref`, so the check in prompt 9 will not stop the build. No value changed.
+
+| `P_Ox_ref` | Hosts |
+|---|---|
+| `FRB_PATH` | 20121102A, 20180301A, 20180916B, 20190520B, 20201124A, 20210410D, 20220610A, 20230526A |
+| `Michilli_priv` | 20180814A |
+
+**Meaning of the two codes,** which are not papers:
+- `FRB_PATH`: an unpublished PATH value from the FRB Repo or from Xavier. For 20190520B (0.9984) it is Xavier's estimate from his own image, as he remembers it.
+- `Michilli_priv`: private communication from Dr. Michilli.
+
+**PDFs to download for prompt 3 (redshifts)**
+
+Nine papers, for `~/Astronomy/FRB/website/papers/`:
+
+| File name | FRB | Why |
+|---|---|---|
+| [`Bannister2019.pdf`](https://ui.adsabs.harvard.edu/abs/2019Sci...365..565B/abstract) | 20180924B | The sheet value, 0.3214 |
+| [`Bhandari2020a.pdf`](https://ui.adsabs.harvard.edu/abs/2020ApJ...895L..37B/abstract) | 20190102C | The sheet value, 0.2913 |
+| [`Heintz2020.pdf`](https://ui.adsabs.harvard.edu/abs/2020ApJ...903..152H/abstract) | 20180924B, 20190102C | Probably the Repo values, 0.3212 and 0.29117 |
+| [`Ibik2024.pdf`](https://ui.adsabs.harvard.edu/abs/2024ApJ...961...99I/abstract) | 20191106C | The sheet value, 0.10775 |
+| [`Koss2022.pdf`](https://ui.adsabs.harvard.edu/abs/2022ApJS..261....6K/abstract) | 20200120E | The sheet value, 0.00013 |
+| [`Bhardwaj2021a.pdf`](https://ui.adsabs.harvard.edu/abs/2021ApJ...910L..18B/abstract) | 20200120E | Possibly the Repo value, 0.0008 |
+| [`Ryder2023.pdf`](https://ui.adsabs.harvard.edu/abs/2023Sci...382..294R/abstract) | 20220610A | The sheet value, 1.016 |
+| [`Springbob2005.pdf`](https://ui.adsabs.harvard.edu/abs/2005ApJS..160..149S/abstract) | 20250316A | The sheet value, 0.006354 |
+| [`Dong2026.pdf`](https://ui.adsabs.harvard.edu/abs/2026arXiv260928629D/abstract) | 20250316A | The Repo value, 0.0069 |
+
+- **No download needed:** 20220717A (Rajwade2024) and 20231230D (Gordon2025, Muller2026).
+- **Only if the nine leave a question open:** Mannings2021, Simha2021a, Kirsten2022 and Gordon2024, which are also in the reference lists of these hosts.
+- **Most useful again later:** Heintz2020, Bhandari2020a, Bhardwaj2021a, Dong2026 and Ryder2023 are also cited for prompts 4 to 7.
+
+**A first look at the PDFs that are there** (not yet a verdict):
+
+| Row | Found |
+|---|---|
+| 20180924B | 0.3212 in Gordon2023 and Bhandari2022; 0.3214 in Shannon2025 |
+| 20190102C | 0.2912 in Gordon2023, Bhandari2022 and Shannon2025 |
+| 20191106C | 0.1079 in CHIME2025, as 20231128A |
+| 20220610A | 1.017 in Muller2026; Shannon2025 has both 1.015 and 1.016 |
+| 20220717A | Rajwade2024 has both numbers: 0.36295 ± 0.00018 in the text, and 0.3633 in a figure caption |
+| 20231230D | 0.505 in Muller2026; 0.506 in Gordon2025 |
+
+No new questions.
+
+#### Answers to prompt 3 (2026-12-28, Claude Opus 5.6)
+
+**Result.** All eight rows have a verdict. Three redshifts should change in the Repo, and five should stay. Nothing is applied; `decision` and `decided_by` are yours (QP18).
+
+| Host | Repo | Sheet | Papers | Verdict | New z |
+|---|---|---|---|---|---|
+| 20191106C | 0.1079 | 0.10775 | 0.10775 ± 0.00001 (Ibik2024, from SDSS); 0.1079 (CHIME2025) | keep sheet | **0.10775** |
+| 20220717A | 0.3633 | 0.36295 | 0.36295 ± 0.00018 in the text of Rajwade2024; 0.3633 in the caption of its Fig. 6 | keep sheet | **0.36295** |
+| 20250316A | 0.0069 | 0.006354 | **0.0065** (Dong2026) | neither | **0.0065** |
+| 20180924B | 0.3212 | 0.3214 | 0.3214 ± 0.0002 (Bannister2019, Bhandari2020a); 0.3212 (Heintz2020, Gordon2023, Bhandari2022) | keep repo | |
+| 20190102C | 0.29117 | 0.2913 | 0.2913 ± 0.0002 (Bhandari2020a); 0.2912 (Heintz2020 and later papers) | keep repo | |
+| 20200120E (M81) | 0.0008 | 0.00013 | No well-defined value, see below | keep repo | |
+| 20220610A | 1.017 | 1.016 | 1.016 ± 0.002 (Ryder2023); 1.017 (Muller2026) | keep repo | |
+| 20231230D | 0.505 | 0.506 | 0.505 (Muller2026); 0.506 (Gordon2025) | keep repo | |
+
+**20250316A: Dong2026 does not have the Repo value**
+- You asked for Dong2026. It gives 0.0065, in Table 1 and in Fig. 2. I could not find where the Repo's 0.0069 comes from. The other seven redshifts of that table agree with the Repo.
+- **For your information:** 0.0065 is itself a little high. SDSS DR16 has 0.00633 for the nucleus, and NED has 0.006354 ± 0.000009 (Springbob2005, the sheet value). Dong2026 says that it used the SDSS spectrum, and does not explain the difference of about 45 km/s.
+- **Effect:** the projected offset goes from 3.42 to 3.23 kpc.
+
+**20200120E: you are right about M81**
+- M81 is so near that its own motion outweighs the expansion. It is in fact **blueshifted**: NED gives z = -0.00013. The sheet has +0.00013, so it lost the minus sign. The sheet cites Koss2022, but the PDF has no redshift for M81.
+- The Repo's 0.0008 is not a measurement. It corresponds to a luminosity distance of 3.5 Mpc, close to the 3.6 Mpc of M81, so the physical offset (20 kpc) comes out right. With 0.00013 it would be about 3 kpc.
+- **I recommend** keeping 0.0008 and saying so in the `Comments` column of `public_hosts.csv`.
+
+**Why two redshifts changed on 2026-12-23**
+- The data audit of that day replaced both with the values of Muller2026, Table 3 (`docs/frb_data_audit_2026-12.md`; commit a7773e2e). That paper re-derived the redshifts of its hosts from X-Shooter spectra.
+- **20231230D:** Gordon2025 took its 0.506 from Muller et al., so the paper that made the measurement now has 0.505.
+- **20220610A:** 1.017 is within the error of Ryder2023. Muller2026 gives no error. The host's `References` do not list this paper yet.
+- The other ten hosts of that table agree with the Repo within 0.0001.
+
+**The other rows**
+- **20191106C:** the same galaxy in both papers. SDSS DR16 confirms the sheet value (0.107755 ± 0.000007).
+- **20220717A:** the value in the text is the one with an error. The difference is just what one gets by using air instead of vacuum wavelengths for the lines (0.36295 becomes 0.3633), but I can't prove that this is the cause.
+- **20180924B and 20190102C:** both Repo values are your own measurements, according to `old_build_hosts.py`, and later papers use them. They differ from the sheet by no more than its error.
+
+**Papers**
+- **Dong2026 is not in the papers folder.** I read arXiv:2609.28629v1. Your `~/Downloads/dong2026.pdf` has the same text; please move it to the folder as `Dong2026.pdf`, because later prompts need it.
+- **Bhardwaj2021a and Springbob2005 are also missing.** They are not needed for these verdicts.
+
+#### Questions
+
+- **QP18. The eight verdicts.** Do you approve them, and shall I sign them with your initials? The three new redshifts would go into `public_hosts.csv` and `FRBs_base.csv` with prompt 9.
+>A. Yes, do so.
+
+- **QP19. 20250316A.** Is 0.0065 (Dong2026) still what you want, now that the paper differs from the Repo? The alternative is 0.00635, which is what the catalogues measure. I recommend 0.00635; the verdict above follows your instruction.
+>A. Ok, use 0.00635 and be sure to reference its origin
+
+- **QP20. Two small additions to `public_hosts.csv`.** (a) The comment on z for M81; (b) `muller2026` in the `References` of 20220610A, with the project `CRAFT`. I recommend both, with prompt 9.
+>A. Agreed, but you should add these now.
+
+#### Answers to prompt 3b (2026-12-28, Claude Opus 5.6)
+
+**Your answers are applied.** All eight redshift rows are signed `approve`, `JXP`.
+
+| File | Change |
+|---|---|
+| `public_hosts.csv` and `FRBs_base.csv` | `z`: 20191106C 0.10775, 20220717A 0.36295, 20250316A 0.00635 |
+| `public_hosts.csv`, `Comments` | 20250316A: the value is from Springbob2005, and Dong2026 has 0.0065. 20200120E: z is effective, for the distance of M81 |
+| `public_hosts.csv`, `References` | 20220610A: `muller2026` added, with the project `CRAFT` |
+| `reconcile_decisions.csv` | 20250316A is now `keep sheet`, because 0.00635 is the sheet value to three digits |
+
+- **I applied the three redshifts now**, and not with prompt 9, because you asked me to update the other files too. The host and FRB JSONs keep the old values until the rebuild.
+- **20250316A:** I have not read Springbob2005. The value and its reference are those of NED; SDSS DR16 (0.00633) supports it.
+
+**Tracking the origin of the redshifts: for discussion.** Nothing below is done yet.
+
+**1. The column.** I propose `z_ref` in `public_hosts.csv`, next to `z`, with one code per host as in `P_Ox_ref`. The build writes it to the JSON as `"redshift": {"z": 0.10775, "z_ref": "Ibik2024", ...}`, and stops if a host has a `z` and no `z_ref`. It needs one new entry in `valid_z` (`frb/galaxies/defs.py`). `FRBs_base.csv` has the same redshifts; I would keep the reference in one place only.
+
+**2. A problem to fix before all hosts are rebuilt: photometric redshifts.** The build writes every redshift as spectroscopic. 20190614D is photometric (0.59 ± 0.12). Its JSON is correct now, but a rebuild would label it `z_spec` and lose the error. I propose a second column, `z_type` (`spec`, `phot`, or `eff` for M81), which the build uses. It would also need a `z_err` column, at least for this host.
+
+**3. What does "origin" mean?** Often three papers give the same number: the survey or paper that measured it, the FRB paper that adopted it, and a later compilation. I recommend **the paper that made the measurement**, when its value is the one in the Repo. For about 120 of the 140 hosts with a redshift there is only one candidate, for example Sharma2024 (30). These need a choice:
+
+| Host | z | Candidates | I recommend |
+|---|---|---|---|
+| 20171020A | 0.00867 | Meyer2004 (HI; sheet), Mahony2018 (FRB paper) | Meyer2004 |
+| 20180924B | 0.3212 | Your measurement; Heintz2020 Table 3 | Heintz2020 |
+| 20190102C | 0.29117 | Your measurement; Heintz2020 Table 3 (0.2912) | Heintz2020 |
+| 20190523A | 0.660 | Ravi2019, Bhandari2020a (sheet) | Ravi2019 |
+| 20190608B | 0.1177805 | SDSS; Bhandari2020a (0.11778) | Bhandari2020 |
+| 20190614D | 0.5905 (phot) | Law2020; the build code averaged a photo-z distribution | Law2020, to be checked against the PDF |
+| 20190711A | 0.52172 | You entered 0.52172 on 2020-03-18 (commit ad727c12), without a source; Heintz2020 has 0.522 | 0.522 with Heintz2020 (QP24) |
+| 20200120E | 0.0008 | Not a measurement; listed in Bhandari2022 | Bhandari2022, with `z_type` = `eff` |
+| 20200430A | 0.1608 | Your DEIMOS measurement; Bhandari2022 (Heintz2020 has 0.161) | Bhandari2022 |
+| 20201124A | 0.0979 | Fong2021, Gordon2023; the sheet has 0.0978 from Piro2021 | Fong2021, to be checked |
+| 20210410D | 0.1415 | Caleb2023 (sheet), Gordon2023 | Caleb2023 |
+| 20190303A | 0.0644 | Michilli2023 (sheet), CHIME2025 | Michilli2023 |
+| 20231206A | 0.0659 | Rines2000, cited by CHIME2025 | Rines2000 |
+| 20231229A | 0.0190 | Yu2022, cited by CHIME2025 | Yu2022 |
+| 20231230A | 0.0298 | Rines2003, cited by CHIME2025 | Rines2003 |
+| 20240201A | 0.042729 | Albareti2017 (SDSS; sheet), Shannon2025 | Albareti2017 |
+| 20240210A | 0.023686 | DaCosta1998 (sheet), Shannon2025 | DaCosta1998 |
+| 20240114A | 0.1306 | Chen2025 (the data audit), Bruni2025 (sheet) | Chen2025 |
+| 20240117B | 0.643 | Muller2026, Gordon2025 (sheet) | Muller2026 |
+
+The five hosts of prompt 3 that are not in this table would get: 20191106C Ibik2024, 20220610A and 20231230D Muller2026, 20220717A Rajwade2024, 20250316A Springbob2005.
+
+**4. What I can check.** For 110 of the 140 redshifts, the Repo number appears in a PDF that I have, although not always in the paper that measured it. The other 30, with the papers that would confirm them: Connor2025 (9), Pastor-Marazuela2026 (6), Bhardwaj2024a (4), and one each from Niu2022, Law2020, Michilli2023, Ibik2024a, Ravi2023b, Chen2025, Bhardwaj2021b, Springbob2005, Cassanelli2023, McKinven2025 and Caleb2025. I would fill these from the sheet and list them as not checked, as for `P_Ox_ref`.
+
+**5. Errors.** The sheet has `err_z` for most hosts, and the Repo has none. We could fill `z_err` at the same time. I suggest leaving that for the Missing data prompts, except for 20190614D.
+
+#### Questions
+
+- **QP21. `z_ref`.** Do you agree with the column, the JSON key and the check in the build (point 1)? I would fill the column now, and add the build code to prompt 9, as for `P_Ox_ref`.
+>A. Yes, that is good
+
+- **QP22. Photometric redshifts.** Do you agree with `z_type` and `z_err` (point 2)? Without this, 20190614D has to be left out of the rebuild.
+>A. Yes, add `z_type`
+
+- **QP23. The rule.** Should `z_ref` name the paper that made the measurement (point 3)? The alternative is the FRB paper that we took the number from, which is easier to check but hides the original source. If you agree, please correct the table where you know better.
+>A. Yes, name the paper that made the measurement.
+
+- **QP24. 20190711A.** Do you remember the source of 0.52172? It is probably your own measurement: the old build code says "JXP estimated from X-Shooter; should be improved", for 0.522. If not, I recommend 0.522 (Heintz2020).
+>A. I am sure it is my own measurement.  Use it and reference Heintz2020.
+
+#### Answers to prompt 3c (2026-12-29, Claude Opus 5.6)
+
+**`public_hosts.csv` now tracks the origin of the redshifts.** There are three new columns after `z`; no redshift and no other column changed. The build does not use them yet: that is now in prompt 9 (ii-b).
+
+| Column | Content |
+|---|---|
+| `z_ref` | The paper that made the measurement, for all 140 hosts with a `z` |
+| `z_type` | `spec` (136), `phot` (3: 20190614D, 20240119A, 20240229A), `eff` (1: M81) |
+| `z_err` | Only for 20190614D (0.115, from its JSON), so that the rebuild does not lose it |
+
+**Two redshifts in the Repo are photometric, and were taken as spectroscopic.** Connor2025, Table 1, marks 20240119A and 20240229A as photometric. The sheet lists both as spectroscopic, with a "Photo-z (?)" note for the second. For 20240119A the paper also contradicts itself (QP25).
+
+**The three new papers**
+
+| Paper | Redshifts | P(O\|x) |
+|---|---|---|
+| Connor2025 (9 hosts) | 8 agree with its Table 2; 20240119A, see QP25. Table 1 has 0.5535 for 20230814B (Table 2: 0.553, under the name 20230814A) | All 9 agree |
+| Pastor-Marazuela2026 (6 with z) | All agree | All 8 agree |
+| Bhardwaj2024 (4) | All agree. The one of 20190425A is from SDSS | Did not run PATH; blank in the Repo |
+
+So 109 of the 129 published `P_Ox` values are now checked against a PDF (92 before).
+
+**How well the 140 references are checked**
+
+| Check | Hosts |
+|---|---|
+| Value read in the paper itself, as printed there | 110 |
+| Value confirmed in the SDSS database (DR16, DR17) | 4: 20190425A, 20190608B, 20191106C, 20240201A |
+| Value read only in a later paper or NED, not in the paper named | 16: 20171020A, 20180916B, 20181112A, 20190303A, 20190523A, 20200223B, 20201124A, 20210117A, 20210410D, 20220529A, 20231206A, 20231229A, 20231230A, 20240209A, 20240210A, 20250316A |
+| Not checked, no PDF | 10: 20180814A, 20181030A, 20190417A, 20190520B, 20190614D, 20210603A, 20220912A, 20221022A, 20240114A, 20240304B |
+
+**Where I departed from the sheet or from the table in prompt 3b.** All follow from your rule (QP23):
+
+| Host | `z_ref` | Reason |
+|---|---|---|
+| 20190608B | `Ahn2012` (prompt 3b: Bhandari2020) | SDSS DR9, according to Bhandari2020a |
+| 20191106C | `Alam2015` (prompt 3b: Ibik2024) | SDSS DR12, according to Ibik2024 |
+| 20190425A | `Abdurrouf2022` (sheet: Bhardwaj2024a) | SDSS DR17, according to Bhardwaj2024 |
+| 20200223B | `Cui2012` (sheet: Ibik2024) | LAMOST DR5; Cui2012 is the telescope paper that Ibik2024 cites |
+| 20210320C, 20210807D, 20211203C, 20220105A | `Gordon2023` (sheet: Shannon2025) | Its Table 2 lists the spectra as its own |
+| 20210117A | `Bhandari2023` (sheet: Shannon2025) | According to Table 2 of Gordon2023 |
+| 20191001A | `Heintz2020` (sheet: Bhandari2020b) | Same source; Heintz2020 describes the measurement |
+
+20190711A keeps your 0.52172, with `Heintz2020`.
+
+**Other points**
+- **20240201A:** the text of Shannon2025 has z = 0.047279, but its tables have 0.042729. SDSS confirms the Repo value, 0.042729.
+- **For later:** Table 1 of Connor2025 has very different redshifts for two Sharma2024 hosts: 20221027A (0.229, against 0.5422) and 20231120A (0.070, against 0.0368). I kept the Sharma2024 values, which the sheet also has.
+- **20230503E** has no z in the Repo, but a photometric one in Pastor-Marazuela2026 (0.32 ± 0.15). With `z_type` it could now be added, in the Missing data prompts.
+- `reconcile_lib/cmp_host.py` now uses `z_ref` as the Repo reference of z.
+
+#### Questions
+
+- **QP25. 20240119A.** Table 1 of Connor2025 has 0.3700 (photometric), and Table 2 has 0.3760, without a mark. The Repo and the sheet have 0.376; a note in the sheet says that the value was corrected to 0.3700, but the cell was not. Which one do you want? You could ask Liam Connor. The PDF is arXiv v2, so the published version may have settled it. I left 0.376.
+>A. Use 0.370.  Reference Connor2025.
+
+- **QP26. Errors of the two photometric redshifts.** Connor2025 gives none for 20240119A and 20240229A. Shall we leave `z_err` blank for them? I recommend yes.
+>A. Yes, leave them blank.
 
 ### Missing data
 
 ### Wrap-up
 
 ## Logs
+
+### Priority 2, answers to QP25 and QP26 (2026-12-29, Claude Opus 5.6)
+
+- **Changed** the redshift of 20240119A from 0.376 to 0.370 in `public_hosts.csv` and `FRBs_base.csv` (QP25). `z_type` (`phot`) and `z_ref` (`Connor2025`) were already there.
+- **Added** a signed row for it to `website/reconcile_decisions.csv`, which now has 126 rows.
+- **QP26:** nothing to change; `z_err` is blank for 20240119A and 20240229A.
+- **Ran** `reconcile_website.py`: 252 differences (251 before). The new one is this redshift, because the sheet has 0.376.
+- **Changed no JSON.** The FRB and host JSONs of 20240119A have the old z until they are rebuilt.
+
+### Priority 2, prompt 3c (2026-12-29, Claude Opus 5.6)
+
+- **Read** the answers to QP21 to QP24, and the host tables of Connor2025, Pastor-Marazuela2026 and Bhardwaj2024.
+- **Changed** `public_hosts.csv`: new columns `z_err`, `z_type` and `z_ref`. No redshift changed.
+- **Found** that 20240119A and 20240229A have photometric redshifts.
+- **Checked** 17 more `P_Ox` values (Connor2025, Pastor-Marazuela2026); all agree. Confirmed four redshifts in the SDSS database.
+- **Extended** prompt 9 with the build code for the redshifts, and updated the list of PDFs in the Context.
+- **Changed** `reconcile_lib/cmp_host.py` (the reference of z), and ran `reconcile_website.py`: 251 differences, as before.
+- **Tests:** the offline tests of `test_build.py`, `test_frb.py` and `test_frbhosts.py` pass. `prompts/check_repo_csvs.py` has no new message.
+- **Changed no JSON and no code of the package.** Two questions (QP25, QP26) are in `Q&A/Priority 2`.
+
+### Priority 2, prompt 3b (2026-12-28, Claude Opus 5.6)
+
+- **Read** the answers to QP18 to QP20.
+- **Recorded** `approve` and `JXP` for the eight redshift rows in `website/reconcile_decisions.csv`. The row of 20250316A now has 0.00635 (Springbob2005).
+- **Changed** `public_hosts.csv` (three `z`, two `Comments`, one reference) and `FRBs_base.csv` (three `z`).
+- **Wrote** the discussion of `z_ref` in `Q&A/Priority 2`, after comparing the 140 redshifts of the Repo with the sheet and with the PDFs. Nothing of it is applied.
+- **Found** that the build labels every redshift as spectroscopic, which is wrong for 20190614D.
+- **Ran** `reconcile_website.py`: 251 differences (254 before).
+- **Tests:** the offline tests of `test_build.py`, `test_frb.py` and `test_frbhosts.py` pass. `prompts/check_repo_csvs.py` has three new messages: the FRB JSONs of the three FRBs have the old z until they are rebuilt.
+- **Changed no JSON and no code of the package.** Four questions (QP21 to QP24) are in `Q&A/Priority 2`.
+
+### Priority 2, prompt 3 (2026-12-28, Claude Opus 5.6)
+
+- **Read** the redshifts in Bannister2019, Bhandari2020a, Heintz2020, Ibik2024, Koss2022, Ryder2023 and Dong2026 (from arXiv), and in the PDFs that were already there.
+- **Queried** NED (M81, NGC 4141) and SDSS DR16 (the hosts of 20191106C and 20250316A) as an independent check.
+- **Recorded** the eight verdicts in `website/reconcile_decisions.csv`: 5 `keep repo`, 2 `keep sheet`, 1 `neither`. `decision` and `decided_by` are empty.
+- **Found** that Dong2026 has 0.0065 for 20250316A and not the Repo's 0.0069, and that the sheet lost the minus sign of M81.
+- **Traced** the changes of 2026-12-23 to Muller2026.
+- **Ran** `reconcile_website.py`: 254 differences, as before.
+- **Changed no Repo data and no code of the package.** Three questions (QP18 to QP20) are in `Q&A/Priority 2`.
+
+### Priority 2, prompt 2d (2026-12-28, Claude Opus 5.6)
+
+- **Read** the answer to QP17.
+- **Filled** the last nine `P_Ox_ref` in `public_hosts.csv`: `FRB_PATH` (8) and `Michilli_priv` (1). No value of `P_Ox` changed.
+- **Listed** the nine PDFs needed for prompt 3, and searched the PDFs that are there for the eight redshifts. No verdict recorded yet.
+- **Updated** the list of PDFs in the Context.
+- **Ran** `reconcile_website.py`: 254 differences and 442 one-sided values, as before. The offline tests of `test_build.py` pass.
+- **Changed no JSON and no code of the package.**
+
+### Priority 2, prompt 2c (2026-12-28, Claude Opus 5.6)
+
+- **Read** the answers to QP13 to QP16.
+- **Changed** `frb/data/Galaxies/public_hosts.csv`: 37 values of `P_Ox`, and the new column `P_Ox_ref` (129 of 138 filled). The Marnoch2026 values were read from the PDF by script.
+- **Recorded** `approve` and `JXP` for the four rows of QP13, and added 23 rows for QP14, in `website/reconcile_decisions.csv`.
+- **Rewrote** prompt 9, with the JSON key `P_Ox_ref` and the rebuild of all hosts.
+- **Changed** `reconcile_lib/cmp_host.py` (the reference of P_host) and one host name in `test_build.py`.
+- **Ran** `reconcile_website.py`: 254 differences (266 before) and 442 one-sided values (445 before). All 45 rows with a verdict have a decision.
+- **Tests:** the offline tests of `test_build.py`, and `test_frb.py`, `test_frbhosts.py` and `test_galaxies.py`, pass. `test_host_build` was not run; it needs `$FRB_GDB`. The only new message of `prompts/check_repo_csvs.py` is the P(O|x) of 20250613A, which prompt 9 fixes.
+- **Changed no JSON.** One question (QP17) is in `Q&A/Priority 2`.
+
+### Priority 1, prompt 7 (2026-12-28, Claude Opus 5.6)
+
+- **Read** the rebuild report, the file search in `build_hosts.py`, and the history of the 20200906A row in `public_hosts.csv`.
+- **Found** the likely cause: the pPXF file was not found, because its reference was renamed in `public_hosts.csv` and the folder on `profx` probably was not. Reproduced the error on the laptop with a made-up pPXF file; not confirmed on `profx`.
+- **Changed** `build_hosts.py`: a line of `Bad_EM_lines` that was not read now gives an error that names the folders searched. Added `test_bad_em_lines` to `test_build.py`.
+- **Tests:** the three offline tests of `test_build.py`, `test_frb.py`, `test_frbhosts.py` and `test_galaxies.py` pass. The `keep_photom` check on all 148 hosts gives the same result as in prompt 5. `test_host_build` was not run; it needs `$FRB_GDB`.
+- **Wrote** the commands for `profx` in `Q&A/Priority 1`.
+- **Left for later:** the notes on the SFR of 20121102A and 20200906A in `reconcile_website.py`. I will update both when 20200906A is rebuilt.
+- **Changed no Repo data and no committed JSON.**
+
+### Priority 2, prompt 2b (2026-12-28, Claude Opus 5.6)
+
+- **Read** the answers to QP10 and QP11, and the PATH parts of Muller2026, Dial2026, CHIME2025 and Rajwade2022.
+- **Recorded** `approve` and `JXP` for the 11 rows with a Marnoch2026 value in `website/reconcile_decisions.csv`. The other four P_host rows have a verdict and no decision (QP13).
+- **Compared** `P_Ox` of all Repo hosts with the sheet, and with the papers that I have. More values to reconcile are listed in `Q&A/Priority 2`.
+- **Found** that the sheet gives 20231230A the line fluxes of 20231230D.
+- **Proposed** how to track the reference of `P(O|x)` in the JSONs (QP16).
+- **Ran** `reconcile_website.py`: 266 differences as before; 22 rows with a verdict, 18 with a decision.
+- **Changed no code of the package and no Repo data.** Four questions (QP13 to QP16) are in `Q&A/Priority 2`.
+
+### Priority 2, prompt 2 (2026-12-28, Claude Opus 5.6)
+
+- **Traced** the `P_Ox` of the 15 hosts through the git history of `public_hosts.csv` and of the PATH tables, and compared them with Shannon2025 (Tables C1, C2), Bhandari2022 (Table A2) and Marnoch2026 (Table 1).
+- **Recomputed** P_host for other values of P(U) from the Repo's candidate tables, and ran PATH for 20201123A.
+- **Recorded** the verdicts in `website/reconcile_decisions.csv`: 11 `neither` (use `PATH/adopted.csv`), 1 `keep repo` (20231230A), 3 `still open` (20201123A, 20240117B, 20250613A). `decision` and `decided_by` are empty.
+- **Ran** `reconcile_website.py`; counts unchanged.
+- **PDFs needed:** Rajwade2022, Muller2026, Dial2026, CHIME2025.
+- **Changed no code of the package and no Repo data.** Three questions (QP10 to QP12) are in `Q&A/Priority 2`.
+
+### Priority 2, prompt 1 (2026-12-28, Claude Opus 5.6)
+
+- **Read** Sect. 2 and Table 1 of Marnoch2026, the PATH part of Shannon2025, and the PATH tables of the Repo.
+- **Downloaded** the public code and data of the paper (GitHub, and the Google Drive file that its script `00-retrieve.py` names) to a temporary folder, to find the PATH settings that the paper does not give.
+- **Ran** PATH with those settings on five hosts whose images are public: four agree with the paper within 0.001, 20210807D does not (0.927 against 0.972).
+- **Recorded** the 11 rows in `website/reconcile_decisions.csv`: `keep repo` for 20231230A (sheet error), `still open` for the other ten, which prompt 2 settles. `decision` and `decided_by` are empty.
+- **Ran** `reconcile_website.py`, so the verdicts are in `reconcile_differences.csv` and in the report.
+- **Changed no code of the package and no Repo data.** One question (QP9) is in `Q&A/Priority 2`.
 
 ### Priority 1, prompt 5 (2026-12-28, Claude Opus 5.6)
 
