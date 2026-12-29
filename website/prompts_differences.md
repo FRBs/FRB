@@ -116,6 +116,12 @@ Use Opus. Log your work.
 3. I have filled in my decisions for Priority 1 in `website/reconcile_decisions.csv`. Apply the changes that I approved, and tell me what I need to rebuild on `profx`.
 Use Opus. Log your work.
 
+4. Instead of my answering QL20, let us consider another option for handling
+the survey data.  Is it possible to keep the `photom` data as in the JSON file,
+update any values from the Literature tables, and otherwise proceed as normal?
+Consider this and discuss with me in the `Q&A/Priority 1` section.
+Use Opus. Log your work.
+
 ### Priority 2
 
 Work through one quantity at a time. In each prompt: read the PDFs that are available, record the paper value and its location in `website/reconcile_decisions.csv`, give a verdict (`keep repo`, `keep sheet`, `neither`, or `still open` with the PDF that is needed), and change no Repo data.
@@ -364,6 +370,47 @@ Both nebular SFR rows now have `decision` = `approve` and `decided_by` = `JXP`; 
 
 Nothing is applied yet: the code and data changes are for prompt 3. No new questions.
 
+#### Answers to prompt 3 (2026-12-28, Claude Opus 5.6)
+
+All seven approved changes are applied in the CSVs and the code. The JSONs are not rebuilt.
+
+| File | Change |
+|---|---|
+| `frb/data/Galaxies/public_hosts.csv` | `z`: 20240203C 0.2426, 20240312D 0.0495, 20240525A 0.3266 |
+| | 20230718A: `P_Ox` 0.94; `References` = `glowacki2024,shannon2025`; `Projects` = `CRAFT,CRAFT` |
+| | 20200906A: `Bad_EM_lines` = `Hbeta` |
+| `frb/data/FRBs/FRBs_base.csv` | `z` of the same three FRBs; `RM` of FRB20220319D 59.9 |
+| `frb/builds/build_hosts.py` | `calc_nebular_AV('Ha/Hb', min_AV=0.)`, and a warning when the unclipped A_V is below -0.5 |
+
+**One change that was not in the proposal:** I added a second `CRAFT` to `Projects` of 20230718A. The build requires one project per reference and stops otherwise.
+
+**Checks**
+- **New nebular code**, run on the committed line fluxes: SFR 0.1466 for 20121102A and 1.603 for 20200906A, as predicted; 20180924B is unchanged. The warning prints for 20200906A when Hβ is kept.
+- **Trial build of the four FRB JSONs** in a temporary folder: `z` and `RM` change as intended. The one other real change is that the old reference codes of FRB20220319D become `Law2024` and `Sherman2024`.
+- **`reconcile_website.py`:** 266 differences, down from 271. The five paper rows now agree. The two SFR rows stay until the hosts are rebuilt, because the script reads the host JSONs.
+
+**What to rebuild on `profx`** (after you commit and pull there), in this order:
+
+1. Four FRB JSONs. No survey queries are needed:
+   ```
+   frb_build FRBs --frb FRB20240203C,FRB20240312D,FRB20240525A,FRB20220319D
+   ```
+2. Six host JSONs. The driver compares each with the committed one:
+   ```
+   python prompts/rebuild_pr_hosts.py --hosts 20121102A,20200906A,20230718A,20240203C,20240312D,20240525A --retry 2
+   ```
+
+| Host | What should change |
+|---|---|
+| 20121102A | `AV_nebular` -0.159 to 0, `SFR_nebular` 0.130 to 0.147 |
+| 20200906A | `Hbeta` and `AV_nebular` gone, `SFR_nebular` 0.426 to 1.60. The driver will flag `lost_neb_lines` and `lost_derived`; both are expected |
+| 20230718A | `P_Ox` 0 to 0.94 |
+| 20240203C, 20240312D, 20240525A | the redshifts, and any quantity that depends on them |
+
+**This driver queries the surveys again**, which you want to avoid, and QL20 is still open. The FRB JSONs can be rebuilt now; the six hosts can wait for the general rebuild if you prefer. Until then their JSONs disagree with `public_hosts.csv`.
+
+**After the host rebuild**, the two SFR rows will still differ from the sheet (0.147 against 0.230, a different IMF; 1.60 against 0.480, an error in the published value). The script would go on calling them Priority 1, because those two recommendations are written by hand in it. I will correct that when the rebuilt JSONs are here.
+
 ### Priority 2
 
 ### Missing data
@@ -371,6 +418,16 @@ Nothing is applied yet: the code and data changes are for prompt 3. No new quest
 ### Wrap-up
 
 ## Logs
+
+### Priority 1, prompt 3 (2026-12-28, Claude Opus 5.6)
+
+- **Applied** the seven approved changes: five rows of `public_hosts.csv`, four rows of `FRBs_base.csv`, and the nebular A_V block of `build_hosts.py`. Added a second `CRAFT` to `Projects` of 20230718A, which the build needs.
+- **Tested** the new block on the committed line fluxes, and the four FRB JSONs in a temporary folder.
+- **Ran** `prompts/check_repo_csvs.py`: the only new messages are the three FRB JSONs with the old z, which the rebuild fixes.
+- **Tests:** `test_frb.py`, `test_frbhosts.py` and `test_galaxies.py` pass. `test_build.py` (a full host build that queries the surveys) did not finish in 100 s; a longer run is in progress.
+- **Ran** `reconcile_website.py`: 266 differences, 2 of them Priority 1 (the nebular SFRs, until the hosts are rebuilt).
+- **To rebuild on `profx`:** 4 FRB JSONs and 6 host JSONs. The commands are in `Q&A/Priority 1`.
+- **Changed no JSON.**
 
 ### Priority 1, prompt 2b (2026-12-28, Claude Opus 5.6)
 

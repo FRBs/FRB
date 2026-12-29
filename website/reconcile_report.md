@@ -5,8 +5,8 @@ Written by `website/reconcile_website.py` on 2026-12-28. Do not edit by hand: ru
 ## Summary
 
 - **Compared:** 147 FRBs that are in both the sheet (172 FRBs) and `public_hosts.csv` (148 hosts), in 18 quantities.
-- **Result:** 1448 values agree, 271 differ, 414 are only in the sheet and 31 only in the repo.
-- **Of the 271 differences:** 7 mean the repo should change, 95 are open (a paper or a check is needed), 26 are sheet-side errors where the repo stands, and 143 need nothing.
+- **Result:** 1453 values agree, 266 differ, 414 are only in the sheet and 31 only in the repo.
+- **Of the 266 differences:** 2 mean the repo should change, 95 are open (a paper or a check is needed), 26 are sheet-side errors where the repo stands, and 143 need nothing.
 - **The causes and recommendations were made without opening a paper.** They come from the two data sets, the sheet notes and the repo history. The checks against the papers, and the decisions, are recorded in `reconcile_decisions.csv` (see "Checks and decisions").
 - **This script changes nothing** in the repo data or in the sheet.
 
@@ -14,7 +14,7 @@ Written by `website/reconcile_website.py` on 2026-12-28. Do not edit by hand: ru
 
 | File | Content | Rows |
 |---|---|---|
-| `reconcile_differences.csv` | One row per difference, sorted by `priority`. Rewritten by every run | 271 |
+| `reconcile_differences.csv` | One row per difference, sorted by `priority`. Rewritten by every run | 266 |
 | `reconcile_ingest.csv` | Values that only one side has. Rewritten by every run | 445 |
 | `reconcile_papers.csv` | Papers needed for the open rows and for the sheet-only values. Rewritten by every run | 80 |
 | `reconcile_report.md` | This report. Rewritten by every run |  |
@@ -28,9 +28,9 @@ The script is `website/reconcile_website.py`, with its modules in `website/recon
 |---|---|---|---|---|
 | host_position | 93 | 54 | 0 | 0 |
 | E(B-V) | 105 | 7 | 35 | 0 |
-| z | 126 | 14 | 2 | 0 |
+| z | 129 | 11 | 2 | 0 |
 | is_zphot | 140 | 0 | 1 | 0 |
-| P_host | 114 | 18 | 8 | 2 |
+| P_host | 115 | 17 | 8 | 2 |
 | offset_ang | 99 | 48 | 0 | 0 |
 | Reff | 6 | 11 | 26 | 2 |
 | Reff_kpc | 11 | 7 | 45 | 1 |
@@ -38,13 +38,13 @@ The script is `website/reconcile_website.py`, with its modules in `website/recon
 | FRB_position | 126 | 21 | 0 | 0 |
 | FRB_ellipse | 107 | 40 | 0 | 0 |
 | DM | 134 | 13 | 0 | 0 |
-| RM | 55 | 5 | 32 | 0 |
+| RM | 56 | 4 | 32 | 0 |
 | repeater | 147 | 0 | 0 | 0 |
 | logMstar | 42 | 7 | 60 | 11 |
 | SFR_SED | 61 | 6 | 22 | 1 |
 | SFR_nebular | 14 | 9 | 20 | 3 |
 | logZ_gas | 22 | 0 | 22 | 0 |
-| **Total** | **1448** | **271** | **414** | **31** |
+| **Total** | **1453** | **266** | **414** | **31** |
 
 `lines` is the sum over nine emission lines. A position is one row (the separation), and an ellipse is one row (a, b and PA).
 
@@ -56,7 +56,7 @@ Tolerances: positions 0.1 arcsec; E(B-V) 0.01; z 0.0001; P_host 0.01; DM 0.5 pc/
 
 | `priority` | `fix_where` | Meaning | Rows |
 |---|---|---|---|
-| 1 | repo | The repo should change (`keep sheet` or `fix repo`) | 7 |
+| 1 | repo | The repo should change (`keep sheet` or `fix repo`) | 2 |
 | 2 | open | Undecided: `check paper` | 95 |
 | 3 | sheet | The sheet is the side that is off; the repo stands. Information for the sheet maintainers | 26 |
 | 4 | none | Nothing to do: rounding, a known convention, a row that follows another, or two valid measurements | 143 |
@@ -65,24 +65,19 @@ Because the repo will be the source for the website, only priorities 1 and 2 are
 
 | Likely cause | keep sheet | fix repo | check paper | keep repo | no action | Total |
 |---|---|---|---|---|---|---|
-| different paper |  | 1 | 57 | 15 |  | 73 |
+| different paper |  |  | 57 | 15 |  | 72 |
 | unknown |  |  | 25 | 19 |  | 44 |
 | different measurement |  |  | 10 | 31 |  | 41 |
 | follows |  |  |  |  | 39 | 39 |
-| precision | 3 |  |  | 5 | 26 | 34 |
+| precision |  |  |  | 5 | 26 | 31 |
 | convention |  | 2 |  | 17 | 5 | 24 |
-| possible typo | 1 |  | 3 | 12 |  | 16 |
-| **Total** | **4** | **3** | **95** | **99** | **70** | **271** |
+| possible typo |  |  | 3 | 12 |  | 15 |
+| **Total** | **0** | **2** | **95** | **99** | **70** | **266** |
 
-### Priority 1: the repo should change (7)
+### Priority 1: the repo should change (2)
 
 | Row | Sheet | Repo | Recommendation | Why |
 |---|---|---|---|---|
-| 20240203C:z | 0.2426 | 0.243 | keep sheet | 0.2426 vs 0.243 (sheet error 0.001): equal when rounded to 3 decimals. The sheet has more digits of the same value. |
-| 20240312D:z | 0.0495 | 0.049 | keep sheet | 0.0495 vs 0.049 (sheet error 0.001): equal when rounded to 3 decimals. The sheet has more digits of the same value. |
-| 20240525A:z | 0.3266 | 0.327 | keep sheet | 0.3266 vs 0.327 (sheet error 0.001): equal when rounded to 3 decimals. The sheet has more digits of the same value. |
-| 20230718A:P_host | 0.94 | 0.0 | fix repo | repo P_Ox is exactly 0 (looks like a "not computed" placeholder, the host is used as secure). The sheet has 0.940 (Glowacki2024). |
-| 20220319D:RM | 59.9 | 59 | keep sheet | The repo value looks truncated (decimal dropped) with the same error: sheet 59.9 +/- 14.3 (Sherman2024); repo 59 +/- 14.3. |
 | 20121102A:SFR_nebular | 0.230 | 0.1303 | fix repo | Sheet 0.23 = the repo's uncorrected Halpha SFR (0.147, Chabrier factor 0.63) / 0.63 = 0.233, i.e. a Salpeter IMF without dust correction; the repo value also carries a negative AV_nebular (-0.16). The repo value uses a… |
 | 20200906A:SFR_nebular | 0.480 | 0.4257 | fix repo | Same Halpha flux; both values carry a dust correction with a NEGATIVE AV (repo AV_nebular=-1.80, uncorrected SFR 1.60), and the 12.7% residual follows the same dust-curve trend; both numbers are unphysically low. The re… |
 
@@ -100,7 +95,7 @@ By quantity: host_position 12, E(B-V) 3, z 8, P_host 15, lines 7, FRB_position 8
 | 20220319D:host_position | 32.170040 71.036010 (Law2024) | 32.170250 71.035875 (sharma2024) | different paper | sheet cites Law2024, repo = Sharma2024 table; sep 0.54"; sheet host is 9.61" and repo host 9.24" from the repo FRB position |
 | 20220610A:host_position | 351.073210 -33.513710 (Ryder2023) | 351.073465 -33.513727 (ryder2023,gordon2024,shannon2025) | different measurement | multi-component (merging) host according to the sheet note; repo = PATH centroid (0.03"); sep 0.77"; GalID position is 0.01" from the sheet and 0.77" from the repo; shee… |
 | 20221022A:host_position | 48.588750 86.865830 (McKinven2025) | 48.572600 86.867490 (mckinven2025) | unknown | both sides cite McKinven2025 for MCG+14-02-011 but the positions differ in RA and Dec; sep 6.77"; sheet host is 23.41" and repo host 19.52" from the repo FRB position |
-| 20230718A:host_position | 128.161010 -40.451510 (AllWISE) | 128.161417 -40.451297 (shannon2025) | different paper | sheet = AllWISE source position (its GalID), repo cites Shannon2025; sep 1.35"; GalID position is 1.01" from the sheet and 0.64" from the repo; sheet host is 2.94" and r… |
+| 20230718A:host_position | 128.161010 -40.451510 (AllWISE) | 128.161417 -40.451297 (glowacki2024,shannon2025) | different paper | sheet = AllWISE source position (its GalID), repo cites Shannon2025; sep 1.35"; GalID position is 1.01" from the sheet and 0.64" from the repo; sheet host is 2.94" and r… |
 | 20231229A:host_position | 26.465874 35.110886 (CHIME2025) | 26.467750 35.107831 (leung2025) | unknown | extended galaxy UGC 1234 (sheet semi-axes 25" x 13"); both sides cite CHIME2025 = Leung2025; repo position = leung2025b_cigale_derived.csv; sep 12.31"; sheet host is 9.3… |
 | 20240312D:host_position | 51.622810 -54.599201 (Legacy Survey) | 51.622625 -54.599111 (gordon2025) | different paper | sheet = Legacy Survey position, repo cites Gordon2025; sep 0.50"; sheet host is 6.48" and repo host 6.88" from the repo FRB position |
 | 20250613A:host_position | 69.137567 -44.532915 (Wang2025b) | 69.137750 -44.533033 (dial2026) | different paper | sheet = DES catalogue name position, cited as Wang2025b; repo = Dial2026 table; sep 0.63"; sheet host is 0.27" and repo host 0.41" from the repo FRB position |
@@ -254,6 +249,7 @@ By quantity: host_position 12, E(B-V) 3, z 8, P_host 15, lines 7, FRB_position 8
 
 - **Verdicts:** keep sheet 5, neither 2.
 - **Decisions:** approve 7.
+- **Rows of the file that are no longer a Priority 1 or 2 difference (5):** 20240203C:z (the two sides agree now); 20240312D:z (the two sides agree now); 20240525A:z (the two sides agree now); 20230718A:P_host (the two sides agree now); 20220319D:RM (the two sides agree now).
 
 ### PDFs per prompt
 
@@ -261,12 +257,12 @@ The prompts are those of `website/prompts_differences.md`. A row counts for ever
 
 | Prompt | Rows | With a verdict | PDFs there | PDFs missing |
 |---|---|---|---|---|
-| Priority 1, prompt 1: values that rest on a paper | 5 | 5 | Glowacki2024, Gordon2025, Shannon2025, Sherman2024 | Law2024, Ravi2023a |
+| Priority 1, prompt 1: values that rest on a paper | 0 |  | - | - |
 | Priority 1, prompt 2: nebular SFR and negative A_V | 2 | 2 | Bhandari2022, Tendulkar2017 | - |
 | Priority 2, prompt 1: P_host, Marnoch2026 | 11 | 0 | Marnoch2026 | - |
 | Priority 2, prompt 2: P_host, origin of the repo values | 15 | 0 | Bhandari2022, Gordon2023, Marnoch2026, Shannon2025 | Bhandari2020a, CHIME2025, Dial2026, Heintz2020, Mannings2021, Muller2026, Prochaska2019, Rajwade2022 |
 | Priority 2, prompt 3: redshifts | 8 | 0 | Gordon2023, Gordon2025, Shannon2025 | Bannister2019, Bhandari2020a, Bhardwaj2021a, CHIME2025, Dong2026, Gordon2024, Heintz2020, Ibik2024, Kirsten2022, Koss2022, Mannings2021, Muller2026, Rajwade2024, Ryder2023, Simha2021a, Springbob2005 |
-| Priority 2, prompt 4: host positions | 12 | 0 | Bhandari2022, Gordon2023, Gordon2025, Shannon2025, Sharma2024 | Bhardwaj2021a, Bhardwaj2021b, CHIME2025, Dial2026, Gordon2024, Ibik2024a, Kirsten2022, Law2024, Mahony2018, McKinven2025, Ryder2023, Wang2025b |
+| Priority 2, prompt 4: host positions | 12 | 0 | Bhandari2022, Glowacki2024, Gordon2023, Gordon2025, Shannon2025, Sharma2024 | Bhardwaj2021a, Bhardwaj2021b, CHIME2025, Dial2026, Gordon2024, Ibik2024a, Kirsten2022, Law2024, Mahony2018, McKinven2025, Ryder2023, Wang2025b |
 | Priority 2, prompt 5: FRB positions and ellipses, ASKAP | 15 | 0 | Glowacki2024, Gordon2023, Scott2025, Shannon2025 | Bhandari2020a, Bhandari2020b, Bhandari2023, Day2020, Day2021, Deller2026, Heintz2020, Marnoch2023, Shannon2023, Woodland2023 |
 | Priority 2, prompt 6: FRB positions and ellipses, other telescopes | 15 | 0 | Sharma2024 | Amiri2023, Bhardwaj2024a, CHIME2025, Chime2023, Connor2025, Dong2026, Eftekhari2025, Hewitt2024b, Ibik2024, Li2025, McKinven2025, Rajwade2022, Shah2025, Verdi2026 |
 | Priority 2, prompt 7: DM and RM | 16 | 0 | Gordon2023, Gordon2025, Scott2025, Shannon2025, Sharma2024 | Bannister2019, Bhandari2020a, Bhandari2023, Bhardwaj2021a, Connor2025, Day2020, Day2021, Dong2026, Ibik2024b, Jahns-Schindler2026, Kirsten2022, Kumar2021, Li2025, Marcote2020, Michilli2023, Moroianu2026, Muller2026, Ng2024, Nimmo2022, Rajwade2024, Ravi2022, Ryder2023, Verdi2026 |
@@ -275,7 +271,7 @@ The prompts are those of `website/prompts_differences.md`. A row counts for ever
 | Missing data, prompts 2 and 3: values to ingest from papers | 258 |  | Bhandari2022, Glowacki2024, Gordon2025, Marnoch2026, Tendulkar2017 | Alam2015, AnnaThomas2023, Bhardwaj2021b, Bhardwaj2024a, Bruni2025, Caleb2023, Caleb2025, Chen2025, Cook2025, Dial2026, Dong2026, Eftekhari2023, Eftekhari2025, Heintz2020, Ibik2024, Ibik2024a, Jahns-Schindler2026, Kumar2023, Lee-Waddell2023, Li2025, McKinven2022, McKinven2023, McKinven2025, Muller2026, Ng2024, Panther2023, Pastor-Marazuela2026, Rajwade2022, Rajwade2024, Rao2026, Ravi2023b, Ryder2023, Tian2024, Verdi2026, Wang2025b, Zhang2026 |
 | Missing data, prompt 4: values with no usable source | 91 |  | - | - |
 
-81 PDFs are needed in all; 10 are there and 71 are missing.
+79 PDFs are needed in all; 9 are there and 70 are missing.
 
 ## Values that only one side has
 
@@ -346,7 +342,7 @@ The repo-only values need no action; they go to the website as they are.
 ## The repo against itself
 
 - **Files:** every host in `public_hosts.csv` has a row in `FRBs_base.csv`, an FRB JSON and a host JSON. Extra folder without a host row: `Galaxies/190614`.
-- **Redshift** (`public_hosts.csv`, `FRBs_base.csv`, the two JSONs): no disagreement in value. Missing in some files: 20190614D.
+- **Redshift** (`public_hosts.csv`, `FRBs_base.csv`, the two JSONs): no disagreement in value. Missing in some files: 20190614D, 20240203C, 20240312D, 20240525A.
 - **P(O|x):** blank in `FRBs_base.csv` for 71 hosts that have `P_Ox` in `public_hosts.csv`; blank in both for 13 (20190614D, 20181030A, 20240203C, 20240312D, 20240525A, 20240615B, 20241027B, 20210603A, 20181220A, 20181223C, 20190418A, 20190425A, 20240318A). Where both are filled they agree.
 - **Host position, `public_hosts.csv` against the host JSON:** 20190711A 0.20", 20190102C 0.14", 20191001A 0.12", 20180916B 0.12", 20190608B 0.10", 20190714A 0.07", 20180924B 0.01". These JSONs were built from an older `Coord`; a rebuild fixes them.
 - **FRB JSONs against `FRBs_base.csv`:** positions, ellipses, DM, RM and repeater flags all agree. Only the reference codes are old.

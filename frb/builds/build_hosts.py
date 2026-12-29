@@ -493,7 +493,12 @@ def run(host_input:pandas.core.series.Series,
 
     # AV
     if 'Halpha' in Host.neb_lines.keys() and 'Hbeta' in Host.neb_lines.keys():
-        Host.calc_nebular_AV('Ha/Hb')
+        # A strongly negative AV points to a bad line rather than to noise
+        AV_raw = float(np.ravel(nebular.calc_dust_extinct(Host.neb_lines, 'Ha/Hb'))[0])
+        if AV_raw < -0.5:
+            print(f"WARNING: AV={AV_raw:.2f} from Ha/Hb for {file_root}; check the line fluxes (Bad_EM_lines)")
+        # Do not allow a negative dust correction
+        Host.calc_nebular_AV('Ha/Hb', min_AV=0.)
 
     # SFR
     if 'Halpha' in Host.neb_lines.keys():
