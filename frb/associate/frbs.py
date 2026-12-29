@@ -393,7 +393,7 @@ try:
                     'FRB20240210A','FRB20240304A','FRB20240310A']:
         # Find the image
         images = glob.glob(os.path.join(gdb_path, 'CRAFT', 
-                                        'Shannon2024', 
+                                        'Shannon2025', 
                                         f'{tns_name}_VLT-FORS2_*.fits'))
         images.sort()
         use_this_image = None

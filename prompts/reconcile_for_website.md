@@ -54,6 +54,21 @@ the two databases afterwards.
 Put these in the Instructions section below.
 Use Opus 5.6.  Log your work.
 
+### Linking
+
+1. We have made a pass on the two link spreadsheets as per your Instructions.
+I am now working on my laptop.  You can find CSV versions of the two filled out spreadsheets in the `Astronomy/FRB/website/` directory.  I have also downloaded a new version of the 
+Italian spreadsheets into the same directory under `2026Dec28`.  The originals are in `2026Oct23`.  Please examine our work and let us know if you have any questions or requests
+and put them in the Q&A/Linking section below.
+Be sure to read the comments in the CSVs to understand our reasoning (where provided).
+We are getting closer to the stage where we compare values.
+Regarding the magnitudes, we have decided to forgo the values in the Italian spreadsheets and use the values in the Repo.  We will choose from these to display on the website.
+Use Fable.  Log your work.
+
+2. I have read your comments in `Q&A/Linking` and have updated the CSVs accordingly.  
+And I have answered your questions.  Please review what I have done and let me know if you have any additional questions or requests.
+Use Fable.  Log your work.
+
 ## Instructions
 
 For Xavier, Tarraneh and Matteo. Background for every item is in `website/link_sheet_and_repo.md` (called "the doc" below).
@@ -178,6 +193,220 @@ If time is short, do them in this order: Step 1a table, Step 1b, Step 3, then th
 Then add a new prompt asking Claude to read these files and do the comparison. Run it on `profx`, where the sheet exports are. Claude will first check the files and ask about anything unclear or contradictory, then compare the two sides without changing either, and write the report of differences and candidate hosts for your decisions.
 
 ## Q&A
+
+### Linking
+
+**Prompt 1 (2026-12-28, Claude Fable 5.2): review of the filled CSVs and the December export.** Only this file was changed.
+
+#### What I take as settled
+
+- **Mapping file** (`link_sheet_and_repo`): 104 `Y`, 6 `N`, no rows added or removed.
+  - **Compared:** host and FRB positions, E(B-V), z, `is_zphot`, P_host, `calc_ang_off` / `calc_phys_off`, `Reff` / `Reff_kpc`, line fluxes, FRB ellipse, DM, DM_MW, RM, repeater, M*, SFR (SED and nebular), Z_gas.
+  - **Not compared:** all magnitudes (the website uses the repo values), `Semiaxis_a/b`, `PosAngle`, `err_RA/Dec`, the literature offsets (`Offset_ang`, `Offset_lin`), `Mstar_UL`, `SFR-Neb_UL-Dust`.
+  - **Errors:** the sheet keeps the larger side of an asymmetric error, so I compare values only and take the errors from the repo.
+- **Reference file** (`link_sheet_refs`): 37 `Y`, 22 `N`, 67 blank, and 31 rows deleted (typos now fixed in the sheet, or codes never used). I treat a blank as "no repo match". Since magnitudes are dropped, the empty `correct_mag_convention` column no longer matters.
+- **Step 3 answers:** 20240304A is spectroscopic; the December sheet now agrees. I take the export date as 2026-12-28.
+- **Sentinels:** the December sheet has blanked almost all of them. I will treat the 16 that remain (`999`, `99`, `-99`, `-999`) and `?` as "no value".
+
+#### The December sheet
+
+- **Size:** 172 FRBs (161 in October). The 11 new ones are 20230913G, 20240104A, 20240203D, 20240224A, 20250206A, 20250227A, 20250410E, 20250507A, 20250515A, 20250704A and 20261031A.
+- **New columns:** `Gal_ext_corr` and `Lines_Gal_ext_corrected` in `FRBhosts`; `DM_halo`, `RM_MW` and `RM_MW_err` in `FRB_observed_parameters`. None is in the mapping file.
+- **Changed values:** `DM_MW` changed in all 161 old rows. Many `calc_ang_off` values were rounded, and some were recomputed (20181030A: 50.5″ to 46.0″). 14 redshifts and 13 P_host values changed.
+- **Overlap with the repo** (now 236 FRBs and 148 hosts, after the `data_audit` merge):
+
+| Set | Count | Notes |
+|---|---|---|
+| In the sheet and in `public_hosts.csv` | 146 | 102 in October |
+| In the sheet only | 26 | 13 are in `FRBs_base.csv` without a host; 13 are not in the repo |
+| In `public_hosts.csv` only | 2 | 20230814A (the sheet's 20230814B) and 20231020A (no z, expected) |
+
+The 26 sheet-only FRBs: 20190303B, 20190502A, 20200419A, 20200428A, 20200723B, 20210405I, 20210407E, 20220905A, 20230506C, 20230731A, 20230808F, 20230814B, 20230827E, 20230913G, 20230930A, 20231010A, 20231027A, 20231210F, 20240104A, 20240203D, 20240208A, 20240224A, 20241228A, 20251130A, 20251229A, 20261031A. This answers the "check again after Sunil's PR" of Step 3; they will go in the report as candidates.
+
+#### Problems found
+
+**P1. The reference renames in the repo are half done.** The renamed codes sit in the uncommitted changes, and each one is still under its old code somewhere:
+
+| New code | Renamed in | Still old in |
+|---|---|---|
+| `Shannon2025` | `FRBs_base.csv`, `all_refs.csv` | `public_hosts.csv` (`shannon2024`, 32 hosts), `frb/associate/frbs.py` line 396 |
+| `Bhandari2022` | `all_refs.csv`, `public_hosts.csv` (6 hosts) | `FRBs_base.csv` (`Bhandari2021`, 4 FRBs), `public_hosts.csv` (20190611B) |
+| `Kirsten2022` | `FRBs_base.csv` | `public_hosts.csv` (`Kirsten2021`, 20200120E) |
+| `Eftekhari2025` | `all_refs.csv`, `public_hosts.csv` | `FRBs_base.csv` (`Eftekhari2024`, 20240209A) |
+| `Muller2026` | `all_refs.csv`, `public_hosts.csv` | `FRBs_base.csv` has `Muller26` (3 FRBs) |
+| `Connor2025` | `public_hosts.csv` (`connor2025`, 9 hosts) | `FRBs_base.csv` (`Connor24`, 9 FRBs) |
+| `Sherman24`, `Sharma24` | `FRBs_base.csv` | two-digit years; the sheet has `Sherman2024` and `Sharma2024` |
+
+The FRB and host JSONs still carry the old codes everywhere (for example `Shannon2024` on 78 magnitudes); that is expected until they are rebuilt.
+
+**P2. A reference in `public_hosts.csv` is also a folder name.** The build looks for the pPXF, CIGALE and Galfit files in `$FRB_GDB/<Project>/<Reference>/`. The renames there (`Bhandari2022`, `muller2026`, `ravi2023b`, `eftekhari2025`) point the build at folders that I expect don't exist on `profx`. A missing pPXF or CIGALE file is skipped silently, and a missing Galfit file stops the build. Eight of the ten renamed hosts have a spectrum or a Galfit filter set: 20180301A, 20190523A, 20190714A, 20191228A, 20200430A, 20200906A, 20231230D and 20240117B. I could not check the folders from the laptop.
+
+**P3. Some answers in the reference file look wrong or incomplete.** I compared the paper links in the `References` tab with the DOIs in `all_refs.csv` and the FRBs that cite each code:
+
+| Sheet code | Your answer | What I see | Proposed |
+|---|---|---|---|
+| `Bhardwaj2024a` | `Y` to `Bhardwaj2025` | The repo now has `Bhardwaj2024`, whose DOI is the sheet's paper (ApJ 971, L51) | `Bhardwaj2024` |
+| `Bhardwaj2021a` | `Y` to three codes | Only `Bhardwaj2021` is this paper (ApJ 910, L18); `Bhardwaj2021b` has its own row | `Bhardwaj2021` |
+| `Hewitt2024b` | `Y` to three codes | `Hewitt2023` is cited for another FRB (20220912A) | `Hewitt2024` |
+| `Hewitt2024` | `none` | The sheet's paper is the 20220912A localization, which is where the repo cites `Hewitt2023` | `Hewitt2023` |
+| `Bhandari2020a` | `none` | The repo cites `Bhandari2020` for 20180924B, 20190102C and 20190608B (and `Bhandari2019` in `public_hosts.csv`) | `Bhandari2020` |
+| `Bhandari2020b` | `none` | The repo cites `Bhandari2020b` for 20191001A, which is the sheet's paper | `Bhandari2020b` |
+| `Ibik2024a` | `none` | The sheet's `Ibik2024a` (ApJ 976, 199) is not the repo's `Ibik2024a` (ApJ 961, 99, the sheet's `Ibik2024`). It may be the repo's `Ibik2024b` | to decide |
+
+**P4. The sheet has small inconsistencies:**
+- The new FRB is `20261031A` in two tabs and `20261031B` in `FRB_observed_parameters`.
+- `RAGALADE` is used once, next to `REGALADE` (3 times).
+- `Sharma2025` and `Sharma2026` are each used once for M* and are not in the `References` tab.
+- `Gordon2023`, `Bannister2019` and `Levan2018` each appear twice in the `References` tab.
+- `TBD` (P_host, twice) and `WISE` (a *y* magnitude) are used as references.
+
+#### Questions
+
+- **QL1. Reference codes: which side gives way?** The renames so far all move the repo to the sheet's code. Is that the rule, with four-digit years (so `Sherman2024`, `Sharma2024`, `Muller2026`, `Connor2025` in `FRBs_base.csv`)? If so, should `Moroianu2025` also become `Moroianu2026`, and the repo's `Ibik2024a` become `Ibik2024`?
+>A.  Yes, adopt the Sheet's code and use four-digit years.
+- **QL2. Finishing the renames (P1).** Shall I finish them in `FRBs_base.csv`, `public_hosts.csv` and `frb/associate/frbs.py`, following your answer to QL1? You would then rebuild the JSONs on `profx`.
+>A.  Yes, finish the renames.
+- **QL3. Folder names (P2).** Choose one: (a) rename the matching `$FRB_GDB` folders on `profx`; (b) put the old codes back in the `References` column of `public_hosts.csv`, treating that column as folder names, not citations. I recommend (b) for now, because it needs no change on `profx` and the citations come from `all_refs.csv` anyway.
+>A. I prefer to rename the `$FRB_GDB` folders, and shall do so
+- **QL4. Reference answers (P3).** Do you accept the "Proposed" column? And what is the sheet's `Ibik2024a` in the repo?
+>A.  I have made another pass on the `link_sheet_refs.csv` file and updated the issues you raised.  I have updated the version on my laptop.  Please check that we are now reconciled.
+- **QL5. New matches.** The `data_audit` merge added codes to the repo, and the sheet added 15 codes that are not in the link file. Unless you object, I will take as the same paper:
+  - the exact matches: `Cassanelli2023`, `Dial2026`, `Dong2026`, `Driessen2024`, `Gordon2025`, `Hanmer2025`, `Li2025`, `McKinven2025`, `Rajwade2024`, `Scott2025`, `Verdi2026`, `Connor2025`;
+  - `Lee-Waddell2023` = `LeeWaddell2023`;
+  - `Pastor-Marazuela2026` = `PastorMarazuela2025` (same journal article);
+  - `Caleb2025` = `Caleb2026` (both are the 20240304B paper).
+
+  I will treat `Glowacki2024` / `Glowacki2026` and `Marnoch2026` / `Marnoch2023` as different papers. Is that right?
+>A. That is all correct
+- **QL6. New sheet columns.** What do `Gal_ext_corr` (0 in 88 rows, 1 in 65; it sits after `err_r-mag`) and `Lines_Gal_ext_corrected` (1 in 8 rows, blank in 164) mean? For the lines, is a blank "not corrected" or "not known"? I need this to compare line fluxes, since the repo values are all corrected. Should `DM_halo`, `RM_MW` and `RM_MW_err` go on the website? The repo has no counterpart for them.
+>A.  That refers to photometry.  You may ignore it.  Yes for RM_MW and RM_MW_err.
+- **QL7. `DM_MW`.** The new values agree with the repo's NE2001 `DMISM` within 1 pc/cm³ for only 17 of 159 FRBs (58 of 102 in October); the sheet is lower by 3 in the median. Which model and code does the sheet use now?
+>A. I am not sure (I will ask), but we should use the Repo values
+- **QL8. `err_z`: "Add to Repo".** The repo has no place for a redshift error. I propose two new columns in `public_hosts.csv`, `z_err` and `z_ref`, written by the build to `redshift/z_err` and `redshift/z_ref` in the host JSON, and filled from the sheet. 101 of the 146 shared hosts have a non-zero `err_z`. Agreed? And is an `err_z` of 0 "unknown"?
+>A.  I have changed my mind.  I do not want to include `err_z` for now.  I am uncertain of its origin
+- **QL9. `GalID`: "Default to JXXXXXX+XXXX".** I read this as: the website name is built from the host coordinates, and the sheet's `GalID` (for example `NGC 3252`, `WISEA J042256.03+733940.7`) is not used or compared. Is that right, and which precision do you want (the repo's `name_from_coord`, or `JHHMMSS.ss+DDMMSS.s`)?
+>A.  Let us use the `GalID` value from the Sheet if the FRB is in there. Otherwise use the Repo's `name_from_coord`.
+- **QL10. "Use the Repo when it exists, not the Sheet."** This comment is on the M* rows and on the error rows. Two things to confirm:
+  - Does it apply to the values of `SFR-SED`, `SFR_Nebular` and `Z-gas_emiss` too?
+  - Where only the sheet has a value, should the website take it from the sheet, or should it first go into the repo as a literature table? This is a large set: M* for 60 of the 146 shared hosts, SFR-SED for 22, nebular SFR for 20, Z_gas for 22.
+
+  Where both have a value, I will still list the differences in the report, unless you say not to.
+>A. Yes, do apply it to `SFR-SED`, `SFR_Nebular` and `Z-gas_emiss` too.  If the value and error are only in the sheet, then just list it in the report as new values to be ingested
+- **QL11. Offsets.** You chose `calc_ang_off` for the website. The sheet computes it as the plain separation of its two positions; the repo's `ang_best` also accounts for the FRB localization, and the two agree for only about 60% of the hosts. Should the website show the repo's `ang_best` (as the mapping row says), a plain separation computed in the repo, or the sheet's number?
+>A.  We will forward only the Repo value to the website.
+- **QL12. FRB error ellipse.** "The sheet has the combined" value. Of the 14 FRBs with a systematic part in the repo, 5 match the sum in quadrature, 5 equal the statistical part alone (the 2025 FRBs) and 4 match neither. I will compare against the quadrature sum and report the rest as differences. Is quadrature what you meant? Also, `FRB_PA` is 0 in 40 rows: is that a measured 0 or "not known"?
+>A. Yes, quadrature is what I meant.  It means the localization is a circle.
+- **QL13. Magnitudes from the repo.** 36 of the 148 repo hosts have no photometry in their JSON (for example the nine `Connor2025` hosts and 20171020A), and 5 more have no *r* band. The repo magnitudes are corrected for Galactic extinction, and `build_hosts_web.py` writes only one *r* magnitude today. For the next step, would a table of the filters available for each host help you choose what to display?
+>A. Defer this for now.  We will work on the `build_hosts_web.py` script later
+- **QL14. 20230814A to 20230814B.** The positions agree, so this is a rename only. It touches `FRBs_base.csv`, `public_hosts.csv`, the FRB JSON and the `Galaxies/20230814A/` folder. Shall I make the CSV edits, with you renaming the files (`git mv`) and rebuilding?
+>A. Yes, you make the CSV edits and I will rename the files.  I have just done so.  I do not think we need to rebuild the JSON file.  Agreed? 
+
+#### Requests
+
+- **R1.** Please fix the sheet items in P4 at the next export (the `20261031A`/`B` name matters most: the tabs are joined on the FRB name).
+- **R2.** Please copy the two filled CSVs into the repo `website/` folder, over the October drafts, so that the answers are under version control. I read them from `~/Astronomy/FRB/website/`.
+- **R3.** No new pass on the link files is needed. I will carry your answers, plus QL4 and QL5, into the comparison.
+
+**Prompt 2 (2026-12-28, Claude Fable 5.2): review of your answers, and the renames.** Changed: `FRBs_base.csv`, `public_hosts.csv`, `all_refs.csv`, `frb/associate/frbs.py`, the two CSVs in `website/`, and this file.
+
+#### What I did
+
+**Finished the renames (QL1, QL2).** Repo codes now follow the sheet, with four-digit years:
+
+| File | Changes |
+|---|---|
+| `FRBs_base.csv` | `Sharma24` to `Sharma2024` (27), `Sherman24` to `Sherman2024` (19), `Connor24` to `Connor2025` (9), `Bhandari2021` to `Bhandari2022` (4), `Muller26` to `Muller2026` (3), `Ibik2024a` to `Ibik2024` (2), `Moroianu2025` to `Moroianu2026`, `Eftekhari2024` to `Eftekhari2025` |
+| `public_hosts.csv` | `shannon2024` to `shannon2025` (32), `Bhandari2021` to `Bhandari2022` (20190611B), `Kirsten2021` to `Kirsten2022`, `ibik2024a` to `ibik2024` (2), `moroianu2025` to `moroianu2026`, `hewitt2024` to `hewitt2024b` |
+| `all_refs.csv` | `Reference` column only: `Moroianu2026` (2 tables), `Ibik2024`, `Hewitt2024b` |
+| `frb/associate/frbs.py` | The image folder `CRAFT/Shannon2024` is now `CRAFT/Shannon2025` |
+
+`hewitt2024b` follows your own edit of `FRBs_base.csv` (20190208A). I did not rename the table files; see the list below.
+
+**20230814A to 20230814B (QL14).** Renamed in `FRBs_base.csv` and `public_hosts.csv`.
+
+**Copied the two filled CSVs** into the repo `website/` folder (R2), over the October drafts.
+
+#### What you need to do
+
+**1. Rename the `$FRB_GDB` folders on `profx` (QL3).** These are all the folders whose name in `public_hosts.csv` now differs from the last commit, including your own edits:
+
+| Old folder | New folder | Hosts |
+|---|---|---|
+| `CRAFT/shannon2024` | `CRAFT/shannon2025` | 32 |
+| `CRAFT/Shannon2024` (capital S, images used by `frbs.py`) | `CRAFT/Shannon2025` | |
+| `Realfast/Bhandari2021` | `Realfast/Bhandari2022` | 7 |
+| `CRAFT/Bhandari2019` | `CRAFT/Bhandari2020` | 20190102C, 20190608B |
+| `CRAFT/muller2025` | `CRAFT/muller2026` | 20231230D, 20240117B |
+| `CHIME/ibik2024a` | `CHIME/ibik2024` | 20190110C, 20200223B |
+| `CHIME/Kirsten2021` | `CHIME/Kirsten2022` | 20200120E |
+| `CHIME/eftekhari2024` | `CHIME/eftekhari2025` | 20240209A |
+| `CHIME/hewitt2024` | `CHIME/hewitt2024b` | 20190208A |
+| `CHIME/moroianu2025` | `CHIME/moroianu2026` | 20190417A |
+| `CHIME/ravi2023` | `CHIME/ravi2023b` | 20220912A |
+
+Some of these folders may not exist (a host with no pPXF, CIGALE or Galfit file needs none). Files inside a folder that start with the reference name would also need the new name; the build itself looks for files that start with the FRB name.
+
+**2. Git.** The host JSON move is staged under the wrong name (`20230814B/FRB20230814A_host.json`), and the correctly named file is untracked; `git add frb/data/Galaxies/20230814B` fixes it. Optional, for tidy names: `git mv` the tables `moroianu2025_photom.csv`, `moroianu2025_derived.csv`, `ibik2024a_derived.csv` and `hewitt2024_photom.csv` to the new codes. If you do, tell me and I will update the `Table` column of `all_refs.csv`.
+
+**3. The JSONs (your question in QL14).** Not agreed, for two reasons:
+- `FRB20230814B.json` still says `"FRB": "FRB20230814A"` inside. (The host JSON already says 20230814B.)
+- After the renames, every FRB and host JSON carries old codes: `Shannon2024` on 29 FRBs and 78 magnitudes, `Sharma24`, `Sherman23`, `Law2023`, `Bhandari2021`, and so on.
+
+See QL15 for how to update them.
+
+#### Is the reference file reconciled?
+
+Yes, except for one row. Your new answers for `Bhardwaj2024a`, `Bhardwaj2021a`, `Bhandari2020a`, `Bhandari2020b` and `Hewitt2024b` all agree with what I see.
+
+- **`Hewitt2024` is still wrong.** The row says `Y` to `hewitt2024`, but the sheet's `Hewitt2024` is the 20220912A localization paper, which you have just named `Hewitt2024c` in `FRBs_base.csv`. By the QL1 rule the repo code should be `Hewitt2024`. I left `Hewitt2024c` alone because it is your edit; see QL16.
+- **`Ibik2024a` (`none`)** is fine as an answer, but the sheet may be using the code for the wrong paper; see QL17.
+
+#### How I will apply your other answers
+
+- **QL6:** `Gal_ext_corr`, `Lines_Gal_ext_corrected` and `DM_halo` are ignored. `RM_MW` and `RM_MW_err` are passed from the sheet to the website and not compared, since the repo has no such value.
+- **QL7:** `DM_MW` is not compared; the website gets the repo's `DMISM`.
+- **QL8:** `err_z` is ignored. This overrides the "Add to Repo" comment in the mapping file.
+- **QL9:** `GalID` comes from the sheet, or from `name_from_coord` for a host that is not in the sheet.
+- **QL10:** for M*, SFR (SED and nebular) and Z_gas, the repo wins where it has a value. Values that only the sheet has are listed in the report as "to ingest".
+- **QL11:** only the repo offset goes to the website. I will still list where the sheet's `calc_ang_off` differs, because that can point to a position error on either side.
+- **QL12:** the sheet ellipse is compared with the quadrature sum, and `FRB_PA` = 0 means a circle.
+- **QL13:** deferred.
+
+#### Questions
+
+- **QL15. Updating the JSONs.** A full host rebuild queries the surveys again, so photometry could change for reasons unrelated to this work. I suggest:
+  - **FRB JSONs:** rebuild all with `build_frbs.py` (quick, no queries);
+  - **host JSONs:** I write a small script that replaces the old reference codes in place and changes nothing else.
+
+  Do you agree, or do you prefer a full rebuild on `profx` after the folder renames?
+>A.
+- **QL16. `Hewitt2024c`.** Shall I rename it to `Hewitt2024` in `FRBs_base.csv`, so that it matches the sheet, and correct the `Hewitt2024` row of the link file to match?
+>A.
+- **QL17. `Ibik2024a` in the sheet.** The sheet cites `Ibik2024a` (ApJ 976, 199, the search for persistent radio sources) for the host position, z, P_host, M*, SFR and metallicity of 20190417A, and for P_host and an *r* magnitude of 20200223B. Those look like results of the host paper, which the sheet calls `Ibik2024`. Could Tarraneh or Matteo check? Also, which paper is the repo's `Ibik2024b` (cited for FRB 20190417A)?
+>A.
+- **QL18. Other codes that differ.** The rule "the repo adopts the sheet's code" would also rename the codes below. I have not touched them. Rename all, none, or some?
+
+| Repo code | Sheet code | Note |
+|---|---|---|
+| `Bhandari2020` | `Bhandari2020a` | |
+| `Bhardwaj2021` | `Bhardwaj2021a` | |
+| `Bhardwaj2024` | `Bhardwaj2024a` | |
+| `Ravi2023` | `Ravi2023a` | |
+| `LeeWaddell2023` | `Lee-Waddell2023` | |
+| `PastorMarazuela2025` | `Pastor-Marazuela2026` | Also `pastormarazuela2025` folders (8 hosts) |
+| `Caleb2026` | `Caleb2025` | The repo cites the journal article; the sheet links the 2025 preprint. Here the sheet may be the one to change |
+| `Leung+2025`, `leung2025` | `CHIME2025` | 83 FRBs, 23 hosts |
+| `CHIME2023` | `Chime2023` | |
+
+  Each rename in `public_hosts.csv` means another folder to rename on `profx`. If you prefer to stop here, I keep these pairs as a crosswalk for the comparison; nothing else depends on them.
+>A.
+- **QL19. Line fluxes.** You said `Lines_Gal_ext_corrected` refers to photometry and can be ignored. I will therefore compare the sheet's line fluxes with the repo's as they are, and mark a difference as "possibly extinction" where E(B-V) is large enough to explain it. Is that acceptable?
+>A.
+
+#### Requests
+
+- **R4.** R1 is still open: the sheet export is unchanged, so `20261031A`/`20261031B`, `RAGALADE`, `Sharma2025`/`Sharma2026`, `TBD` and the duplicate `References` rows remain.
+- **R5.** The mapping file was not changed after prompt 1 (only the reference file was). That is fine: the answers above take precedence over its comments. `website/link_sheet_and_repo.md` still describes the October state, and I can update it when the comparison is done.
 
 ### Planning
 
@@ -306,3 +535,30 @@ Compared the draft reference matches with the codes in the FRB JSONs, `public_ho
 - **20230814B**, listed as sheet-only, may be the repo's 20230814A (`Connor24`). Not confirmed; asked in Step 3.
 
 The suggested corrections are in the Step 1a table. The two CSVs and the doc were left unchanged, because the reviewers are editing the CSVs now. The papers were not opened. Only this file was changed; nothing was committed.
+
+### Linking, prompt 1: Review of the filled link files (2026-12-28, Claude Fable 5.2)
+
+Read-only, on the laptop. Read the two filled CSVs in `~/Astronomy/FRB/website/` (including the comments) and compared them with the October drafts in the repo `website/` folder. Compared the two sheet exports (`2026Oct23`, `2026Dec28`) tab by tab: rows, columns and changed cells. Listed every reference code now used in the repo (`FRBs_base.csv`, `public_hosts.csv`, `all_refs.csv`, and the FRB and host JSONs) and in the December sheet, and checked the uncommitted reference renames for consistency. Checked the sheet's paper links against the DOIs in `all_refs.csv` for the doubtful matches; no papers were opened. Read `search_for_file` in `frb/builds/build_hosts.py` to see how the `References` column of `public_hosts.csv` is used (as a folder name under `$FRB_GDB`).
+
+Main results, all in Q&A / Linking:
+- The mapping answers are clear; they remove the magnitudes, the morphology axes and the literature offsets from the comparison.
+- The reference renames in the repo are half done (P1), and those in `public_hosts.csv` change the folders the build looks in (P2). `$FRB_GDB` is not available on the laptop, so the folders were not checked.
+- Seven answers in the reference file look wrong or incomplete (P3).
+- The December sheet has 11 new FRBs, 5 new columns and new `DM_MW` values. The overlap with the repo is now 146 hosts, with 26 FRBs only in the sheet.
+
+Wrote QL1 to QL14 and three requests. Scratchpad scripts `l1.py` to `l6.py`. Nothing in the repo was changed except this file, and nothing was committed.
+
+### Linking, prompt 2: Answers reviewed, renames finished (2026-12-28, Claude Fable 5.2)
+
+On the laptop. Read the answers to QL1–QL14 and the new version of the filled `link_sheet_refs` file, and listed again every reference code in the repo.
+
+Edits, all by script with token-exact matches (so `Bhandari2020b` or `Sharma2023` cannot be hit by mistake), line endings preserved:
+- `frb/data/FRBs/FRBs_base.csv`: 66 code replacements in the `refs` column (8 codes), and `FRB20230814A` renamed to `FRB20230814B`.
+- `frb/data/Galaxies/public_hosts.csv`: 39 code replacements in `References` (6 codes), and `20230814A` renamed to `20230814B`.
+- `frb/data/Galaxies/Literature/all_refs.csv`: 4 `Reference` entries (`Moroianu2026` twice, `Ibik2024`, `Hewitt2024b`). Table file names unchanged.
+- `frb/associate/frbs.py`: the folder name `Shannon2024` changed to `Shannon2025` (one line).
+- `website/link_sheet_refs.csv` and `website/link_sheet_and_repo.csv`: replaced by the filled versions from `~/Astronomy/FRB/website/`.
+
+Checked afterwards that every table in `all_refs.csv` exists, and that the old codes remain only in the FRB and host JSONs. Derived the list of `$FRB_GDB` folders to rename from the difference between `public_hosts.csv` now and at the last commit. Not done: no JSON was rebuilt, no file was renamed, nothing was run on `profx`, no tests were run, and nothing was committed.
+
+Left open in Q&A / Linking: QL15 (how to update the JSONs), QL16 (`Hewitt2024c`), QL17 (`Ibik2024a` in the sheet), QL18 (nine more code pairs that differ), QL19 (line fluxes).
