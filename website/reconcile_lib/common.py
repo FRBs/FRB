@@ -5,7 +5,7 @@ Run from anywhere; paths are absolute.
 """
 import csv, glob, json, math, os, re
 
-# Repo root = two levels above this file (prompts/reconcile_lib/common.py)
+# Repo root = two levels above this file (website/reconcile_lib/common.py)
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # Folder with the CSV export of the four sheet tabs; override with $FRB_SHEET_DIR
 SHEET_DIR = os.environ.get('FRB_SHEET_DIR') or os.path.expanduser(

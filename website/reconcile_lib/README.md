@@ -1,6 +1,6 @@
 # reconcile_lib
 
-Modules used by `prompts/reconcile_website.py` (sheet-vs-repo comparison for the website).
+Modules used by `website/reconcile_website.py` (sheet-vs-repo comparison for the website).
 They only read the sheet export and the repo.
 
 - `common.py`: loaders, sentinels, tolerances, reference-code crosswalk.

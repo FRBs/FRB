@@ -1,17 +1,25 @@
 """Compare the FRB Hosts Google Sheet (CSV export) with the FRB repo.
 
-Writes, in website/:
+Writes, in website/ (the folder of this script):
     reconcile_report.md        what was compared and found
     reconcile_differences.csv  one row per difference, with a recommendation
     reconcile_ingest.csv       values that only one side has
     reconcile_papers.csv       the papers needed to settle the open rows
 
+Reads, and never writes, website/reconcile_decisions.csv: the file where the
+checks against the papers and the decisions are recorded by hand. Its
+verdict, decision, decided_by and note are copied into the CSVs above.
+
 Read-only on the sheet export and on the repo data. Standard library only.
 
-    python3 prompts/reconcile_website.py
-    FRB_SHEET_DIR=/path/to/export python3 prompts/reconcile_website.py
+    python3 website/reconcile_website.py
+    FRB_SHEET_DIR=/path/to/export python3 website/reconcile_website.py
+    python3 website/reconcile_website.py --new-decisions
 
-The comparison itself is in prompts/reconcile_lib/ (see its README).
+--new-decisions writes a blank reconcile_decisions.csv (one row per Priority 1
+and Priority 2 difference) and nothing else. It refuses if the file exists.
+
+The comparison itself is in website/reconcile_lib/ (see its README).
 """
 import csv, datetime, os, re, sys
 from collections import Counter, defaultdict
@@ -24,7 +32,8 @@ import selfcheck as SC                  # noqa: E402
 import papers as PP                     # noqa: E402
 import onesided as OS                   # noqa: E402
 
-OUT = os.path.join(C.REPO, 'website')
+OUT = HERE
+DECISIONS = os.path.join(OUT, 'reconcile_decisions.csv')
 PDF_DIR = os.path.expanduser('~/Astronomy/FRB/website/papers')
 
 # ------------------------------------------------------------------ decisions
@@ -152,7 +161,31 @@ PRIORITY = {'repo': 1, 'open': 2, 'sheet': 3, 'none': 4}
 DIFF_COLS = ['priority', 'id', 'FRB', 'quantity', 'group', 'sheet_value', 'sheet_ref',
              'repo_value', 'repo_ref', 'repo_source', 'difference', 'tolerance',
              'likely_cause', 'recommendation', 'confidence', 'fix_where', 'reason',
-             'decision', 'decided_by', 'note']
+             'verdict', 'decision', 'decided_by', 'note']
+# reconcile_decisions.csv. The first ten columns describe the row as it was
+# when the file was made; the others are filled in by hand.
+DEC_COLS = ['id', 'priority', 'prompt', 'FRB', 'quantity', 'sheet_value', 'sheet_ref',
+            'repo_value', 'repo_ref', 'pdfs', 'paper_checked', 'where_in_paper',
+            'paper_value', 'verdict', 'proposed_change', 'decision', 'decided_by', 'note']
+DEC_HAND = ['paper_checked', 'where_in_paper', 'paper_value', 'verdict',
+            'proposed_change', 'decision', 'decided_by', 'note']
+# Prompts of website/prompts_differences.md, in order
+PROMPTS = [('P1.1', 'Priority 1, prompt 1: values that rest on a paper'),
+           ('P1.2', 'Priority 1, prompt 2: nebular SFR and negative A_V'),
+           ('P2.1', 'Priority 2, prompt 1: P_host, Marnoch2026'),
+           ('P2.2', 'Priority 2, prompt 2: P_host, origin of the repo values'),
+           ('P2.3', 'Priority 2, prompt 3: redshifts'),
+           ('P2.4', 'Priority 2, prompt 4: host positions'),
+           ('P2.5', 'Priority 2, prompt 5: FRB positions and ellipses, ASKAP'),
+           ('P2.6', 'Priority 2, prompt 6: FRB positions and ellipses, other telescopes'),
+           ('P2.7', 'Priority 2, prompt 7: DM and RM'),
+           ('P2.8', 'Priority 2, prompt 8: line fluxes, SFR and E(B-V)'),
+           ('M1', 'Missing data, prompt 1: stellar masses of the DSA hosts'),
+           ('M2-M3', 'Missing data, prompts 2 and 3: values to ingest from papers'),
+           ('M4', 'Missing data, prompt 4: values with no usable source')]
+# PDFs that a prompt needs beyond (or, for P2.1, in place of) those of its rows
+PROMPT_ONLY = {'P2.1': ['Marnoch2026.pdf']}
+PROMPT_EXTRA = {'P2.6': ['Dong2026.pdf'], 'M1': ['Sharma2024.pdf']}
 ING_COLS = ['id', 'FRB', 'quantity', 'group', 'only_in', 'value', 'error', 'ref',
             'paper_in_repo', 'suggested_action', 'note', 'decision', 'decided_by']
 PAP_COLS = ['sheet_code', 'repo_code', 'kind', 'doi', 'ads_link', 'title',
@@ -184,8 +217,52 @@ def paper_keys(text, side, cat_keys, hj=False):
     return out
 
 
+def prompt_for(d, base):
+    """The prompt(s) of prompts_differences.md that handle a Priority 1 or 2 row."""
+    q = d['quantity']
+    if d['priority'] == 1:
+        return 'P1.2' if q == 'SFR_nebular' else 'P1.1'
+    if q == 'P_host':
+        return 'P2.1 P2.2' if 'Marnoch2026' in d['sheet_ref'] else 'P2.2'
+    if q in ('FRB_position', 'FRB_ellipse'):
+        return 'P2.5' if base[d['FRB']]['telescope'] == 'ASKAP' else 'P2.6'
+    return {'z': 'P2.3', 'host_position': 'P2.4', 'DM': 'P2.7', 'RM': 'P2.7'}.get(q, 'P2.8')
+
+
+def read_decisions():
+    """{id: row} of reconcile_decisions.csv, or {} when there is no file.
+    The file is only ever read here ('utf-8-sig' copes with a spreadsheet export)."""
+    if not os.path.exists(DECISIONS):
+        return {}
+    with open(DECISIONS, newline='', encoding='utf-8-sig') as f:
+        rows = [{(k or '').strip(): (v or '').strip() for k, v in r.items()} for r in csv.DictReader(f)]
+    out = {}
+    for r in rows:
+        if not r.get('id'):
+            continue
+        if r['id'] in out:
+            sys.exit('reconcile_decisions.csv has the id %s twice' % r['id'])
+        out[r['id']] = r
+    return out
+
+
+def new_decisions(B):
+    """Write a blank reconcile_decisions.csv. Never replaces an existing file."""
+    if os.path.exists(DECISIONS):
+        sys.exit('%s exists; it is never overwritten. Move it away first.' % DECISIONS)
+    rows = [dict({c: '' for c in DEC_HAND}, **{c: d[c] for c in DEC_COLS if c not in DEC_HAND})
+            for d in B['diffs'] if d['priority'] in (1, 2)]
+    with open(DECISIONS, 'x', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=DEC_COLS)
+        w.writeheader()
+        w.writerows(rows)
+    print('wrote %s (%d rows)' % (DECISIONS, len(rows)))
+
+
 def build():
     H, F, D = C.load_sheet()
+    base = C.load_repo()[1]
+    dec = read_decisions()
     recs = cmp_host.records() + cmp_frb.records() + cmp_derived.records()
     cat = {p['key']: p for p in PP.catalogue()}
     real = {k for k, p in cat.items() if p['kind'] in ('paper', 'ATel')}
@@ -201,7 +278,8 @@ def build():
             reason = (reason.rstrip('.') + '. ' + extra) if reason else extra
         diffs.append(dict(r, priority=PRIORITY[where], likely_cause=r['cause'],
                           recommendation=rec, confidence=conf, fix_where=where,
-                          reason=reason, decision='', decided_by='', note=''))
+                          reason=reason,
+                          **{c: dec.get(r['id'], {}).get(c, '') for c in ('verdict', 'decision', 'decided_by', 'note')}))
     diffs.sort(key=lambda d: (d['priority'], ORDER.index(qname(d['quantity'])), d['FRB'], d['quantity']))
 
     # ---------------- one-sided values
@@ -261,7 +339,8 @@ def build():
         ingest.append(dict(id=r['id'], FRB=n, quantity=q, group=r['group'],
                            only_in='sheet' if sheet else 'repo', value=val, error=err,
                            ref=ref, paper_in_repo=in_repo, suggested_action=action,
-                           note=' '.join(notes), decision='', decided_by='',
+                           note=' '.join(notes), decision=dec.get(r['id'], {}).get('decision', ''),
+                           decided_by=dec.get(r['id'], {}).get('decided_by', ''),
                            _keys=keys))
     ingest.sort(key=lambda d: (d['only_in'] != 'sheet', ORDER.index(qname(d['quantity'])), d['FRB'], d['quantity']))
 
@@ -301,7 +380,31 @@ def build():
                          have_pdf='yes' if os.path.exists(os.path.join(PDF_DIR, pdf)) else 'no',
                          note=p.get('note', '')))
     paps.sort(key=lambda p: (-(p['n_check_sheet_side'] + p['n_check_repo_side']), -p['n_ingest'], p['sheet_code'] or p['repo_code']))
+
+    # ---------------- prompt and PDFs of each Priority 1 and 2 row
+    pdf_of = lambda k: cat[k].get('pdf') or ((cat[k]['sheet_code'] or cat[k]['repo_code']) + '.pdf')
+    for d in diffs:
+        if d['priority'] not in (1, 2):
+            continue
+        d['prompt'] = prompt_for(d, base)
+        ks = [] if d['quantity'] == 'E(B-V)' else (       # E(B-V) needs an IRSA query, not a paper
+            paper_keys(d['sheet_ref'], 'sheet', real)
+            + paper_keys(d['repo_ref'], 'repo', real, hj=d['repo_source'].startswith(('host JSON', 'derived'))))
+        d['pdfs'] = ' '.join(dict.fromkeys(pdf_of(k) for k in ks))
+    need = defaultdict(set)                               # prompt -> PDFs
+    for d in diffs:
+        for p in d.get('prompt', '').split():
+            need[p].update(PROMPT_ONLY.get(p) or d['pdfs'].split())
+    for i in ingest:
+        if i['only_in'] == 'sheet':
+            a = i['suggested_action']
+            p = 'M2-M3' if a.startswith('ingest from paper') else 'M4' if a.startswith('find') else ''
+            if p:
+                need[p].update(pdf_of(k) for k in i['_keys'])
+    for p, x in PROMPT_EXTRA.items():
+        need[p].update(x)
     return dict(recs=recs, diffs=diffs, ingest=ingest, papers=paps, cat=cat,
+                dec=dec, need=need,
                 H=H, F=F, D=D, self=SC.selfcheck(), one=OS.main(),
                 galid=cmp_host.passthrough(), rm_mw=cmp_frb.passthrough())
 
@@ -333,7 +436,7 @@ def report(B):
     A = L.append
     shared = C.shared_frbs()
     A('# Reconciliation of the FRB Hosts sheet and the FRB repo\n')
-    A('Written by `prompts/reconcile_website.py` on %s. Do not edit by hand: run the script again.\n'
+    A('Written by `website/reconcile_website.py` on %s. Do not edit by hand: run the script again.\n'
       % datetime.date.today().isoformat())
     A('## Summary\n')
     cst = Counter(r['status'] for r in recs)
@@ -346,17 +449,19 @@ def report(B):
     A('- **Of the %d differences:** %d mean the repo should change, %d are open (a paper or a check is needed), '
       '%d are sheet-side errors where the repo stands, and %d need nothing.'
       % (len(diffs), cpri[1], cpri[2], cpri[3], cpri[4]))
-    A('- **No paper was opened.** Every cause and recommendation comes from the two data sets, the sheet notes and the repo history. '
-      '`check paper` rows stay open until someone reads the paper.')
-    A('- **Nothing was changed** in the repo data or in the sheet.\n')
+    A('- **The causes and recommendations were made without opening a paper.** They come from the two data sets, the sheet notes and the repo history. '
+      'The checks against the papers, and the decisions, are recorded in `reconcile_decisions.csv` (see "Checks and decisions").')
+    A('- **This script changes nothing** in the repo data or in the sheet.\n')
     A('## Files\n')
     A(table(['File', 'Content', 'Rows'], [
-        ['`reconcile_differences.csv`', 'One row per difference, sorted by `priority`; fill in `decision`, `decided_by`, `note`', len(diffs)],
-        ['`reconcile_ingest.csv`', 'Values that only one side has; fill in `decision`, `decided_by`', len(ingest)],
-        ['`reconcile_papers.csv`', 'Papers needed for the open rows and for the sheet-only values', len(paps)],
-        ['`reconcile_report.md`', 'This report', ''],
+        ['`reconcile_differences.csv`', 'One row per difference, sorted by `priority`. Rewritten by every run', len(diffs)],
+        ['`reconcile_ingest.csv`', 'Values that only one side has. Rewritten by every run', len(ingest)],
+        ['`reconcile_papers.csv`', 'Papers needed for the open rows and for the sheet-only values. Rewritten by every run', len(paps)],
+        ['`reconcile_report.md`', 'This report. Rewritten by every run', ''],
+        ['`reconcile_decisions.csv`', 'Checks against the papers and decisions, filled in by hand. The script only reads it', len(B['dec']) if B['dec'] else 'no file'],
     ]))
-    A('\nThe script is `prompts/reconcile_website.py`, with its modules in `prompts/reconcile_lib/`.\n')
+    A('\nThe script is `website/reconcile_website.py`, with its modules in `website/reconcile_lib/`. '
+      'Do not type into the three rewritten CSVs: their `verdict`, `decision`, `decided_by` and `note` columns are copied from `reconcile_decisions.csv`.\n')
 
     # --- counts
     A('## Counts per quantity\n')
@@ -414,6 +519,8 @@ def report(B):
                  for d in diffs if d['priority'] == 4)
     A(table(['Quantity', 'Cause', 'Rows'], [[q, c, n] for (q, c), n in sorted(p4.items(), key=lambda x: (ORDER.index(x[0][0]), -x[1]))]))
     A('')
+
+    decisions_section(B, A)
 
     # --- one-sided
     A('## Values that only one side has\n')
@@ -503,6 +610,64 @@ def report(B):
     return '\n'.join(L) + '\n'
 
 
+def decisions_section(B, A):
+    """Status of reconcile_decisions.csv, and the PDFs that each prompt needs."""
+    dec, diffs, need = B['dec'], B['diffs'], B['need']
+    work = {d['id']: d for d in diffs if d['priority'] in (1, 2)}
+    A('## Checks and decisions\n')
+    if not dec:
+        A('There is no `reconcile_decisions.csv`. Make a blank one with `python3 website/reconcile_website.py --new-decisions`.\n')
+    else:
+        has = lambda c: sum(1 for r in dec.values() if r.get(c))
+        A('`reconcile_decisions.csv` has %d rows: %d with a paper checked, %d with a verdict and %d with a decision.\n'
+          % (len(dec), has('paper_checked'), has('verdict'), has('decision')))
+        cv = Counter(r['verdict'] for r in dec.values() if r.get('verdict'))
+        cd = Counter(r['decision'] for r in dec.values() if r.get('decision'))
+        if cv:
+            A('- **Verdicts:** ' + ', '.join('%s %d' % x for x in cv.most_common()) + '.')
+        if cd:
+            A('- **Decisions:** ' + ', '.join('%s %d' % x for x in cd.most_common()) + '.')
+        miss = [i for i in work if i not in dec]
+        if miss:
+            A('- **Priority 1 or 2 rows that are not in the file (%d):** %s. Add them by hand.' % (len(miss), ', '.join(miss)))
+        stat = {r['id']: r['status'] for r in B['recs']}
+        pri = {d['id']: d['priority'] for d in diffs}
+        gone = [(i, 'priority %d' % pri[i] if i in pri else {'agree': 'the two sides agree now'}.get(stat.get(i), stat.get(i) or 'not compared'))
+                for i in dec if i not in work and stat.get(i) not in ('sheet_only', 'repo_only')]
+        if gone:
+            A('- **Rows of the file that are no longer a Priority 1 or 2 difference (%d):** %s.'
+              % (len(gone), '; '.join('%s (%s)' % x for x in gone)))
+        moved = [i for i, r in dec.items() if i in work and any(
+            c in r and r[c] != str(work[i][c]).strip() for c in ('sheet_value', 'repo_value'))]
+        if moved:
+            A('- **Rows whose sheet or repo value changed after the file was made (%d):** %s. Their checks may be out of date.'
+              % (len(moved), ', '.join(moved)))
+        if cv or cd or miss or gone or moved:
+            A('')
+    A('### PDFs per prompt\n')
+    A('The prompts are those of `website/prompts_differences.md`. A row counts for every prompt that handles it. '
+      'The PDFs are those of the papers cited by either side for the rows of the prompt, in `%s`. '
+      'The repo lists references per FRB or per host, so not every one of them holds the number.\n'
+      % PDF_DIR.replace(os.path.expanduser('~'), '~'))
+    have = lambda f: os.path.exists(os.path.join(PDF_DIR, f))
+    nrow = Counter(p for d in work.values() for p in d['prompt'].split())
+    nver = Counter(p for d in work.values() for p in d['prompt'].split() if d['verdict'])
+    ning = Counter('M1' if i['suggested_action'].startswith('ingest from repo') else
+                   'M2-M3' if i['suggested_action'].startswith('ingest from paper') else
+                   'M4' if i['suggested_action'].startswith('find') else ''
+                   for i in B['ingest'] if i['only_in'] == 'sheet')
+    rows = []
+    for p, title in PROMPTS:
+        fs = sorted(need.get(p, ()))
+        rows.append([title, nrow[p] or ning[p], nver[p] if p in nrow else '',
+                     ', '.join(f[:-4] for f in fs if have(f)) or '-',
+                     ', '.join(f[:-4] for f in fs if not have(f)) or '-'])
+    A(table(['Prompt', 'Rows', 'With a verdict', 'PDFs there', 'PDFs missing'], rows))
+    allf = sorted({f for fs in need.values() for f in fs})
+    A('\n%d PDFs are needed in all; %d are there and %d are missing.\n'
+      % (len(allf), sum(map(have, allf)), sum(not have(f) for f in allf)))
+
+
 NOTES = """## Notes from the run of 2026-12-28
 
 These points come from reading the results; the script does not derive them.
@@ -542,6 +707,8 @@ These points come from reading the results; the script does not derive them.
 
 def main():
     B = build()
+    if '--new-decisions' in sys.argv[1:]:
+        return new_decisions(B)
     write_csv('reconcile_differences.csv', DIFF_COLS, B['diffs'])
     write_csv('reconcile_ingest.csv', ING_COLS, B['ingest'])
     write_csv('reconcile_papers.csv', PAP_COLS, B['papers'])

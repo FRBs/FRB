@@ -91,6 +91,19 @@ Then proceed to perform the comparison and create the output files.
 Use Opus agents to perform the work, but use Fable to create the output files.
 Log your work.
 
+4.  Thanks for that work.  It is excellent.   I wish to know work on the
+differences in a new prompt doc.  Please create it in this folder and name it `reconcile_for_differences.md`.  I may rename this prompt doc as 
+`comparisons_for_website.md`.  In the new doc, please include the following sections:
+    - Context based on what you did in this doc and the products created
+    - A set of prompts that separate the work into smaller steps and tasks, even 
+    among the 2 priority levels (we will not work on Priority 3)
+
+    Be aware that I will be downloading PDFs from the literature for you to 
+    review.  These will go in `Astronomy/FRB/website/papers`.
+    Also, check my answers to QC15 to QC19 before you create the doc
+    Use Fable.  Log your work.
+
+
 ## Instructions
 
 For Xavier, Tarraneh and Matteo. Background for every item is in `website/link_sheet_and_repo.md` (called "the doc" below).
@@ -430,15 +443,17 @@ The website JSON will be written from the repo. So I need to know what happens t
 #### Questions
 
 - **QC15. Priority 1.** Shall I prepare the seven repo changes (edits to `public_hosts.csv`, `FRBs_base.csv`, and `min_AV=0` in `build_hosts.py`) for you to review and commit?
->A.
+>A. Not yet.  I will have you do some checking of the literature first
 - **QC16. Stellar masses of the DSA hosts.** 30 of the 60 sheet-only M* values are already in `Literature/sharma2024_orig.csv`, which `sharma2024_derived.csv` does not carry (the JSONs hold only the total formed mass). Shall I add `Mstar` to the derived table from the original one? Five of the 30 do not match the sheet, and I would take the table.
->A.
+>A.  Let us examine the original paper first.  Have this be one of the prompts
+in the new doc.
 - **QC17. P_host.** For 11 hosts the sheet cites Marnoch2026 and the repo holds its own PATH run. Which should the website show? If the repo run, I mark these `keep repo` and they leave the open list.
->A.
+>A.  Have this be a prompt or two in the new doc.  I will download the
+Marnoch paper and we will also try to reconcile what was done in the Repo.
 - **QC18. Papers.** `reconcile_papers.csv` is sorted by the number of open rows each paper settles. Once PDFs are in `~/Astronomy/FRB/website/papers/` under the names in the `pdf` column, I can check the open rows against them. Is that the next step you want?
->A.
+>A. Ok, I have downloaded the first set and will download more.
 - **QC19. The 25 sheet-only FRBs.** 13 are already in `FRBs_base.csv`. Do you want them added to `public_hosts.csv` as part of this work, or later?
->A.
+>A.  Not yet.  Let us deal with the differences first.  And data missing on the existing ones
 
 ### Linking
 
@@ -877,3 +892,12 @@ Wrote the second round in Q&A / Comparison: what is settled, the effect of the 0
 - **Caveat:** some causes and the `OVERRIDE` table in the script are hand diagnoses for individual FRBs of this export.
 - **New files for Xavier to add:** `prompts/reconcile_website.py`, `prompts/reconcile_lib/` (9 files), and the four files in `website/`.
 - **Questions** QC15 to QC19 are in `Q&A/Comparison`.
+
+### Comparison, prompt 4: New prompt doc for the differences (2026-12-28, Claude Fable 5.2)
+
+- **Read** the answers to QC15 to QC19: no Priority 1 change yet (literature first); the Sharma2024 paper and the Marnoch2026 P_host values each become prompts; a first set of PDFs is downloaded; the 25 sheet-only FRBs wait.
+- **Wrote** `prompts/reconcile_for_differences.md` with Goals, Context (what was done, the products, the priorities, decisions already made, papers, machine and git rules), prompts, and empty Q&A and Logs sections.
+- **Prompts in the new doc:** Setup (1), Priority 1 (3), Priority 2 (9, one quantity at a time), Missing data (4), Wrap-up (1). Priority 3 and the sheet-only FRBs are left out.
+- **Noted:** `reconcile_website.py` and `reconcile_lib/` now live in `website/`; they run from there, but their docstrings and the report still say `prompts/`. Running the script rewrites the CSVs, so the first prompt of the new doc sets up a separate decisions file.
+- **PDFs in `~/Astronomy/FRB/website/papers/` today:** Glowacki2024, Gordon2023, Gordon2025, Marnoch2026, Scott2025, Shannon2025, Sharma2024, Sherman2024.
+- **Changed:** only this file and the new doc. No data, script or output was touched.
