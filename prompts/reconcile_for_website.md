@@ -82,6 +82,15 @@ so that the maintainers can act on it.  I suggest: (i) a Markdown report of what
 Discuss this with me in the `Q&A/Comparison` section below.
 Use Fable.  Log your work.
 
+2. I have read your comments and questions in the `Q&A/Comparison` section and have answered
+the latter.  See my responses and discuss further.  Do not perform the comparison yet.
+Use Fable.  Log your work.
+
+3. Ok, read my answers to your last set of questions in `Q&A/Comparison`.
+Then proceed to perform the comparison and create the output files.
+Use Opus agents to perform the work, but use Fable to create the output files.
+Log your work.
+
 ## Instructions
 
 For Xavier, Tarraneh and Matteo. Background for every item is in `website/link_sheet_and_repo.md` (called "the doc" below).
@@ -290,27 +299,145 @@ I expect a large part of the roughly 300 to fall in the first three. For the res
 #### Questions
 
 - **QC1. Outputs.** Do you agree with the four outputs and their place in `website/`? In particular, a second CSV for the one-sided values, not one long table?
->A.
+>A. Yes, these are good outputs and a good plan
 - **QC2. Layout.** Do you agree with grouped rows (one per position, one per ellipse) and with keeping the dependent rows, marked `follows`?
->A.
+>A. Yes, I agree with this layout
 - **QC3. Papers.** How far should I go in checking papers? Options:
   - (a) none: `check paper` stays as the recommendation;
   - (b) only for the quantities that matter most on the website: z, P_host and the two positions, where they are `unknown` or `possible typo` (I estimate 40 to 60 checks);
   - (c) all `unknown` rows.
 
   I recommend (b). Each check means fetching the paper from arXiv or ADS; the row then cites the table or section I read. For (b) and (c), no account or token is needed for arXiv, but some papers may be unreachable, and those would stay `check paper`.
->A.
+>A. Go with (a) for now, but let's make one additional output -- a list of the papers (with their DOI) that you would need to do the checking.  I will then make an effort to download these
 - **QC4. Tolerances.** Are the tolerances in the table above right for deciding what is a difference? Two I am unsure of:
   - **Positions:** 0.5″ flags 17 hosts and 12 FRBs. For CHIME FRBs with arcminute ellipses, a fixed 0.5″ may be too strict for the FRB position; I could use the larger of 0.5″ and a tenth of the semi-major axis.
   - **P_host:** 0.01 flags 19. Many may be a different PATH run or prior, not an error.
->A.
+>A.  Actually, i wish for a tighter tolerance on position of 0.1".  The P_host tolerance is fine.
 - **QC5. Offsets.** The website will show the repo offset. The sheet's `calc_ang_off` differs for 48 hosts, mostly because it is a plain separation or because a position differs. I propose to write an offset row only when neither position differs, since those are the cases that could reveal something new. Agreed?
->A.
+>A.  I agree with this.
 - **QC6. FRB ellipse.** About 40 to 50 FRBs differ in a, b or PA. Where the sheet matches the statistical part alone, I will mark `convention` and `no action`. For the others, which side do you expect to be right more often? For the ASKAP FRBs, the repo values come from specific papers (`Day2021`, `Shannon2025`), and knowing your preferred source would let me recommend one.
->A.
+>A.  I expect the Repo to be correct more often, but am not certain
 - **QC7. Who reads what.** Two groups will act: you on the repo, and Tarraneh and Matteo on the sheet. Is one CSV with a `fix_where` column enough, or do you want the rows for the sheet in a separate file that you can forward?
->A.
+>A. One CSV is good
 - **QC8. Repo self-check.** Include it in this step (my default), or leave it out?
+>A. Sure, include it as part of the comparison.
+
+**Prompt 2 (2026-12-28, Claude Fable 5.2): your answers, and what they change.** The comparison has not been run; only this file was changed.
+
+#### Settled
+
+- **QC1, QC2, QC7, QC8:** four outputs in `website/` as proposed, grouped and dependent rows, one differences CSV with a `fix_where` column, and the repo self-check included.
+- **QC3:** no paper checks in this pass. A fifth output lists the papers; see "The paper list" below.
+- **QC5:** an offset row is written only when neither position differs.
+- **QC6:** for an ellipse that differs and is not explained by the statistical-only convention, the row will say `check paper`, with a note that the repo is the more likely one.
+
+#### The 0.1″ position tolerance (QC4)
+
+I will use 0.1″ for both the host and the FRB position. A rough count shows what it does to the lists:
+
+| Position | Within 0.1″ | 0.1″ to 0.5″ | Over 0.5″ |
+|---|---|---|---|
+| Host (147) | 94 | 36 | 17 |
+| FRB (147) | 126 | 9 | 12 |
+
+Two things follow.
+
+- **Some of the new rows are rounding only.** A sheet coordinate with four decimals in degrees is good to about 0.2″, and a repo host coordinate with 0.01 s in RA to about 0.1″. Of the 36 hosts between 0.1″ and 0.5″, 12 agree within the rounding of the two values; so do 3 of the 9 FRBs. I will write these rows with cause `precision` and recommendation `keep` the more precise value, which makes them easy to filter.
+- **The other 24 hosts between 0.1″ and 0.5″ are probably different centroids**, not errors: two papers or two surveys measuring the same galaxy. Checking a paper will rarely settle them. I propose the cause `different measurement` and the recommendation `keep repo`, because the repo photometry, offsets and PATH results were all made at the repo position (QC10).
+
+The offset rule (QC5) will use the same 0.1″: more positions now count as differing, so fewer offset rows are written.
+
+#### The paper list (QC3)
+
+A fifth output, **`website/reconcile_papers.csv`**, one row per paper:
+
+| Column | Content |
+|---|---|
+| `sheet_code`, `repo_code` | The code on each side (one may be empty) |
+| `doi` | Where the repo has it (`all_refs.csv`) |
+| `ads_link` | From the sheet's `References` tab |
+| `title` | From the `References` tab, where given |
+| `n_differences` | Rows of `reconcile_differences.csv` that need this paper |
+| `n_ingest` | Rows of `reconcile_ingest.csv` that cite it |
+| `FRBs` | The FRBs concerned |
+| `pdf` | The file name I will look for |
+
+Three limits you should know before deciding (QC11 to QC13):
+
+- **DOIs are known for only part of the list.** The repo has a DOI for the roughly 40 papers that have a literature table. For the others I have the sheet's ADS link (104 of the 116 codes; 7 more are ATels), and about 24 of those are arXiv records that may have no journal DOI. Getting a DOI for every paper means looking each one up on the web.
+- **Each difference can need two papers**, the one the sheet cites and the one the repo cites. For the FRB quantities (position, ellipse, DM, RM) the repo has only a list of references for the whole FRB, so I will list all of them and cannot say which one holds the number.
+- **The list can get long if it also covers the one-sided values.** Those cite many papers that the repo does not use yet. The two count columns let you sort by what blocks a decision (`n_differences`) and leave the rest for later.
+
+#### One point that could shorten the work a lot
+
+The website JSON will be written from the repo. So I need to know what happens to the sheet afterwards (QC9). If the sheet is no longer the source for the website, then a difference where the repo is right needs no action from anyone, and the only rows that matter are those where the sheet may be right and the repo should change. The differences CSV would then be sorted to put those first, and `fix_where = sheet` would become information for Tarraneh and Matteo and no longer a task.
+
+#### Smaller changes to the plan
+
+- **A `confidence` column** (high, medium, low) next to `recommendation`. With no paper checks, most recommendations rest on a pattern or on your stated preference, and the column says which.
+- **Default leanings, used only when the data give no better reason:**
+  - M*, SFR and Z_gas: `keep repo` (your rule in QL10);
+  - FRB ellipse: `check paper`, repo more likely (QC6);
+  - z, DM, RM and positions beyond 0.5″: `check paper`, with no leaning.
+- **Tolerances as they now stand:** positions 0.1″; E(B-V) 0.01; z 1e-4; P_host 0.01; `Reff` 5%; line fluxes 10%; ellipse 0.015″ and 0.5°; DM 0.5 pc/cm³; RM 0.5 rad/m²; log M* and log Z_gas 0.05 dex; SFR from the SED 5%; nebular SFR 10%.
+
+#### Questions
+
+- **QC9. The sheet after this work.** Will the sheet still be maintained as a source for the website, or does the repo take over? In the first case, sheet-side fixes are real tasks; in the second, I sort the differences so that "the repo should change" comes first and treat the rest as information.
+>A.  We intend for the Repo to take over.  Have repo updates take precedence.
+- **QC10. Host positions between 0.1″ and 0.5″.** Do you agree to mark the ones that are not rounding as `different measurement`, with `keep repo`? Or would you rather see `check paper` on all of them?
+>A. Yes, I agree with marking the ones that are not rounding error
+- **QC11. DOIs.** Is the ADS link enough when the repo has no DOI? If you want a DOI for every paper, I can look them up on the web when I build the list; some will have none.
+>A. Yes, the ADS link is enough when we have no DOI
+- **QC12. Scope of the paper list.** Papers for the differences only, or also the papers cited by the one-sided values (my proposal: both, with the two count columns)?
+>A. Both, with the two count columns
+- **QC13. Where the PDFs go.** I propose `~/Astronomy/FRB/website/papers/`, outside the repo, with each file named by the sheet code, or the repo code if the sheet has none (for example `Shannon2025.pdf`). The `pdf` column will give the exact name. Is that convenient?
+>A. Yes, that is convenient
+- **QC14. Start.** With these answered, I will run the comparison on the laptop, with the December export and the repo as it is. QL20 (the old reference codes in the host JSONs) is still open, but it does not block this; I read the old codes through the crosswalk. Anything else you want in the plan first?
+>A. No, that is all
+
+**Prompt 3 (2026-12-28, Claude Fable 5.2, with four Claude Opus agents): the comparison is done.** No repo data and no sheet data were changed. Start with `website/reconcile_report.md`.
+
+#### What was produced
+
+| File | Content |
+|---|---|
+| `website/reconcile_report.md` | What was compared and found; lists of the rows that need work |
+| `website/reconcile_differences.csv` | 271 differences, sorted by `priority`, each with cause, recommendation, confidence and reason |
+| `website/reconcile_ingest.csv` | 445 values that only one side has (414 sheet, 31 repo) |
+| `website/reconcile_papers.csv` | 80 papers, with DOI or link, counts and the PDF name to use |
+| `prompts/reconcile_website.py` | Writes the four files above; run it again after fixes or on a new export |
+| `prompts/reconcile_lib/` | The comparison modules that the script imports (see "Changes to the plan") |
+
+#### Result in short
+
+- **Compared:** 147 FRBs in 18 quantities. 1448 values agree, 271 differ.
+- **Priority 1, the repo should change (7):** three redshifts where the sheet has one more digit (20240203C, 20240312D, 20240525A); `P_Ox` = 0 for 20230718A; the RM of 20220319D (59 for 59.9); and the nebular SFR of 20121102A and 20200906A, which use a negative A_V.
+- **Priority 2, open (95):** these need a paper. Most are FRB ellipses (22), P_host (15; 11 are Marnoch2026 against the repo's own PATH run), host positions (12) and DM (12).
+- **Priority 3, sheet-side errors (26):** mostly decimal degrees that contradict the sexagesimal columns of the same row. For information only, since you cannot write to the sheet.
+- **Priority 4, nothing to do (143):** rounding, conventions, offsets that follow a position, and host centroids within 0.5″.
+- **Self-check:** the FRB JSONs agree with `FRBs_base.csv` in every value; only their reference codes are old. Six host JSONs hold a position from an older `Coord`.
+
+#### Changes to the plan
+
+- **The script is one driver plus a folder of modules**, not a single file. The agents wrote one module per sheet tab, and I kept them separate in `prompts/reconcile_lib/` so that each can be read and tested alone.
+- **A fifth recommendation, `fix repo`,** for a repo problem that is independent of the sheet value (3 rows).
+- **A `priority` column** (1 to 4) implements your QC9 answer: repo changes first.
+- **Ellipse tolerance:** 0.015″ is meaningless for arcminute ellipses, so for those the test is 1% or the rounding of the coarser number. This turns 21 rows into agreements (20 are CHIME2025 rows rounded to 0.001 arcmin).
+- **FRB quantities are compared with `FRBs_base.csv`**, and host position, z and P_host with `public_hosts.csv`, because those are the files you would edit.
+- **One crosswalk error fixed:** the December sheet uses `Connor2025`, not `Connor2024`.
+
+#### Questions
+
+- **QC15. Priority 1.** Shall I prepare the seven repo changes (edits to `public_hosts.csv`, `FRBs_base.csv`, and `min_AV=0` in `build_hosts.py`) for you to review and commit?
+>A.
+- **QC16. Stellar masses of the DSA hosts.** 30 of the 60 sheet-only M* values are already in `Literature/sharma2024_orig.csv`, which `sharma2024_derived.csv` does not carry (the JSONs hold only the total formed mass). Shall I add `Mstar` to the derived table from the original one? Five of the 30 do not match the sheet, and I would take the table.
+>A.
+- **QC17. P_host.** For 11 hosts the sheet cites Marnoch2026 and the repo holds its own PATH run. Which should the website show? If the repo run, I mark these `keep repo` and they leave the open list.
+>A.
+- **QC18. Papers.** `reconcile_papers.csv` is sorted by the number of open rows each paper settles. Once PDFs are in `~/Astronomy/FRB/website/papers/` under the names in the `pdf` column, I can check the open rows against them. Is that the next step you want?
+>A.
+- **QC19. The 25 sheet-only FRBs.** 13 are already in `FRBs_base.csv`. Do you want them added to `public_hosts.csv` as part of this work, or later?
 >A.
 
 ### Linking
@@ -732,3 +859,21 @@ Changed: `website/link_sheet_refs.csv` (copied again from `~/Astronomy/FRB/websi
 On the laptop; read-only except for this file. To size the outputs, ran a rough count (scratchpad `dry.py`) on the 147 FRBs that are in both the December sheet and `public_hosts.csv`, with the draft tolerances and the rules agreed in Linking: 1576 values agree, 299 differ, 411 are only in the sheet and 36 only in the repo. The count is approximate: it does not yet use the reference crosswalk, group the dependent rows, or classify causes. It joins `20261031A`/`B` and treats the remaining sentinels as "no value".
 
 Wrote the plan in Q&A / Comparison: four outputs in `website/` (a report, a CSV of differences with recommendations and decision columns, a CSV of one-sided values, and the script), the columns of the differences file, the cause classes behind the recommendations, and QC1 to QC8. No output file was written, no data or code was changed, and nothing was committed.
+
+### Comparison, prompt 2: Plan, second round (2026-12-28, Claude Fable 5.2)
+
+On the laptop; read-only except for this file. Read the answers to QC1–QC8. To see what the 0.1″ position tolerance does, counted the position separations again (scratchpad `dry2.py`), with an allowance for the rounding of each coordinate: 53 host and 21 FRB positions exceed 0.1″ (17 and 12 exceeded 0.5″), and 12 and 4 of them agree within rounding. Counted the links in the sheet's `References` tab (104 ADS, 7 ATel, about 24 arXiv records) to see how many DOIs are known. This was a sizing count; the comparison itself was not run and no output was written.
+
+Wrote the second round in Q&A / Comparison: what is settled, the effect of the 0.1″ tolerance, the layout of the new paper list (`reconcile_papers.csv`), a `confidence` column, the default leanings, and QC9 to QC14. Nothing else was changed, and nothing was committed.
+
+### Comparison, prompt 3: The comparison (2026-12-28, Claude Fable 5.2 with four Claude Opus agents)
+
+- **Read** the answers to QC9 to QC14: the repo takes over, non-rounding host shifts within 0.5″ are `different measurement`, the ADS link is enough, the paper list covers both scopes, and PDFs go in `~/Astronomy/FRB/website/papers/`.
+- **Wrote a shared helper** (loaders, sentinels, tolerances, reference crosswalk) and gave four Opus agents one part each: the host tab, the FRB tab, the derived tab with the repo self-check, and the paper catalogue with the one-sided FRBs. Each agent wrote a module, checked 8 to 13 records by hand against the raw files, and reported.
+- **Fixed after the agents' reports:** the crosswalk paired the repo's `Connor2025` with `Connor2024`, but the December sheet uses `Connor2025`; added the old code `Muller25`.
+- **Wrote (Fable)** `prompts/reconcile_website.py`, which turns the records into recommendations and writes `website/reconcile_report.md`, `reconcile_differences.csv` (271 rows), `reconcile_ingest.csv` (445 rows) and `reconcile_papers.csv` (80 rows). The agents' modules are in `prompts/reconcile_lib/`.
+- **Result:** 1448 agree, 271 differ (7 repo should change, 95 open, 26 sheet-side errors, 143 nothing to do), 414 sheet-only values, 31 repo-only values.
+- **Not done:** no paper was opened, so the 95 open rows stay `check paper`. No repo data, JSON or sheet was changed; nothing was rebuilt, tested or committed. `website/link_sheet_and_repo.md` still describes the October state.
+- **Caveat:** some causes and the `OVERRIDE` table in the script are hand diagnoses for individual FRBs of this export.
+- **New files for Xavier to add:** `prompts/reconcile_website.py`, `prompts/reconcile_lib/` (9 files), and the four files in `website/`.
+- **Questions** QC15 to QC19 are in `Q&A/Comparison`.
