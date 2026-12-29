@@ -4,7 +4,7 @@
     "dec": 33.14789805555556,
     "dec_FRB": 33.14793156,
     "derived": {
-        "AV_nebular": -0.15931355669259373,
+        "AV_nebular": 0.0,
         "AV_old": 0.11,
         "AV_old_loerr": 0.06,
         "AV_old_ref": "Gordon2023",
@@ -43,7 +43,7 @@
         "SFR_SED_loerr": 0.01,
         "SFR_SED_ref": "Gordon2023",
         "SFR_SED_uperr": 0.02,
-        "SFR_nebular": 0.13030556188049094,
+        "SFR_nebular": 0.14656100775158684,
         "SFR_photom": 0.002035787096368971,
         "SFR_photom_err": 0.005813702135185201,
         "SMStar": 13035903.263379255,
@@ -125,6 +125,9 @@
         "ang_best_err": 0.015504405356396151,
         "physical": 0.7510479525809729,
         "physical_err": 0.05132675654483613
+    },
+    "path": {
+        "P_Ox": 1.0
     },
     "photom": {
         "EBV": 0.6798,
