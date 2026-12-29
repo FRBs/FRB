@@ -10,6 +10,8 @@ Run from the repo root, in the `astro` env, on a machine with $FRB_GDB
     python prompts/rebuild_pr_hosts.py --retry 2          # re-run hosts that lost a band
     python prompts/rebuild_pr_hosts.py --hosts 20180916B --keep-morphology 20180916B
                                     # build without Galfit, keep the committed morphology
+    python prompts/rebuild_pr_hosts.py --hosts 20121102A --keep-photom
+                                    # keep the survey photometry of the JSON, no survey queries
 
 For every host the committed JSON (git HEAD) is compared with the rebuilt
 one.  A host that *lost* photometry bands not listed in its Bad_photom
@@ -110,6 +112,9 @@ def main():
     ap.add_argument('--keep-morphology', default='',
                     help='Comma-separated hosts to build without Galfit (Galfit file missing); '
                          'their committed morphology block is copied into the new JSON')
+    ap.add_argument('--keep-photom', action='store_true',
+                    help='Do not query the surveys: keep the survey photometry and E(B-V) of '
+                         'the existing JSONs, and read the literature photometry again')
     ap.add_argument('--dry-run', action='store_true', help='Check the setup and list the hosts')
     ap.add_argument('--report', default='rebuild_report.md', help='Markdown report file')
     args = ap.parse_args()
@@ -160,7 +165,7 @@ def main():
             attempt += 1
             print(f"\n===== {host} (attempt {attempt}) =====")
             try:
-                build_hosts.run(row)
+                build_hosts.run(row, keep_photom=args.keep_photom)
                 error = None
             except Exception as e:  # keep going with the other hosts
                 error = f'{type(e).__name__}: {e}'

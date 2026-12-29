@@ -60,7 +60,7 @@ The script and its modules were moved from `prompts/` to `website/` after they w
 - **M*, SFR and Z_gas:** the Repo wins where it has a value. Sheet-only values are candidates to ingest.
 - **Not compared, and not part of this work:** magnitudes, `Semiaxis_a/b`, `PosAngle`, `err_RA/Dec`, literature offsets, `DM_MW`, `DM_halo`, `err_z`, the flag columns, and all errors.
 - **Deferred (answers to QC15 and QC19):** no Priority 1 change is applied until the literature has been checked. The 25 FRBs that are only in the sheet wait until the differences and the missing data are done.
-- **Host JSONs:** Xavier will rebuild them without querying the surveys again. How the existing survey photometry is kept is still open (QL20 in `prompts_compare.md`).
+- **Host JSONs:** Xavier will rebuild them without querying the surveys again. The survey photometry is kept with the option `keep_photom` of the host build (QP5; this replaces QL20 in `prompts_compare.md`).
 
 ### Papers
 
@@ -121,6 +121,65 @@ the survey data.  Is it possible to keep the `photom` data as in the JSON file,
 update any values from the Literature tables, and otherwise proceed as normal?
 Consider this and discuss with me in the `Q&A/Priority 1` section.
 Use Opus. Log your work.
+
+5. Ok, read my answers to your last round of questions and modify the code. 
+I will then rebuild the Priority 1 hosts on `profx`.
+Paste the commands I need to execute on `profx` in prompt #6 below
+Use Opus. Log your work.
+
+6. **On profx**
+
+First commit and push the changes on the laptop. Then, on `profx`:
+
+```bash
+# (a) Setup: go to the FRB repo there, and get the branch
+cd <FRB repo on profx>
+conda activate astro
+git checkout web_page_reconcile
+git pull
+export FRB_GDB=/mnt/tank/Astronomy/Galaxy_DB/
+
+# (b) Tests. The first needs no network; the second is a full host build with survey queries
+pytest frb/tests/test_build.py -k keep_photom
+pytest frb/tests/test_build.py -k host_build
+
+# (c) The four FRB JSONs (before the hosts)
+frb_build FRBs --frb FRB20240203C,FRB20240312D,FRB20240525A,FRB20220319D
+
+# (d) The six host JSONs, without survey queries. The dry run must list 6 hosts,
+#     with no warning about $FRB_GDB or about where frb is imported from
+HOSTS=20121102A,20200906A,20230718A,20240203C,20240312D,20240525A
+python prompts/rebuild_pr_hosts.py --hosts $HOSTS --keep-photom --dry-run
+python prompts/rebuild_pr_hosts.py --hosts $HOSTS --keep-photom --report rebuild_report_priority1.md
+
+# (e) Check
+cat rebuild_report_priority1.md
+git status --short
+python - <<'EOF'
+import json
+for n in ['20121102A', '20200906A', '20230718A', '20240203C', '20240312D', '20240525A']:
+    d = json.load(open(f'frb/data/Galaxies/{n}/FRB{n}_host.json'))
+    x = d.get('derived', {})
+    print(n, 'z', d['redshift']['z'], '| AV', x.get('AV_nebular'), '| SFR', x.get('SFR_nebular'),
+          '| P_Ox', d.get('path', {}).get('P_Ox'), '| photom', len(d.get('photom', {})))
+print('RM', json.load(open('frb/data/FRBs/FRB20220319D.json'))['RM']['value'])
+EOF
+```
+
+Expected from the check in (e):
+
+| Host | z | AV | SFR | P_Ox | photom |
+|---|---|---|---|---|---|
+| 20121102A | 0.19273 | 0 | 0.1466 | 1.0 | 51 |
+| 20200906A | 0.3688 | None | 1.603 | 1.0 | 117 |
+| 20230718A | 0.0359 | None | None | 0.94 | 21 |
+| 20240203C | 0.2426 | None | None | None | 0 |
+| 20240312D | 0.0495 | None | None | None | 0 |
+| 20240525A | 0.3266 | None | None | None | 0 |
+
+The last line must be `RM 59.9`. In the report, only 20200906A should have flags: `lost_neb_lines` (Hbeta) and `lost_derived` (AV_nebular). Any `lost_bands` or `lost_morphology` is a problem: do not commit that host, and send me the report.
+
+If all is well, commit the 4 FRB JSONs and the 6 host JSONs (not the report), and push.
 
 ### Priority 2
 
@@ -411,6 +470,78 @@ All seven approved changes are applied in the CSVs and the code. The JSONs are n
 
 **After the host rebuild**, the two SFR rows will still differ from the sheet (0.147 against 0.230, a different IMF; 1.60 against 0.480, an error in the published value). The script would go on calling them Priority 1, because those two recommendations are written by hand in it. I will correct that when the rebuilt JSONs are here.
 
+#### Answers to prompt 4 (2026-12-28, Claude Opus 5.6)
+
+**Yes, it is possible, and I recommend it over the three options of QL20.** The build would take the survey magnitudes from the committed JSON, rebuild the literature magnitudes from the tables, and do everything else as now. I tried it on all 148 hosts with a prototype outside the Repo. Nothing in the Repo's code or data was changed.
+
+**How it would work.** A new option of the host build, `keep_photom`, next to `skip_surveys`:
+
+1. **Survey values:** read `photom` from the committed JSON and keep every magnitude that has no `_ref`. The build gives a `_ref` to literature values only, so this separates the two: 822 survey values on 86 hosts, 635 literature values.
+2. **Literature values:** drop the old ones and read them again from the tables, as now. They replace a survey value in the same filter, as now.
+3. **Extinction:** correct only the literature values, with the E(B-V) stored in the JSON. The survey values in the JSON are already corrected and must not be corrected twice. IRSA is then not queried either.
+4. **The rest is unchanged:** `Bad_photom`, CIGALE, pPXF, Galfit, nebular lines, literature `derived` values, `P_Ox`.
+
+Step 2 differs a little from your description ("update any values"). If the build only updated the values, a magnitude that was removed from a literature table would stay in the JSON for ever.
+
+**What the prototype gave (148 hosts)**
+
+| Result | Hosts |
+|---|---|
+| `photom` as in the committed JSON, apart from the reference codes | 137 |
+| A small shift in literature SDSS magnitudes | 5 |
+| Empty (masked) table entries that must be filtered out; no real change | 6 |
+
+- **No survey value was lost or changed**, and all 118 old reference codes in `photom` became the new ones (for example `Shannon2024` to `Shannon2025`). That was the purpose of option (a) of QL20.
+- **The five SDSS cases** are 20190608B, 20211212A, 20220319D, 20230216A and 20230307A. When the SDSS survey is queried, its own extinction values are applied to the literature SDSS magnitudes too. Without the query, the E(B-V) of the JSON is used, as for every other filter. The shift is at most 0.003 mag, except for 20220319D (up to 0.06 mag).
+
+**What it cannot do**
+
+- **Moved hosts.** The stored magnitudes and E(B-V) belong to the old position. The largest shift between `public_hosts.csv` and a JSON is now 0.2″ (20190711A), which is harmless. Priority 2, prompt 4 may move some hosts by several arcseconds, so the option should stop when the shift is above 0.5″ and ask for a survey query.
+- **Hosts without photometry.** 35 JSONs have an empty `photom`, among them 20240203C, 20240312D and 20240525A. The option leaves them empty, with no E(B-V). They need one survey query at some point.
+- **A wrong survey match.** `Survey_match` has no effect without a query. `Bad_photom` still works.
+- **A new E(B-V).** Three hosts have an open E(B-V) (20220912A, 20221027A, 20240310A; Priority 2, prompt 8). If one changes, the kept magnitudes can be shifted to the new value without a query, because the correction in magnitudes is proportional to E(B-V) to better than 1%. The exception is survey SDSS magnitudes, which use the extinction of SDSS.
+- **The laptop.** Hosts with pPXF, CIGALE or Galfit products still need `$FRB_GDB`, so the rebuild stays on `profx`. It should be much faster and more repeatable than before, since no online service is needed.
+
+**What I would write:** the option in `build_hosts.py`, a `--keep-photom` flag in `prompts/rebuild_pr_hosts.py`, and a test. You could then rebuild the six hosts of prompt 3 first, and all the others when you like.
+
+#### Questions
+
+- **QP5. Go ahead?** Shall I implement `keep_photom` as described? It would replace QL20.
+>A.  Yes, go ahead.
+
+- **QP6. Default or option?** I recommend an option, with the survey query as the default, so that new hosts still get their photometry. The rebuild driver would use the option when you pass the flag. Agreed?
+>A. Yes, an optional flag
+
+- **QP7. The five SDSS hosts.** Do you accept the small shifts (at most 0.003 mag, and 0.06 mag for 20220319D)? I recommend yes: these literature magnitudes would then be corrected like all the others.
+>A. Yes, accept the small shifts.
+
+- **QP8. The 35 hosts without photometry.** Leave them for a later survey query, or query them in this round? I recommend later, together with the 25 new FRBs from the sheet.
+>A. Leave them.  I will only rebuild the Priority 1 hosts.
+
+#### Answers to prompt 5 (2026-12-28, Claude Opus 5.6)
+
+`keep_photom` is in the code, and the commands for `profx` are in prompt 6.
+
+| File | Change |
+|---|---|
+| `frb/builds/build_hosts.py` | The option `keep_photom`, as described in the answers to prompt 4. It stops if the host has no JSON, or has moved by more than 0.5″ |
+| `frb/scripts/build.py` | Help text: `frb_build Hosts --options keep_photom` |
+| `prompts/rebuild_pr_hosts.py` | The flag `--keep-photom` |
+| `frb/tests/test_build.py` | Two tests that need neither the network nor `$FRB_GDB` |
+
+**Checks**
+- **All 148 hosts**, built with the real code in a temporary folder (without Galfit, pPXF and CIGALE, and with every query blocked): no error, and no survey magnitude changed. The only shifts are the five SDSS hosts of QP7.
+- **Four of the six Priority 1 hosts** can be built on the laptop, and give what we expect. 20121102A and 20200906A need `$FRB_GDB`, so `profx` is their first full test.
+- **Tests:** the two new ones pass, and so do `test_frbhosts.py` and `test_galaxies.py`.
+
+**Things to know**
+- **A correction to the answers to prompt 4.** I said that empty table entries had to be filtered out for six hosts with "no real change". In fact their committed JSONs hold 24 empty (`null`) magnitudes, all from `PastorMarazuela2025` (20220222C, 20230125D, 20230503E, 20230613A, 20230814F, 20231020B). The new option does not write them, so the driver will flag `lost_bands` when you rebuild these hosts one day. None of them is a Priority 1 host.
+- **`P_Ox` is new in the JSONs.** The current build writes a `path` section with `P_Ox`, which the committed JSONs do not have, except 20171020A. The six hosts will gain it. For a host without a P(O|x) the build wrote `NaN`, which is not valid JSON and may break a web page, so I made it leave the value out. This was not in your request.
+- **`P_Ox` of 20171020A** is 0 in its JSON and 0.9845 in `public_hosts.csv`. A rebuild fixes it. `public_hosts.csv` is the source for the package, so nothing else is affected.
+- **`NaN` elsewhere:** 13 committed host JSONs have other `NaN` values (redshifts, offsets, and some errors). This matters if the website reads the JSONs directly. I changed nothing there.
+
+No new questions.
+
 ### Priority 2
 
 ### Missing data
@@ -419,12 +550,28 @@ All seven approved changes are applied in the CSVs and the code. The JSONs are n
 
 ## Logs
 
+### Priority 1, prompt 5 (2026-12-28, Claude Opus 5.6)
+
+- **Read** the answers to QP5 to QP8.
+- **Added** the option `keep_photom` to `build_hosts.py`, the flag `--keep-photom` to `prompts/rebuild_pr_hosts.py`, and two tests. The build no longer writes a `NaN` for a missing `P_Ox`.
+- **Checked** the code on all 148 hosts in a temporary folder: no survey magnitude changes.
+- **Wrote** the commands for `profx`, with the expected results, in prompt 6.
+- **Not tested:** the full build of 20121102A and 20200906A, and `test_host_build`; they need `$FRB_GDB`.
+- **Changed no Repo data and no committed JSON.**
+
+### Priority 1, prompt 4 (2026-12-28, Claude Opus 5.6)
+
+- **Read** the photometry part of `build_hosts.py`, `parse_photom`, the extinction code, and QL20 in `prompts_compare.md`.
+- **Prototyped** (outside the Repo) keeping the survey photometry of the JSONs and rebuilding the literature values, for all 148 hosts: no survey value changes, and five hosts get small shifts in literature SDSS magnitudes.
+- **Wrote** the discussion and four questions (QP5 to QP8) in `Q&A/Priority 1`.
+- **Changed no code of the package and no Repo data.**
+
 ### Priority 1, prompt 3 (2026-12-28, Claude Opus 5.6)
 
 - **Applied** the seven approved changes: five rows of `public_hosts.csv`, four rows of `FRBs_base.csv`, and the nebular A_V block of `build_hosts.py`. Added a second `CRAFT` to `Projects` of 20230718A, which the build needs.
 - **Tested** the new block on the committed line fluxes, and the four FRB JSONs in a temporary folder.
 - **Ran** `prompts/check_repo_csvs.py`: the only new messages are the three FRB JSONs with the old z, which the rebuild fixes.
-- **Tests:** `test_frb.py`, `test_frbhosts.py` and `test_galaxies.py` pass. `test_build.py` (a full host build that queries the surveys) did not finish in 100 s; a longer run is in progress.
+- **Tests:** `test_frb.py`, `test_frbhosts.py` and `test_galaxies.py` pass. `test_build.py` (a full host build that queries the surveys) did not finish in 100 s, nor in a second run with a limit of 9 minutes, so it gave no result. It cannot pass on the laptop, because `$FRB_GDB` points to a folder that is not there; run it on `profx`.
 - **Ran** `reconcile_website.py`: 266 differences, 2 of them Priority 1 (the nebular SFRs, until the hosts are rebuilt).
 - **To rebuild on `profx`:** 4 FRB JSONs and 6 host JSONs. The commands are in `Q&A/Priority 1`.
 - **Changed no JSON.**

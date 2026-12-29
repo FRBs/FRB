@@ -3,6 +3,7 @@ FRB host galaxies"""
 
 import importlib_resources
 from importlib.resources import files
+import json
 import os
 import sys
 import warnings
@@ -154,6 +155,61 @@ def search_for_file(projects, references, root:str,
     #
     return found, found_file
             
+def photom_filter(key):
+    """ Name of the filter that a key of Host.photom belongs to
+
+    Args:
+        key (str): e.g. DECaL_g, DECaL_g_err, DECaL_g_flux_err
+
+    Returns:
+        str: e.g. DECaL_g
+    """
+    for suffix in ['_flux_err', '_flux', '_err', '_ref']:
+        if key.endswith(suffix):
+            return key[:-len(suffix)]
+    return key
+
+
+def load_survey_photom(frbname, coord, max_sep=0.5*units.arcsec):
+    """ Load the survey photometry from the existing JSON file of a host
+
+    Only literature photometry is given a _ref by the build, so the
+    magnitudes without one are taken to come from the surveys.  They are
+    already corrected for Galactic extinction, with the EBV of the JSON file.
+
+
+    Args:
+        frbname (str): TNS name with the FRB prefix, e.g. FRB20121102A
+        coord (astropy.coordinates.SkyCoord): Current host coordinate
+        max_sep (Quantity, optional): Largest allowed shift between coord
+            and the coordinate of the JSON file
+
+    Raises:
+        IOError: There is no JSON file for this host
+        ValueError: The host has moved by more than max_sep
+
+    Returns:
+        tuple: dict, float
+            Photometry items (magnitudes, errors and fluxes) of the surveys;
+            E(B-V) of the JSON file (None if it has no photometry)
+    """
+    json_file = files('frb').joinpath('data', 'Galaxies', frbname[3:],
+                                      f'{frbname}_host.json')
+    if not os.path.isfile(str(json_file)):
+        raise IOError(f"keep_photom needs an existing JSON file: {json_file}")
+    with open(str(json_file), encoding='utf-8') as f:
+        old = json.load(f)
+    # The photometry and EBV hold for the old position only
+    sep = coord.separation(SkyCoord(old['ra'], old['dec'], unit='deg'))
+    if sep > max_sep:
+        raise ValueError(f"The host of {frbname} moved by {sep.to('arcsec'):.2f}. "
+                         "Build it without keep_photom, to query the surveys again.")
+    photom = old.get('photom', {})
+    survey_photom = {key: value for key, value in photom.items()
+                     if key != 'EBV' and photom_filter(key)+'_ref' not in photom}
+    return survey_photom, photom.get('EBV')
+
+
 def read_lit_table(lit_entry, coord=None):
     """ Reade a literature table
 
@@ -200,6 +256,7 @@ def run(host_input:pandas.core.series.Series,
         build_ppxf:bool=False, 
         lit_refs:str=None,
         skip_surveys:bool=False,
+        keep_photom:bool=False,
         build_cigale:bool=False, is_host:bool=True,
         override:bool=False, out_path:str=None,
         outfile:str=None):
@@ -223,6 +280,11 @@ def run(host_input:pandas.core.series.Series,
         out_path (str, optional): Over-ride default outfile [not recommended; mainly for testing]
         skip_surveys (bool, optional): 
             Skip the survey data.  Useful for testing. Defaults to False.
+        keep_photom (bool, optional):
+            Do not query the surveys, but keep the survey photometry (and the
+            EBV) of the existing JSON file.  The literature photometry is read
+            again from the tables.  Survey_match has no effect.
+            Only for hosts. Defaults to False.
 
 
 
@@ -268,8 +330,17 @@ def run(host_input:pandas.core.series.Series,
 
     search_r = 1 * units.arcsec
 
+    # Survey data from the existing JSON file?
+    old_photom, old_EBV = {}, None
+    if keep_photom:
+        if not is_host:
+            raise ValueError("keep_photom only works for hosts")
+        old_photom, old_EBV = load_survey_photom(frbname, gal_coord)
+        nkeep = len({photom_filter(key) for key in old_photom})
+        print(f"Keeping {nkeep} survey magnitudes from the JSON file; no survey is queried")
+
     # Survey data
-    if not skip_surveys:
+    if not skip_surveys and not keep_photom:
         try:
             inside = survey_utils.in_which_survey(Frb.coord)
         except (requests.exceptions.ConnectionError, requests.exceptions.ReadTimeout) as e:  # Catches time-out from survey issues
@@ -371,6 +442,13 @@ def run(host_input:pandas.core.series.Series,
                 merge_tbl.remove_column('Name')
                 merge_tbl['Name'] = file_root
 
+    # Masked entries mean no measurement.  Without a survey table to merge
+    #   with, they have not been filled
+    if keep_photom and merge_tbl is not None:
+        for key in list(merge_tbl.keys()):
+            if np.ma.is_masked(merge_tbl[key][0]):
+                merge_tbl.remove_column(key)
+
     # Remove NSC for now
     if merge_tbl is not None:
         for key in merge_tbl.keys():
@@ -385,17 +463,28 @@ def run(host_input:pandas.core.series.Series,
                 if key in merge_tbl.keys():
                     merge_tbl.remove_column(key)
             print(f"Removing bad photometry: {filt}")
+    # Same for the photometry kept from the JSON file, which also gives way
+    #   to the literature
+    if keep_photom:
+        drop = bad_photom.split(',') if isinstance(bad_photom, str) else []
+        if merge_tbl is not None:
+            drop += [key for key in merge_tbl.keys() if key in galaxy_defs.valid_filters
+                     and merge_tbl[key][0] > galaxy_defs.PHOTOM_MISSING_MAX]
+        Host.photom.update({key: value for key, value in old_photom.items()
+                            if photom_filter(key) not in drop and 'NSC' not in key})
+        if old_EBV is not None:
+            Host.photom['EBV'] = old_EBV
     # Finish
     if merge_tbl is not None:
         # Dust correct
-        EBV = nebular.get_ebv(gal_coord)['meanValue']
+        EBV = old_EBV if old_EBV is not None else nebular.get_ebv(gal_coord)['meanValue']
         code = frbphotom.correct_photom_table(merge_tbl, EBV, Host.name)
 
         if code == -1:
             raise ValueError("Bad extinction correction!")
         # Parse
         Host.parse_photom(merge_tbl, EBV=EBV)
-    else:
+    elif len(Host.photom) == 0:
         print(f"No photometry for {file_root}")
 
     # CIGALE
@@ -578,8 +667,9 @@ def run(host_input:pandas.core.series.Series,
     if np.any(indx):
         # Get the row
         host_row = hosts_df.loc[indx].iloc[0]
-        # Set P_Ox
-        Host.path['P_Ox'] = host_row.P_Ox
+        # Set P_Ox (a NaN is not valid JSON)
+        if np.isfinite(host_row.P_Ox):
+            Host.path['P_Ox'] = host_row.P_Ox
         # Reference would go here
 
     # Vet all
@@ -606,7 +696,8 @@ def main(frbs:list, options:str=None, hosts_file:str=None, lit_refs:str=None,
 
     Args:
         frbs (list): [description]
-        options (str, optional): [description]. Defaults to None.
+        options (str, optional): Any of cigale, ppxf, skip_surveys,
+            keep_photom (see run()), comma separated. Defaults to None.
         hosts_file (str, optional): [description]. Defaults to None.
         lit_refs (str, optional): [description]. Defaults to None.
         override (bool, optional): [description]. Defaults to False.
@@ -616,7 +707,7 @@ def main(frbs:list, options:str=None, hosts_file:str=None, lit_refs:str=None,
             Here for testing
     """
     # Options
-    build_cigale, build_ppxf, skip_surveys = False, False, False
+    build_cigale, build_ppxf, skip_surveys, keep_photom = False, False, False, False
     if options is not None:
         if 'cigale' in options:
             build_cigale = True
@@ -624,6 +715,8 @@ def main(frbs:list, options:str=None, hosts_file:str=None, lit_refs:str=None,
             build_ppxf = True
         if 'skip_surveys' in options:
             skip_surveys = True
+        if 'keep_photom' in options:
+            keep_photom = True
 
     # Read public host table
     host_tbl = hosts.load_host_tbl(hosts_file=hosts_file)
@@ -648,7 +741,7 @@ def main(frbs:list, options:str=None, hosts_file:str=None, lit_refs:str=None,
         for ii in idx:
             run(host_tbl.iloc[ii], 
                 build_cigale=build_cigale, build_ppxf=build_ppxf,
-                skip_surveys=skip_surveys,
+                skip_surveys=skip_surveys, keep_photom=keep_photom,
                 is_host=is_host, lit_refs=lit_refs, override=override,
                 outfile=outfile, out_path=out_path)
             # Any additional ones are treated as candidates

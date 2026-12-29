@@ -2,8 +2,15 @@
 
 # TEST_UNICODE_LITERALS
 
+import json
 import os
+from importlib.resources import files
+
+import numpy as np
 import pytest
+
+from astropy import units
+from astropy.coordinates import SkyCoord
 
 from frb.scripts import build
 from frb.builds import build_hosts
@@ -41,3 +48,50 @@ def test_host_build():
 
     # Clean up
     os.remove(outfile)
+
+
+def host_json(name, path=None):
+    """ Load a host JSON file, by default the one in the Repo """
+    if path is None:
+        path = files('frb').joinpath('data', 'Galaxies', name)
+    with open(os.path.join(str(path), f'FRB{name}_host.json'), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def test_keep_photom(monkeypatch, tmp_path):
+    """ keep_photom: no queries, and the photometry is that of the Repo """
+    def no_query(*args, **kwargs):
+        raise AssertionError("keep_photom must not query a service")
+    monkeypatch.setattr(build_hosts.survey_utils, 'in_which_survey', no_query)
+    monkeypatch.setattr(build_hosts.nebular, 'get_ebv', no_query)
+    monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))  # No CIGALE, pPXF
+
+    # Survey only; survey + Sharma2024; Sharma2024 with masked entries
+    names = ['20230718A', '20220204A', '20220222C']
+    build_hosts.main(names, options='keep_photom', out_path=str(tmp_path))
+    for name in names:
+        old, new = host_json(name)['photom'], host_json(name, tmp_path)['photom']
+        # Empty (null) magnitudes of the literature are not written
+        empty = {key for key in old if old[build_hosts.photom_filter(key)] is None}
+        assert (len(empty) > 0) == (name == '20220222C')
+        assert set(new) == set(old) - empty
+        for key in new:
+            if not key.endswith('_ref'):
+                assert np.isclose(old[key], new[key], rtol=1e-6), (name, key)
+
+    # P_Ox is written only when there is one
+    build_hosts.main(['20240203C'], options='keep_photom', out_path=str(tmp_path))
+    assert host_json('20230718A', tmp_path)['path']['P_Ox'] > 0.
+    assert 'P_Ox' not in host_json('20240203C', tmp_path).get('path', {})
+
+
+def test_keep_photom_moved_host():
+    old = host_json('20230718A')
+    coord = SkyCoord(old['ra'], old['dec'], unit='deg')
+    photom, EBV = build_hosts.load_survey_photom('FRB20230718A', coord)
+    assert 'DELVE_z' in photom
+    assert EBV == old['photom']['EBV']
+    # Too far from the position of the photometry
+    with pytest.raises(ValueError):
+        build_hosts.load_survey_photom(
+            'FRB20230718A', coord.directional_offset_by(0*units.deg, 1*units.arcsec))
