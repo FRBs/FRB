@@ -1,18 +1,18 @@
 id,priority,prompt,FRB,quantity,sheet_value,sheet_ref,repo_value,repo_ref,pdfs,paper_checked,where_in_paper,paper_value,verdict,proposed_change,decision,decided_by,note
-20240203C:z,1,P1.1,20240203C,z,0.2426,Gordon2025,0.243,gordon2025,Gordon2025.pdf,,,,,,,,
-20240312D:z,1,P1.1,20240312D,z,0.0495,Gordon2025,0.049,gordon2025,Gordon2025.pdf,,,,,,,,
-20240525A:z,1,P1.1,20240525A,z,0.3266,Gordon2025,0.327,gordon2025,Gordon2025.pdf,,,,,,,,
-20230718A:P_host,1,P1.1,20230718A,P_host,0.94,Glowacki2024,0.0,shannon2025,Glowacki2024.pdf Shannon2025.pdf,,,,,,,,
-20220319D:RM,1,P1.1,20220319D,RM,59.9,Sherman2024,59,"Ravi2023,Law2024,Sherman2024",Sherman2024.pdf Ravi2023a.pdf Law2024.pdf,,,,,,,,
-20121102A:SFR_nebular,1,P1.2,20121102A,SFR_nebular,0.230,Tendulkar2017,0.1303,computed (repo),Tendulkar2017.pdf,,,,,,,,
-20200906A:SFR_nebular,1,P1.2,20200906A,SFR_nebular,0.480,Bhandari2022,0.4257,computed (repo),Bhandari2022.pdf,,,,,,,,
+20240203C:z,1,P1.1,20240203C,z,0.2426,Gordon2025,0.243,gordon2025,Gordon2025.pdf,Gordon2025,"Appendix C, Table C1 (p. 25); Table 1; Sect. 3.4",0.2426 in Table C1; 0.243 in Table 1; uncertainty about 0.001,keep sheet,z: 0.243 -> 0.2426 for 20240203C in public_hosts.csv and in FRBs_base.csv,approve,JXP,The repo value is the 3-decimal one of Table 1. The change is within the uncertainty of the paper.
+20240312D:z,1,P1.1,20240312D,z,0.0495,Gordon2025,0.049,gordon2025,Gordon2025.pdf,Gordon2025,"Appendix C, Table C1 (p. 25); Table 1; Sect. 3.4",0.0495 in Table C1; 0.049 in Table 1; uncertainty about 0.001,keep sheet,z: 0.049 -> 0.0495 for 20240312D in public_hosts.csv and in FRBs_base.csv,approve,JXP,The repo value is the 3-decimal one of Table 1. The change is within the uncertainty of the paper.
+20240525A:z,1,P1.1,20240525A,z,0.3266,Gordon2025,0.327,gordon2025,Gordon2025.pdf,Gordon2025,"Appendix C, Table C1 (p. 25); Table 1; Sect. 3.4",0.3266 in Table C1; 0.327 in Table 1; uncertainty about 0.001,keep sheet,z: 0.327 -> 0.3266 for 20240525A in public_hosts.csv and in FRBs_base.csv,approve,JXP,The repo value is the 3-decimal one of Table 1. The change is within the uncertainty of the paper.
+20230718A:P_host,1,P1.1,20230718A,P_host,0.94,Glowacki2024,0.0,shannon2025,Glowacki2024.pdf Shannon2025.pdf,Glowacki2024; Shannon2025,Glowacki2024 Sect. 2.1 (p. 2); Shannon2025 Tables C1 and C2 have no row for this FRB,"94% (PATH, standard priors, DECaPS2 r band, corrected for Galactic extinction)",keep sheet,P_Ox: 0 -> 0.94 for 20230718A in public_hosts.csv; add glowacki2024 to its References there (QP1),approve,JXP,The 0 is not in either paper. It was typed into public_hosts.csv on 2025-03-22 (commit f9ef66a7).
+20220319D:RM,1,P1.1,20220319D,RM,59.9,Sherman2024,59,"Ravi2023,Law2024,Sherman2024",Sherman2024.pdf Ravi2023a.pdf Law2024.pdf,Sherman2024,Table 2 (p. 4),59.9 +/- 14.3 rad/m^2,keep sheet,RM: 59 -> 59.9 for FRB20220319D in FRBs_base.csv (RM_err 14.3 stays),approve,JXP,"The repo has the same error, so the decimal was dropped. Law2024 and Ravi2023a (PDFs missing) were not read; not needed for this value."
+20121102A:SFR_nebular,1,P1.2,20121102A,SFR_nebular,0.230,Tendulkar2017,0.1303,computed (repo),Tendulkar2017.pdf,Tendulkar2017; Bhandari2022,Tendulkar2017 Table 1 and Sect. 4.2; Bhandari2022 Tables A1 and A3,"Tendulkar2017: 0.23 (Kennicutt/Salpeter, no host dust correction); Bhandari2022: 0.15 +/- 0.04 (Chabrier)",neither,"build_hosts.py line 496: calc_nebular_AV('Ha/Hb', min_AV=0.), and print a warning when the unclipped A_V is below -0.5 (QP4); rebuild the host. AV_nebular -0.159 -> 0; SFR_nebular 0.1303 -> 0.1466",approve,JXP,"0.1466 / 0.63 = 0.233, the sheet value in a Salpeter IMF. The line fluxes stay as they are, corrected with the published A_V = 2.42 (QP2)."
+20200906A:SFR_nebular,1,P1.2,20200906A,SFR_nebular,0.480,Bhandari2022,0.4257,computed (repo),Bhandari2022.pdf,Bhandari2022,Tables A1 and A3,"0.48 +/- 0.14; Halpha 6.49, Hbeta 4.25 (1e-16 erg/s/cm2)",neither,Add Hbeta to Bad_EM_lines of 20200906A in public_hosts.csv (QP3); same build_hosts.py fix as 20121102A; rebuild the host. Hbeta and AV_nebular (-1.797) disappear; SFR_nebular 0.4257 -> 1.603,approve,JXP,"The published 0.48 has the same negative A_V: the F99 curve gives 0.49 from the published fluxes. Hbeta looks too strong. Without Hbeta no A_V is computed, so the SFR has no host dust correction."
 20171020A:host_position,2,P2.4,20171020A,host_position,333.853125 -19.585280,Mahony2018,333.852000 -19.586000,Mahony2018,Mahony2018.pdf,,,,,,,,
 20180301A:host_position,2,P2.4,20180301A,host_position,93.226792 4.670250,Bhandari2022,93.226830 4.670477,"Bhandari2022,gordon2023",Bhandari2022.pdf Gordon2023.pdf,,,,,,,,
 20181030A:host_position,2,P2.4,20181030A,host_position,158.594181 73.763830,Ibik2024a,158.596267 73.764978,bhardwaj2021b,Ibik2024a.pdf Bhardwaj2021b.pdf,,,,,,,,
 20200120E:host_position,2,P2.4,20200120E,host_position,148.889470 69.065142,SGA2020,148.888221 69.065295,"Bhardwaj2021,Kirsten2022",Bhardwaj2021a.pdf Kirsten2022.pdf,,,,,,,,
 20211203C:host_position,2,P2.4,20211203C,host_position,204.562625 -31.380139,Shannon2025,204.562480 -31.380061,"gordon2023,shannon2025",Shannon2025.pdf Gordon2023.pdf,,,,,,,,
 20220319D:host_position,2,P2.4,20220319D,host_position,32.170040 71.036010,Law2024,32.170250 71.035875,sharma2024,Law2024.pdf Sharma2024.pdf,,,,,,,,
-20220610A:host_position,2,P2.4,20220610A,host_position,351.073210 -33.513710,Ryder2023,351.073465 -33.513727,"ryder2023,gordon2024,shannon2025",Ryder2023.pdf gordon2024.pdf Shannon2025.pdf,,,,,,,,
+20220610A:host_position,2,P2.4,20220610A,host_position,351.073210 -33.513710,Ryder2023,351.073465 -33.513727,"ryder2023,gordon2024,shannon2025",Ryder2023.pdf Gordon2024.pdf Shannon2025.pdf,,,,,,,,
 20221022A:host_position,2,P2.4,20221022A,host_position,48.588750 86.865830,McKinven2025,48.572600 86.867490,mckinven2025,McKinven2025.pdf,,,,,,,,
 20230718A:host_position,2,P2.4,20230718A,host_position,128.161010 -40.451510,AllWISE,128.161417 -40.451297,shannon2025,Shannon2025.pdf,,,,,,,,
 20231229A:host_position,2,P2.4,20231229A,host_position,26.465874 35.110886,CHIME2025,26.467750 35.107831,leung2025,CHIME2025.pdf,,,,,,,,
@@ -21,11 +21,11 @@ id,priority,prompt,FRB,quantity,sheet_value,sheet_ref,repo_value,repo_ref,pdfs,p
 20220912A:E(B-V),2,P2.8,20220912A,E(B-V),0.5311,Schlafly2011,0.203,IRSA (SandF),,,,,,,,,
 20221027A:E(B-V),2,P2.8,20221027A,E(B-V),0.0216,Schlafly2011,0.0325,IRSA (SandF),,,,,,,,,
 20240310A:E(B-V),2,P2.8,20240310A,E(B-V),0.0622,Schlafly2011,0.0093,IRSA (SandF),,,,,,,,,
-20180924B:z,2,P2.3,20180924B,z,0.3214,Bannister2019,0.3212,"Bannister2019,Heintz2020,mannings2021,simha2021a,gordon2023,shannon2025",Bannister2019.pdf Heintz2020.pdf Mannings2021.pdf simha2021a.pdf Gordon2023.pdf Shannon2025.pdf,,,,,,,,
+20180924B:z,2,P2.3,20180924B,z,0.3214,Bannister2019,0.3212,"Bannister2019,Heintz2020,mannings2021,simha2021a,gordon2023,shannon2025",Bannister2019.pdf Heintz2020.pdf Mannings2021.pdf Simha2021a.pdf Gordon2023.pdf Shannon2025.pdf,,,,,,,,
 20190102C:z,2,P2.3,20190102C,z,0.2913,Bhandari2020a,0.29117,"Bhandari2020,Heintz2020,mannings2021,gordon2023,shannon2025",Bhandari2020a.pdf Heintz2020.pdf Mannings2021.pdf Gordon2023.pdf Shannon2025.pdf,,,,,,,,
 20191106C:z,2,P2.3,20191106C,z,0.10775,Ibik2024,0.1079,leung2025,Ibik2024.pdf CHIME2025.pdf,,,,,,,,
 20200120E:z,2,P2.3,20200120E,z,0.00013,Koss2022,0.0008,"Bhardwaj2021,Kirsten2022",Koss2022.pdf Bhardwaj2021a.pdf Kirsten2022.pdf,,,,,,,,
-20220610A:z,2,P2.3,20220610A,z,1.016,Ryder2023,1.017,"ryder2023,gordon2024,shannon2025",Ryder2023.pdf gordon2024.pdf Shannon2025.pdf,,,,,,,,
+20220610A:z,2,P2.3,20220610A,z,1.016,Ryder2023,1.017,"ryder2023,gordon2024,shannon2025",Ryder2023.pdf Gordon2024.pdf Shannon2025.pdf,,,,,,,,
 20220717A:z,2,P2.3,20220717A,z,0.36295,Rajwade2024,0.3633,rajwade2024,Rajwade2024.pdf,,,,,,,,
 20231230D:z,2,P2.3,20231230D,z,0.506,Gordon2025,0.505,muller2026,Gordon2025.pdf Muller2026.pdf,,,,,,,,
 20250316A:z,2,P2.3,20250316A,z,0.006354,Springbob2005,0.0069,dong2026,Springbob2005.pdf Dong2026.pdf,,,,,,,,

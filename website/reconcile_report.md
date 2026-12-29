@@ -250,7 +250,10 @@ By quantity: host_position 12, E(B-V) 3, z 8, P_host 15, lines 7, FRB_position 8
 
 ## Checks and decisions
 
-`reconcile_decisions.csv` has 102 rows: 0 with a paper checked, 0 with a verdict and 0 with a decision.
+`reconcile_decisions.csv` has 102 rows: 7 with a paper checked, 7 with a verdict and 7 with a decision.
+
+- **Verdicts:** keep sheet 5, neither 2.
+- **Decisions:** approve 7.
 
 ### PDFs per prompt
 
@@ -258,21 +261,21 @@ The prompts are those of `website/prompts_differences.md`. A row counts for ever
 
 | Prompt | Rows | With a verdict | PDFs there | PDFs missing |
 |---|---|---|---|---|
-| Priority 1, prompt 1: values that rest on a paper | 5 | 0 | Glowacki2024, Gordon2025, Shannon2025, Sherman2024 | Law2024, Ravi2023a |
-| Priority 1, prompt 2: nebular SFR and negative A_V | 2 | 0 | - | Bhandari2022, Tendulkar2017 |
+| Priority 1, prompt 1: values that rest on a paper | 5 | 5 | Glowacki2024, Gordon2025, Shannon2025, Sherman2024 | Law2024, Ravi2023a |
+| Priority 1, prompt 2: nebular SFR and negative A_V | 2 | 2 | Bhandari2022, Tendulkar2017 | - |
 | Priority 2, prompt 1: P_host, Marnoch2026 | 11 | 0 | Marnoch2026 | - |
-| Priority 2, prompt 2: P_host, origin of the repo values | 15 | 0 | Gordon2023, Marnoch2026, Shannon2025 | Bhandari2020a, Bhandari2022, CHIME2025, Dial2026, Heintz2020, Mannings2021, Muller2026, Prochaska2019, Rajwade2022 |
-| Priority 2, prompt 3: redshifts | 8 | 0 | Gordon2023, Gordon2025, Shannon2025 | Bannister2019, Bhandari2020a, Bhardwaj2021a, CHIME2025, Dong2026, Heintz2020, Ibik2024, Kirsten2022, Koss2022, Mannings2021, Muller2026, Rajwade2024, Ryder2023, Springbob2005, gordon2024, simha2021a |
-| Priority 2, prompt 4: host positions | 12 | 0 | Gordon2023, Gordon2025, Shannon2025, Sharma2024 | Bhandari2022, Bhardwaj2021a, Bhardwaj2021b, CHIME2025, Dial2026, Ibik2024a, Kirsten2022, Law2024, Mahony2018, McKinven2025, Ryder2023, Wang2025b, gordon2024 |
+| Priority 2, prompt 2: P_host, origin of the repo values | 15 | 0 | Bhandari2022, Gordon2023, Marnoch2026, Shannon2025 | Bhandari2020a, CHIME2025, Dial2026, Heintz2020, Mannings2021, Muller2026, Prochaska2019, Rajwade2022 |
+| Priority 2, prompt 3: redshifts | 8 | 0 | Gordon2023, Gordon2025, Shannon2025 | Bannister2019, Bhandari2020a, Bhardwaj2021a, CHIME2025, Dong2026, Gordon2024, Heintz2020, Ibik2024, Kirsten2022, Koss2022, Mannings2021, Muller2026, Rajwade2024, Ryder2023, Simha2021a, Springbob2005 |
+| Priority 2, prompt 4: host positions | 12 | 0 | Bhandari2022, Gordon2023, Gordon2025, Shannon2025, Sharma2024 | Bhardwaj2021a, Bhardwaj2021b, CHIME2025, Dial2026, Gordon2024, Ibik2024a, Kirsten2022, Law2024, Mahony2018, McKinven2025, Ryder2023, Wang2025b |
 | Priority 2, prompt 5: FRB positions and ellipses, ASKAP | 15 | 0 | Glowacki2024, Gordon2023, Scott2025, Shannon2025 | Bhandari2020a, Bhandari2020b, Bhandari2023, Day2020, Day2021, Deller2026, Heintz2020, Marnoch2023, Shannon2023, Woodland2023 |
 | Priority 2, prompt 6: FRB positions and ellipses, other telescopes | 15 | 0 | Sharma2024 | Amiri2023, Bhardwaj2024a, CHIME2025, Chime2023, Connor2025, Dong2026, Eftekhari2025, Hewitt2024b, Ibik2024, Li2025, McKinven2025, Rajwade2022, Shah2025, Verdi2026 |
 | Priority 2, prompt 7: DM and RM | 16 | 0 | Gordon2023, Gordon2025, Scott2025, Shannon2025, Sharma2024 | Bannister2019, Bhandari2020a, Bhandari2023, Bhardwaj2021a, Connor2025, Day2020, Day2021, Dong2026, Ibik2024b, Jahns-Schindler2026, Kirsten2022, Kumar2021, Li2025, Marcote2020, Michilli2023, Moroianu2026, Muller2026, Ng2024, Nimmo2022, Rajwade2024, Ravi2022, Ryder2023, Verdi2026 |
-| Priority 2, prompt 8: line fluxes, SFR and E(B-V) | 14 | 0 | Gordon2023, Sharma2024 | Bhandari2022, Eftekhari2023, Fong2021 |
+| Priority 2, prompt 8: line fluxes, SFR and E(B-V) | 14 | 0 | Bhandari2022, Gordon2023, Sharma2024 | Eftekhari2023, Fong2021 |
 | Missing data, prompt 1: stellar masses of the DSA hosts | 30 |  | Sharma2024 | - |
-| Missing data, prompts 2 and 3: values to ingest from papers | 258 |  | Glowacki2024, Gordon2025, Marnoch2026 | Alam2015, AnnaThomas2023, Bhandari2022, Bhardwaj2021b, Bhardwaj2024a, Bruni2025, Caleb2023, Caleb2025, Chen2025, Cook2025, Dial2026, Dong2026, Eftekhari2023, Eftekhari2025, Heintz2020, Ibik2024, Ibik2024a, Jahns-Schindler2026, Kumar2023, Lee-Waddell2023, Li2025, McKinven2022, McKinven2023, McKinven2025, Muller2026, Ng2024, Panther2023, Pastor-Marazuela2026, Rajwade2022, Rajwade2024, Rao2026, Ravi2023b, Ryder2023, Tendulkar2017, Tian2024, Verdi2026, Wang2025b, Zhang2026 |
+| Missing data, prompts 2 and 3: values to ingest from papers | 258 |  | Bhandari2022, Glowacki2024, Gordon2025, Marnoch2026, Tendulkar2017 | Alam2015, AnnaThomas2023, Bhardwaj2021b, Bhardwaj2024a, Bruni2025, Caleb2023, Caleb2025, Chen2025, Cook2025, Dial2026, Dong2026, Eftekhari2023, Eftekhari2025, Heintz2020, Ibik2024, Ibik2024a, Jahns-Schindler2026, Kumar2023, Lee-Waddell2023, Li2025, McKinven2022, McKinven2023, McKinven2025, Muller2026, Ng2024, Panther2023, Pastor-Marazuela2026, Rajwade2022, Rajwade2024, Rao2026, Ravi2023b, Ryder2023, Tian2024, Verdi2026, Wang2025b, Zhang2026 |
 | Missing data, prompt 4: values with no usable source | 91 |  | - | - |
 
-81 PDFs are needed in all; 8 are there and 73 are missing.
+81 PDFs are needed in all; 10 are there and 71 are missing.
 
 ## Values that only one side has
 

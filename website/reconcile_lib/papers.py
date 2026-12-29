@@ -122,7 +122,8 @@ def catalogue():
             sheet_uses={c: len(x) for c, x in sorted(p['su'].items())},
             repo_uses=dict(sorted(p['ru'].items())),
             sheet_frbs=sorted(p['sf']), repo_frbs=sorted(p['rf']),
-            pdf=(s or r) + '.pdf' if kd in ('paper', 'ATel') else '',
+            # capitalised: some repo codes exist only in lower case (gordon2024)
+            pdf=(s or r)[:1].upper() + (s or r)[1:] + '.pdf' if kd in ('paper', 'ATel') else '',
             # extras
             sheet_codes=sorted(p['scodes']), repo_codes=sorted(p['rcodes']),
             repo_json_values=p['jv'], note=NOTES.get(k, '')))

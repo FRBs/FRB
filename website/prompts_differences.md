@@ -60,12 +60,12 @@ The script and its modules were moved from `prompts/` to `website/` after they w
 - **M*, SFR and Z_gas:** the Repo wins where it has a value. Sheet-only values are candidates to ingest.
 - **Not compared, and not part of this work:** magnitudes, `Semiaxis_a/b`, `PosAngle`, `err_RA/Dec`, literature offsets, `DM_MW`, `DM_halo`, `err_z`, the flag columns, and all errors.
 - **Deferred (answers to QC15 and QC19):** no Priority 1 change is applied until the literature has been checked. The 25 FRBs that are only in the sheet wait until the differences and the missing data are done.
-- **Host JSONs:** Xavier will rebuild them without querying the surveys again. How the existing survey photometry is kept is still open (QL20 in `reconcile_for_website.md`).
+- **Host JSONs:** Xavier will rebuild them without querying the surveys again. How the existing survey photometry is kept is still open (QL20 in `prompts_compare.md`).
 
 ### Papers
 
 - **PDFs:** Xavier downloads them to `~/Astronomy/FRB/website/papers/`, named as in the `pdf` column of `reconcile_papers.csv` (for example `Shannon2025.pdf`). More will be added over time.
-- **There on 2026-12-28:** Glowacki2024, Gordon2023, Gordon2025, Marnoch2026, Scott2025, Shannon2025, Sharma2024, Sherman2024.
+- **There on 2026-12-28:** Bhandari2022, Glowacki2024, Gordon2023, Gordon2025, Marnoch2026, Scott2025, Shannon2025, Sharma2024, Sherman2024, Tendulkar2017.
 - **A row is settled only from a paper that Claude has read.** If the PDF is missing, the row stays open and the PDF is listed as needed.
 - **The Repo lists references per FRB or per host, not per number.** So a Repo value may come from any paper in its list, or from the Repo's own analysis (PATH runs, pPXF, Galfit, CIGALE).
 
@@ -89,12 +89,28 @@ Each prompt ends with "Log your work": answers and questions go in the matching 
 Put questions in `Q&A/Setup`.
 Use Fable. Log your work.
 
+2. I have answered the first set of questions in the Q&A/Setup section.
+Please read those and see if you have any additional ones.  If not, I will
+move on to Priority 1.
+Use Fable. Log your work.
+
 ### Priority 1
 
 1. Check the five Priority 1 rows that rest on a paper: z of 20240203C, 20240312D and 20240525A (Gordon2025), P_host of 20230718A (Glowacki2024), and RM of 20220319D (Sherman2024). Read the PDFs, record what each paper gives and where (table, section), and give a verdict for each row in `website/reconcile_decisions.csv`. Do not change any Repo data.
 Use Opus. Log your work.
 
+1b. I agree to keep the sheet for all 5 rows examined in prompt 1.
+Please update the decisions file with the appropriate verdicts.
+Use my initials "JXP" for the decided_by column.
+Use Opus. Log your work.
+
 2. Examine the nebular SFR of 20121102A and 20200906A. Explain how `build_hosts.py` arrives at a negative A_V, what `old_build_hosts.py` did, and which other hosts would change if `min_AV=0` were set. Propose the fix but do not apply it. Also look at the line fluxes of 20121102A, which carry a hard-coded A_V of 2.42.
+Use Opus. Log your work.
+
+2b. I have read your analysis and have then answered the questions you 
+posed in `Q&A/Priority 1`.  Read my responses.  Then update the decisions
+file with the appropriate verdicts and use my initials "JXP" for
+the decided_by column.
 Use Opus. Log your work.
 
 3. I have filled in my decisions for Priority 1 in `website/reconcile_decisions.csv`. Apply the changes that I approved, and tell me what I need to rebuild on `profx`.
@@ -105,31 +121,31 @@ Use Opus. Log your work.
 Work through one quantity at a time. In each prompt: read the PDFs that are available, record the paper value and its location in `website/reconcile_decisions.csv`, give a verdict (`keep repo`, `keep sheet`, `neither`, or `still open` with the PDF that is needed), and change no Repo data.
 
 1. **P_host, part 1 (11 rows).** Read Marnoch2026. Describe how its P_host values were derived (PATH version, priors, P(U), candidate catalogue, FRB localisation used), and compare its values with the sheet for the 11 hosts.
-Use Fable. Log your work.
+Use Opus. Log your work.
 
 2. **P_host, part 2.** Reconstruct where the Repo's `P_Ox` comes from for the same 11 hosts and for the four other open P_host rows (20190523A, 20201123A, 20240310A, 20250613A): the PATH tables in the Repo, the priors, and the papers in each host's list. Then recommend, host by host, which value the website should show.
-Use Fable. Log your work.
+Use Opus. Log your work.
 
 3. **Redshifts (8 rows).** Check each against the papers of both sides. Two of them (20220610A, 20231230D) changed in the Repo on 2026-12-23 (commit a7773e2e); find out why.
-Use Fable. Log your work.
+Use Opus. Log your work.
 
 4. **Host positions (12 rows).** These are the shifts above 0.5″ that are not sheet typos, including 20231229A (12″), 20221022A (6.8″), 20181030A (4.6″) and 20171020A (4.6″). For each, find the position in the papers, and say whether the difference matters for the offset and for P_host.
-Use Fable. Log your work.
+Use Opus. Log your work.
 
 5. **FRB positions and ellipses, ASKAP (15 rows).** Use Shannon2025, Scott2025, Day2021 and the other papers listed for these rows. For each ellipse say what the paper gives: statistical and systematic parts, confidence level, and the convention for the position angle.
-Use Fable. Log your work.
+Use Opus. Log your work.
 
 6. **FRB positions and ellipses, other telescopes (15 rows).** CHIME, DSA, EVN, MeerKAT and VLA. Include the two CHIME FRBs whose position angles look exchanged (20231025B, 20231025C) and the Dong2026 FRBs whose Repo positions are rounded to whole seconds.
-Use Fable. Log your work.
+Use Opus. Log your work.
 
 7. **DM and RM (16 rows).** For each, say which paper gives which value, and whether the two are different measurements (for example a structure-maximising DM, or the RM of a repeater at another epoch). Recommend which one the website should show.
-Use Fable. Log your work.
+Use Opus. Log your work.
 
 8. **Line fluxes, SFR and E(B-V) (14 rows).** Line fluxes of 20180301A and 20201124A; SFR from the SED of 20221027A and 20221029A (both cite Sharma2024); nebular SFR of 20180301A and 20191228A; and E(B-V) of 20220912A, 20240310A and 20221027A, which needs a new IRSA query at the host position, not a paper.
-Use Fable. Log your work.
+Use Opus. Log your work.
 
 9. I have filled in my decisions for Priority 2 in `website/reconcile_decisions.csv`. Apply the changes that I approved, run `reconcile_website.py` again, and report what is still open and what I need to rebuild on `profx`.
-Use Fable. Log your work.
+Use Opus. Log your work.
 
 ### Missing data
 
@@ -223,7 +239,130 @@ Use Fable. Log your work.
 - **QS5. New file to add.** `website/reconcile_decisions.csv` is untracked. The script, `common.py`, the README, the report and two CSVs are modified.
 >A. Added
 
+#### Answers to prompt 2 (2026-12-28, Claude Fable 5.2)
+
+I have no further questions. Priority 1 can start.
+
+- **QS1, QS2:** adopted as written. Nothing to change in the files.
+- **QS3:** done. The names are now `Gordon2024.pdf` and `Simha2021a.pdf`, in `reconcile_papers.csv`, in the report, and in the `pdfs` column of three rows of `reconcile_decisions.csv`. I edited those three cells directly, because the script does not write that file.
+- **QS4:** noted. Missing data, prompt 2 will create the second file with `target_table`, `column_name` and `unit`, and the script will then read the ingest decisions from it.
+- **New PDFs:** Bhandari2022 and Tendulkar2017 are now in the papers folder, so 10 of 81 are there. Both serve Priority 1, prompt 2.
+- **Small correction to the Context:** QL20 is in `prompts_compare.md`, the new name of `reconcile_for_website.md`.
+
 ### Priority 1
+
+#### Answers to prompt 1 (2026-12-28, Claude Opus 5.6)
+
+The sheet matches the paper in all five rows, so the verdict is `keep sheet` for each. The details are in `website/reconcile_decisions.csv`; `decision` and `decided_by` are yours to fill in.
+
+| Row | Repo | Sheet | Paper | Where |
+|---|---|---|---|---|
+| 20240203C:z | 0.243 | 0.2426 | 0.2426 | Gordon2025, Table C1 (p. 25) |
+| 20240312D:z | 0.049 | 0.0495 | 0.0495 | Gordon2025, Table C1 (p. 25) |
+| 20240525A:z | 0.327 | 0.3266 | 0.3266 | Gordon2025, Table C1 (p. 25) |
+| 20230718A:P_host | 0 | 0.940 | 94% | Glowacki2024, Sect. 2.1 (p. 2) |
+| 20220319D:RM | 59 ± 14.3 | 59.9 ± 14.3 | 59.9 ± 14.3 | Sherman2024, Table 2 (p. 4) |
+
+- **Redshifts.** Gordon2025 gives both numbers: three decimals in Table 1 (the Repo values) and four in Table C1. Its Sect. 3.4 puts the uncertainty at about 0.001, so the fourth decimal adds consistency with the paper, not real precision. The other three hosts with new spectra in Table C1 (20240318A, 20240615B, 20241027B) already agree with the Repo.
+- **P_host of 20230718A.** The value comes from PATH with standard priors on the DECaPS2 r-band image, corrected for Galactic extinction. Shannon2025, the paper that the Repo cites for this host, has no PATH row for it. The 0 was typed into `public_hosts.csv` on 2025-03-22 (commit f9ef66a7). It has an effect: `mag_dm.py` and `r_vs_dm.py` keep only hosts with `P_Ox` > 0.8, so they drop this one.
+- **RM of 20220319D.** I compared the RMs of the other Sherman2024 FRBs that are in the Repo with Table 2, and they all agree. This is the only one with a lost decimal.
+
+**Changes proposed (none applied):**
+
+| File | Change |
+|---|---|
+| `public_hosts.csv` | `z` of the three Gordon2025 hosts; `P_Ox` of 20230718A from 0 to 0.94 |
+| `FRBs_base.csv` | `z` of the same three FRBs; `RM` of FRB20220319D from 59 to 59.9 |
+
+#### Questions
+
+- **QP1. Reference for 20230718A.** The Repo cites only `shannon2025` for this host, but its P_host (and its redshift, 0.0359 ± 0.0004) come from Glowacki2024, which appears nowhere in the Repo's reference lists. Shall I add `glowacki2024` to its `References` in `public_hosts.csv` when I apply the changes in prompt 3? I recommend yes.
+>A. Yes, do so
+
+#### Answers to prompt 1b (2026-12-28, Claude Opus 5.6)
+
+- **Decisions recorded.** The five rows of prompt 1 now have `decision` = `approve` and `decided_by` = `JXP` in `website/reconcile_decisions.csv`. The verdicts were already `keep sheet`. I used `approve` because QS1 defines it as "apply `proposed_change` as written".
+- **QP1 (yes).** The proposed change for `20230718A:P_host` now also says to add `glowacki2024` to the host's `References`. It will be applied in prompt 3.
+- **Still without a verdict or a decision in Priority 1:** the two nebular SFR rows (prompt 2).
+- No new questions.
+
+#### Answers to prompt 2 (2026-12-28, Claude Opus 5.6)
+
+**Result.** The verdict is `neither` for both rows. The fix is one argument in `build_hosts.py`, and it changes only these two hosts:
+
+| Host | Hα/Hβ | A_V now | SFR now | SFR with `min_AV=0` | Sheet | Published |
+|---|---|---|---|---|---|---|
+| 20121102A | 2.71 ± 0.26 | -0.16 | 0.130 | **0.147** | 0.230 | 0.23 (Tendulkar2017), 0.15 ± 0.04 (Bhandari2022) |
+| 20200906A | 1.53 ± 0.05 | -1.80 | 0.426 | **1.60** | 0.480 | 0.48 ± 0.14 (Bhandari2022) |
+
+**How `build_hosts.py` gets a negative A_V**
+- With both Hα and Hβ present, line 496 calls `Host.calc_nebular_AV('Ha/Hb')`. This compares the observed ratio with the intrinsic 2.87 and converts the difference to A_V (G23 curve, R_V = 3.1).
+- A ratio below 2.87 gives A_V < 0. `calc_nebular_AV` clips it only if `min_AV` is given, and the default is `None`.
+- `calc_nebular_SFR` then applies that A_V, so the "dust correction" lowers the SFR.
+
+**What `old_build_hosts.py` did**
+- It had one function per host, and passed `min_AV=0.` for 20121102A, 20181112A and 20201124A only.
+- 20200906A was called without it, so its A_V was negative there too. For 20121102A the clipping was lost when the per-host functions became one general function.
+
+**Which hosts change**
+- I recomputed A_V and SFR from the line fluxes in all 17 host JSONs that have Hα or Hβ. My numbers reproduce every stored A_V and SFR, except the SFR of 20201124A, which the build replaces with the Fong2021 value.
+- A_V is computed for 11 of them and is negative only for 20121102A and 20200906A. No other host changes.
+
+**20121102A: why the sheet has 0.230.** It is the Tendulkar2017 value, which uses the Kennicutt conversion (Salpeter IMF). The Repo uses Chabrier (a factor 0.63): 0.147 / 0.63 = 0.233. So after the fix the two sides agree, apart from the IMF. The negative A_V was only noise: the ratio is 0.6σ below 2.87.
+
+**20200906A: the published value has the same error.**
+- Bhandari2022 lists the same fluxes as the Repo. With the F99 curve in place of G23, the negative A_V gives 0.49, so the published 0.48 almost certainly has the negative correction in it.
+- A ratio of 1.53 is unphysical, so one of the lines is wrong. Hβ is the suspect: Hα/Hγ gives a sensible A_V of 0.14 ± 0.32, while Hβ/Hγ gives 4.9. Hβ falls at 6656 Å, next to the 6675-6725 Å region that is cut from the pPXF fit.
+- Hα and Hγ together support A_V near 0, so 1.60 is a reasonable SFR. The SED value is 4.9 (+3.5, -2.3).
+
+**Proposed fix (not applied)**
+
+```python
+# frb/builds/build_hosts.py, line 496
+Host.calc_nebular_AV('Ha/Hb', min_AV=0.)
+```
+
+I would also print a warning when the unclipped A_V is below -0.5, because that points to a bad line and not to noise. Then rebuild the two hosts.
+
+**The line fluxes of 20121102A and A_V = 2.42**
+- **The number is published.** Tendulkar2017 takes E(B-V) = 0.781 from Schlegel et al. (1998), and 3.1 × 0.781 = 2.42. The fluxes in `tendulkar2017_nebular.csv` are those of its Table 1, corrected with this A_V and the A_λ/A_V of the same table. Bhandari2022 lists the same corrected values.
+- **It is not consistent with the rest of the Repo**, which uses Schlafly & Finkbeiner (2011): E(B-V) = 0.680 for this host, so A_V = 2.11, which is 13% lower. The photometry of this host already uses 0.680.
+- **Effect of redoing them** with 0.680 and the G23 curve, as the build does for spectra:
+
+| | Now | With E(B-V) = 0.680 |
+|---|---|---|
+| Hα (1e-16 erg/s/cm²) | 2.61 | 2.13 (-18%) |
+| Hβ | 0.961 | 0.727 (-24%) |
+| [OIII] 5007 | 4.38 | 3.34 (-24%) |
+| [NII] 6584, upper limit | 0.119 | 0.098 (-18%) |
+| Hα/Hβ | 2.71 | 2.93 |
+| A_V (host) | -0.16 | +0.06 |
+| SFR | 0.130 | 0.125 |
+
+With these fluxes the ratio is physical without any clipping. Tendulkar2017 says its results are insensitive to this choice of extinction.
+
+**For Priority 2, prompt 8.** The same Balmer correction may explain the two open SFR rows there. For 20180301A, the Bhandari2022 fluxes (Hα/Hβ = 2.18, again below 2.87) give 1.94 against the published 1.93, so the sheet value also contains a negative A_V. For 20191228A, the published Hβ (0.02 ± 0.02) gives A_V above 4, which would explain the 0.50. The Repo ignores Hβ in both hosts (`Bad_EM_lines`). I recorded no verdict for these rows.
+
+#### Questions
+
+- **QP2. Line fluxes of 20121102A.** Keep the published correction (A_V = 2.42), or redo the table with the Repo's E(B-V) = 0.680? I recommend redoing it, so that the lines and the photometry of the host use the same extinction. The SFR would then be 0.125 and not 0.147, and the fluxes would no longer match the corrected values in Bhandari2022. If you approve the SFR row as written, only `min_AV` is applied and the fluxes stay.
+>A.  I approve the SFR row as written.  Apply the `min_AV=0` argument to the build_hosts.py function and keep the fluxes
+
+- **QP3. Hβ of 20200906A.** Shall I also add `Hbeta` to `Bad_EM_lines` for this host, as is done for 20180301A and 20191228A? The SFR is 1.60 either way. It would remove an Hβ flux that looks wrong from the website, although it is the published value. I recommend looking at the spectrum near 6656 Å on `profx` first.
+>A. Yes, add `Hbeta` to `Bad_EM_lines` for 20200906A.
+
+- **QP4. Warning.** Do you want the printed warning for a strongly negative A_V?
+>A. Yes, print a warning when the unclipped A_V is below -0.5.
+
+#### Answers to prompt 2b (2026-12-28, Claude Opus 5.6)
+
+Both nebular SFR rows now have `decision` = `approve` and `decided_by` = `JXP`; the verdict stays `neither`. All seven Priority 1 rows are decided. I adjusted `proposed_change` and `note` to your answers:
+
+- **QP2:** the line fluxes of 20121102A stay as they are (A_V = 2.42). Only `min_AV=0.` is applied, so its SFR becomes 0.147.
+- **QP3:** `Hbeta` goes into `Bad_EM_lines` for 20200906A. One consequence: without Hβ the build computes no A_V, so `AV_nebular` disappears from this host and is not 0. The SFR is 1.60 as before, without a dust correction for the host galaxy.
+- **QP4:** the warning for an unclipped A_V below -0.5 is part of the `build_hosts.py` change.
+
+Nothing is applied yet: the code and data changes are for prompt 3. No new questions.
 
 ### Priority 2
 
@@ -232,6 +371,45 @@ Use Fable. Log your work.
 ### Wrap-up
 
 ## Logs
+
+### Priority 1, prompt 2b (2026-12-28, Claude Opus 5.6)
+
+- **Read** the answers to QP2 to QP4.
+- **Recorded** `approve` and `JXP` for the two nebular SFR rows in `website/reconcile_decisions.csv`, and put the answers into their `proposed_change` and `note`.
+- **Ran** `reconcile_website.py`: all seven Priority 1 rows have a decision.
+- **Changed no code of the package and no Repo data.**
+
+### Priority 1, prompt 2 (2026-12-28, Claude Opus 5.6)
+
+- **Read** the nebular code of `build_hosts.py`, `old_build_hosts.py`, `nebular.py` and `frbgalaxy.py`, and the line and SFR tables of Tendulkar2017 and Bhandari2022.
+- **Recomputed** A_V and SFR for the 17 hosts with Hα or Hβ. With `min_AV=0`, only 20121102A (0.130 to 0.147) and 20200906A (0.426 to 1.60) change.
+- **Recorded** the verdict `neither` and the proposed change for both rows in `website/reconcile_decisions.csv`. `decision` and `decided_by` are empty.
+- **Traced** A_V = 2.42 to Tendulkar2017 (Schlegel et al. 1998), and computed the fluxes for the Repo's E(B-V).
+- **Ran** `reconcile_website.py`; the report now shows a verdict for all seven Priority 1 rows.
+- **Changed no code of the package and no Repo data.** Three questions (QP2 to QP4) are in `Q&A/Priority 1`.
+
+### Priority 1, prompt 1b (2026-12-28, Claude Opus 5.6)
+
+- **Read** the answer to QP1 (yes).
+- **Recorded** `approve` and `JXP` for the five rows of prompt 1 in `website/reconcile_decisions.csv`, and added the new reference to the proposed change of `20230718A:P_host`.
+- **Ran** `reconcile_website.py`, so the decisions are in `reconcile_differences.csv` and in the report.
+- **Changed no Repo data.**
+
+### Priority 1, prompt 1 (2026-12-28, Claude Opus 5.6)
+
+- **Read** the relevant tables and sections of Gordon2025, Glowacki2024 and Sherman2024, and searched Shannon2025 for 20230718A.
+- **Recorded** the paper value, its location, the verdict and the proposed change for the five rows in `website/reconcile_decisions.csv`. All five are `keep sheet`.
+- **Ran** `reconcile_website.py`, so the verdicts are in `reconcile_differences.csv` and in the report. Counts unchanged.
+- **Not read:** Law2024 and Ravi2023a (no PDFs); not needed, because Sherman2024 gives the RM.
+- **Changed no Repo data.** One question (QP1) is in `Q&A/Priority 1`.
+
+### Setup, prompt 2 (2026-12-28, Claude Fable 5.2)
+
+- **Read** the answers to QS1 to QS5. No further questions.
+- **Capitalised** the two lower-case PDF names (QS3): one line in `reconcile_lib/papers.py`, and three `pdfs` cells of `reconcile_decisions.csv` by hand.
+- **Ran** the script: counts unchanged; 10 of 81 PDFs are there.
+- **Updated** the Context: the list of PDFs, and the file name for QL20.
+- **Changed no Repo data.**
 
 ### Setup, prompt 1 (2026-12-28, Claude Fable 5.2)
 
