@@ -10,7 +10,7 @@
     "FRB": "FRB20220319D",
     "RM": {
         "unit": "rad / m2",
-        "value": 59.0
+        "value": 59.9
     },
     "RM_err": {
         "unit": "rad / m2",
@@ -31,8 +31,8 @@
     "ra": 32.1779208,
     "refs": [
         "Ravi2023",
-        "Law2023",
-        "Sherman23"
+        "Law2024",
+        "Sherman2024"
     ],
     "repeater": false,
     "z": 0.0112
