@@ -139,12 +139,17 @@ Redshift
     host.z
     # 0.3212
 
-    # Redshift error
+    # Redshift error (None if there is none)
     host.z_err
 
     # Full redshift dict
     host.redshift
-    # {'z': 0.3212, 'z_spec': 0.3212, 'z_FRB': 0.3212}
+    # {'z': 0.3212, 'z_spec': 0.3212, 'z_FRB': 0.3212, 'z_type': 'spec', 'z_ref': ...}
+
+``z_type`` is ``spec``, ``phot`` or ``eff`` (an effective redshift, from the
+distance of a very nearby host).  A photometric redshift is stored as ``z_phot``
+instead of ``z_spec``, and gives no physical offset.  ``host.z`` is None for a
+host without a redshift.
 
 Photometry
 ----------

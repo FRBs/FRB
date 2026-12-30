@@ -191,7 +191,7 @@ class FRBGalaxy(object):
         if len(self.redshift) == 0:
             return None
         else:
-            return self.redshift['z_err']
+            return self.redshift.get('z_err')
 
     def calc_nebular_lum(self, line):
         """

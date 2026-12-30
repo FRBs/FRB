@@ -119,6 +119,35 @@ def parse_survey_match(value) -> dict:
         choices[survey.strip()] = 'skip' if choice == 'skip' else int(choice)
     return choices
 
+def load_redshift(host_input) -> dict:
+    """ Grab the redshift, its type and its reference from a row of the host table
+
+    Args:
+        host_input (pandas.core.series.Series): Row of the host table
+            It needs the columns z, z_err, z_type, z_ref
+
+    Raises:
+        ValueError: The host has a z without its reference, or its type is not
+            spec, phot or eff (an effective redshift, for a very nearby host)
+
+    Returns:
+        dict: z, z_err (None if there is none), z_type, z_ref.
+            Empty if the host has no redshift
+    """
+    z, z_err = host_input.get('z'), host_input.get('z_err')
+    if z is None or not np.isfinite(z):
+        return {}
+    ref, z_type = host_input.get('z_ref'), host_input.get('z_type')
+    if not isinstance(ref, str) or not ref.strip():
+        raise ValueError(f"{host_input.FRB} has a z but no z_ref in the host table")
+    if z_type not in ['spec', 'phot', 'eff']:
+        raise ValueError(f"{host_input.FRB} has a bad z_type in the host table: {z_type}")
+    if z_err is None or not np.isfinite(z_err):
+        z_err = None
+    return {'z': float(z), 'z_err': None if z_err is None else float(z_err),
+            'z_type': z_type, 'z_ref': ref.strip()}
+
+
 def load_path(host_input) -> dict:
     """ Grab P(O|x) and its reference from a row of the host table
 
@@ -342,10 +371,14 @@ def run(host_input:pandas.core.series.Series,
     assign_z()
     '''
 
-    # Redshift 
-    warnings.warn("We should be using the z Table..")
-    Host.set_z(host_input.z, 'spec')
-
+    # Redshift.  A host without one gets no redshift section
+    redshift = load_redshift(host_input)
+    if redshift:
+        # An effective redshift is used like a spectroscopic one
+        Host.set_z(redshift['z'], 'phot' if redshift['z_type'] == 'phot' else 'spec',
+                   err=redshift['z_err'])
+        Host.redshift['z_type'] = redshift['z_type']
+        Host.redshift['z_ref'] = redshift['z_ref']
 
     # ####################
     # Photometry
@@ -624,7 +657,9 @@ def run(host_input:pandas.core.series.Series,
         Host.calc_nebular_AV('Ha/Hb', min_AV=0.)
 
     # SFR
-    if 'Halpha' in Host.neb_lines.keys():
+    if Host.z is None:
+        print(f"No redshift for {file_root}: no SFR from its lines")
+    elif 'Halpha' in Host.neb_lines.keys():
         Host.calc_nebular_SFR('Ha')
     elif 'Hbeta' in Host.neb_lines.keys():
         Host.calc_nebular_SFR('Hb')
@@ -679,11 +714,14 @@ def run(host_input:pandas.core.series.Series,
                     # Fill
                     Host.derived[valkey] = float(lit_tbl[valkey].data[0])
                     Host.derived[refkey] = lit_entry.Reference
-                    # Errors
-                    Host.derived[key] = float(lit_tbl[key].data[0])
+                    # Errors.  Leave out the empty ones (a NaN is not valid JSON)
+                    errkeys = [key]
                     if '_loerr' in key:
-                        hikey = key.replace('lo', 'up')
-                        Host.derived[hikey] = float(lit_tbl[hikey].data[0])
+                        errkeys.append(key.replace('lo', 'up'))
+                    for errkey in errkeys:
+                        err = float(lit_tbl[errkey].data[0])
+                        if np.isfinite(err):
+                            Host.derived[errkey] = err
 
     # Nebular SFR lower limit: the spectrum was not scaled to the photometry
     spec_scaled = getattr(host_input, 'Spec_scaled', None)
@@ -755,6 +793,7 @@ def main(frbs:list, options:str=None, hosts_file:str=None, lit_refs:str=None,
     # Check the references of all of them before writing the first JSON
     names = [utils.parse_frb_name(frb, prefix='') for frb in frbs]
     for _, row in host_tbl[host_tbl.FRB.isin(names)].iterrows():
+        load_redshift(row)
         load_path(row)
 
     for frb in frbs:

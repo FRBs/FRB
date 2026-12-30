@@ -23,7 +23,7 @@ It replaces prompt 9 of `Even more Priority 2` and the four `Missing data` promp
 | Literature tables | Have the changes of prompts 4c and 8b (two host positions, `eftekhari2023_nebular.csv`, `sharma2024_derived.csv`) |
 | FRB JSONs (236) | **Done** (Part 2, commit `41e340c4`): all agree with the table and have the reference keys |
 | Host JSONs (148) | Old, except six rebuilt for Priority 1. None has a reference key |
-| Build code | FRBs: writes the reference columns (prompt 2.1). Hosts: `P_Ox_ref` only (prompt 3.1); the redshift and the position follow in 3.2 and 3.3 |
+| Build code | FRBs: writes the reference columns (prompt 2.1). Hosts: `P_Ox_ref`, `z_ref` and `z_type` (prompts 3.1 and 3.2); the position follows in 3.3 |
 | `website/reconcile_decisions.csv` | 146 rows, all with a verdict and signed |
 
 **Known differences between the tables and the JSONs** (from `prompts/check_repo_csvs.py`):
@@ -553,6 +553,41 @@ You can delete the staging folder `~/Astronomy/FRB/staging/frbs`.
 
 The trial used stand-in values for the pPXF, CIGALE and Galfit products, so it is not the trial of prompt 3.4. The host changes that still wait for code are those of prompts 3.2 (341) and 3.3 (148).
 
+#### Answers to prompt 3.2 (2026-12-30, Claude Opus 5.6)
+
+**Done.** The host build now writes the redshift with its type and reference, and leaves out missing values. No JSON in the Repo changed, and there are no questions.
+
+| File | Change |
+|---|---|
+| `frb/builds/build_hosts.py` | New function `load_redshift`: gives `z`, `z_err`, `z_type` and `z_ref` of a host. The build stops if a `z` has no `z_ref`, or a `z_type` other than `spec`, `phot` or `eff`. As for P(O\|x), all requested hosts are checked first |
+| | Empty errors in the literature tables are left out |
+| | A host without a redshift gets no SFR from its lines, instead of a crash. No host needs this now |
+| `frb/galaxies/defs.py` | `z_type` and `z_ref` are in `valid_z` |
+| `frb/galaxies/frbgalaxy.py` | `host.z_err` gives `None` if there is no error, as its description says. Before, it crashed for almost every host |
+| `frb/tests/test_build.py` | New tests for the redshift, for the empty errors, and for a missing `z_ref` or `z_type` |
+| `docs/frbhost_class.rst` | The new keys |
+
+**Trial of all 148 hosts outside the Repo, against the code of prompt 3.1:**
+
+| Change | Hosts |
+|---|---|
+| `z_ref` and `z_type` are new | 140 |
+| `z_phot` instead of `z_spec`, and no physical offset | 3: 20190614D, 20240119A, 20240229A |
+| Errors of the redshift are new | 1: 20190614D |
+| No redshift section and no physical offset | 8 |
+| Empty errors gone | 5 |
+
+Nothing else changed, and all of it is in `build_expected.csv`. No JSON has a `NaN` any more. The expected host changes that still wait for code are the 148 `coord_ref` of prompt 3.3.
+
+**Does the code that reads the JSONs accept a host without a redshift?** Yes. I put the 148 trial JSONs in a temporary copy of the Repo, and there:
+
+- `test_frbhosts.py` passes, and `build_table_of_hosts` gives `NaN` where a value is missing;
+- the plots of `mag_dm.py` and `r_vs_dm.py` with the known hosts work, and so do `frb_summary` for 20210912A and `reconcile_website.py`.
+
+**One limit:** `host.calc_dm_halo()` needs the physical offset, so it stops with a `KeyError` for these 11 hosts. For the eight without a redshift it had only a `NaN` to work with; for the three with a photometric redshift it worked before. This follows from QB3. Nothing in the package calls it.
+
+The 69 offline tests pass (65 before).
+
 ### Part 4: Host JSONs, pilot and batches
 
 ### Part 5: The hosts that moved
@@ -562,6 +597,14 @@ The trial used stand-in values for the pPXF, CIGALE and Galfit products, so it i
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 3, prompt 3.2 (2026-12-30, Claude Opus 5.6)
+
+- **Changed** `build_hosts.py` (redshift with `z_type`, `z_ref` and `z_err`; no `NaN`), `defs.py` (`valid_z`) and `frbgalaxy.py` (`z_err` is `None` if there is none). Added tests, and updated `docs/frbhost_class.rst`.
+- **Built** the 148 hosts outside the Repo: all changes of prompt 3.2 in `build_expected.csv` are there, and nothing else changed.
+- **Checked**, in a temporary copy with these JSONs, that the code that reads them accepts a host without a redshift.
+- **Ran** the offline tests: 69 pass.
+- **Changed no table and no JSON.** No question is open.
 
 ### Part 3, prompt 3.1 (2026-12-30, Claude Opus 5.6)
 

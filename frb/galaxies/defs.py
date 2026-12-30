@@ -13,6 +13,8 @@ valid_z = [
     'z_phot',  # Photometric redshift
     'z_spec',  # Spectroscopic redshift
     'z_FRB',   # FRB redshift
+    'z_type',  # spec, phot or eff (effective redshift from the distance; very nearby host)
+    'z_ref',   # Reference for z
 ]
 
 ##############################################################

@@ -147,23 +147,70 @@ def test_keep_photom(monkeypatch, tmp_path):
 
 
 def test_host_table_refs():
-    """ Every P_Ox of the host table has its reference """
+    """ Every z and P_Ox of the host table has its reference """
     for _, row in hosts.load_host_tbl().iterrows():
+        assert ('z_ref' in build_hosts.load_redshift(row)) == np.isfinite(row.z)
         path = build_hosts.load_path(row)
         assert set(path) == ({'P_Ox', 'P_Ox_ref'} if np.isfinite(row.P_Ox) else set())
 
 
-def test_host_missing_ref(monkeypatch, tmp_path):
+@pytest.mark.parametrize('column, message', [
+    ('P_Ox_ref', 'has a P_Ox but no P_Ox_ref'),
+    ('z_ref', 'has a z but no z_ref'), ('z_type', 'has a bad z_type')])
+def test_host_missing_ref(monkeypatch, tmp_path, column, message):
     """ The build stops before it writes any JSON if a reference is missing """
     monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))
     host_tbl = hosts.load_host_tbl()
-    host_tbl.loc[host_tbl.FRB == '20220204A', 'P_Ox_ref'] = np.nan
+    host_tbl.loc[host_tbl.FRB == '20220204A', column] = np.nan
     tbl_file = tmp_path / 'hosts.csv'
     host_tbl.to_csv(tbl_file, index=False)
-    with pytest.raises(ValueError, match='20220204A has a P_Ox but no P_Ox_ref'):
+    with pytest.raises(ValueError, match=f'20220204A {message}'):
         build_hosts.main(['20230718A', '20220204A'], options='keep_photom',
                          hosts_file=str(tbl_file), out_path=str(tmp_path))
     assert not list(tmp_path.glob('*.json'))
+
+
+def test_host_redshift(monkeypatch, tmp_path):
+    """ The redshift goes to the JSON with its type and reference """
+    monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))  # No CIGALE, pPXF
+    tbl = hosts.load_host_tbl().set_index('FRB', drop=False)
+    tbl[['Galfit_filter', 'Bad_EM_lines']] = np.nan  # Need a file
+    # Spectroscopic; effective; photometric, with and without an error; none
+    for name in ['20230718A', '20200120E', '20190614D', '20240119A', '20210912A']:
+        row = tbl.loc[name]
+        build_hosts.run(row, keep_photom=True, out_path=str(tmp_path))
+        new = host_json(name, tmp_path)
+        host = frbgalaxy.FRBHost.from_json(
+            FRB.by_name('FRB'+name), str(tmp_path / f'FRB{name}_host.json'))
+        if name == '20210912A':
+            assert 'redshift' not in new and 'physical' not in host.offsets
+            assert host.z is None and host.z_err is None
+            assert 'z=' not in repr(host)
+            continue
+        phot = row.z_type == 'phot'
+        expected = {'z', 'z_FRB', 'z_phot' if phot else 'z_spec'}
+        if name == '20190614D':
+            expected |= {key+'_err' for key in expected}
+            assert host.z_err == row.z_err
+        else:
+            assert host.z_err is None
+        assert set(new['redshift']) == expected | {'z_type', 'z_ref'}
+        assert host.z == row.z
+        assert (new['redshift']['z_type'], new['redshift']['z_ref']) == (row.z_type, row.z_ref)
+        # A photometric redshift gives no physical offset
+        assert ('physical' in host.offsets) == ('physical_err' in host.offsets) == (not phot)
+
+
+def test_empty_errors(monkeypatch, tmp_path):
+    """ An empty error in a literature table is left out, not written as NaN """
+    monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))
+    row = hosts.load_host_tbl().set_index('FRB', drop=False).loc['20190714A'].copy()
+    row['Galfit_filter'] = np.nan  # Needs a file
+    row['Bad_EM_lines'] = np.nan
+    build_hosts.run(row, keep_photom=True, out_path=str(tmp_path))
+    new = host_json('20190714A', tmp_path)
+    assert 'SSFR' in new['derived'] and 'SSFR_err' not in new['derived']
+    assert 'NaN' not in (tmp_path / 'FRB20190714A_host.json').read_text()
 
 
 def test_keep_photom_moved_host():
