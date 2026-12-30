@@ -21,18 +21,17 @@ It replaces prompt 9 of `Even more Priority 2` and the four `Missing data` promp
 | `frb/data/FRBs/FRBs_base.csv` | 236 FRBs. Has the approved positions, ellipses, DMs and RMs, and the columns `Coord_ref`, `DM_ref` and `RM_ref` |
 | `frb/data/Galaxies/public_hosts.csv` | 148 hosts. Has the approved positions, redshifts and P(O\|x), and the columns `Coord_ref`, `P_Ox_ref`, `z_err`, `z_type` and `z_ref` |
 | Literature tables | Have the changes of prompts 4c and 8b (two host positions, `eftekhari2023_nebular.csv`, `sharma2024_derived.csv`) |
-| FRB JSONs (236) | Old, except four rebuilt for Priority 1. None has a reference key |
+| FRB JSONs (236) | **Done** (Part 2, commit `41e340c4`): all agree with the table and have the reference keys |
 | Host JSONs (148) | Old, except six rebuilt for Priority 1. None has a reference key |
-| Build code | Does not read the new reference columns yet |
+| Build code | FRBs: writes the reference columns (prompt 2.1). Hosts: not yet (Part 3) |
 | `website/reconcile_decisions.csv` | 146 rows, all with a verdict and signed |
 
 **Known differences between the tables and the JSONs** (from `prompts/check_repo_csvs.py`):
 
-- **FRB positions:** 20220501C, 20221027A, 20230124A, 20230501A, 20240201A.
-- **FRB redshifts:** 20191106C, 20220717A, 20240119A, 20250316A.
+- **FRB positions and redshifts:** none since the FRB build (Part 2).
 - **Host positions:** 20171020A (4.6″), 20211203C (0.5″), 20220610A (0.8″), 20221022A (5.8″), 20231229A (12.3″), 20240312D (0.5″), 20250613A (0.6″).
 - **Still to do in a table:** nothing. P(O|x) of 20250613A in `FRBs_base.csv` is 0.999 since prompt 1.2.
-- **Not listed by that script:** DMs, RMs and ellipses of the FRBs changed in prompts 5b to 7c; P(O|x) and redshifts of the hosts; the line fluxes, SFRs and stellar masses of prompt 8b.
+- **Not listed by that script:** P(O|x) and redshifts of the hosts; the line fluxes, SFRs and stellar masses of prompt 8b.
 
 ### What can go wrong in a build
 
@@ -500,6 +499,32 @@ frb_build FRBs --frb FRB20121102A --out_path $FRB_STAGE
 
 **A correction to prompt 2.2.** I said that the FRB build does not need `$FRB_GDB`. That is true for the build itself, but the command `frb_build` stops if the variable is not set, even for FRBs, because it also loads the PATH build. Any value will do; your laptop has one, and step (a) covers the case without. Loading the command also contacts the Euclid archive, as noted in prompt 1.1; the build does not use it.
 
+#### Answers to prompt 2.5 (2026-12-30, Claude Opus 5.6)
+
+**The FRB side is done.** Commit `41e340c4` has the 236 FRB JSONs and the audit report, and nothing else. There are no questions.
+
+| Check | Result |
+|---|---|
+| Expected changes in the committed JSONs | 742 of 742 |
+| All 236 JSONs against `FRBs_base.csv`, key by key | No difference |
+| Valid JSON, no `NaN` | All 236 |
+| Old reference codes in FRB JSONs | None |
+| `check_repo_csvs.py` | No FRB JSON is listed (nine before). The seven host positions remain |
+| Offline tests | 63 pass |
+| `reconcile_website.py` | 228 differences, as before: it compares the tables with the sheet, and they did not change |
+
+**What is left** is all on the host side, or was known before:
+
+- **All 148 host JSONs** (Parts 3 to 5). Their 1367 expected changes are still valid with the new FRB JSONs: I recomputed them, and got the same keys and values.
+- **Five host JSONs have an older FRB position:** 20220501C, 20221027A, 20230124A, 20230501A and 20240201A. The host build corrects them.
+- **RM:** the sheet has 32 that the Repo lacks (Part 7).
+- **DM of four FRBs** (20231230D, 20240117B, 20240203C, 20240615B) has `TNS` as its reference, and is not checked against a paper.
+- **20190614D** has no redshift in its FRB JSON. The one of its host is photometric.
+
+**One correction in `reconcile_website.py`.** Its report said that the FRB JSONs have five old positions. In fact these are the copies in the host JSONs, listed above. The report now has a separate line for them. No CSV changed.
+
+You can delete the staging folder `~/Astronomy/FRB/staging/frbs`.
+
 ### Part 3: Host JSONs, code and trial
 
 ### Part 4: Host JSONs, pilot and batches
@@ -511,6 +536,13 @@ frb_build FRBs --frb FRB20121102A --out_path $FRB_STAGE
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 2, prompt 2.5 (2026-12-30, Claude Opus 5.6)
+
+- **Checked** the 236 committed FRB JSONs against `build_expected.csv` (742 of 742) and against `FRBs_base.csv` (no difference).
+- **Ran** the offline tests (63 pass), `prompts/check_repo_csvs.py` (no FRB JSON listed) and `reconcile_website.py` (228 differences, as before).
+- **Corrected** a line of the report of `reconcile_website.py`: the old FRB positions are in five host JSONs, not in the FRB JSONs.
+- **Updated** the State section of this doc. Changed no table and no JSON. No question is open.
 
 ### Part 2, prompt 2.3 (2026-12-30, Claude Opus 5.6)
 
