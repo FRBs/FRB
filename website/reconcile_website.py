@@ -583,7 +583,9 @@ def report(B):
     h4 = sorted(by[(4, 'host position disagreement')], key=lambda x: -x['values']['sep_arcsec'])
     A('- **Host position, `public_hosts.csv` against the host JSON:** %s. These JSONs were built from an older `Coord`; a rebuild fixes them.'
       % ', '.join('%s %.2f"' % (x['FRB'], x['values']['sep_arcsec']) for x in h4))
-    A('- **FRB JSONs against `FRBs_base.csv`:** positions, ellipses, DM, RM and repeater flags all agree. Only the reference codes are old.')
+    p5 = by.get((5, 'FRB position disagreement'), [])
+    A('- **FRB JSONs against `FRBs_base.csv`:** DM, RM and repeater flags all agree. Positions: %s. The JSONs also have the old reference codes. A rebuild fixes both.'
+      % ('the JSON has an older one for ' + names(p5) if p5 else 'all agree'))
     old = by[(7, 'old code')]
     A('- **Old reference codes in the JSONs:** %s. The CSVs have none.'
       % '; '.join('%s (%s)' % (x['detail'].replace('old code ', ''), ', '.join('%d in %s' % (v, k) for k, v in x['values']['counts'].items())) for x in old))

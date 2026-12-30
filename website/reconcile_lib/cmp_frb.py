@@ -93,7 +93,7 @@ def position(n, s, r, F, base):
             ev = 'Sep %.2f" is %.1f x the semi-major axis; %s; the sheet paper is among the repo refs.' % (sep, sep / big, size)
     return rec(n, 'FRB_position', 'FRB', status,
                '%s %s' % (s['FRB_RA_deg'], s['FRB_Dec_deg']), s['ref_FRB_coord'],
-               '%s %s' % (r['ra'], r['dec']), r['refs'], SRC + 'ra,dec',
+               '%s %s' % (r['ra'], r['dec']), r['Coord_ref'] or r['refs'], SRC + 'ra,dec',
                round(sep, 3), tol, cause, ev, same_paper=same, telescope=r['telescope'],
                sheet_sexagesimal='%s %s' % (s['FRB_RA'], s['FRB_Dec']))
 
@@ -128,6 +128,11 @@ CL = {'68->90% (1D)': 1.645, '68->95% (1D)': 1.960, '39->90% (2D)': 2.146,
       '39->95% (2D)': 2.448, '39->68% (2D)': 1.515, 'sigma->FWHM': 2.355}
 
 
+# Dong2026 positions rounded to whole seconds; the repo ellipse includes the
+# rounding, in RA and Dec apart (prompts_differences.md, Priority 2, prompt 6b)
+ROUNDED = ('20250206A', '20250410E', '20250507A', '20250515A', '20250704A')
+
+
 def ellipse(n, s, r, F, base):
     sa, sb, sp = num(s['FRB_semi_a']), num(s['FRB_semi_b']), num(s['FRB_PA'])
     c = combined(r)
@@ -141,7 +146,7 @@ def ellipse(n, s, r, F, base):
     if not (hs and hr):
         return rec(n, 'FRB_ellipse', 'FRB', 'sheet_only' if hs else 'repo_only', sval,
                    s['ref_FRB_coord'], '' if not hr else '%.4g %.4g %s' % (c[0], c[1], r['ee_theta']),
-                   r['refs'], SRC + 'ee_*', **kw)
+                   r['Coord_ref'] or r['refs'], SRC + 'ee_*', **kw)
     ra, rb, rt, sys = c
     qa, qb = num(r['ee_a']), num(r['ee_b'])
     f = lambda x, y: ab_ok(x[0], y[0], x[1], y[1])
@@ -165,7 +170,7 @@ def ellipse(n, s, r, F, base):
     elif 'arcmin' in kw['agree_by']:
         ev = 'Sheet a, b equal the repo values rounded to 0.001 arcmin.'
     return rec(n, 'FRB_ellipse', 'FRB', 'agree' if agree else 'differ', sval, s['ref_FRB_coord'],
-               '%.4g %.4g %s' % (ra, rb, r['ee_theta']), r['refs'],
+               '%.4g %.4g %s' % (ra, rb, r['ee_theta']), r['Coord_ref'] or r['refs'],
                SRC + 'ee_a,ee_b,ee_a_sys,ee_b_sys,ee_theta', diff,
                '0.015" (or 1%/rounding); PA 0.5 deg', cause, ev, ellipse_class=klass, **kw)
 
@@ -197,6 +202,12 @@ def ellipse_cause(n, s, r, F, base, sa, sb, sp, ra, rb, rt, qa, qb, sys, oka, ok
             x = ' The sheet note says Shannon2025 puts the negative sign on b, not on PA.' if n == '20200906A' else ''
             return 'convention', 'a, b agree; PA has the opposite sign (%s).%s' % (vals, x), 'PA sign'
         return ('different paper' if same is False else 'unknown'), 'a, b agree; PA differs by %.1f deg (%s).' % (d, vals), 'PA other'
+    if n == '20210807D':
+        # The ratio, 0.67, is near a confidence-level factor by chance
+        return 'different paper', 'Sheet cites Woodland2023, repo Shannon2025 Table A2 (%s).' % vals, 'different paper'
+    if n in ROUNDED:
+        return ('convention', 'The sheet has the ellipse of Dong2026 alone. The repo adds the rounding of the position '
+                'to 1 s and 1", which is all that the paper prints (%s).' % vals, 'statistical part only')
     fa, fb = sa / ra, sb / rb
     for lab, k in CL.items():
         for inv in (k, 1 / k):
@@ -223,7 +234,6 @@ def ellipse_cause(n, s, r, F, base, sa, sb, sp, ra, rb, rt, qa, qb, sys, oka, ok
         '20201124A': ' 55 x 50 arcsec does not fit a position quoted to 0.01s; mas entered as arcsec would fit (not verified).',
         '20200223B': ' The repo is the paper\'s 90% error (28.8 x 25.2") / 1.645 (prompts/add_frbs.md); the sheet may be that 90% error rounded to one digit.',
         '20190208A': ' The repo value was halved from 0.26 to 0.13 on 2026-12-23; the sheet a is about 2 x the repo a while b agrees, so the sheet a may be a full axis.',
-        '20221116A': ' The repo has a = b = 1 with PA 90; the repo b may be 0.6 rounded up, or a placeholder.',
     }
     if same is False:
         return ('different paper', 'Sheet cites %s, not among the repo refs; %s (%s).%s'

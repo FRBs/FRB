@@ -65,7 +65,7 @@ The script and its modules were moved from `prompts/` to `website/` after they w
 ### Papers
 
 - **PDFs:** Xavier downloads them to `~/Astronomy/FRB/website/papers/`, named as in the `pdf` column of `reconcile_papers.csv` (for example `Shannon2025.pdf`). More will be added over time.
-- **There on 2026-12-29:** Bannister2019, Bhandari2020a, Bhandari2022, Bhardwaj2024, CHIME2025, Connor2025 (arXiv v2), Day2021 (saved as `Day2001.pdf`), Dial2026, Dong2026, Glowacki2024, Gordon2023, Gordon2025, Heintz2020, Ibik2024, Koss2022, Marnoch2026, McKinven2025, Muller2026, Pastor-Marazuela2026, Rajwade2022, Rajwade2024, Ryder2023, Scott2025, Shannon2025, Sharma2024, Sherman2024, Tendulkar2017.
+- **There on 2026-12-29:** Bannister2019, Bhandari2020a, Bhandari2022, Bhardwaj2024, CHIME2025, Connor2025 (arXiv v2), Day2021, Dial2026, Dong2026, Glowacki2024, Gordon2023, Gordon2025, Heintz2020, Ibik2024, Koss2022, Marnoch2026, McKinven2025, Muller2026, Pastor-Marazuela2026, Rajwade2022, Rajwade2024, Ryder2023, Scott2025, Shannon2025, Sharma2024, Sherman2024, Tendulkar2017.
 - **A row is settled only from a paper that Claude has read.** If the PDF is missing, the row stays open and the PDF is listed as needed.
 - **The Repo lists references per FRB or per host, not per number.** So a Repo value may come from any paper in its list, or from the Repo's own analysis (PATH runs, pPXF, Galfit, CIGALE).
 
@@ -251,10 +251,27 @@ Also, update the coords in the literature tables now, i.e. before prompt 9
 Use Opus. Log your work.
 
 5. **FRB positions and ellipses, ASKAP (15 rows).** Use Shannon2025, Scott2025, Day2021 and the other papers listed for these rows. For each ellipse say what the paper gives: statistical and systematic parts, confidence level, and the convention for the position angle.
+Let me know if you need more PDFs downloaded.
+Use Opus. Log your work.
+
+5b. I have read your analysis and answered the questions QP35-QP37 you posed.  
+Please proceed to update the ASKAP host coords as we agreed upon.
+Also add a new reference column for the FRB coords to the `FRBs_base.csv` file.  If you have any questions, please ask.
 Use Opus. Log your work.
 
 6. **FRB positions and ellipses, other telescopes (15 rows).** CHIME, DSA, EVN, MeerKAT and VLA. Include the two CHIME FRBs whose position angles look exchanged (20231025B, 20231025C) and the Dong2026 FRBs whose Repo positions are rounded to whole seconds.
+Let me know if you need more PDFs downloaded.
 Use Opus. Log your work.
+
+6b. I have read your analysis and answered the questions QP39-QP42 you posed.  
+Please proceed to update the FRB coords. 
+If you need to update any of the coordinate references, do this too.
+Use Opus. Log your work.
+
+### Even more Priority 2
+
+For prompts from this section, put reports and questions in a new 
+`Q&A/More Priority 2` section. 
 
 7. **DM and RM (16 rows).** For each, say which paper gives which value, and whether the two are different measurements (for example a structure-maximising DM, or the RM of a repeater at another epoch). Recommend which one the website should show.
 Use Opus. Log your work.
@@ -263,11 +280,13 @@ Use Opus. Log your work.
 Use Opus. Log your work.
 
 9. I have filled in my decisions for Priority 2 in `website/reconcile_decisions.csv`. Then:
-(i) apply the changes that I approved. The `P_Ox` values are already in `public_hosts.csv` (prompt 2c), and the redshifts in both tables (prompt 3b); the P(O|x) of FRB20250613A in `FRBs_base.csv` (0.954 to 0.999) is not. The host positions are in `public_hosts.csv` (prompt 4b), but two literature tables must get them too, or the build drops the stellar masses: `mahony2018_derived.csv` (20171020A) and `leung2025b_cigale_derived.csv` (20231229A);
+(i) apply the changes that I approved. The `P_Ox` values are already in `public_hosts.csv` (prompt 2c), and the redshifts in both tables (prompt 3b); the P(O|x) of FRB20250613A in `FRBs_base.csv` (0.954 to 0.999) is not. The host positions and their references are already in `public_hosts.csv`, and in the two literature tables that needed them (prompts 4b and 4c). The ASKAP positions and ellipses are already in `FRBs_base.csv`, with `Coord_ref` for all FRBs (prompt 5b);
 (ii) write the reference of P(O|x) to the host JSONs (QP16): `build_hosts.py` copies the column `P_Ox_ref` of `public_hosts.csv` into `path`, as `"path": {"P_Ox": 0.761, "P_Ox_ref": "Marnoch2026"}`, and stops if a host has a `P_Ox` and no `P_Ox_ref`. In `valid_path` (`frb/galaxies/defs.py`), replace the unused `PATH_Ref` by `P_Ox_ref`. Add a test;
 (ii-b) do the same for the redshifts (QP21, QP22): `build_hosts.py` writes `z_ref` and `z_type` of `public_hosts.csv` into `redshift`, and stops if a host has a `z` and no `z_ref`. It calls `set_z` with `'phot'` when `z_type` is `phot`, and with `z_err` where there is one; now it always uses `'spec'`. `eff` (M81) is treated like `spec`, so that the physical offset is still computed. Add the new keys to `valid_z`. `set_z` gives no physical offset for a photometric redshift; say what that means for 20240119A and 20240229A. Add a test;
+(ii-c) do the same for the host positions (QP31): `build_hosts.py` writes `Coord_ref` of `public_hosts.csv` to the host JSON as `coord_ref`, next to `ra` and `dec`, and stops if a host has none. `frbgalaxy.py` must read and write this key. Add a test;
+(ii-d) do the same for the FRB positions (prompt 5b): `build_frbs.py` writes `Coord_ref` of `FRBs_base.csv` to the FRB JSON as `coord_ref`, and stops if an FRB has none. `frb.py` must read and write this key. Add a test;
 (iii) run `reconcile_website.py` again, and report what is still open;
-(iv) write the commands to rebuild **all** hosts on `profx`, and the FRB JSONs that changed. Include the folder names to check first (Priority 1, prompt 7), and say which hosts moved too far for `--keep-photom`.
+(iv) write the commands to rebuild **all** hosts on `profx`, and **all** FRB JSONs (`coord_ref` is new in each), before the hosts. Include the folder names to check first (Priority 1, prompt 7), and say which hosts moved too far for `--keep-photom`.
 Use Opus. Log your work.
 
 ### Missing data
@@ -1278,11 +1297,260 @@ Of the 112, 76 are printed in the PDF of the paper named (within 0.2″), and 27
 - **QP34. P(O|x) of 20220610A.** The host position is now G1, but `P_Ox` is still 1 (`FRB_PATH`), which is for the blended system. Shall I change it to 0.87 with `Gordon2024`, its value for G1? I recommend yes, so that both numbers describe the same galaxy.
 >A.  No, keep it as 1
 
+#### Answers to prompt 4c (2026-12-29, Claude Opus 5.6)
+
+**The host positions are done.** `public_hosts.csv` has a `Coord_ref` for all 148 hosts, and the two literature tables have the new positions.
+
+| File | Change |
+|---|---|
+| `public_hosts.csv`, `Coord_ref` | New column after `Coord` (QP31, QP32) |
+| `public_hosts.csv`, `Coord` | The HST positions of Mannings2021 (QP33). Seven hosts move, by 0.2″ at most; 20121102A already had it |
+| `public_hosts.csv`, `Comments` | The survey used, for the other four `FRB_IMG` hosts: 20230718A, 20231229A, 20240312D, 20250613A |
+| `mahony2018_derived.csv` | 20171020A: 333.853125, -19.585281 |
+| `leung2025b_cigale_derived.csv` | 20231229A: 26.465875, 35.110886 |
+
+- **QP34:** `P_Ox` of 20220610A stays 1 (`FRB_PATH`).
+- **Codes that are not papers:** `FRB_IMG` is a galaxy centre in survey images, adopted by the FRB Repo; `NED` is the NED position (M81).
+- **`Ibik2024b`** is the Repo's code for the sheet's `Ibik2024a` (20190417A). `Coord_ref` uses the Repo's codes, as `z_ref` does.
+
+**Literature tables.** I compared which rows of all the tables in `all_refs.csv` match each host within 1″, before and after. No host loses a match, and 20171020A and 20231229A have theirs again. I changed only these two tables. Those of 20211203C, 20220610A and 20250613A keep their published positions, 0.5 to 0.6″ from the new `Coord`; the build still finds them.
+
+**Still open**
+- **The build does not use `Coord_ref` yet.** I added this to prompt 9, as (ii-c).
+- **The host JSONs** of the seven hosts of prompt 4b have the old positions until the rebuild. 20231229A, 20211203C and 20220610A need new survey queries.
+- **Nine references are not confirmed** against a paper or its table; they are listed in the answers to prompt 4b.
+
+No new questions.
+
+#### Answers to prompt 5 (2026-12-29, Claude Opus 5.6)
+
+**Result.** Of the 15 rows, 12 should stay as in the Repo, 2 should go back to the sheet value, and 1 needs a value that neither has. All three changes are ellipses from Shannon2025. No Repo data are changed; `decision` and `decided_by` are yours (QP35).
+
+**Rows to change**
+
+| FRB | Repo now | Sheet | Shannon2025, Table A2 | Verdict |
+|---|---|---|---|---|
+| 20220501C | 0.44 × 0.43, PA 66.8 | 0.42 × 0.42 | 0.42 × 0.42, PA 66.8 | keep sheet |
+| 20240201A | 0.457 × 0.432, PA −30.0 | 0.52 × 0.46 | 0.52 × 0.46, PA −30.0 | keep sheet |
+| 20210807D | 0.5 × 0.5 | 0.4 × 0.4 (Woodland2023) | 0.6 in RA, 0.6 in Dec, no PA | neither: 0.6 × 0.6 |
+
+- **20220501C and 20240201A.** The Repo had the paper values until your commit `d5fbc4b8` (2026-02-11), which entered new numbers for 28 ASKAP FRBs. For the others, position and ellipse now agree with the paper, apart from 20210912A, which you have since moved to Deller2026. For these two, they are in no version of Shannon2025 (journal, arXiv v1 and v2). The positions moved too, by 0.17″ and 0.22″, so position and ellipse should go back together (QP36).
+- **20210807D.** The position is the one of Shannon2025, but I found no paper with 0.5.
+
+**Rows to keep**
+
+| FRB | Quantity | Repo (keep) | Sheet | Shift |
+|---|---|---|---|---|
+| 20191001A | position, ellipse | Shannon2025: 0.46 × 0.43, PA 81.9 | Woodland2023: 0.27 × 0.19, PA 79 | 0.34″ |
+| 20210117A | position, ellipse | Shannon2025: 0.42 × 0.42, PA 73 | Bhandari2023: 0.13 × 0.12 | 0.27″ |
+| 20230718A | position, ellipse | Shannon2025: 0.61 × 0.60, PA −20.4 | Glowacki2024: 0.39 × 0.37, PA −2.3 | 0.92″ |
+| 20210912A | position, ellipse | Deller2026: 0.31 × 0.30, PA 66 | Shannon2025: 0.44 × 0.43, PA 66.2 | 0.52″ |
+| 20210807D | position | Shannon2025 | Woodland2023 | 1.12″ |
+| 20190608B | ellipse | Day2021: 0.38 × 0.35, PA 90 | Day2021, rounded: 0.4 × 0.38, PA 0 | – |
+| 20190714A | ellipse | Day2021: 0.55 × 0.39, PA 90 | Heintz2020: 0.4 × 0.3, PA 90 | – |
+| 20231226A | ellipse | Shannon2025: 0.51 × 0.48, PA −13.2 | 0.53 × 0.49, in no version of the paper | – |
+
+- **Why the Repo:** it has the later reduction in each case. The sheet has the discovery paper, or Shannon2025 where Deller2026 has improved on it.
+- **20191001A:** Bhandari2020b and Day2021 applied the Dec correction (0.81″) in the wrong direction, as Woodland2023 notes. Repo and sheet are both corrected.
+- **20190608B:** the long axis is along RA (0.38). The sheet took the Dec error as 0.4, which is 0.35 rounded up, and so exchanged the axes.
+
+**What each paper gives for the ellipse**
+
+| Paper | Statistical and systematic | Confidence level | Position angle |
+|---|---|---|---|
+| Shannon2025, Table A2 | Total only, no split. For the FRBs taken from Day2021 it lists the **systematic part only** | 1σ, stated in a figure caption, not in the table | East of North |
+| Day2021, Table 3 | Total and systematic. The systematic part is scaled by 1.79; the statistical part is not printed | 1σ | None. Errors in RA and Dec, so PA is 90 if RA is larger, else 0 |
+| Deller2026, Sect. 2.1 | Total, with the error of the RACS correction | 1σ | 66°, used as East of North |
+| Woodland2023, Table 2 | Total (stat + sys) | 1σ | 79° for 20191001A |
+| Glowacki2024, Sect. 2.1 | Total | 1σ | −2.3° |
+| Bhandari2023 | Both: about 0.1″ statistical, 0.08″ systematic | 1σ (figure caption) | None (RA and Dec) |
+| Heintz2020 | Both, added in quadrature | 1σ | None (RA and Dec) |
+| Marnoch2023 | Total | 68% | None (RA and Dec) |
+| Scott2025 | **Has no positions or ellipses** | – | – |
+
+The Repo uses the same convention: 68%, PA East of North, statistical and systematic parts added in quadrature. For 20190608B and 20190714A it has both parts, so its ellipse is slightly larger than the one in Shannon2025. That is right.
+
+**Does it matter?** Hardly. With the paper positions, the offset of 20220501C goes from 0.30″ to 0.13″, inside its error, and that of 20240201A from 3.33″ to 3.22″. I did not run PATH again.
+
+**All the other ASKAP FRBs.** I compared every ASKAP row of `FRBs_base.csv` that is in Table A2. All other positions agree within 0.1″. Outside the 15 rows I found:
+- **20190611B, Repo error (Priority 3).** The Repo has the RA and Dec parts mixed, with PA 0. Day2021 has the larger error in RA (1.164″), so the sheet is right: 1.164 × 1.1, PA 90. The sizes differ by less than 0.02″.
+- **20191001A, references.** They list `Shannon2023`, which is in no list of papers. The values are those of Shannon2025, so I take it as a typo (QP37).
+- **Sheet errors, for the Italian group:** 20200906A has PA −39, the paper +39. 20240208A has the position of arXiv v1, which v2 and the journal replaced (4.8″ away); its ellipse is the new one.
+
+**Papers.** You do not need to download anything for this prompt. I read the arXiv versions of six papers, which you need only for your folder: [Bhandari2020b](https://arxiv.org/abs/2008.12488), [Bhandari2023](https://arxiv.org/abs/2211.16790), [Day2020](https://arxiv.org/abs/2005.13162), [Marnoch2023](https://arxiv.org/abs/2307.14702), [Woodland2023](https://arxiv.org/abs/2312.01578) and [Deller2026](https://arxiv.org/abs/2612.26082).
+
+#### Questions
+
+- **QP35. The verdicts.** Do you approve the 15 verdicts, and shall I sign them with your initials?
+>A.  I approve; please sign them with JXP
+
+- **QP36. 20220501C and 20240201A.** Where did the values of `d5fbc4b8` come from? If they are a newer CRAFT reduction, we could keep them, but they need a reference. If not, I recommend going back to Shannon2025 for both position and ellipse. The verdicts assume this.
+>A. They were provided to me by Ryan Shannon.  But the paper supersedes them.
+
+- **QP37. Two small fixes in `FRBs_base.csv`.** Shall I add them to the changes: `Shannon2023` → `Shannon2025` for 20191001A, and the ellipse of 20190611B as in Day2021? I recommend yes.
+>A.  Yes.
+
+#### Answers to prompt 5b (2026-12-29, Claude Opus 5.6)
+
+**Done.** `FRBs_base.csv` has the agreed ASKAP values and a new column, `Coord_ref`, filled for all 236 FRBs. You wrote "host coords"; I took this to mean the FRB positions and ellipses of prompt 5, and changed no host position.
+
+**Values changed**
+
+| FRB | Position | Ellipse | Source |
+|---|---|---|---|
+| 20220501C | 352.379112500 −32.490730556 → 352.379166667 −32.490722222 | 0.44 × 0.43 → 0.42 × 0.42 | Shannon2025 |
+| 20240201A | 149.905608333 14.087972222 → 149.905583333 14.088027778 | 0.457 × 0.432 → 0.52 × 0.46 | Shannon2025 |
+| 20210807D | as before | 0.5 × 0.5 → 0.6 × 0.6 | Shannon2025 |
+| 20190611B | as before | 1.170 × 1.117, PA 0 → 1.164 × 1.1, PA 90 | Day2021 |
+
+**20190611B** now has the total error only. The statistical part is larger in Dec and the systematic part in RA, and the Repo has one angle for both, so it cannot hold the split.
+
+**The new column `Coord_ref`**
+- **Meaning:** the paper that the present position and ellipse come from. It stands after `dec`, and uses the Repo's codes, as `Coord_ref` of `public_hosts.csv` does.
+- **184 of the 236 are checked against the paper.** I found the Repo position in the text or table of the paper named, including all 83 of `Leung+2025` and all 52 ASKAP FRBs except 20251019A.
+- **The other 52 are not checked.** For most, the paper is the only one that the Repo lists, or the notes in `add_frbs.md` name it. The largest group is `Sharma2024` (19 FRBs): its positions are not in the PDF, and I rely on the sheet, which cites the same paper.
+- **Two parts from different places:** the ellipse of 20181112A is the one of Prochaska2019 scaled by the factor of Day2021 (1.79). I put `Day2021`. For 20250227A and 20250316A the ellipse is in Dong2026, but the position, with more digits, is the one in [Simha2026](https://arxiv.org/abs/2610.07325), so I put `Simha2026`.
+
+**`refs` changed for seven FRBs,** so that each `Coord_ref` is also in `refs`:
+- 20191001A: `Shannon2023` → `Shannon2025` (QP37).
+- 20191228A, 20200430A, 20200906A: `Shannon2025` added.
+- 20220825A: `Law2024` added.
+- 20250227A, 20250316A: `Simha2026` added. This code is new in the Repo.
+
+**Decisions.** The 15 rows are signed `approve`, `JXP`.
+
+**Not done yet**
+- **The FRB JSONs** still have the old values, and the host JSONs of the four FRBs above have offsets from them. Prompt 9 rebuilds both. I built nine of the FRB JSONs in a scratch folder as a test, and they have the new values.
+- **The build does not write `Coord_ref` to the JSONs.** I added this to prompt 9, as (ii-d).
+- **P(O|x)** was not computed again for the four FRBs. The published values stand.
+
+#### Questions
+
+- **QP38. 20250316A.** The sheet cites `Cook2025` for this position, with one more digit (0.07″ from ours), and Simha2026 says that it took the position from CHIME/FRB Collaboration (2025). Shall I use that original paper in prompt 6? I recommend yes. I would need the PDF.
+>A.  it is fine to use Simha2026.
+
+#### Answers to prompt 6 (2026-12-29, Claude Opus 5.6)
+
+**Result.** Of the 15 rows, 11 should stay as in the Repo and 4 should take the sheet value. I also found a few errors outside the 15 rows (QP40), and a question about the confidence level of the DSA errors (QP42). No Repo data are changed; `decision` and `decided_by` are yours (QP39). As you answered in QP38, `Simha2026` stays for 20250316A.
+
+**Rows to change (keep sheet)**
+
+| FRB | Repo ellipse | Paper | Why |
+|---|---|---|---|
+| 20221022A | 18 × 14 | McKinven2025: 22 × 14 | The Repo read the RA error as seconds of time. Note b of Table 1 says that it is in arcsec on the sky |
+| 20201123A | 30 × 30 | Rajwade2022: 25 × 25 | 30″ is not in the paper |
+| 20221116A | 1 × 1 | Sharma2024, supplement: 1.0 × 0.6 | – |
+| 20230814B | 1.7 × 0.5 | Connor2025: 1.70 × 0.39 | The Repo cites Connor2025 for the position. Ocker2026 has 0.5 |
+
+**Rows to keep**
+
+| FRB | Quantity | Repo (keep) | Sheet |
+|---|---|---|---|
+| 20181220A | position, ellipse | Bhardwaj2024: 28 × 20 | Amiri2023: 27 × 18, 27.6″ away |
+| 20181223C | position | Bhardwaj2024 | Amiri2023, 13″ away |
+| 20190110C | position, ellipse | CHIME2023, all bursts: 21.9 × 19.7 | Amiri2023, one burst: 26 × 25, 8.3″ away |
+| 20200223B | ellipse | CHIME2023, 90% error / 1.645: 17.5 × 15.3 | The 90% error, rounded: 30 × 30 |
+| 20190208A | ellipse | Hewitt2024b, 260 mas (2σ) / 2: 0.13 × 0.13 | 0.265 × 0.127: a fit to the map that the paper says is not a confidence ellipse |
+| 20220529A | ellipse | Li2025, VLA: 0.3 × 0.3 | Dong2026, CHIME Outriggers: 1.39 × 0.64 |
+| 20231025B | ellipse | CHIME2025: PA 9.95 | PA 9.2 |
+| 20231025C | ellipse | CHIME2025: PA 9.23 | PA 10.0 |
+| 20240209A | ellipse | Shah2025: 2.12 × 1.08 | 2.13 × 1.9; the 1.9 is not in the paper |
+
+- **20231025B and 20231025C:** the angles are exchanged in the sheet, not in the Repo.
+- **20181220A and 20181223C:** two analyses of the same CHIME data that differ by about 1σ or less. Amiri2023 prints more digits, so it is defensible too. I prefer Bhardwaj2024 because it is the paper that identifies the hosts, and the Repo uses it for 20190418A and 20190425A as well.
+
+**The Dong2026 FRBs with rounded positions**
+- **No better position found** for 20250206A, 20250410E, 20250507A, 20250515A and 20250704A, in Dong2026 or in a web search. 20250227A and 20250316A already have full positions, from Simha2026.
+- **The Repo's error is too large in Dec.** Rounding to 1 s of time matters in RA (3.7 to 5.1″) but only 0.3″ in Dec. The Repo adds the RA value to both axes. The ellipses should be:
+
+| FRB | Repo total | Rounding in RA and Dec apart | Host offset now |
+|---|---|---|---|
+| 20250206A | 5.3 × 5.1 | 5.3 × 0.9, PA 91 | 2.1″ |
+| 20250410E | 5.4 × 5.2 | 5.2 × 1.8, PA 88 | 4.5″ |
+| 20250507A | 3.7 × 3.7 | 3.7 × 0.45, PA 90 | 5.6″ |
+| 20250515A | 5.0 × 5.0 | 5.05 × 0.5, PA 90 | 10.3″ |
+| 20250704A | 4.6 × 4.6 | 4.6 × 0.4, PA 90 | 1.4″ |
+
+- **The offsets are mostly rounding noise,** because the paper's own ellipses are 0.04 to 1.9″. The website should not show them as measurements. The authors have the full positions (QP41).
+
+**Errors outside the 15 rows (QP40).** I checked the DSA rows against the supplement of Sharma2024, which is not in our PDF:
+- **20221027A and 20221029A, wrong angle in the Repo.** The larger error (0.8″) is in Dec, so PA is 0, not 90. The sheet is right.
+- **20221203A, same problem.** Ocker2026 lists 0.46 in RA and 0.56 in Dec.
+- **Three positions differ from the supplement:** 20230124A by 0.89″, 20221027A by 0.25″ and 20230501A by 0.15″. The Repo values are those of the online DSA-110 archive. For 20230124A the offset would go from 1.46″ to 0.64″.
+- All other Sharma2024 rows agree with the supplement, in position and ellipse.
+
+**Confidence level of the DSA errors (QP42).** The papers contradict each other on the same numbers:
+
+| Source | What it says |
+|---|---|
+| Law2024, Table 1 | 1σ, statistical + systematic |
+| DSA-110 archive | The 90% ellipse is 2.15 times the value listed (for example 0.63″ for 20220207C). It also calls that value a "full-width at half-max", which does not fit the factor 2.15 |
+| Sharma2024, supplement, Table 1 | 90% uncertainties |
+| Connor2025, Table 2 | Not stated in the table |
+
+The Repo uses them as 1σ, and I think that is right: two of the three sources agree, and 2.15 is the factor between 1σ and 90% for a two-dimensional Gaussian. If they were 90%, all the DSA ellipses in the Repo would be about twice too large.
+
+**Papers.** You do not need to download anything for this prompt. I read these on arXiv; you need them only for your folder: [Amiri2023](https://arxiv.org/abs/2311.00111), [CHIME2023](https://arxiv.org/abs/2301.08762), [Hewitt2024b](https://arxiv.org/abs/2410.17044), [Li2025](https://arxiv.org/abs/2503.04727), [Shah2025](https://arxiv.org/abs/2410.23374), [Eftekhari2025](https://arxiv.org/abs/2410.23336), [Ocker2026](https://arxiv.org/abs/2611.28250) and [Pandhi2026](https://arxiv.org/abs/2602.22309). Also used: the [supplement of Sharma2024](https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-08074-9/MediaObjects/41586_2024_8074_MOESM1_ESM.pdf), [Table 2 of Connor2025](https://www.nature.com/articles/s41550-025-02566-y/tables/2) and the [DSA-110 archive](https://code.deepsynoptic.org/dsa110-archive/).
+
+#### Questions
+
+- **QP39. The verdicts.** Do you approve the 15 verdicts, and shall I sign them with your initials and apply the four changes to `FRBs_base.csv`?
+>A. I approve the 15 verdicts; sign them with my initials
+
+- **QP40. The errors outside the 15 rows.** Shall I also set PA to 0 for 20221027A, 20221029A and 20221203A, and take the positions of 20230124A, 20221027A and 20230501A from the supplement of Sharma2024? I recommend yes.
+>A. Yes
+
+- **QP41. The five rounded Dong2026 positions.** Can you ask the authors for the full positions? Until then, shall I use the ellipses in the table above, so that Dec is no longer blurred? I recommend both.
+>A. We will await the final positions to be published.  For now, use the ellipses in the table above, so that Dec is no longer blurred.
+
+- **QP42. The DSA errors.** Shall we keep them as 1σ? I recommend yes, and asking one of the authors of Sharma2024 to confirm.
+>A. Yes, keep them as 1 sigma
+
 ### Missing data
 
 ### Wrap-up
 
 ## Logs
+
+### Priority 2, prompt 6 (2026-12-29, Claude Opus 5.6)
+
+- **Read** the answer to QP38: `Simha2026` stays for 20250316A.
+- **Read** Bhardwaj2024, CHIME2025, Connor2025, Dong2026, McKinven2025, Rajwade2022 and Sharma2024 in the folder; eight more papers on arXiv; the supplement of Sharma2024; and the DSA-110 archive.
+- **Recorded** the verdicts of the 15 rows in `website/reconcile_decisions.csv`: 11 `keep repo`, 4 `keep sheet`. `decision` and `decided_by` are empty.
+- **Compared** the Sharma2024 and Law2024 rows of `FRBs_base.csv` with the supplement of Sharma2024. This also checks the 19 `Coord_ref` = `Sharma2024` that were open after prompt 5b: 16 positions agree, three differ by 0.15 to 0.89".
+- **Searched** for better positions of the five rounded Dong2026 FRBs, and found none.
+- **Ran** `reconcile_website.py`: 241 differences, as before.
+- **Changed no Repo data.** Four questions (QP39 to QP42) are in `Q&A/Priority 2`.
+
+### Priority 2, prompt 5b (2026-12-29, Claude Opus 5.6)
+
+- **Read** the answers to QP35 to QP37.
+- **Recorded** `approve` and `JXP` for the 15 rows of prompt 5 in `website/reconcile_decisions.csv`.
+- **Changed** `FRBs_base.csv`: positions of 20220501C and 20240201A, ellipses of these two, 20210807D and 20190611B, the new column `Coord_ref` (236 FRBs), and `refs` of seven FRBs.
+- **Checked** 184 of the 236 references against the text of the paper. The other 52 rest on `refs`, the sheet or the notes in the Repo.
+- **Changed** `reconcile_lib/cmp_frb.py` and `reconcile_website.py` (they show `Coord_ref`, the cause for 20210807D, and which FRB JSONs are old), and ran the script: 241 differences (246 before).
+- **Extended** prompt 9 with the build code for `Coord_ref` (ii-d), and the rebuild of all FRB JSONs.
+- **Tests:** the offline tests of `test_frb.py`, `test_frbhosts.py`, `test_galaxies.py`, `test_offset.py` and `test_build.py` pass; `test_host_build` was not run. `prompts/check_repo_csvs.py` now also lists 20220501C and 20240201A, whose FRB JSONs have the old position.
+- **Changed no JSON and no code of the package.** One question (QP38) is in `Q&A/Priority 2`.
+
+### Priority 2, prompt 5 (2026-12-29, Claude Opus 5.6)
+
+- **Read** Shannon2025, Day2021, Scott2025, Glowacki2024 and Heintz2020 in the folder, and the arXiv versions of Bhandari2020b, Bhandari2023, Day2020, Marnoch2023, Woodland2023 and Deller2026.
+- **Recorded** the verdicts of the 15 rows in `website/reconcile_decisions.csv`: 12 `keep repo`, 2 `keep sheet`, 1 `neither`. `decision` and `decided_by` are empty.
+- **Compared** all ASKAP rows of `FRBs_base.csv` with Table A2 of Shannon2025, and the three versions of that table for the rows in doubt.
+- **Traced** the values of 20220501C and 20240201A to commit `d5fbc4b8` (2026-02-11).
+- **Ran** `reconcile_website.py`: 246 differences, as before.
+- **Changed no Repo data.** Three questions (QP35 to QP37) are in `Q&A/Priority 2`.
+
+### Priority 2, prompt 4c (2026-12-29, Claude Opus 5.6)
+
+- **Read** the answers to QP31 to QP34.
+- **Changed** `public_hosts.csv`: the new column `Coord_ref` (148 hosts), seven `Coord` (Mannings2021) and four `Comments`.
+- **Changed** the position of 20171020A in `mahony2018_derived.csv` and of 20231229A in `leung2025b_cigale_derived.csv`. No host loses a match in any literature table.
+- **Extended** prompt 9 with the build code for `Coord_ref` (ii-c), and removed the two tables from (i).
+- **Changed** `reconcile_lib/cmp_host.py` (the reference of the host position), and ran `reconcile_website.py`: 246 differences (247 before).
+- **Tests:** the offline tests of `test_build.py`, `test_frb.py`, `test_frbhosts.py` and `test_galaxies.py` pass; `test_host_build` was not run. `prompts/check_repo_csvs.py` no longer lists the two literature tables. It still lists the seven hosts whose JSON has the old position.
+- **Changed no JSON and no code of the package.** No new questions.
 
 ### Priority 2, prompt 4b (2026-12-29, Claude Opus 5.6)
 
