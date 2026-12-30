@@ -295,6 +295,63 @@ Use Opus. Log your work.
 
 **Done (QB2).** The row of 20191001A in `FRB_pulses.csv` now has `Bhandari2020b`; nothing else in the file changed. A trial build outside the Repo gives `refs` with each paper once.
 
+#### Answers to prompt 1.3 (2026-12-30, Claude Opus 5.6)
+
+**Done.** `website/build_expected.py` writes `website/build_expected.csv`: 2109 changes in all 384 JSONs, each with its old value, new value and reason. No change is without a reason. There is one question, QB3.
+
+**Summary by quantity**
+
+| Quantity | FRB JSONs: changes (files) | Host JSONs: changes (files) |
+|---|---|---|
+| New reference keys | 539 (236) | 426 (148) |
+| Reference codes, renamed, added or removed | 94 (94) | 183 (77) |
+| Redshift type (`z_type`) | | 140 (140) |
+| P(O\|x) | | 136 (136) |
+| Offsets | | 144 (37) |
+| Photometry | | 144 (14) |
+| Derived quantities | | 119 (37) |
+| Redshift | 4 (4) | 39 (13) |
+| Position | 10 (5) | 14 (7) |
+| Position of the FRB, in the host JSON | | 12 (6) |
+| Ellipse | 57 (16) | |
+| DM | 29 (15) | |
+| RM | 6 (3) | |
+| DM_ISM | 3 (3) | |
+| Line fluxes | | 10 (1) |
+| **Total** | **742 (236)** | **1367 (148)** |
+
+**Hosts with the most changes**
+
+| Host | Changes | Mainly |
+|---|---|---|
+| 20230814F, 20230125D, 20220222C | 43, 40, 35 | Empty magnitudes of PastorMarazuela2025 that disappear |
+| 20180301A | 29 | Line fluxes and nebular SFR (QP50), renamed codes |
+| 20220319D | 24 | SDSS magnitudes (QP7) |
+| 20221027A, 20221029A | 24, 23 | Values of Sharma2024 (QP51) |
+| 20190714A | 21 | Renamed codes |
+| 20230307A | 21 | SDSS magnitudes (QP7) |
+
+**How I checked it.** I built all 236 FRB and 148 host JSONs outside the Repo, with today's code and no network. The pPXF, CIGALE and Galfit values were copied from the committed JSONs.
+
+- **All 942 changes that today's code can make came out with the expected value.**
+- **1166 changes wait for new code:** 539 for prompt 2.1, 138 for 3.1, 341 for 3.2 and 148 for 3.3.
+- **The build made no other change,** except that today's code writes the redshift of 20190614D as spectroscopic. Prompt 3.2 corrects this.
+- **One mistake in my list was found and corrected this way** (SDSS magnitudes of 20180916B, which do not change).
+
+**Things to know**
+
+- **The FRB JSONs must be committed before any host is built.** A host JSON holds the FRB position, and offsets that depend on the FRB position and ellipse. Because of this, 22 hosts that did not move also get new offsets or lose their physical offset. The trial of prompt 1.1 did not show it, because it used the old FRB JSONs.
+- **Offsets that change most, for hosts that did not move:** 20220501C (0.30″ to 0.13″), 20230124A (1.46″ to 0.64″), 20221027A (1.12″ to 1.36″) and 20230501A (0.97″ to 0.83″). They follow the approved FRB positions.
+- **20201124A:** its host JSON has an FRB position that is slightly older than the one in the FRB JSON. The rebuild corrects it.
+- **Three hosts have a row `photom.*`, marked `review`:** 20211203C, 20220610A and 20231229A. Their new survey magnitudes cannot be predicted, so they are read by hand in Part 5.
+- **Tolerance:** two numbers count as the same if they agree to 1 part in a million (1e-8 degrees for positions). Prompt 1.4 will use the same functions.
+- **Do not run the script again after the FRB build.** It compares with the JSONs in the Repo, so the FRB rows would disappear from the CSV.
+
+#### Questions
+
+- **QB3. Physical offset of the three hosts with a photometric redshift** (20190614D, 20240119A, 20240229A). All three have one now: 15.2, 23.6 and 9.6 kpc. With prompt 3.2 as written they lose it, because `set_z` computes it for spectroscopic redshifts only. Shall we keep it? I recommend yes: `z_type` = `phot` already tells the reader that the redshift is less certain. For 20240119A it becomes 23.3 kpc, from the new redshift. The CSV now follows the prompt as written (offset removed); if you say yes, I change one line of the script and write the CSV again.
+>A.
+
 ### Part 2: FRB JSONs
 
 ### Part 3: Host JSONs, code and trial
@@ -308,6 +365,12 @@ Use Opus. Log your work.
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 1, prompt 1.3 (2026-12-30, Claude Opus 5.6)
+
+- **Wrote** `website/build_expected.py` and `website/build_expected.csv` (2109 changes: 742 in 236 FRB JSONs, 1367 in 148 host JSONs). The new values come from the tables, not from the build code.
+- **Checked** the CSV against a trial build of all 384 JSONs outside the Repo: the 942 changes that today's code can make agree, 1166 wait for the code of prompts 2.1 to 3.3, and one is a survey query.
+- **Changed no table, no code in `frb/` and no JSON.** One question (QB3) is open.
 
 ### Part 1, prompt 1.2 (2026-12-30, Claude Opus 5.6)
 
