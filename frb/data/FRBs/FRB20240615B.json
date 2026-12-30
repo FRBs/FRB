@@ -7,7 +7,9 @@
         "unit": "pc / cm3",
         "value": 31.285202819922592
     },
+    "DM_ref": "TNS",
     "FRB": "FRB20240615B",
+    "coord_ref": "Gordon2025",
     "cosmo": "Planck18",
     "dec": -14.6245,
     "eellipse": {

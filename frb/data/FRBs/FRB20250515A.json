@@ -7,6 +7,7 @@
         "unit": "pc / cm3",
         "value": 40.94984565863899
     },
+    "DM_ref": "Dong2026",
     "FRB": "FRB20250515A",
     "RM": {
         "unit": "rad / m2",
@@ -16,17 +17,15 @@
         "unit": "rad / m2",
         "value": 0.09
     },
+    "RM_ref": "Dong2026",
+    "coord_ref": "Dong2026",
     "cosmo": "Planck18",
     "dec": 8.036111111,
     "eellipse": {
-        "a": 0.4,
-        "a_sys": 5.0,
-        "b": 0.1,
-        "b_sys": 5.0,
+        "a": 5.05,
+        "b": 0.5,
         "cl": 68.0,
-        "cl_sys": 68.0,
-        "theta": 14.54,
-        "theta_sys": 14.54
+        "theta": 90.0
     },
     "ra": 42.870833333,
     "refs": [

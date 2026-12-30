@@ -5,13 +5,15 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 53.77076834356236
+        "value": 53.77076834356263
     },
     "DM_err": {
         "unit": "pc / cm3",
         "value": 0.0
     },
+    "DM_ref": "Leung+2025",
     "FRB": "FRB20231101A",
+    "coord_ref": "Leung+2025",
     "cosmo": "Planck18",
     "dec": 0.941792,
     "eellipse": {

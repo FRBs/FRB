@@ -5,13 +5,15 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 37.9830237304763
+        "value": 37.98302373047631
     },
     "DM_err": {
         "unit": "pc / cm3",
         "value": 0.3
     },
+    "DM_ref": "Shannon2025",
     "FRB": "FRB20190714A",
+    "coord_ref": "Day2021",
     "cosmo": "Planck18",
     "dec": -13.021,
     "eellipse": {
@@ -36,7 +38,7 @@
     "refs": [
         "Heintz2020",
         "Day2021",
-        "Shannon2024"
+        "Shannon2025"
     ],
     "repeater": false,
     "z": 0.2365

@@ -5,8 +5,9 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 82.8478420011172
+        "value": 82.84784200111717
     },
+    "DM_ref": "Sherman2024",
     "FRB": "FRB20220506D",
     "RM": {
         "unit": "rad / m2",
@@ -16,6 +17,8 @@
         "unit": "rad / m2",
         "value": 3.6
     },
+    "RM_ref": "Sherman2024",
+    "coord_ref": "Law2024",
     "cosmo": "Planck18",
     "dec": 72.827278,
     "eellipse": {
@@ -30,9 +33,9 @@
     },
     "ra": 318.044833,
     "refs": [
-        "Law2023",
-        "Sherman23",
-        "Sharma24"
+        "Law2024",
+        "Sherman2024",
+        "Sharma2024"
     ],
     "repeater": false,
     "z": 0.3004

@@ -1,13 +1,19 @@
 {
     "DM": {
         "unit": "pc / cm3",
-        "value": 330.0
+        "value": 333.8
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 36.13178491763805
+        "value": 36.13178491763803
     },
+    "DM_err": {
+        "unit": "pc / cm3",
+        "value": 3.8
+    },
+    "DM_ref": "Jahns-Schindler2026",
     "FRB": "FRB20240312D",
+    "coord_ref": "Gordon2025",
     "cosmo": "Planck18",
     "dec": -54.600972222,
     "eellipse": {
@@ -18,7 +24,8 @@
     },
     "ra": 51.623375,
     "refs": [
-        "Gordon2025"
+        "Gordon2025",
+        "Jahns-Schindler2026"
     ],
     "repeater": false,
     "z": 0.0495

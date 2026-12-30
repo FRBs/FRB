@@ -11,12 +11,14 @@
         "unit": "pc / cm3",
         "value": 0.4
     },
+    "DM_ref": "Rajwade2022",
     "FRB": "FRB20201123A",
+    "coord_ref": "Rajwade2022",
     "cosmo": "Planck18",
     "dec": -50.76,
     "eellipse": {
-        "a": 30.0,
-        "b": 30.0,
+        "a": 25.0,
+        "b": 25.0,
         "cl": 68.0,
         "theta": 0.0
     },

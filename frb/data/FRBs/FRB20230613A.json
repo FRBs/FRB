@@ -11,7 +11,9 @@
         "unit": "pc / cm3",
         "value": 0.01
     },
+    "DM_ref": "PastorMarazuela2025",
     "FRB": "FRB20230613A",
+    "coord_ref": "PastorMarazuela2025",
     "cosmo": "Planck18",
     "dec": -27.052780556,
     "eellipse": {

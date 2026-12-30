@@ -7,7 +7,9 @@
         "unit": "pc / cm3",
         "value": 48.41606059329655
     },
+    "DM_ref": "Bhardwaj2024",
     "FRB": "FRB20190425A",
+    "coord_ref": "Bhardwaj2024",
     "cosmo": "Planck18",
     "dec": 21.576388889,
     "eellipse": {

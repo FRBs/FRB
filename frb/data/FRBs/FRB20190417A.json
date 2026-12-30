@@ -1,7 +1,7 @@
 {
     "DM": {
         "unit": "pc / cm3",
-        "value": 1378.9
+        "value": 1378.2
     },
     "DMISM": {
         "unit": "pc / cm3",
@@ -9,9 +9,11 @@
     },
     "DM_err": {
         "unit": "pc / cm3",
-        "value": 1.4
+        "value": 0.2
     },
+    "DM_ref": "Fonseca2020",
     "FRB": "FRB20190417A",
+    "coord_ref": "Moroianu2026",
     "cosmo": "Planck18",
     "dec": 59.3268967,
     "eellipse": {
@@ -22,8 +24,9 @@
     },
     "ra": 294.7745496,
     "refs": [
-        "Moroianu2025",
-        "Ibik2024b"
+        "Moroianu2026",
+        "Ibik2024b",
+        "Fonseca2020"
     ],
     "repeater": true,
     "z": 0.12817

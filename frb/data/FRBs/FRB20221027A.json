@@ -5,21 +5,23 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 46.232059019530254
+        "value": 46.23214372440837
     },
+    "DM_ref": "Sherman2024",
     "FRB": "FRB20221027A",
+    "coord_ref": "Sharma2024",
     "cosmo": "Planck18",
-    "dec": 72.100944,
+    "dec": 72.100972222,
     "eellipse": {
         "a": 0.8,
         "b": 0.7,
         "cl": 68.0,
-        "theta": 90.0
+        "theta": 0.0
     },
-    "ra": 130.872,
+    "ra": 130.871791667,
     "refs": [
-        "Sherman23",
-        "Sharma24"
+        "Sherman2024",
+        "Sharma2024"
     ],
     "repeater": false,
     "z": 0.5422

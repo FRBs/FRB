@@ -7,7 +7,9 @@
         "unit": "pc / cm3",
         "value": 38.605954438563444
     },
+    "DM_ref": "Verdi2026",
     "FRB": "FRB20230712A",
+    "coord_ref": "Sharma2024",
     "cosmo": "Planck18",
     "dec": 72.557783,
     "eellipse": {
@@ -18,7 +20,7 @@
     },
     "ra": 167.358529,
     "refs": [
-        "Sharma24",
+        "Sharma2024",
         "Verdi2026"
     ],
     "repeater": false,

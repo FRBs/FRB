@@ -5,13 +5,15 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 37.55624372358093
+        "value": 37.5562437235809
     },
     "DM_err": {
         "unit": "pc / cm3",
         "value": 0.2
     },
+    "DM_ref": "Shannon2018",
     "FRB": "FRB20171020A",
+    "coord_ref": "LeeWaddell2023",
     "cosmo": "Planck18",
     "dec": -19.815,
     "eellipse": {

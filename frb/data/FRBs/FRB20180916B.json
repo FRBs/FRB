@@ -5,21 +5,24 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 171.67636809952725
+        "value": 171.67636809952722
     },
     "DM_err": {
         "unit": "pc / cm3",
         "value": 0.1
     },
+    "DM_ref": "Marcote2020",
     "FRB": "FRB20180916B",
     "RM": {
         "unit": "rad / m2",
-        "value": -114.6
+        "value": -56.14
     },
     "RM_err": {
         "unit": "rad / m2",
-        "value": 0.6
+        "value": 0.06
     },
+    "RM_ref": "Ng2024",
+    "coord_ref": "Marcote2020",
     "cosmo": "Planck18",
     "dec": 65.71675422,
     "eellipse": {
@@ -62,7 +65,8 @@
     },
     "ra": 29.50312571,
     "refs": [
-        "Marcote2020"
+        "Marcote2020",
+        "Ng2024"
     ],
     "repeater": true,
     "z": 0.0337

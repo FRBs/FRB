@@ -11,7 +11,9 @@
         "unit": "pc / cm3",
         "value": 0.01
     },
+    "DM_ref": "CHIME2023",
     "FRB": "FRB20190110C",
+    "coord_ref": "CHIME2023",
     "cosmo": "Planck18",
     "dec": 41.445,
     "eellipse": {
@@ -23,7 +25,7 @@
     "ra": 249.33,
     "refs": [
         "CHIME2023",
-        "Ibik2024a"
+        "Ibik2024"
     ],
     "repeater": true,
     "z": 0.12244

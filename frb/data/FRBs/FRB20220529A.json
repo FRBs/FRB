@@ -1,7 +1,7 @@
 {
     "DM": {
         "unit": "pc / cm3",
-        "value": 249.4
+        "value": 245.6
     },
     "DMISM": {
         "unit": "pc / cm3",
@@ -9,9 +9,11 @@
     },
     "DM_err": {
         "unit": "pc / cm3",
-        "value": 3.5
+        "value": 0.8
     },
+    "DM_ref": "Dong2026",
     "FRB": "FRB20220529A",
+    "coord_ref": "Li2025",
     "cosmo": "Planck18",
     "dec": 20.632388889,
     "eellipse": {
@@ -22,7 +24,8 @@
     },
     "ra": 19.104225,
     "refs": [
-        "Li2025"
+        "Li2025",
+        "Dong2026"
     ],
     "repeater": true,
     "z": 0.1839

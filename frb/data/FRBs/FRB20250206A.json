@@ -5,8 +5,9 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 41.185729054291755
+        "value": 41.185729054291734
     },
+    "DM_ref": "Dong2026",
     "FRB": "FRB20250206A",
     "RM": {
         "unit": "rad / m2",
@@ -16,17 +17,15 @@
         "unit": "rad / m2",
         "value": 0.09
     },
+    "RM_ref": "Dong2026",
+    "coord_ref": "Dong2026",
     "cosmo": "Planck18",
     "dec": 12.179166667,
     "eellipse": {
-        "a": 1.88,
-        "a_sys": 5.0,
-        "b": 0.76,
-        "b_sys": 5.0,
+        "a": 5.3,
+        "b": 0.9,
         "cl": 68.0,
-        "cl_sys": 68.0,
-        "theta": 101.54,
-        "theta_sys": 101.54
+        "theta": 91.0
     },
     "ra": 338.670833333,
     "refs": [

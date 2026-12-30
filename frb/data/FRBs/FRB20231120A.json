@@ -5,9 +5,11 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 43.04935337686666
+        "value": 43.04935337686665
     },
+    "DM_ref": "Verdi2026",
     "FRB": "FRB20231120A",
+    "coord_ref": "Sharma2024",
     "cosmo": "Planck18",
     "dec": 73.284667,
     "eellipse": {
@@ -18,7 +20,7 @@
     },
     "ra": 143.983958,
     "refs": [
-        "Sharma24",
+        "Sharma2024",
         "Verdi2026"
     ],
     "repeater": false,

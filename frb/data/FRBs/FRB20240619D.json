@@ -5,13 +5,15 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 92.79499279528174
+        "value": 92.79499279528173
     },
     "DM_err": {
         "unit": "pc / cm3",
         "value": 0.01
     },
+    "DM_ref": "Tian2025b",
     "FRB": "FRB20240619D",
+    "coord_ref": "Tian2025b",
     "cosmo": "Planck18",
     "dec": -25.213788889,
     "eellipse": {
@@ -22,7 +24,7 @@
     },
     "ra": 297.371708333,
     "refs": [
-        "PastorMarazuela2025b"
+        "Tian2025b"
     ],
     "repeater": true
 }

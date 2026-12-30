@@ -7,18 +7,16 @@
         "unit": "pc / cm3",
         "value": 31.430587578108668
     },
+    "DM_ref": "Dong2026",
     "FRB": "FRB20250410E",
+    "coord_ref": "Dong2026",
     "cosmo": "Planck18",
     "dec": -5.138611111,
     "eellipse": {
-        "a": 1.8,
-        "a_sys": 5.1,
-        "b": 0.9,
-        "b_sys": 5.1,
+        "a": 5.2,
+        "b": 1.8,
         "cl": 68.0,
-        "cl_sys": 68.0,
-        "theta": 16.64,
-        "theta_sys": 16.64
+        "theta": 88.0
     },
     "ra": 14.041666667,
     "refs": [

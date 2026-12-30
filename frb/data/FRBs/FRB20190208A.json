@@ -5,13 +5,15 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 71.32942827252207
+        "value": 71.32942827252202
     },
     "DM_err": {
         "unit": "pc / cm3",
         "value": 0.14
     },
+    "DM_ref": "Hewitt2024b",
     "FRB": "FRB20190208A",
+    "coord_ref": "Hewitt2024b",
     "cosmo": "Planck18",
     "dec": 46.9226861,
     "eellipse": {
@@ -22,7 +24,7 @@
     },
     "ra": 283.5469583,
     "refs": [
-        "Hewitt2024"
+        "Hewitt2024b"
     ],
     "repeater": true
 }

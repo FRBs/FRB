@@ -11,6 +11,7 @@
         "unit": "pc / cm3",
         "value": 0.6
     },
+    "DM_ref": "Sherman2024",
     "FRB": "FRB20220208A",
     "RM": {
         "unit": "rad / m2",
@@ -20,6 +21,8 @@
         "unit": "rad / m2",
         "value": 9.7
     },
+    "RM_ref": "Sherman2024",
+    "coord_ref": "Sharma2024",
     "cosmo": "Planck18",
     "dec": 70.041042,
     "eellipse": {
@@ -30,8 +33,8 @@
     },
     "ra": 322.575125,
     "refs": [
-        "Sherman23",
-        "Sharma24"
+        "Sherman2024",
+        "Sharma2024"
     ],
     "repeater": false,
     "z": 0.351

@@ -5,9 +5,11 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 47.80811371871608
+        "value": 47.80811371871607
     },
+    "DM_ref": "Connor2025",
     "FRB": "FRB20240215A",
+    "coord_ref": "Connor2025",
     "cosmo": "Planck18",
     "dec": 70.232361,
     "eellipse": {
@@ -18,7 +20,7 @@
     },
     "ra": 268.44125,
     "refs": [
-        "Connor24"
+        "Connor2025"
     ],
     "repeater": false,
     "z": 0.21

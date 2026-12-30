@@ -11,7 +11,9 @@
         "unit": "pc / cm3",
         "value": 0.0
     },
+    "DM_ref": "Leung+2025",
     "FRB": "FRB20231230B",
+    "coord_ref": "Leung+2025",
     "cosmo": "Planck18",
     "dec": 78.089194,
     "eellipse": {

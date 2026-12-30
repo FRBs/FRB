@@ -5,9 +5,15 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 30.775919015165105
+        "value": 30.77591901516509
     },
+    "DM_err": {
+        "unit": "pc / cm3",
+        "value": 13.6
+    },
+    "DM_ref": "Dial2026b",
     "FRB": "FRB20241027B",
+    "coord_ref": "Gordon2025",
     "cosmo": "Planck18",
     "dec": -20.703527778,
     "eellipse": {
@@ -18,7 +24,8 @@
     },
     "ra": 36.029,
     "refs": [
-        "Gordon2025"
+        "Gordon2025",
+        "Dial2026b"
     ],
     "repeater": false,
     "z": 0.336

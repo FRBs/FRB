@@ -11,6 +11,7 @@
         "unit": "pc / cm3",
         "value": 0.4
     },
+    "DM_ref": "Shannon2025",
     "FRB": "FRB20220918A",
     "RM": {
         "unit": "rad / m2",
@@ -20,6 +21,8 @@
         "unit": "rad / m2",
         "value": 23.0
     },
+    "RM_ref": "Scott2025",
+    "coord_ref": "Shannon2025",
     "cosmo": "Planck18",
     "dec": -70.811377778,
     "eellipse": {
@@ -38,7 +41,7 @@
     },
     "ra": 17.592141667,
     "refs": [
-        "Shannon2024",
+        "Shannon2025",
         "Scott2025"
     ],
     "repeater": false,

@@ -11,7 +11,9 @@
         "unit": "pc / cm3",
         "value": 0.01
     },
+    "DM_ref": "Shah2025",
     "FRB": "FRB20240209A",
+    "coord_ref": "Shah2025",
     "cosmo": "Planck18",
     "dec": 86.0644444,
     "eellipse": {
@@ -22,8 +24,8 @@
     },
     "ra": 289.8875,
     "refs": [
-        "Shah2024",
-        "Eftekhari2024"
+        "Shah2025",
+        "Eftekhari2025"
     ],
     "repeater": true,
     "z": 0.1384

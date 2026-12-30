@@ -1,25 +1,28 @@
 {
     "DM": {
         "unit": "pc / cm3",
-        "value": 411.0
+        "value": 412.0
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 123.16007419790289
+        "value": 123.16007419790293
     },
     "DM_err": {
         "unit": "pc / cm3",
-        "value": 1.0
+        "value": 0.7
     },
+    "DM_ref": "Nimmo2022",
     "FRB": "FRB20201124A",
     "RM": {
         "unit": "rad / m2",
-        "value": -613.0
+        "value": -602.01
     },
     "RM_err": {
         "unit": "rad / m2",
-        "value": 2.0
+        "value": 0.05
     },
+    "RM_ref": "Ng2024",
+    "coord_ref": "Nimmo2022",
     "cosmo": "Planck18",
     "dec": 26.06069589,
     "eellipse": {
@@ -31,7 +34,8 @@
     "ra": 77.01461417,
     "refs": [
         "Nimmo2022",
-        "Kumar2021"
+        "Kumar2021",
+        "Ng2024"
     ],
     "repeater": true,
     "z": 0.0979

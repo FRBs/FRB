@@ -5,9 +5,11 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 36.38624759695677
+        "value": 36.386247596956764
     },
+    "DM_ref": "Glowacki2026",
     "FRB": "FRB20251019A",
+    "coord_ref": "Glowacki2026",
     "cosmo": "Planck18",
     "dec": 16.398988333,
     "eellipse": {

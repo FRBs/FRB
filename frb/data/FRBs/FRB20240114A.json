@@ -5,13 +5,15 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 50.482729628477244
+        "value": 50.48272962847723
     },
     "DM_err": {
         "unit": "pc / cm3",
         "value": 0.042
     },
+    "DM_ref": "Bhardwaj2025",
     "FRB": "FRB20240114A",
+    "coord_ref": "Bhardwaj2025",
     "cosmo": "Planck18",
     "dec": 4.3293522,
     "eellipse": {

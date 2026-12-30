@@ -11,7 +11,9 @@
         "unit": "pc / cm3",
         "value": 3.55
     },
+    "DM_ref": "Dial2026b",
     "FRB": "FRB20240807A",
+    "coord_ref": "Dial2026b",
     "cosmo": "Planck18",
     "dec": -6.984222222,
     "eellipse": {

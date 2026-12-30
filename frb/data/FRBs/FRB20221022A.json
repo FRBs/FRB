@@ -5,17 +5,19 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 59.28425577196821
+        "value": 59.284255771968205
     },
     "DM_err": {
         "unit": "pc / cm3",
         "value": 0.0014
     },
+    "DM_ref": "McKinven2025",
     "FRB": "FRB20221022A",
+    "coord_ref": "McKinven2025",
     "cosmo": "Planck18",
     "dec": 86.871944444,
     "eellipse": {
-        "a": 18.0,
+        "a": 22.0,
         "b": 14.0,
         "cl": 68.0,
         "theta": 90.0

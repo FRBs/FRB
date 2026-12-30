@@ -5,12 +5,13 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 115.00594881920976
+        "value": 115.00594881920973
     },
     "DM_err": {
         "unit": "pc / cm3",
         "value": 0.1
     },
+    "DM_ref": "Rajwade2024",
     "FRB": "FRB20220717A",
     "RM": {
         "unit": "rad / m2",
@@ -20,6 +21,8 @@
         "unit": "rad / m2",
         "value": 0.4
     },
+    "RM_ref": "Rajwade2024",
+    "coord_ref": "Rajwade2024",
     "cosmo": "Planck18",
     "dec": -19.287722222,
     "eellipse": {
@@ -41,5 +44,5 @@
         "Rajwade2024"
     ],
     "repeater": false,
-    "z": 0.3633
+    "z": 0.36295
 }
