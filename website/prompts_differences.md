@@ -24,7 +24,7 @@ Claude checks and recommends. A human makes each final decision.
 |---|---|
 | `reconcile_report.md` | What was compared and found. Read this first |
 | `reconcile_differences.csv` | 271 differences: `priority`, values and references of both sides, `likely_cause`, `recommendation`, `confidence`, `fix_where`, `reason`, and `verdict`, `decision`, `decided_by`, `note` copied from the decisions file |
-| `reconcile_decisions.csv` | 126 rows: one per Priority 1 and Priority 2 difference (102), 23 more Marnoch2026 hosts added in Priority 2, prompt 2c, and the redshift of 20240119A (QP25): the checks against the papers and the decisions. Filled in by hand; the script only reads it (added by Setup, prompt 1) |
+| `reconcile_decisions.csv` | 138 rows: one per Priority 1 and Priority 2 difference (102), 23 more Marnoch2026 hosts added in Priority 2, prompt 2c, the redshift of 20240119A (QP25), 11 FRB positions and ellipses (QP40, QP41), and the DM of 20190711A (QP45): the checks against the papers and the decisions. Filled in by hand; the script only reads it (added by Setup, prompt 1) |
 | `reconcile_ingest.csv` | 445 values that only one side has, with a `suggested_action` |
 | `reconcile_papers.csv` | 80 papers: DOI or link, how many open rows each settles, the PDF name to use, `have_pdf` |
 | `reconcile_website.py`, `reconcile_lib/` | The script that writes the four files above, and its modules |
@@ -274,19 +274,25 @@ For prompts from this section, put reports and questions in a new
 `Q&A/More Priority 2` section. 
 
 7. **DM and RM (16 rows).** For each, say which paper gives which value, and whether the two are different measurements (for example a structure-maximising DM, or the RM of a repeater at another epoch). Recommend which one the website should show.
+Let me know if you need me to download any additional PDFs.
+Use Opus. Log your work.
+
+7b. I have read your analysis and answered the questions QP43-QP46 you posed.  
+Please proceed to update the DM and RM values and add the columns `DM_ref` and `RM_ref` to `FRBs_base.csv`.  
 Use Opus. Log your work.
 
 8. **Line fluxes, SFR and E(B-V) (14 rows).** Line fluxes of 20180301A and 20201124A; SFR from the SED of 20221027A and 20221029A (both cite Sharma2024); nebular SFR of 20180301A and 20191228A; and E(B-V) of 20220912A, 20240310A and 20221027A, which needs a new IRSA query at the host position, not a paper.
 Use Opus. Log your work.
 
 9. I have filled in my decisions for Priority 2 in `website/reconcile_decisions.csv`. Then:
-(i) apply the changes that I approved. The `P_Ox` values are already in `public_hosts.csv` (prompt 2c), and the redshifts in both tables (prompt 3b); the P(O|x) of FRB20250613A in `FRBs_base.csv` (0.954 to 0.999) is not. The host positions and their references are already in `public_hosts.csv`, and in the two literature tables that needed them (prompts 4b and 4c). The ASKAP positions and ellipses are already in `FRBs_base.csv`, with `Coord_ref` for all FRBs (prompt 5b);
+(i) apply the changes that I approved. The `P_Ox` values are already in `public_hosts.csv` (prompt 2c), and the redshifts in both tables (prompt 3b); the P(O|x) of FRB20250613A in `FRBs_base.csv` (0.954 to 0.999) is not. The host positions and their references are already in `public_hosts.csv`, and in the two literature tables that needed them (prompts 4b and 4c). The FRB positions and ellipses are already in `FRBs_base.csv`, with `Coord_ref` for all FRBs (prompts 5b and 6b). The DMs and RMs are there too, with `DM_ref` and `RM_ref` (prompt 7b);
 (ii) write the reference of P(O|x) to the host JSONs (QP16): `build_hosts.py` copies the column `P_Ox_ref` of `public_hosts.csv` into `path`, as `"path": {"P_Ox": 0.761, "P_Ox_ref": "Marnoch2026"}`, and stops if a host has a `P_Ox` and no `P_Ox_ref`. In `valid_path` (`frb/galaxies/defs.py`), replace the unused `PATH_Ref` by `P_Ox_ref`. Add a test;
 (ii-b) do the same for the redshifts (QP21, QP22): `build_hosts.py` writes `z_ref` and `z_type` of `public_hosts.csv` into `redshift`, and stops if a host has a `z` and no `z_ref`. It calls `set_z` with `'phot'` when `z_type` is `phot`, and with `z_err` where there is one; now it always uses `'spec'`. `eff` (M81) is treated like `spec`, so that the physical offset is still computed. Add the new keys to `valid_z`. `set_z` gives no physical offset for a photometric redshift; say what that means for 20240119A and 20240229A. Add a test;
 (ii-c) do the same for the host positions (QP31): `build_hosts.py` writes `Coord_ref` of `public_hosts.csv` to the host JSON as `coord_ref`, next to `ra` and `dec`, and stops if a host has none. `frbgalaxy.py` must read and write this key. Add a test;
 (ii-d) do the same for the FRB positions (prompt 5b): `build_frbs.py` writes `Coord_ref` of `FRBs_base.csv` to the FRB JSON as `coord_ref`, and stops if an FRB has none. `frb.py` must read and write this key. Add a test;
+(ii-e) do the same for the DM and RM (prompt 7b): `build_frbs.py` writes `DM_ref` and `RM_ref` of `FRBs_base.csv` to the FRB JSON, and stops if an FRB has a DM or an RM without its reference. `frb.py` must read and write these keys. Add a test;
 (iii) run `reconcile_website.py` again, and report what is still open;
-(iv) write the commands to rebuild **all** hosts on `profx`, and **all** FRB JSONs (`coord_ref` is new in each), before the hosts. Include the folder names to check first (Priority 1, prompt 7), and say which hosts moved too far for `--keep-photom`.
+(iv) write the commands to rebuild **all** hosts on `profx`, and **all** FRB JSONs (`coord_ref` and `DM_ref` are new in each), before the hosts. Include the folder names to check first (Priority 1, prompt 7), and say which hosts moved too far for `--keep-photom`.
 Use Opus. Log your work.
 
 ### Missing data
@@ -1506,11 +1512,190 @@ The Repo uses them as 1σ, and I think that is right: two of the three sources a
 - **QP42. The DSA errors.** Shall we keep them as 1σ? I recommend yes, and asking one of the authors of Sharma2024 to confirm.
 >A. Yes, keep them as 1 sigma
 
+#### Answers to prompt 6b (2026-12-29, Claude Opus 5.6)
+
+**Done.** `FRBs_base.csv` has the agreed values for 14 FRBs. No `Coord_ref` had to change: each one already names the paper of the new value.
+
+**Positions (QP40)**, from the supplement of Sharma2024:
+
+| FRB | Old | New | Shift | Host offset |
+|---|---|---|---|---|
+| 20230124A | 231.917 70.968086 | 231.916250000 70.968111111 | 0.89″ | 1.46″ → 0.64″ |
+| 20221027A | 130.872 72.100944 | 130.871791667 72.100972222 | 0.25″ | 1.12″ → 1.36″ |
+| 20230501A | 340.027083 70.922139 | 340.027166667 70.922172222 | 0.15″ | 0.97″ → 0.83″ |
+
+**Ellipses**
+
+| FRB | Old | New | `Coord_ref` |
+|---|---|---|---|
+| 20221022A | 18 × 14, PA 90 | 22 × 14, PA 90 | McKinven2025 |
+| 20201123A | 30 × 30 | 25 × 25 | Rajwade2022 |
+| 20221116A | 1 × 1, PA 90 | 1.0 × 0.6, PA 90 | Sharma2024 |
+| 20230814B | 1.7 × 0.5, PA 90 | 1.7 × 0.39, PA 90 | Connor2025 |
+| 20221027A, 20221029A | 0.8 × 0.7, PA 90 | 0.8 × 0.7, PA 0 | Sharma2024 |
+| 20221203A | 0.56 × 0.46, PA 90 | 0.56 × 0.46, PA 0 | Ocker2026 |
+| 20250206A | 5.3 × 5.1, PA 102 | 5.3 × 0.9, PA 91 | Dong2026 |
+| 20250410E | 5.4 × 5.2, PA 17 | 5.2 × 1.8, PA 88 | Dong2026 |
+| 20250507A | 3.7 × 3.7, PA 1 | 3.7 × 0.45, PA 90 | Dong2026 |
+| 20250515A | 5.0 × 5.0, PA 15 | 5.05 × 0.5, PA 90 | Dong2026 |
+| 20250704A | 4.6 × 4.6, PA 12 | 4.6 × 0.4, PA 90 | Dong2026 |
+
+- **The five Dong2026 FRBs** now have the total error only: `ee_a_sys` and `ee_b_sys` are blank. The Repo has one angle for both parts, so it cannot hold them apart. The paper's own ellipses are recorded in `reconcile_decisions.csv`. When the full positions are published, replace the position and the ellipse together.
+- **The DSA errors** stay as 1σ (QP42). Nothing to change.
+- **References:** the check in prompt 6 covered the 19 FRBs with `Coord_ref` = `Sharma2024`, and the three that differed are now corrected. So 203 of the 236 positions are checked against the paper (184 after prompt 5b).
+
+**Decisions.** The 15 rows are signed `approve`, `JXP`. I added 11 signed rows for the changes of QP40 and QP41, which had no row; the file now has 137.
+
+**Not done yet**
+- **The FRB and host JSONs** still have the old values. Prompt 9 rebuilds them. I built five of the FRB JSONs in a scratch folder as a test, and they have the new values.
+- **P(O|x)** was not computed again. The published values stand.
+
+No new questions.
+
+### More Priority 2
+
+#### Answers to prompt 7 (2026-12-29, Claude Opus 5.6)
+
+**Result.** Of the 16 rows, 8 should stay as in the Repo, 7 should take the sheet value, and 1 should take neither. No Repo data are changed; `decision` and `decided_by` are yours (QP43). DM is in pc/cm³ and RM in rad/m².
+
+**DM (12 rows)**
+
+| FRB | Repo | Sheet | Show | Why |
+|---|---|---|---|---|
+| 20180924B | 362.16 ± 0.01 (Day2020) | 361.42 ± 0.06 (Bannister2019) | Repo | Same burst. Day2020 fits DM and scattering together, at high time resolution |
+| 20190417A | 1378.9 ± 1.4 (Moroianu2026) | 1378.2 ± 0.2 (Fonseca2020, quoted by Michilli2023) | **Sheet** | They agree. The sheet value maximises the burst structure; the Repo value maximises S/N |
+| 20201124A | 411 ± 1 (source not found) | 413.52 ± 0.05 (CHIME, quoted by Ravi2022) | **412.0 ± 0.7** (Nimmo2022) | Maximises the burst structure, and is the paper of the position |
+| 20210117A | 730 ± 1 (Shannon2025) | 729.1 ± 0.3 (Bhandari2023) | **Sheet** | Maximises the burst structure. Scott2025 also has 729.1 |
+| 20220529A | 249.4 ± 3.5 (Li2025, FAST) | 245.6 ± 0.8 (Dong2026) | **Sheet** | The median of the CHIME bursts of Pandhi2026. The DM really changes: it falls by about 0.9 per year, from 246.4 to 243.7 |
+| 20220717A | 634.69 ± 0.10 | 637.34 ± 3.52 | Repo | Both are in Rajwade2024. The Repo has the DM corrected for scattering, the sheet the one that maximises S/N |
+| 20230124A | 590 (Verdi2026) | 590.6 (Connor2025) | Repo | See below |
+| 20230307A | 610.15 (Verdi2026) | 608.9 (Connor2025) | Repo | See below |
+| 20230501A | 533.7 (Verdi2026) | 532.5 (Connor2025) | Repo | See below |
+| 20230521B | 1345.65 (Verdi2026) | 1342.9 (Connor2025) | Repo | See below |
+| 20240312D | 330, no error | 333.8 ± 3.8 (Jahns-Schindler2026) | **Sheet** | That paper lists 330 as the DM of the real-time search, and 333.8 as the fit |
+| 20241027B | 323.0, no error | 320 (TNS) | Repo | Dial2026b, [arXiv:2609.21177](https://arxiv.org/abs/2609.21177): 323.0 (+14.5, −12.7). The error should be added |
+
+**The four DSA FRBs.** For these, Connor2025 lists the DM of the real-time search. The DSA-110 archive has 590.574, 608.854, 532.471 and 1342.88, and says that its DMs come from the real-time system; rounded, they are the values of Connor2025. For most other FRBs, Connor2025 and Verdi2026 have the same refined DM. For 20230307A, Ocker2026 gives 610.577 ± 0.005, which also supports the Repo.
+
+**RM (4 rows)**
+
+| FRB | Repo | Sheet | Show | Why |
+|---|---|---|---|---|
+| 20180916B | −114.6 ± 0.6 (CHIME 2019, quoted by Marcote2020) | −56.14 ± 0.06 (Ng2024, 2024-05-20) | **Sheet** | Different epochs. All ten values from 2022 to 2024 are between −52 and −60 |
+| 20200120E | −29.8 ± 0.5 (Bhardwaj2021a, 2020-01-20) | −24.45 ± 0.13 (Ng2024, 2023-10-01) | **Sheet** | Different epochs, nearly stable. Bhardwaj2021a has a further systematic error of 1.0 |
+| 20201124A | −613 ± 2 (Kumar2021, April 2021) | −602.01 ± 0.05 (Ng2024, 2021-05-26) | **Sheet** | Different epochs. It changed from −544 to −602 within two months. The Repo value is from the first arXiv version of Kumar2021; the final one has −614 |
+| 20220610A | 217 ± 2 (Scott2025) | 215 ± 2 (Ryder2023) | Repo | One burst analysed twice, and the two agree. The Repo uses Scott2025 for the other ASKAP RMs too |
+
+- **No single RM is right for a repeater.** The sheet takes the latest burst in Ng2024. I recommend that rule because it is simple, and because four more RMs to ingest (20190110C, 20190208A, 20190303A, 20200223B) come from the same paper (QP44).
+- **The small errors** of these RMs (0.05 to 0.13) are those of one burst. They do not describe the spread between epochs.
+
+**Outside the 16 rows: 20190711A (QP45).** Both sides have 594.6 ± 0.5 from Shannon2025, so it was not a difference. Scott2025 has 587.74 ± 0.03 for the DM that maximises the structure, and Day2020 used 587.87. This burst drifts in frequency, which makes the S/N-maximising DM too high. I compared the other ASKAP FRBs of Scott2025 in the same way: the rest differ by 1.5 or less, or have errors of several units.
+
+**What I could not check**
+- **Connor2025:** I read arXiv v2, not the table of the published version.
+- **TNS** refuses automated access, so the 320 of 20241027B is not confirmed.
+
+**Papers.** You do not need to download anything for this prompt: I read the missing papers on arXiv, and Nimmo2022 in the journal. For your folder: [Day2020](https://arxiv.org/abs/2005.13162), [Bhandari2023](https://arxiv.org/abs/2211.16790), [Bhardwaj2021a](https://arxiv.org/abs/2103.01295), [Fonseca2020](https://arxiv.org/abs/2001.03595), [Jahns-Schindler2026](https://arxiv.org/abs/2608.10452), [Kumar2021](https://arxiv.org/abs/2109.11535), [Marcote2020](https://arxiv.org/abs/2001.02222), [Michilli2023](https://arxiv.org/abs/2212.11941), [Moroianu2026](https://arxiv.org/abs/2509.05174), [Ng2024](https://arxiv.org/abs/2411.09045), [Nimmo2022](https://doi.org/10.3847/2041-8213/ac540f), [Ravi2022](https://arxiv.org/abs/2106.09710). Li2025, Ocker2026 and Pandhi2026 are linked in the answers to prompt 6.
+
+#### Questions
+
+- **QP43. The verdicts.** Do you approve the 16 verdicts, and shall I sign them with your initials and apply the changes to `FRBs_base.csv`? That is five new DMs, three new RMs, one new `DM_err`, and the papers added to `refs`.
+>A. Yes, I approve the 16 verdicts; sign them with my initials
+
+- **QP44. RMs of repeaters.** Do you agree with the rule "the latest burst in Ng2024"? The alternative is to keep the first published value. I recommend the rule, with a note on the website that the RM varies.
+>A. That is fine
+
+- **QP45. 20190711A.** Shall I change its DM from 594.6 ± 0.5 to 587.74 ± 0.03 (Scott2025)? I recommend yes. It reverses a change of the data audit of 2026-12-23, which took the value of the survey paper.
+>A. Yes, update it using Scott
+
+- **QP46. References for DM and RM.** Shall I add the columns `DM_ref` and `RM_ref` to `FRBs_base.csv`, as we did for `Coord_ref`? I recommend yes: for several of these rows the source was hard to find. For 20241027B the code would be `Dial2026b`, which the Repo already uses for FRBs of arXiv:2609.21177.
+>A. Yes, add the columns `DM_ref` and `RM_ref` to `FRBs_base.csv`, and use `Dial2026b` for 20241027B.
+
+#### Answers to prompt 7b (2026-12-29, Claude Opus 5.6)
+
+**Done.** `FRBs_base.csv` has the approved DMs and RMs for nine FRBs, and two new columns: `DM_ref` (all 236 FRBs) and `RM_ref` (the 67 FRBs with an RM).
+
+**Values changed**
+
+| FRB | Quantity | Old | New | Reference |
+|---|---|---|---|---|
+| 20190417A | DM | 1378.9 ± 1.4 | 1378.2 ± 0.2 | Fonseca2020 |
+| 20190711A | DM | 594.6 ± 0.5 | 587.74 ± 0.03 | Scott2025 (QP45) |
+| 20201124A | DM | 411 ± 1 | 412.0 ± 0.7 | Nimmo2022 |
+| 20210117A | DM | 730.0 ± 1 | 729.1 ± 0.3 | Bhandari2023 |
+| 20220529A | DM | 249.4 ± 3.5 | 245.6 ± 0.8 | Dong2026 |
+| 20240312D | DM | 330, no error | 333.8 ± 3.8 | Jahns-Schindler2026 |
+| 20241027B | DM error | none | 13.6 (DM stays 323.0) | Dial2026b |
+| 20180916B | RM | −114.6 ± 0.6 | −56.14 ± 0.06 | Ng2024 |
+| 20200120E | RM | −29.8 ± 0.5 | −24.45 ± 0.13 | Ng2024 |
+| 20201124A | RM | −613 ± 2 | −602.01 ± 0.05 | Ng2024 |
+
+**The new columns.** Each holds one code: the paper that the present value comes from, which is not always the first paper to give a DM or RM.
+
+- **Codes** are those of `refs`. Where the paper was missing from `refs` I added it. Besides the FRBs in the table, this concerns 20121102A (Spitler2016, Michilli2018), 20181112A (Scott2025), 20210912A (Shannon2025), 20220914A (Sherman2024) and 20240525A (Dial2026b).
+- **`TNS`** is used for four DMs that I found in no paper: 20231230D, 20240117B, 20240203C and 20240615B. TNS refuses automated access, so these are not checked. `TNS` is not added to `refs`.
+- **`Leung+2025`** is used for 83 CHIME FRBs. The Repo has more digits than the paper: 76 agree within 0.06, and the other seven differ by 0.1 to 0.5 (20230222B, 20230730A, 20231007B, 20231011A, 20231017A, 20231025B, 20231025C).
+- **RMs:** I found all 67 in the paper named. For 20220905A, Rajwade2024 has −83.1 in the table (as in the Repo) and −83.81 in the text.
+
+**DMs that do not match their paper.** While looking for the sources I found eight more DMs that are not exactly what a paper gives. I did not change them; `DM_ref` names the paper in the third column. The differences are at most 1.3 pc/cm³.
+
+| FRB | Repo now | `DM_ref` | What the papers have | Proposal |
+|---|---|---|---|---|
+| 20191001A | 507 ± 0.07 | Bhandari2020b | 507.90 ± 0.07 (structure) and 506.92 ± 0.04 (detection) | 507.90 ± 0.07: the error shows that the Repo value lost its decimals |
+| 20191228A | 298 ± 0.05 | Bhandari2022 | 297.5 ± 0.05 | 297.5 ± 0.05 |
+| 20200430A | 380, no error | Shannon2025 | 380.1 ± 0.2 | 380.1 ± 0.2 |
+| 20210320C | 384.593 ± 1 | Scott2025 | 384.59 ± 0.03; Shannon2025: 384.8 ± 0.3 | 384.59 ± 0.03 |
+| 20210912A | 1235 ± 1 | Shannon2025 | 1234.5 ± 0.2; Marnoch2023: 1233.696 ± 0.006; Scott2025: 1233.72 | 1233.696 ± 0.006, `DM_ref` = Marnoch2023 |
+| 20211127I | 234.97 ± 1 | Shannon2025 | 234.83 ± 0.08; Scott2025: 234.86 | 234.83 ± 0.08 |
+| 20221219A | 706.708 | Verdi2026 | 706.70; 706.708 is the real-time value of the DSA-110 archive | 706.70 |
+| 20240525A | 491.23, no error | Dial2026b | 491.23 (+1.19, −0.82) | add the error, 1.0 |
+
+Two smaller points, for which I propose no change: Bhandari2022 prints 577.8 ± 0.02 for 20200906A (Repo 577.84), and 536 (+8, −13) for 20180301A (Repo 536 ± 13).
+
+**The comparison.** The script now shows `DM_ref` and `RM_ref` as the Repo reference, and compares positions with `Coord_ref` instead of `refs`. There are 226 differences, down from 232: seven are gone, and 20190711A is new because the sheet still has 594.6. All DM and RM differences of Priority 2 now have a decision.
+
+**Until the rebuild (prompt 9)** the FRB JSONs still have the old DMs and RMs, and do not have the two new keys. The report lists these FRBs. Prompt 9 now has a step for the new keys (ii-e).
+
+#### Questions
+
+- **QP47. The eight DMs above.** Shall I change them as proposed? I recommend yes. 20191001A and 20210912A are choices between methods; I propose the structure-maximising value, as for 20190711A.
+>A.
+
+- **QP48. The code `PastorMarazuela2025b`.** The Repo uses it only for 20240619D. Position and DM are both those of [arXiv:2505.08372](https://arxiv.org/abs/2505.08372), whose first author is J. Tian; I. Pastor-Marazuela is second. Shall I rename the code? I recommend `Tian2025b`, because the sheet already uses `Tian2025` for an ATel. For now `DM_ref` has the old code.
+>A.
+
 ### Missing data
 
 ### Wrap-up
 
 ## Logs
+
+### Even more Priority 2, prompt 7b (2026-12-29, Claude Opus 5.6)
+
+- **Read** the answers to QP43 to QP46.
+- **Recorded** `approve` and `JXP` for the 16 rows of prompt 7 in `website/reconcile_decisions.csv`, and added a signed row for the DM of 20190711A (QP45).
+- **Changed** `FRBs_base.csv`: DM or its error for seven FRBs, RM for three, the new columns `DM_ref` (236 FRBs) and `RM_ref` (67 FRBs), and `refs` of 13 FRBs.
+- **Searched** the papers for the source of the DMs and RMs. Four DMs have only `TNS` as a source, and eight do not match their paper exactly (QP47).
+- **Changed** `reconcile_website.py` and `reconcile_lib/cmp_frb.py`: the Repo reference of DM and RM is the new column, positions are compared with `Coord_ref`, and the report lists the FRB JSONs with an older DM or RM.
+- **Ran** `reconcile_website.py`: 226 differences (232 before). The offline tests pass (`test_frb`, `test_offset`, `test_galaxies`, `test_frbhosts`, `test_build` without `test_host_build`), and trial builds of the nine changed FRB JSONs, written outside the Repo, have the new values.
+- **Extended** prompt 9 with `DM_ref` and `RM_ref` (ii-e). Two questions, QP47 and QP48, are open.
+
+### Even more Priority 2, prompt 7 (2026-12-29, Claude Opus 5.6)
+
+- **Read** the papers of both sides for the 16 rows: those in the folder, fifteen more on arXiv or in the journal, and the DSA-110 archive.
+- **Recorded** the verdicts in `website/reconcile_decisions.csv`: 8 `keep repo`, 7 `keep sheet`, 1 `neither`. `decision` and `decided_by` are empty.
+- **Compared** the DMs of all DSA FRBs with Connor2025 and Verdi2026, and those of the ASKAP FRBs with Scott2025. One more DM looks wrong on both sides: 20190711A (QP45).
+- **Ran** `reconcile_website.py`: 232 differences, as before.
+- **Changed no Repo data and no code.** Four questions (QP43 to QP46) are in the new section `Q&A/More Priority 2`.
+
+### Priority 2, prompt 6b (2026-12-29, Claude Opus 5.6)
+
+- **Read** the answers to QP39 to QP42.
+- **Recorded** `approve` and `JXP` for the 15 rows of prompt 6 in `website/reconcile_decisions.csv`, and added 11 signed rows for QP40 and QP41.
+- **Changed** `FRBs_base.csv`: positions of 20230124A, 20221027A and 20230501A, and ellipses of 12 FRBs. `Coord_ref` and `refs` are unchanged.
+- **Changed** `reconcile_lib/cmp_frb.py`, so that it explains the ellipses of the five rounded Dong2026 FRBs, and ran the script: 232 differences (241 before).
+- **Tests:** the offline tests of `test_frb.py`, `test_offset.py`, `test_galaxies.py`, `test_frbhosts.py` and `test_build.py` pass; `test_host_build` was not run. `prompts/check_repo_csvs.py` now also lists 20221027A, 20230124A and 20230501A, whose FRB JSONs have the old position.
+- **Changed no JSON and no code of the package.** No new questions.
 
 ### Priority 2, prompt 6 (2026-12-29, Claude Opus 5.6)
 

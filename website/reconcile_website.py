@@ -584,8 +584,10 @@ def report(B):
     A('- **Host position, `public_hosts.csv` against the host JSON:** %s. These JSONs were built from an older `Coord`; a rebuild fixes them.'
       % ', '.join('%s %.2f"' % (x['FRB'], x['values']['sep_arcsec']) for x in h4))
     p5 = by.get((5, 'FRB position disagreement'), [])
-    A('- **FRB JSONs against `FRBs_base.csv`:** DM, RM and repeater flags all agree. Positions: %s. The JSONs also have the old reference codes. A rebuild fixes both.'
-      % ('the JSON has an older one for ' + names(p5) if p5 else 'all agree'))
+    d6 = [x for x in S if x['check'] == 6]
+    s6 = '; '.join('%s: %s' % (d, names([x for x in d6 if x['detail'] == d])) for d in sorted({x['detail'] for x in d6}))
+    A('- **FRB JSONs against `FRBs_base.csv`:** DM, RM and repeater flags: %s. Positions: %s. The JSONs also have the old reference codes. A rebuild fixes all of these.'
+      % (s6 or 'all agree', 'the JSON has an older one for ' + names(p5) if p5 else 'all agree'))
     old = by[(7, 'old code')]
     A('- **Old reference codes in the JSONs:** %s. The CSVs have none.'
       % '; '.join('%s (%s)' % (x['detail'].replace('old code ', ''), ', '.join('%d in %s' % (v, k) for k, v in x['values']['counts'].items())) for x in old))

@@ -51,7 +51,7 @@ def position(n, s, r, F, base):
     if p is None:
         return None
     sr, sd = p['sheet']; rr, rd = p['repo']; sep = p['sep']; tol = TOL['pos']
-    same = same_paper(s['ref_FRB_coord'], r['refs'])
+    same = same_paper(s['ref_FRB_coord'], r['Coord_ref'] or r['refs'])
     ell = combined(r); sa, sb = num(s['FRB_semi_a']), num(s['FRB_semi_b'])
     size = 'repo ellipse %.3g x %.3g", sheet ellipse %s x %s"' % (
         ell[0], ell[1], s['FRB_semi_a'], s['FRB_semi_b'])
@@ -82,15 +82,15 @@ def position(n, s, r, F, base):
                   % (s['FRB_RA'], s['FRB_Dec'], own, xrepo, size))
         elif same is False:
             cause = 'different paper'
-            ev = 'Sheet cites %s, not among the repo refs; sep %.2f" = %.2f x the larger semi-major axis; %s.' % (
+            ev = 'Sheet cites %s, not the paper of the repo value; sep %.2f" = %.2f x the larger semi-major axis; %s.' % (
                 s['ref_FRB_coord'], sep, sep / big, size)
         elif sep <= big:
             cause = 'different measurement'
-            ev = 'Sep %.2f" is inside the localisation (%.2f x semi-major axis); %s; the sheet paper is among the repo refs.' % (
+            ev = 'Sep %.2f" is inside the localisation (%.2f x semi-major axis); %s; both cite the same paper.' % (
                 sep, sep / big, size)
         else:
             cause = 'unknown'
-            ev = 'Sep %.2f" is %.1f x the semi-major axis; %s; the sheet paper is among the repo refs.' % (sep, sep / big, size)
+            ev = 'Sep %.2f" is %.1f x the semi-major axis; %s; both cite the same paper.' % (sep, sep / big, size)
     return rec(n, 'FRB_position', 'FRB', status,
                '%s %s' % (s['FRB_RA_deg'], s['FRB_Dec_deg']), s['ref_FRB_coord'],
                '%s %s' % (r['ra'], r['dec']), r['Coord_ref'] or r['refs'], SRC + 'ra,dec',
@@ -139,7 +139,7 @@ def ellipse(n, s, r, F, base):
     hs, hr = sa is not None and sb is not None, c is not None
     if not hs and not hr:
         return None
-    same = same_paper(s['ref_FRB_coord'], r['refs'])
+    same = same_paper(s['ref_FRB_coord'], r['Coord_ref'] or r['refs'])
     ps = s['FRB_PA']
     sval = '%s %s %s' % (s['FRB_semi_a'], s['FRB_semi_b'], ps) if hs else ''
     kw = dict(same_paper=same, telescope=r['telescope'])
@@ -236,9 +236,9 @@ def ellipse_cause(n, s, r, F, base, sa, sb, sp, ra, rb, rt, qa, qb, sys, oka, ok
         '20190208A': ' The repo value was halved from 0.26 to 0.13 on 2026-12-23; the sheet a is about 2 x the repo a while b agrees, so the sheet a may be a full axis.',
     }
     if same is False:
-        return ('different paper', 'Sheet cites %s, not among the repo refs; %s (%s).%s'
+        return ('different paper', 'Sheet cites %s, not the paper of the repo value; %s (%s).%s'
                 % (s['ref_FRB_coord'], ratio, vals, notes.get(n, '')), 'different paper')
-    return 'unknown', '%s; the sheet paper is among the repo refs (%s).%s' % (ratio[0].upper() + ratio[1:], vals, notes.get(n, '')), 'unknown'
+    return 'unknown', '%s; both cite the same paper (%s).%s' % (ratio[0].upper() + ratio[1:], vals, notes.get(n, '')), 'unknown'
 
 
 # ------------------------------------------------------------- DM, RM
@@ -269,7 +269,7 @@ def scalar(n, q, s, r, tol):
         else:
             cause, ev = 'unknown', 'The sheet paper is among the repo refs: %s.' % show
     return rec(n, q, 'FRB', status, s[q] if sv is not None else '', s['ref_' + q],
-               r[q] if rv is not None else '', r['refs'], SRC + q,
+               r[q] if rv is not None else '', r[q + '_ref'] or r['refs'], SRC + q,
                round(sv - rv, 6) if status in ('agree', 'differ') else '', tol, cause, ev,
                same_paper=same, sheet_err=es, repo_err=er, telescope=r['telescope'])
 
