@@ -291,7 +291,9 @@ Use Opus. Log your work.
 #### Questions
 
 - **QB2. An old reference code in `FRB_pulses.csv`.** The row of 20191001A has `Bhandari+2020`, and the build adds it to `refs` in the FRB JSON, next to `Bhandari2020b`. Shall I change it to `Bhandari2020b`? I recommend yes, before prompt 1.3, so that the expected changes include it. The JSON then has the paper once. The other eight rows of that file have current codes.
->A.
+>A. Yes, change that reference
+
+**Done (QB2).** The row of 20191001A in `FRB_pulses.csv` now has `Bhandari2020b`; nothing else in the file changed. A trial build outside the Repo gives `refs` with each paper once.
 
 ### Part 2: FRB JSONs
 
@@ -312,7 +314,8 @@ Use Opus. Log your work.
 - **Read** the answer to QB1 (yes: leave missing values out), and added it to prompt 3.2.
 - **Changed** one cell of `FRBs_base.csv`: P(O|x) of 20250613A, 0.954 to 0.999. A comparison of all cells shows no other change.
 - **Ran** `prompts/check_repo_csvs.py` (one message fewer), the offline tests (56 pass) and `reconcile_website.py` (228 differences, as before).
-- **Changed no code and no JSON.** One question (QB2) is open.
+- **Changed** `Bhandari+2020` to `Bhandari2020b` for 20191001A in `FRB_pulses.csv`, after the answer to QB2 (yes).
+- **Changed no code and no JSON.** No question is open.
 
 ### Part 1, prompt 1.1 (2026-12-30, Claude Opus 5.6)
 
