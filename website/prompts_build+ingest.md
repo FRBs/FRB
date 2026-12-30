@@ -119,7 +119,48 @@ Use Opus. Log your work.
 2.3. **Build.** I have read the trial report and answered your questions. Write the commands that I run to build the FRB JSONs into staging, audit them and promote them, and what I should see. Put them in prompt 2.4.
 Use Opus. Log your work.
 
-2.4. **Xavier runs the FRB build.** (The commands are written by prompt 2.3.) Then commit and push.
+2.4. **Xavier runs the FRB build.** (The commands are written by prompt 2.3.) On the laptop, in one terminal. Commit any open changes first.
+
+```bash
+# (a) Setup. git status must show nothing
+cd ~/Astronomy/FRB/FRB
+conda activate astro
+git status --short
+export FRB_STAGE=~/Astronomy/FRB/staging/frbs
+export FRB_GDB=${FRB_GDB:-none}      # not used, but frb_build stops if it is not set
+
+# (b) Build into the staging folder: about 1.5 minutes. Then count the files
+frb_build FRBs --frb all --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (c) Audit. Copies nothing
+python3 website/build_audit.py $FRB_STAGE --names all
+```
+
+Expected: `All done!`, then `236`, then `236 JSONs: 236 passed`. **If the audit shows anything else, stop here** and tell Claude.
+
+```bash
+# (d) Promote: audit again, and copy into the Repo
+python3 website/build_audit.py $FRB_STAGE --names all --promote
+
+# (e) Look
+git status --short | grep -v 'frb/data/FRBs/FRB.*json'
+git diff --stat -- frb/data | tail -1
+git diff -- frb/data/FRBs/FRB20201124A.json
+```
+
+Expected:
+- (d) `236 JSONs: 236 passed` and `Promoted: 236`.
+- (e) Only `?? website/build_reports/`; then `236 files changed, 930 insertions(+), 380 deletions(-)`; then the new DM (412.0), RM (−602.01), their errors, and the three references of 20201124A.
+
+```bash
+# (f) Commit and push
+git add frb/data/FRBs website/build_reports
+git commit -m "Rebuild the 236 FRB JSONs: approved values, coord_ref, DM_ref, RM_ref"
+git push
+```
+
+To undo (d) before the commit: `git restore frb/data/FRBs`.
 
 2.5. **Check.** I have built and committed the FRB JSONs. Run `prompts/check_repo_csvs.py`, the offline tests and `reconcile_website.py`, and confirm that the FRB side is done. List anything that is left.
 Use Opus. Log your work.
@@ -447,6 +488,18 @@ frb_build FRBs --frb FRB20121102A --out_path $FRB_STAGE
 - With another item, such as `specDB`, the option gives an error instead of being ignored.
 - A new test checks that an FRB and a host go to the staging folder and that their files in the Repo are not touched. The 63 offline tests pass.
 
+#### Answers to prompt 2.3 (2026-12-30, Claude Opus 5.6)
+
+**The commands are in prompt 2.4,** with what you should see after each step. There are no questions.
+
+- **I ran them all in a temporary clone of the Repo,** up to the commit: 236 built, 236 passed, 236 promoted. After it, `check_repo_csvs.py` lists no FRB JSON. The numbers in prompt 2.4 come from this run.
+- **The build takes about 1.5 minutes,** because it runs one FRB after the other. The audit takes a second.
+- **The staging folder** is `~/Astronomy/FRB/staging/frbs`, outside the Repo. You can delete it after prompt 2.5.
+- **The report** goes to `website/build_reports/frbs.md` and is part of the commit.
+- **Do not run `build_expected.py` after the commit:** the FRB rows would disappear from `build_expected.csv`.
+
+**A correction to prompt 2.2.** I said that the FRB build does not need `$FRB_GDB`. That is true for the build itself, but the command `frb_build` stops if the variable is not set, even for FRBs, because it also loads the PATH build. Any value will do; your laptop has one, and step (a) covers the case without. Loading the command also contacts the Euclid archive, as noted in prompt 1.1; the build does not use it.
+
 ### Part 3: Host JSONs, code and trial
 
 ### Part 4: Host JSONs, pilot and batches
@@ -458,6 +511,13 @@ frb_build FRBs --frb FRB20121102A --out_path $FRB_STAGE
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 2, prompt 2.3 (2026-12-30, Claude Opus 5.6)
+
+- **Wrote** the commands of prompt 2.4: build, audit, promote, commit.
+- **Ran** them in a temporary clone of the Repo, up to the commit: 236 JSONs built, passed and promoted.
+- **Corrected** the answers to prompt 2.2: the command `frb_build` needs `$FRB_GDB` to be set, to any value.
+- **Changed no table, no code and no JSON.** No question is open.
 
 ### Part 2, prompt 2.2 (2026-12-30, Claude Opus 5.6)
 
