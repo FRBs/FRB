@@ -54,6 +54,12 @@ class GenericFRB(object):
         lpol_err (Quantity):
         refs (list):
             List of str, reference names
+        coord_ref (str):
+            Reference of the coordinate
+        DM_ref (str):
+            Reference of the DM
+        RM_ref (str):
+            Reference of the RM
         z (float):
             Redshift
         z_err (float):
@@ -163,6 +169,10 @@ class GenericFRB(object):
         self.lpol_err = None
 
         self.refs = []
+        # Reference of a single quantity
+        self.coord_ref = None
+        self.DM_ref = None
+        self.RM_ref = None
 
         # dicts of attributes to be read/written
         self.eellipse = {}
@@ -320,6 +330,9 @@ class GenericFRB(object):
             frb_dict['FRB'] = self.frb_name
         frb_dict['cosmo'] = self.cosmo.name
         frb_dict['refs'] = self.refs
+        for attr in ['coord_ref', 'DM_ref', 'RM_ref']:
+            if getattr(self, attr) is not None:
+                frb_dict[attr] = getattr(self, attr)
 
         if self.repeater is not None:
             frb_dict['repeater'] = self.repeater

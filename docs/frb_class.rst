@@ -143,6 +143,11 @@ Other Properties
     frb.refs
     # ['Bannister2019']
 
+    # Reference of the position, the DM and the RM (None if there is no RM)
+    frb.coord_ref
+    frb.DM_ref
+    frb.RM_ref
+
 Grabbing the Host Galaxy
 ========================
 

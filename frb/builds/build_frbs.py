@@ -17,7 +17,35 @@ from frb import utils
 import pandas
 
 
-            
+def single_refs(frb_input:pandas.core.series.Series):
+    """ Grab the references of the position, DM and RM
+
+    Args:
+        frb_input (pandas.core.series.Series): Row of the FRB table
+            It needs the columns Coord_ref, DM_ref, RM_ref
+
+    Raises:
+        ValueError: A quantity is in the table without its reference
+
+    Returns:
+        dict: FRB attribute (coord_ref, DM_ref, RM_ref) -> reference.
+            A quantity that is not measured has no entry.
+    """
+    refs, missing = {}, []
+    for attr, value, column in [('coord_ref', 'ra', 'Coord_ref'),
+                                ('DM_ref', 'DM', 'DM_ref'),
+                                ('RM_ref', 'RM', 'RM_ref')]:
+        if not np.isfinite(frb_input[value]):
+            continue
+        ref = frb_input.get(column)
+        if isinstance(ref, str) and ref.strip():
+            refs[attr] = ref.strip()
+        else:
+            missing.append(column)
+    if missing:
+        raise ValueError(f"{frb_input.Name} has no {', '.join(missing)} in the FRB table")
+    return refs
+
 
 def run(frb_input:pandas.core.series.Series, 
         lit_refs:str=None,
@@ -39,11 +67,14 @@ def run(frb_input:pandas.core.series.Series,
 
     Raises:
         e: [description]
-        ValueError: [description]
+        ValueError: The position, DM or RM has no reference
     """
 
     print("--------------------------------------")
     print(f"Building FRB JSON file for {frb_input.Name}")
+
+    # References of the position, DM and RM
+    refs = single_refs(frb_input)
 
     # Instantiate
     ifrb = FRB(frb_input.Name, 
@@ -78,6 +109,8 @@ def run(frb_input:pandas.core.series.Series,
 
     # Refs
     ifrb.refs = frb_input.refs.split(',')
+    for attr, ref in refs.items():
+        setattr(ifrb, attr, ref)
 
     # Pulses
     path = os.path.join(resources.files('frb'), 'data', 'FRBs')
@@ -142,11 +175,19 @@ def main(frbs:list, options:str=None, data_file:str=None, lit_refs:str=None,
     elif isinstance(frbs, list):
         pass
 
+    rows = []
     for frb in frbs:
         # Grab the name
         frb_name = utils.parse_frb_name(frb, prefix='FRB')
         mt_idx = frb_tbl.Name == frb_name
-        idx = np.where(mt_idx)[0].tolist()
+        rows.append(np.where(mt_idx)[0].tolist())
+
+    # Stop before the first JSON is written if any reference is missing
+    for idx in rows:
+        for ii in idx:
+            single_refs(frb_tbl.iloc[ii])
+
+    for idx in rows:
         # Do it!
         for ii in idx:
             run(frb_tbl.iloc[ii], 

@@ -14,10 +14,11 @@ from astropy.coordinates import SkyCoord
 from astropy.table import Table
 
 from frb.scripts import build
+from frb.builds import build_frbs
 from frb.builds import build_hosts
 from frb.galaxies import frbgalaxy
 from frb.galaxies import hosts
-from frb.frb import FRB
+from frb.frb import FRB, load_frb_data
 
 remote_data = pytest.mark.skipif(os.getenv('FRB_GDB') is None,
                                  reason='test requires dev suite')
@@ -50,6 +51,44 @@ def test_host_build():
 
     # Clean up
     os.remove(outfile)
+
+
+def test_frb_refs(tmp_path):
+    """ The references of the position, DM and RM go to the FRB JSON """
+    frb_tbl = load_frb_data().set_index('Name', drop=False)
+    # With and without an RM
+    build_frbs.main(['FRB20121102A', 'FRB20171020A'], out_path=str(tmp_path))
+    for name in ['FRB20121102A', 'FRB20171020A']:
+        row = frb_tbl.loc[name]
+        with open(tmp_path / f'{name}.json', encoding='utf-8') as f:
+            new = json.load(f)
+        assert new['coord_ref'] == row.Coord_ref
+        assert new['DM_ref'] == row.DM_ref
+        assert ('RM_ref' in new) == ('RM' in new) == (name == 'FRB20121102A')
+        # Read it back
+        frb = FRB.from_json(str(tmp_path / f'{name}.json'))
+        assert (frb.coord_ref, frb.DM_ref) == (row.Coord_ref, row.DM_ref)
+        assert frb.RM_ref == new.get('RM_ref')
+
+
+@pytest.mark.parametrize('column', ['Coord_ref', 'DM_ref', 'RM_ref'])
+def test_frb_missing_ref(tmp_path, column):
+    """ The build stops before it writes any JSON if a reference is missing """
+    frb_tbl = load_frb_data()
+    frb_tbl.loc[frb_tbl.Name == 'FRB20121102A', column] = np.nan
+    tbl_file = tmp_path / 'frbs.csv'
+    frb_tbl.to_csv(tbl_file, index=False)
+    with pytest.raises(ValueError, match=f'FRB20121102A has no {column}'):
+        build_frbs.main(['FRB20171020A', 'FRB20121102A'], data_file=str(tbl_file),
+                        out_path=str(tmp_path))
+    assert not list(tmp_path.glob('*.json'))
+
+
+def test_frb_table_refs():
+    """ Every FRB of the table has its references """
+    for _, row in load_frb_data().iterrows():
+        refs = build_frbs.single_refs(row)
+        assert ('RM_ref' in refs) == np.isfinite(row.RM)
 
 
 def host_json(name, path=None):

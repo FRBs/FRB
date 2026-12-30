@@ -391,6 +391,22 @@ python3 website/build_audit.py $FRB_STAGE --promote       # audit again, then co
 
 ### Part 2: FRB JSONs
 
+#### Answers to prompt 2.1 (2026-12-30, Claude Opus 5.6)
+
+**Done.** The FRB build now writes `coord_ref`, `DM_ref` and `RM_ref`. No JSON in the Repo changed, and there are no questions.
+
+| File | Change |
+|---|---|
+| `frb/builds/build_frbs.py` | Takes the three references from `FRBs_base.csv`. It stops with the name of the FRB and of the empty column if a position, DM or RM has no reference |
+| `frb/frb.py` | The `FRB` class has the attributes `coord_ref`, `DM_ref` and `RM_ref` (`None` if not set), and writes and reads them |
+| `frb/tests/test_build.py`, `frb/tests/test_frb.py` | Six new tests: the keys are written and read back, the build stops for each missing reference, and all 236 FRBs have theirs |
+| `docs/frb_class.rst` | The three attributes |
+
+- **In the JSON** they are next to `refs`, for example `"DM_ref": "Spitler2016"`. An FRB without an RM has no `RM_ref`.
+- **The check comes first.** `frb_build FRBs` checks all the FRBs you ask for before it writes the first JSON, so a missing reference cannot leave a build half done.
+- **Another FRB table** (`data_file`) now needs the three columns too.
+- **Checks:** the 62 offline tests pass (56 before). I built eight FRBs outside the Repo, with and without an RM and with new positions, ellipses and DMs: all eight pass the audit. Prompt 2.2 does this for all 236.
+
 ### Part 3: Host JSONs, code and trial
 
 ### Part 4: Host JSONs, pilot and batches
@@ -402,6 +418,13 @@ python3 website/build_audit.py $FRB_STAGE --promote       # audit again, then co
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 2, prompt 2.1 (2026-12-30, Claude Opus 5.6)
+
+- **Changed** `build_frbs.py` and `frb.py`, which now write and read `coord_ref`, `DM_ref` and `RM_ref`, and the page `docs/frb_class.rst`.
+- **Added** six tests. The 62 offline tests pass (without `test_host_build`).
+- **Audited** a trial build of eight FRBs outside the Repo: all pass.
+- **Changed no table and no JSON.** No question is open.
 
 ### Part 1, prompt 1.4 (2026-12-30, Claude Opus 5.6)
 
