@@ -407,6 +407,46 @@ python3 website/build_audit.py $FRB_STAGE --promote       # audit again, then co
 - **Another FRB table** (`data_file`) now needs the three columns too.
 - **Checks:** the 62 offline tests pass (56 before). I built eight FRBs outside the Repo, with and without an RM and with new positions, ellipses and DMs: all eight pass the audit. Prompt 2.2 does this for all 236.
 
+#### Answers to prompt 2.2 (2026-12-30, Claude Opus 5.6)
+
+**The trial is clean: all 236 FRB JSONs pass the audit.** Nothing was written into the Repo. There is one question, QB4, about the command for the real build.
+
+| Audit | Count |
+|---|---|
+| JSONs built, of 236 | 236 |
+| Passed | 236 |
+| Changes: expected | 742, all that are in `build_expected.csv` for FRBs |
+| Changes: unexpected | 0 |
+| Changes: expected but missing | 0 |
+
+By quantity: 539 new reference keys, 94 `refs` lists, 57 ellipse values, 29 DM, 10 positions, 6 RM, 4 redshifts and 3 DM_ISM. There is no difference left to explain.
+
+**Network and `$FRB_GDB`: neither is needed.** I built with `$FRB_GDB` unset and every network call recorded and blocked. No call was tried, and the build wrote only into the staging folder. So the laptop is enough for the FRB JSONs.
+
+**A rehearsal of the next step.** In a temporary clone of the Repo I promoted the 236 JSONs and ran the checks:
+
+- All 236 were copied.
+- The 62 offline tests pass with the new JSONs.
+- `check_repo_csvs.py` no longer lists any FRB JSON (nine before).
+- All 236 FRBs load, with `coord_ref` for all of them and `RM_ref` for the 67 with an RM.
+
+**What you will see in `git diff`:** 236 files changed. In 151 of them DM_ISM also differs in the last digits (about 1 part in 10¹³). This is rounding, and the audit does not count it.
+
+#### Questions
+
+- **QB4. A staging option for `frb_build`.** The command `frb_build FRBs` cannot write to another folder: it always writes into the Repo. The build functions can (`out_path`), but only from Python. Shall I add an option `--out_path` to `frb_build`, for FRBs and hosts, as part of prompt 2.3? I recommend yes: the commands for you become shorter, here and on `profx`. Without the option nothing changes for other users. The alternative is a few lines of Python in each set of commands.
+>A. Yes, add that option to frb_build
+
+**Done (QB4).** `frb_build` has the option `--out_path`, for FRBs and hosts:
+
+```bash
+frb_build FRBs --frb FRB20121102A --out_path $FRB_STAGE
+```
+
+- The folder is created if it does not exist. Without the option, `frb_build` works as before.
+- With another item, such as `specDB`, the option gives an error instead of being ignored.
+- A new test checks that an FRB and a host go to the staging folder and that their files in the Repo are not touched. The 63 offline tests pass.
+
 ### Part 3: Host JSONs, code and trial
 
 ### Part 4: Host JSONs, pilot and batches
@@ -418,6 +458,14 @@ python3 website/build_audit.py $FRB_STAGE --promote       # audit again, then co
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 2, prompt 2.2 (2026-12-30, Claude Opus 5.6)
+
+- **Built** all 236 FRB JSONs into a staging folder outside the Repo, with the network blocked and without `$FRB_GDB`.
+- **Audited** them: 236 passed, 742 expected changes, none unexpected or missing.
+- **Rehearsed** the promote step in a temporary clone: 236 copied, the 62 offline tests pass, and `check_repo_csvs.py` lists no FRB JSON.
+- **After the answer to QB4 (yes):** added the option `--out_path` to `frb_build` (`frb/scripts/build.py`), with a test and a line in `docs/scripts.rst`. The 63 offline tests pass.
+- **Changed no table and no JSON.** No question is open.
 
 ### Part 2, prompt 2.1 (2026-12-30, Claude Opus 5.6)
 

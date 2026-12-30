@@ -133,7 +133,7 @@ specDB, foreground galaxy data, and PATH association results::
 
     usage: frb_build [-h] [--flag FLAG] [--options OPTIONS] [--frb FRB]
                      [--data_file DATA_FILE] [--lit_refs LIT_REFS]
-                     [--override]
+                     [--out_path OUT_PATH] [--override]
                      item
 
     positional arguments:
@@ -148,6 +148,8 @@ specDB, foreground galaxy data, and PATH association results::
     --data_file DATA_FILE
                             Alternate file for data than the default (public)
     --lit_refs LIT_REFS   Alternate file for literature sources than all_refs.csv
+    --out_path OUT_PATH   Folder for the JSON files of FRBs and Hosts, instead of
+                            the one in the Repo. It is created if needed
     --override            Over-ride errors (as possible)? Not recommended
 
 frb_galaxies

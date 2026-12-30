@@ -84,6 +84,24 @@ def test_frb_missing_ref(tmp_path, column):
     assert not list(tmp_path.glob('*.json'))
 
 
+def test_out_path(monkeypatch, tmp_path):
+    """ frb_build --out_path writes there, and not into the Repo """
+    monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))  # No CIGALE, pPXF
+    repo_files = [files('frb').joinpath('data', 'FRBs', 'FRB20230718A.json'),
+                  files('frb').joinpath('data', 'Galaxies', '20230718A', 'FRB20230718A_host.json')]
+    before = [os.stat(str(item)).st_mtime_ns for item in repo_files]
+    stage = tmp_path / 'new' / 'stage'  # Does not exist yet
+    build.main(build.parser(['FRBs', '--frb', 'FRB20230718A', '--out_path', str(stage)]))
+    build.main(build.parser(['Hosts', '--frb', '20230718A', '--options', 'keep_photom',
+                             '--out_path', str(stage)]))
+    assert sorted(item.name for item in stage.iterdir()) == [
+        'FRB20230718A.json', 'FRB20230718A_host.json']
+    assert before == [os.stat(str(item)).st_mtime_ns for item in repo_files]
+    # The other builds do not have it
+    with pytest.raises(IOError):
+        build.main(build.parser(['specDB', '--out_path', str(stage)]))
+
+
 def test_frb_table_refs():
     """ Every FRB of the table has its references """
     for _, row in load_frb_data().iterrows():

@@ -13,6 +13,7 @@ def parser(options=None):
     parser.add_argument("--frb", type=str, help="Full TNS FRB name, list or CSV file with column TNS, e.g. FRB20191001A,20191001A")
     parser.add_argument("--data_file", type=str, help="Alternate file for data than the default (public)")
     parser.add_argument("--lit_refs", type=str, help="Alternate file for literature sources than all_refs.csv")
+    parser.add_argument("--out_path", type=str, help="Folder for the JSON files of FRBs and Hosts, instead of the one in the Repo. It is created if needed")
     parser.add_argument("--override", default=False, action='store_true',
                         help="Over-ride errors (as possible)? Not recommended")
 
@@ -26,6 +27,7 @@ def parser(options=None):
 def main(pargs):
     """ Run
     """
+    import os
     import warnings
     import pandas
     from frb.builds import build_specdb
@@ -36,6 +38,8 @@ def main(pargs):
 
     # Parse
     item = pargs.item.lower()
+    if pargs.out_path is not None and item not in ['frbs', 'hosts']:
+        raise IOError("--out_path is only for FRBs and Hosts")
     if item in ['frbs', 'hosts']:
         if pargs.frb is None:
             print("You must specify --frb")
@@ -53,13 +57,16 @@ def main(pargs):
         else:
             frbs = pargs.frb.split(',')
             frbs = [ifrb.strip() for ifrb in frbs]
+        if pargs.out_path is not None:
+            os.makedirs(pargs.out_path, exist_ok=True)
         if item == 'frbs':
-            build_frbs.main(frbs, data_file=pargs.data_file)
+            build_frbs.main(frbs, data_file=pargs.data_file, out_path=pargs.out_path)
         else:
             build_hosts.main(frbs, options=pargs.options, 
                              hosts_file=pargs.data_file,
                              lit_refs=pargs.lit_refs,
-                             override=pargs.override) 
+                             override=pargs.override,
+                             out_path=pargs.out_path)
     elif item == 'specdb':
         build_specdb.main(inflg=pargs.flag)
     elif item == 'fg':
