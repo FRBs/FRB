@@ -196,7 +196,54 @@ Use Opus. Log your work.
 4.1. **Commands for the pilot.** Write the commands for `profx` and put them in prompt 4.2: setup and `git pull`, the check of the folder names, the tests (`test_build.py`, with `test_host_build`), the build of the pilot hosts into staging with `keep_photom`, the audit, and the report in `website/build_reports/`. Do not include the promote step. Say what I should see.
 Use Opus. Log your work.
 
-4.2. **Xavier runs the pilot.** (The commands are written by prompt 4.1.) Commit and push the report only.
+4.2. **Xavier runs the pilot.** (The commands are written by prompt 4.1.) On `profx`, in one terminal. The pilot has five hosts: 20180916B waits for its Galfit file (QB6).
+
+```bash
+# (a) Setup. Commit and push the edits of prompt 4.1 first; then git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+echo $FRB_GDB
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/pilot
+ls $FRB_STAGE
+
+# (b) Give the CIGALE file of 20190614D the name that the build looks for. Then check all files
+cp -n $FRB_GDB/Realfast/Law2020/G190614_A_CIGALE.fits $FRB_GDB/Realfast/Law2020/HG20190614D_CIGALE.fits
+python website/check_gdb.py pilot
+```
+
+Expected:
+- (a) `Already up to date.`, nothing from `git status`, then `/mnt/tank/Astronomy/Galaxy_DB/`. `ls` says that the folder does not exist; if it does, empty it first.
+- (b) One `MISSING` line, for 20180916B, and `5 of 6 hosts have all their files`. **If another host is missing, stop here.**
+
+```bash
+# (c) Tests. The first line needs no network; the second queries the surveys and is slow
+python -m pytest -q frb/tests/test_build.py --deselect frb/tests/test_build.py::test_host_build
+python -m pytest -q frb/tests/test_build.py::test_host_build
+
+# (d) Build into the staging folder: a few seconds, no survey query
+frb_build Hosts --frb 20180301A,20180924B,20190614D,20230814F,20240119A --options keep_photom --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (e) Audit. Copies nothing. Do not use --no-gdb or --promote
+python website/build_audit.py $FRB_STAGE --names 20180301A,20180924B,20190614D,20230814F,20240119A
+git status --short
+```
+
+Expected:
+- (c) `17 passed, 1 deselected`; then `1 passed`, after about 2 minutes. If only the second fails, with a timeout or an error of a survey, go on: the pilot queries no survey. Tell Claude about it.
+- (d) `All done!`, then `5`. The lines `Assumed filter ... Skipping extinction` are harmless. If an IPython prompt opens, a Galfit file is missing: type `exit`, and stop.
+- (e) `5 JSONs: 5 passed`, and only `?? website/build_reports/pilot.md`. The report has 97 expected changes, and 0 unexpected and missing.
+
+```bash
+# (f) Commit and push the report only, also if a JSON failed
+git add website/build_reports/pilot.md
+git commit -m "Audit report of the host pilot"
+git push
+```
+
+Keep the staging folder: prompt 4.3 promotes from it.
 
 4.3. **Pilot report.** Read the report of the pilot. Explain every `unexpected` and `expected but missing` entry, and fix what needs fixing. If a fix changes code, I run the pilot again. If the pilot is clean, write the promote commands for it and the commands for the first batch, in prompt 4.4.
 Use Opus. Log your work.
@@ -753,6 +800,55 @@ Four of the six that moved can be built with `skip_surveys`. 20211203C and 20220
 
 ### Part 4: Host JSONs, pilot and batches
 
+#### Answers to prompt 4.1 (2026-12-30, Claude Opus 5.6)
+
+**The commands are in prompt 4.2.** I worked on `profx` this time, so I could use the real `$FRB_GDB`. QB1 to QB5 are all answered. There is one new question, QB6. No JSON in the Repo and no file in `$FRB_GDB` changed.
+
+**The three missing Galfit files are not on `profx`.**
+
+| Host | File that is missing | Other files of this host on `profx` |
+|---|---|---|
+| 20180916B | `HG20180916B_WFC3_F110W_galfit.fits` | A fit in SDSS i, in `CRAFT/Heintz2020` (named `HG20180916A`); the HST image, in `F4/mannings2021` |
+| 20190608B | `HG20190608B_WFC3_F160W_galfit.fits` | A fit in SDSS i, in `CRAFT/Heintz2020`; the HST image, in `F4/mannings2021` |
+| 20200120E | `HG20200120E_SDSS_g_galfit.fits` | None |
+
+- **Where I looked:** `/mnt/tank`, `/home`, `/mnt/scratch/xavier`, and your home backup in `/space/backup/home/xavier`, for file names with `galfit` or `galight`, with the full or the short FRB name.
+- **The backup cannot help.** It holds `Projects/FRBs` only as a link to `/mnt/tank`, so the old `Galaxy_DB` was never in it. `/mnt/tank` has no snapshots that I can see.
+- **The SDSS i fits are not a replacement:** for 20190608B, n = 3.64, against 0.15 in the JSON.
+- **`F4/mannings2024` is not on `profx` either.**
+- **I did not look** inside files with other names, or in the home backups of other users.
+
+**A fourth file has the wrong name: the CIGALE file of 20190614D** (pilot). The build looks for `HG20190614D_CIGALE.fits`, but the file is called `G190614_A_CIGALE.fits`. It is the right one: its values are those in the JSON (for example `Mstar` = 4246943553.8). Without a fix the host loses 16 derived values, and the audit rejects it. Step (b) of prompt 4.2 makes a copy with the new name, and keeps the old file.
+
+**The other files are all there.** I wrote `website/check_gdb.py`, which looks for the files of a batch and lists the hosts that can be built:
+
+| Batch | Hosts with all their files | Missing |
+|---|---|---|
+| `pilot` | 4 of 6; 5 after step (b) | 20180916B, 20190614D |
+| `1` to `4` | All | They need none |
+| `5` | 16 of 18 | 20190608B, 20200120E |
+
+The renamed references do no harm: `CRAFT/shannon2025`, `CHIME/Kirsten2022` and `CHIME/Bhardwaj2021` don't exist under these names, but the only product missing there is the Galfit file of 20200120E.
+
+**Rehearsal.** I ran the build and the audit on `profx`, into a temporary folder, with a copy of the folder tree of `$FRB_GDB` that has the renamed file:
+
+| Build | Result |
+|---|---|
+| Pilot, 5 hosts | 5 passed; 97 expected changes, none unexpected or missing |
+| Pilot without the renamed file | 4 passed; 20190614D failed, with 16 lost values |
+| Batch 5, the 16 hosts with all their files | 16 passed |
+| Offline tests | 70 pass |
+| `test_host_build` | Passes, in 1 min 55 s. It queries the surveys |
+
+So the real pPXF, CIGALE and Galfit files give the values in the JSONs, which the laptop could not test. 20191228A also gets its `SFR_nebular_err` = -998, as predicted in prompt 3.4.
+
+**The pilot still covers every kind of host** without 20180916B: 20180924B has pPXF, CIGALE and Galfit.
+
+#### Questions
+
+- **QB6. The three Galfit files.** They are on neither the laptop, Google Drive (where I looked in prompt 3.5) nor `profx`. Can you look in the master copy (`/u/xavier/Projects/FRB_Stuff/FRB/Galaxy_DB/`, on the machine that has it), or ask who made the fits? If they are lost, I recommend the option `keep_morphology` after all: it copies the `morphology` of the old JSON. The alternative is a new fit of the HST images, but this changes the published values. This does not block the pilot, nor batches 1 to 4; the three hosts keep their old JSONs until it is decided.
+>A.
+
 ### Part 5: The hosts that moved
 
 ### Part 6: Close the rebuild
@@ -760,6 +856,15 @@ Four of the six that moved can be built with `skip_surveys`. 20211203C and 20220
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 4, prompt 4.1 (2026-12-30, Claude Opus 5.6)
+
+- **Worked on `profx`,** with the real `$FRB_GDB` (reading only).
+- **Looked for** the three missing Galfit files on all disks of `profx` and in the home backup: not found.
+- **Found** that the CIGALE file of 20190614D has another name than the build looks for. Prompt 4.2 makes a copy.
+- **Wrote** the commands of prompt 4.2, and `website/check_gdb.py`, which checks the files of a batch. Updated four notes in `build_batches.csv`.
+- **Rehearsed** the pilot (5 hosts) and batch 5 (16 hosts) in a temporary folder: all pass the audit. The 70 offline tests and `test_host_build` pass.
+- **Changed no table, no code in `frb/` and no JSON.** One question (QB6) is open.
 
 ### Part 3, prompt 3.5 (2026-12-30, Claude Opus 5.6)
 

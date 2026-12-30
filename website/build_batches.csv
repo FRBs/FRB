@@ -1,8 +1,8 @@
 FRB,batch,options,photometry,z_type,expected_changes,gdb_products,gdb_files,gdb_folders,note
 20180301A,pilot,keep_photom,surveys+literature,spec,29,CIGALE+pPXF,HG20180301A_CIGALE.fits; HG20180301A_DEIMOS_ppxf.ecsv,Realfast/Bhandari2022; F4/gordon2023,
-20180916B,pilot,keep_photom,surveys+literature,spec,5,CIGALE+Galfit,HG20180916B_CIGALE.fits; HG20180916B_WFC3_F110W_galfit.fits or _galight.json,CHIME/Marcote2020; F4/mannings2021; F4/gordon2023,no Galfit file on profx in October 2026; to be found before the build (QB5)
+20180916B,pilot,keep_photom,surveys+literature,spec,5,CIGALE+Galfit,HG20180916B_CIGALE.fits; HG20180916B_WFC3_F110W_galfit.fits or _galight.json,CHIME/Marcote2020; F4/mannings2021; F4/gordon2023,Galfit file not found on profx (2026-12-30); stays out of its batch until it is found (QB6)
 20180924B,pilot,keep_photom,surveys+literature,spec,9,CIGALE+pPXF+Galfit,HG20180924B_CIGALE.fits; HG20180924B_MUSE_ppxf.ecsv; HG20180924B_WFC3_F160W_galfit.fits or _galight.json,CRAFT/Bannister2019; CRAFT/Heintz2020; F4/mannings2021; F4/simha2021a; F4/gordon2023; CRAFT/shannon2025,
-20190614D,pilot,keep_photom,literature,phot,5,CIGALE,HG20190614D_CIGALE.fits,Realfast/Law2020,
+20190614D,pilot,keep_photom,literature,phot,5,CIGALE,HG20190614D_CIGALE.fits,Realfast/Law2020,the CIGALE file is G190614_A_CIGALE.fits; copied to the name of the build in prompt 4.2
 20230814F,pilot,keep_photom,literature,none,43,,,,
 20240119A,pilot,keep_photom,none,phot,11,,,,
 20220717A,1,keep_photom,none,spec,10,,,,
@@ -126,13 +126,13 @@ FRB,batch,options,photometry,z_type,expected_changes,gdb_products,gdb_files,gdb_
 20181112A,5,keep_photom,surveys+literature,spec,7,CIGALE+pPXF+Galfit,HG20181112A_CIGALE.fits; HG20181112A_FORS2_ppxf.ecsv; HG20181112A_VLT_i_galfit.fits or _galight.json,CRAFT/Prochaska2019; CRAFT/Heintz2020; F4/gordon2023; CRAFT/shannon2025,
 20190102C,5,keep_photom,surveys+literature,spec,12,CIGALE+pPXF+Galfit,HG20190102C_CIGALE.fits; HG20190102C_MagE_ppxf.ecsv; HG20190102C_WFC3_F160W_galfit.fits or _galight.json,CRAFT/Bhandari2020; CRAFT/Heintz2020; F4/mannings2021; F4/gordon2023; CRAFT/shannon2025,
 20190523A,5,keep_photom,surveys+literature,spec,10,CIGALE+Galfit,HG20190523A_CIGALE.fits; HG20190523A_CIGALE_SFH.fits; HG20190523A_LRIS_r_galfit.fits or _galight.json,CRAFT/Heintz2020; Realfast/Bhandari2022,
-20190608B,5,keep_photom,surveys+literature,spec,13,CIGALE+pPXF+Galfit,HG20190608B_CIGALE.fits; HG20190608B_SDSS_ppxf.ecsv; HG20190608B_WFC3_F160W_galfit.fits or _galight.json,CRAFT/Bhandari2020; CRAFT/Heintz2020; F4/mannings2021; F4/gordon2023; CRAFT/shannon2025,no Galfit file on profx in October 2026; to be found before the build (QB5)
+20190608B,5,keep_photom,surveys+literature,spec,13,CIGALE+pPXF+Galfit,HG20190608B_CIGALE.fits; HG20190608B_SDSS_ppxf.ecsv; HG20190608B_WFC3_F160W_galfit.fits or _galight.json,CRAFT/Bhandari2020; CRAFT/Heintz2020; F4/mannings2021; F4/gordon2023; CRAFT/shannon2025,Galfit file not found on profx (2026-12-30); stays out of its batch until it is found (QB6)
 20190611B,5,keep_photom,surveys+literature,spec,14,pPXF+Galfit,HG20190611B_FORS2_ppxf.ecsv; HG20190611B_GMOS_i_galfit.fits or _galight.json,CRAFT/Heintz2020; Realfast/Bhandari2022; F4/gordon2023; CRAFT/shannon2025,
 20190711A,5,keep_photom,surveys+literature,spec,9,CIGALE+Galfit,HG20190711A_CIGALE.fits; HG20190711A_WFC3_F160W_galfit.fits or _galight.json,CRAFT/Heintz2020; F4/mannings2021; F4/gordon2023; CRAFT/shannon2025,
 20190714A,5,keep_photom,surveys+literature,spec,21,CIGALE+pPXF+Galfit,HG20190714A_CIGALE.fits; HG20190714A_LRISr_ppxf.ecsv; HG20190714A_WFC3_F160W_galfit.fits or _galight.json,CRAFT/Heintz2020; Realfast/Bhandari2022; F4/mannings2021; F4/gordon2023; CRAFT/shannon2025,
 20191001A,5,keep_photom,surveys+literature,spec,9,CIGALE+pPXF+Galfit,HG20191001A_CIGALE.fits; HG20191001A_GMOS-S_ppxf.ecsv; HG20191001A_GeMSGSAOI_Kshort_galfit.fits or _galight.json,CRAFT/Heintz2020; F4/mannings2021; F4/gordon2023; CRAFT/shannon2025; CRAFT/Woodland2023,
 20191228A,5,keep_photom,literature,spec,8,CIGALE+pPXF+Galfit,HG20191228A_CIGALE.fits; HG20191228A_CIGALE_SFH.fits; HG20191228A_LRISr_ppxf.ecsv; HG20191228A_VLT-FORS2_I_galfit.fits or _galight.json,Realfast/Bhandari2022; CRAFT/shannon2025,
-20200120E,5,keep_photom,none,eff,5,Galfit,HG20200120E_SDSS_g_galfit.fits or _galight.json,CHIME/Bhardwaj2021; CHIME/Kirsten2022,no Galfit file on profx in October 2026; to be found before the build (QB5)
+20200120E,5,keep_photom,none,eff,5,Galfit,HG20200120E_SDSS_g_galfit.fits or _galight.json,CHIME/Bhardwaj2021; CHIME/Kirsten2022,Galfit file not found on profx (2026-12-30); stays out of its batch until it is found (QB6)
 20200430A,5,keep_photom,surveys+literature,spec,11,CIGALE+pPXF+Galfit,HG20200430A_CIGALE.fits; HG20200430A_DEIMOS_ppxf.ecsv; HG20200430A_SDSS_i_galfit.fits or _galight.json,CRAFT/Heintz2020; Realfast/Bhandari2022; F4/gordon2023; CRAFT/shannon2025,
 20200906A,5,keep_photom,surveys+literature,spec,5,CIGALE+pPXF+Galfit,HG20200906A_CIGALE.fits; HG20200906A_DEIMOS_ppxf.ecsv; HG20200906A_VLT-FORS2_I_galfit.fits or _galight.json,Realfast/Bhandari2022; F4/gordon2023; CRAFT/shannon2025,
 20201123A,5,keep_photom,surveys,spec,9,pPXF,HG20201123A_Goodman_ppxf.ecsv,MeerTRAP/rajwade2022,
