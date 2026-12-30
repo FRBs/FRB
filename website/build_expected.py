@@ -50,8 +50,8 @@ OUT = os.path.join(HERE, 'build_expected.csv')
 COLUMNS = ['kind', 'FRB', 'key', 'quantity', 'change', 'old', 'new', 'check',
            'needs_code', 'source']
 
-# QB3: does a host with a photometric redshift have a physical offset?
-# False is what FRBGalaxy.set_z does now.
+# Does a host with a photometric redshift have a physical offset? No (QB3).
+# FRBGalaxy.set_z does the same.
 PHOTZ_PHYSICAL = False
 
 # Moved hosts that get a new survey query (Part 5). The other four moved

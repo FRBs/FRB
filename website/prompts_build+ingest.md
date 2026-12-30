@@ -131,7 +131,7 @@ One reference at a time. Each prompt changes code and tests only, and writes no 
 3.1. **P(O|x).** `build_hosts.py` copies the column `P_Ox_ref` of `public_hosts.csv` into `path`, as `"path": {"P_Ox": 0.761, "P_Ox_ref": "Marnoch2026"}`, and stops if a host has a `P_Ox` and no `P_Ox_ref` (QP16). In `valid_path` (`frb/galaxies/defs.py`), replace the unused `PATH_Ref` by `P_Ox_ref`. Add a test.
 Use Opus. Log your work.
 
-3.2. **Redshift.** `build_hosts.py` writes `z_ref` and `z_type` of `public_hosts.csv` into `redshift`, and stops if a host has a `z` and no `z_ref` (QP21, QP22). It calls `set_z` with `'phot'` when `z_type` is `phot`, and with `z_err` where there is one; now it always uses `'spec'`. `eff` (M81) is treated like `spec`, so that the physical offset is still computed. Add the new keys to `valid_z`. `set_z` gives no physical offset for a photometric redshift; say what that means for 20240119A and 20240229A. A missing value is left out instead of written as `NaN` (QB1): the redshift and physical offset of the eight hosts without a redshift, and the empty errors of five other hosts (listed in the answers to prompt 1.1). First check that the code that reads the JSONs accepts a host without a redshift. Add a test.
+3.2. **Redshift.** `build_hosts.py` writes `z_ref` and `z_type` of `public_hosts.csv` into `redshift`, and stops if a host has a `z` and no `z_ref` (QP21, QP22). It calls `set_z` with `'phot'` when `z_type` is `phot`, and with `z_err` where there is one; now it always uses `'spec'`. `eff` (M81) is treated like `spec`, so that the physical offset is still computed. Add the new keys to `valid_z`. `set_z` gives no physical offset for a photometric redshift, and that is what we want (QB3): 20190614D, 20240119A and 20240229A lose theirs. A missing value is left out instead of written as `NaN` (QB1): the redshift and physical offset of the eight hosts without a redshift, and the empty errors of five other hosts (listed in the answers to prompt 1.1). First check that the code that reads the JSONs accepts a host without a redshift. Add a test.
 Use Opus. Log your work.
 
 3.3. **Position.** `build_hosts.py` writes `Coord_ref` of `public_hosts.csv` to the host JSON as `coord_ref`, next to `ra` and `dec`, and stops if a host has none (QP31). `frbgalaxy.py` must read and write this key. Add a test.
@@ -350,7 +350,44 @@ Use Opus. Log your work.
 #### Questions
 
 - **QB3. Physical offset of the three hosts with a photometric redshift** (20190614D, 20240119A, 20240229A). All three have one now: 15.2, 23.6 and 9.6 kpc. With prompt 3.2 as written they lose it, because `set_z` computes it for spectroscopic redshifts only. Shall we keep it? I recommend yes: `z_type` = `phot` already tells the reader that the redshift is less certain. For 20240119A it becomes 23.3 kpc, from the new redshift. The CSV now follows the prompt as written (offset removed); if you say yes, I change one line of the script and write the CSV again.
->A.
+>A. No, we don't trust photometric redshifts enough to use them for the physical offset.
+
+#### Answers to prompt 1.4 (2026-12-30, Claude Opus 5.6)
+
+**Done.** `website/build_audit.py` audits a staging folder and, with `--promote`, copies the JSONs that passed. I promoted nothing in the Repo. There are no new questions, and Part 1 is complete.
+
+**QB3 (no physical offset from a photometric redshift)** is now in prompt 3.2. `build_expected.csv` already had it, so it did not change.
+
+```bash
+python3 website/build_audit.py $FRB_STAGE --names all     # audit; --names lists what was not built
+python3 website/build_audit.py $FRB_STAGE --promote       # audit again, then copy those that passed
+```
+
+| Status of a JSON | When |
+|---|---|
+| `passed` | Valid, and every difference is as expected |
+| `FAILED` | Something is unexpected, or an expected change is missing |
+| `INVALID` | `NaN`, broken JSON, a repeated key, or an unknown file name |
+| `REVIEW` | Only new survey photometry is left to judge (Part 5). It is copied only if you name the host with `--reviewed` |
+
+- **It compares with the commit, not with the file on disk.** `--promote` also refuses a JSON whose file in the Repo has uncommitted changes.
+- **The report** goes to `website/build_reports/<name of the staging folder>.md`. It lists every entry of the JSONs that did not pass, and counts for the others.
+- **`--no-gdb`** is for prompt 3.4: it ignores lost pPXF, CIGALE and Galfit values. It cannot be used with `--promote`.
+- **It needs only the standard library,** and takes a second or two for all 384 JSONs.
+
+**Tests** (all outside the Repo)
+
+| Test | Result |
+|---|---|
+| The ten Priority 1 JSONs as they are now | None passes, as it should: each still lacks the new keys of Parts 2 and 3. Nothing is unexpected |
+| The same ten against the commit before their rebuild, with a list of only the Priority 1 decisions | All decisions found. 16 other changes reported, all known: `P_Ox`, renamed codes, and physical offsets that follow the redshift |
+| Trial builds of all 384 with today's code | Only the changes that wait for new code, the redshifts of 20190614D and 20240119A (prompt 3.2), and the 13 files with `NaN` |
+| The same 384 with the missing keys added by hand | 382 pass, 2 need a review (20211203C, 20231229A) |
+| 16 damaged files: lost band, lost section, RA off by 0.001″, `NaN`, cut file, empty file, JSON of another host, wrong value, old code, and others | All caught |
+| 3 controls: undamaged, last-digit rounding, new survey photometry | `passed`, `passed`, `REVIEW` |
+| `--promote`, in a temporary clone of the Repo | Copied only the files that passed; the copy is identical; an uncommitted edit was not overwritten |
+
+**For prompt 3.4:** the FRB JSONs must be committed first. With the old ones, the audit reports the offsets of 16 hosts as missing.
 
 ### Part 2: FRB JSONs
 
@@ -365,6 +402,13 @@ Use Opus. Log your work.
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 1, prompt 1.4 (2026-12-30, Claude Opus 5.6)
+
+- **Read** the answer to QB3 (no physical offset from a photometric redshift), and recorded it in prompt 3.2 and in a comment of `build_expected.py`. The CSV did not change.
+- **Wrote** `website/build_audit.py`: audit, report and promote.
+- **Tested** it on the ten Priority 1 JSONs, on trial builds of all 384 JSONs, on 16 damaged files and 3 controls, and the promote step in a temporary clone.
+- **Changed no table, no code in `frb/` and no JSON; promoted nothing.** No question is open.
 
 ### Part 1, prompt 1.3 (2026-12-30, Claude Opus 5.6)
 
