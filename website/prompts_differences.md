@@ -1834,6 +1834,7 @@ If an audit shows anything unexpected, the work stops until you answer.
 - **Wrote** `website/prompts_build+ingest.md`: prompt 9 and the four `Missing data` prompts, as 30 smaller prompts in seven parts, with staging, an expected-changes file, an audit and a promote step for every build.
 - **Replaced** prompt 9 and the `Missing data` prompts in this doc by a note that points to the new doc. The Wrap-up prompt stays here.
 - **Changed no data, no code and no JSON.** Two questions (QP53, QP54) are in `Q&A/More Priority 2`.
+- **Later the same day:** read the answers to QP53 (yes) and QP54 (no survey query), and recorded them in the new doc: the order of the work, the risk table, and prompts 1.1 and 5.1.
 
 ### Even more Priority 2, prompt 8b (2026-12-30, Claude Opus 5.6)
 

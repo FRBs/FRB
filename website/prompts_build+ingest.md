@@ -31,7 +31,7 @@ It replaces prompt 9 of `Even more Priority 2` and the four `Missing data` promp
 - **FRB positions:** 20220501C, 20221027A, 20230124A, 20230501A, 20240201A.
 - **FRB redshifts:** 20191106C, 20220717A, 20240119A, 20250316A.
 - **Host positions:** 20171020A (4.6″), 20211203C (0.5″), 20220610A (0.8″), 20221022A (5.8″), 20231229A (12.3″), 20240312D (0.5″), 20250613A (0.6″).
-- **Still to do in a table:** P(O|x) of 20250613A in `FRBs_base.csv` (0.954, should be 0.999).
+- **Still to do in a table:** nothing. P(O|x) of 20250613A in `FRBs_base.csv` is 0.999 since prompt 1.2.
 - **Not listed by that script:** DMs, RMs and ellipses of the FRBs changed in prompts 5b to 7c; P(O|x) and redshifts of the hosts; the line fluxes, SFRs and stellar masses of prompt 8b.
 
 ### What can go wrong in a build
@@ -45,7 +45,7 @@ It replaces prompt 9 of `Even more Priority 2` and the four `Missing data` promp
 | Two literature tables give the same quantity | The last one in `all_refs.csv` wins | New tables go in a chosen place, and the audit shows the value that won |
 | A build stops halfway | Some JSONs are new, some old | Builds write to a staging folder, not into the Repo |
 | The build writes `NaN` | The file is not valid JSON | The audit checks this |
-| A host with no photometry gets a survey query | It gains photometry and E(B-V) that nobody checked | These 35 hosts are built without queries (QP8), unless Xavier decides otherwise |
+| A host with no photometry gets a survey query | It gains photometry and E(B-V) that nobody checked | These 35 hosts are built without queries (QP8, QP54) |
 | Laptop and `profx` both change files | A pull overwrites work, or a commit has mixed changes | One machine at a time; commit and push before changing machine |
 
 ### The guards
@@ -83,7 +83,7 @@ Every build in this doc follows the same five rules.
 | 6 | Close the rebuild | Laptop | None |
 | 7 | Missing data: plan, then one paper at a time | Both | Only the hosts of each paper |
 
-The rebuild (Parts 2 to 6) comes before the missing data (Part 7). The changes of the rebuild are known and already decided, so they are easier to check alone. Each paper of Part 7 then changes a few keys of a few hosts, on top of a clean state.
+The rebuild (Parts 2 to 6) comes before the missing data (Part 7). The changes of the rebuild are known and already decided, so they are easier to check alone. Each paper of Part 7 then changes a few keys of a few hosts, on top of a clean state. Xavier agreed to this order (QP53), knowing that hosts with new literature values are built twice.
 
 ## Prompts
 
@@ -91,7 +91,7 @@ Each prompt ends with "Log your work": answers and questions go in the matching 
 
 ### Part 1: Preparation
 
-1.1. **Baseline.** Read the Goals and Context above, and the answers to QP53 and QP54 in `prompts_differences.md`. Then:
+1.1. **Baseline.** Read the Goals and Context above. Then:
 (i) check that the working tree is clean and say which commit is the baseline;
 (ii) run the offline tests, `prompts/check_repo_csvs.py` and `reconcile_website.py`, and record the results as the starting point;
 (iii) check every approved row of `website/reconcile_decisions.csv` against the tables, and list any that is not applied yet;
@@ -131,7 +131,7 @@ One reference at a time. Each prompt changes code and tests only, and writes no 
 3.1. **P(O|x).** `build_hosts.py` copies the column `P_Ox_ref` of `public_hosts.csv` into `path`, as `"path": {"P_Ox": 0.761, "P_Ox_ref": "Marnoch2026"}`, and stops if a host has a `P_Ox` and no `P_Ox_ref` (QP16). In `valid_path` (`frb/galaxies/defs.py`), replace the unused `PATH_Ref` by `P_Ox_ref`. Add a test.
 Use Opus. Log your work.
 
-3.2. **Redshift.** `build_hosts.py` writes `z_ref` and `z_type` of `public_hosts.csv` into `redshift`, and stops if a host has a `z` and no `z_ref` (QP21, QP22). It calls `set_z` with `'phot'` when `z_type` is `phot`, and with `z_err` where there is one; now it always uses `'spec'`. `eff` (M81) is treated like `spec`, so that the physical offset is still computed. Add the new keys to `valid_z`. `set_z` gives no physical offset for a photometric redshift; say what that means for 20240119A and 20240229A. Add a test.
+3.2. **Redshift.** `build_hosts.py` writes `z_ref` and `z_type` of `public_hosts.csv` into `redshift`, and stops if a host has a `z` and no `z_ref` (QP21, QP22). It calls `set_z` with `'phot'` when `z_type` is `phot`, and with `z_err` where there is one; now it always uses `'spec'`. `eff` (M81) is treated like `spec`, so that the physical offset is still computed. Add the new keys to `valid_z`. `set_z` gives no physical offset for a photometric redshift; say what that means for 20240119A and 20240229A. A missing value is left out instead of written as `NaN` (QB1): the redshift and physical offset of the eight hosts without a redshift, and the empty errors of five other hosts (listed in the answers to prompt 1.1). First check that the code that reads the JSONs accepts a host without a redshift. Add a test.
 Use Opus. Log your work.
 
 3.3. **Position.** `build_hosts.py` writes `Coord_ref` of `public_hosts.csv` to the host JSON as `coord_ref`, next to `ra` and `dec`, and stops if a host has none (QP31). `frbgalaxy.py` must read and write this key. Add a test.
@@ -170,9 +170,9 @@ Repeat 4.4 and 4.5 until all batches are done.
 
 ### Part 5: The hosts that moved
 
-`keep_photom` stops for these seven hosts. 20211203C, 20220610A and 20231229A have survey photometry in their JSONs, which belongs to the old position. 20171020A, 20221022A, 20240312D and 20250613A have none.
+`keep_photom` stops for these seven hosts. 20211203C, 20220610A and 20231229A have survey photometry in their JSONs, which belongs to the old position. 20171020A, 20221022A, 20240312D and 20250613A have none, and are built without any survey query, so that they stay without photometry (QP54).
 
-5.1. **Plan.** For each of the seven hosts say how it should be built: with a new survey query, or without any survey (as the other hosts with no photometry, QP54). For the three with photometry, list the survey bands in the JSON now, and what a new query should return at the new position. For 20231229A, say what to expect given that its Pan-STARRS magnitudes are of the wrong detection. Write the commands in prompt 5.2, one host at a time, each into staging and with its own audit report.
+5.1. **Plan.** The four hosts with no photometry are built without any survey query (QP54); say which option of the build does this, and check on the laptop that it leaves `photom` empty and makes no query. The three with photometry get a new survey query. For these three, list the survey bands in the JSON now, and what a new query should return at the new position. For 20231229A, say what to expect given that its Pan-STARRS magnitudes are of the wrong detection. Write the commands in prompt 5.2, one host at a time, each into staging and with its own audit report.
 Use Opus. Log your work.
 
 5.2. **Xavier builds the moved hosts.** (The commands are written by prompt 5.1.) Commit and push the reports only.
@@ -219,6 +219,80 @@ Use Opus. Log your work.
 
 ### Part 1: Preparation
 
+#### Answers to prompt 1.1 (2026-12-30, Claude Opus 5.6)
+
+**The baseline is commit `27ae2638`** ("ready to ingest"), which is also on GitHub. All data and code are as in that commit. Only two docs have uncommitted edits: this one and `prompts_differences.md`. Please commit them before prompt 1.2.
+
+**One approved change is missing in the tables:** P(O|x) of 20250613A in `FRBs_base.csv` (prompt 1.2). There is one question, QB1.
+
+**(ii) Starting point**
+
+| Check | Result |
+|---|---|
+| Offline tests | 56 pass: `test_frb`, `test_offset`, `test_galaxies`, `test_frbhosts`, `test_build` (without `test_host_build`), `test_surveys_offline`, `test_photom` |
+| `check_repo_csvs.py`, FRB JSONs | 5 old positions and 4 old redshifts, as in the Context |
+| `check_repo_csvs.py`, host JSONs | 7 old positions, as in the Context |
+| `check_repo_csvs.py`, tables | P(O\|x) of 20250613A; the redshift of 20190614D (photometric) is in `public_hosts.csv` but not in `FRBs_base.csv` |
+| `check_repo_csvs.py`, not errors | 20200120E is 1175″ from its host (M81); one row each of `prochaska2019_photom.ascii` and `law2020_photom.ascii` has no host |
+| `reconcile_website.py` | 228 differences, 443 one-sided values, 67 papers; its four output files did not change |
+| References in the tables | Every position, redshift, P(O\|x), DM and RM has one |
+
+**(iii) Decisions against the tables.** All 146 rows are approved and signed. 145 are fully applied, including the `keep repo` rows, whose values are unchanged. The other one is `20250613A:P_host`: `public_hosts.csv` has 0.999, `FRBs_base.csv` still 0.954.
+
+**(iv) What the build cannot reproduce.** I built all 236 FRB JSONs and 146 of the 148 host JSONs in a temporary folder, with today's code, `keep_photom` and no network. Then I compared them with the committed ones.
+
+*FRB JSONs: everything comes from the tables.* 132 are identical and 104 change. The changes are the approved ones and the renamed or added references. No FRB build needed the network or `$FRB_GDB`.
+
+*Host JSONs:*
+
+| What | Hosts | After a rebuild |
+|---|---|---|
+| Survey magnitudes and E(B-V) | 113 | In no table. `keep_photom` copies them from the old JSON |
+| pPXF, CIGALE and Galfit results | 22 | Need `$FRB_GDB`. Not tested here |
+| P(O\|x) of 20171020A, 0 in the JSON | 1 | 0.9845, from the table |
+| `NaN` in the redshift and the physical offset | 8 | **Still `NaN`** (these hosts have no redshift) |
+| `NaN` in errors of derived quantities | 5 | **Still `NaN`** |
+| Empty magnitudes (`null`) of PastorMarazuela2025 | 6 | Gone, as they should be |
+| 20190614D: `z_phot` and its error | 1 | **Written as `z_spec`, without the error**, until prompt 3.2 is done |
+
+- **`NaN`, no redshift:** 20190208A, 20210912A, 20230503E, 20230814F, 20231007B, 20231020A, 20231025C, 20231202A.
+- **`NaN`, errors:** 20180924B, 20190102C, 20190711A, 20190714A, 20191001A (`SSFR_err`, `UV_SB_err`; 20190102C also `UV_global_err`).
+- **Empty magnitudes:** 20220222C, 20230125D, 20230503E, 20230613A, 20230814F, 20231020B.
+- **Values typed by hand:** the 0 of 20171020A is the only one I found. I cannot rule out others among the survey magnitudes and the `$FRB_GDB` results.
+- **Nebular A_V and SFR:** recomputed from the line fluxes in the JSONs, they agree with the stored values. So the change to A_V ≥ 0 affects no further host.
+
+**For the next prompts**
+
+- **Prompt 1.3:** 134 hosts gain `P_Ox`; ten have none in the table. Literature SDSS magnitudes of five hosts shift by up to 0.06 mag (QP7): 20190608B, 20211212A, 20220319D, 20230216A, 20230307A.
+- **Prompt 1.4:** the audit needs a small tolerance. Many offsets and DM_ISM values differ in the last digits only.
+- **Prompt 3.4:** importing `build_hosts.py` contacts the Euclid archive, before any host is built. It only asks for status messages, but "no query" is not strictly true. The two hosts that I could not build, 20211203C and 20220610A, need a new E(B-V) from IRSA.
+- **Prompt 5.1:** the option `skip_surveys` builds 20171020A, 20221022A, 20240312D and 20250613A without a query, and they stay without photometry.
+- **Not covered by any build here:** three JSONs of other galaxies, `G190614_A`, `G190614_B` and `J214923.89-525810.4_FRB181112`.
+
+#### Questions
+
+- **QB1. The 13 hosts with `NaN`.** They will fail the audit of prompt 1.4, because the build writes the `NaN` again. Shall the build leave a missing value out, as it already does for `P_Ox`? The eight hosts without a redshift would then have no `redshift` section and no physical offset; the other five would lose only the empty errors. I recommend yes, as part of prompt 3.2. I would first check that the code that reads the JSONs accepts a missing redshift.
+>A. Yes, if there is no value to include, let us not bother to have a NaN
+
+#### Answers to prompt 1.2 (2026-12-30, Claude Opus 5.6)
+
+**Done.** P(O|x) of 20250613A in `FRBs_base.csv` is now 0.999. It was the only change that prompt 1.1 found missing, so no other table is edited. There is one new question, QB2.
+
+```diff
+-FRB20250613A,69.137666667,-44.532936111,Dial2026,0.55,0.44,,,74.37,174.6,0.04,Dial2026,,,,,,0.0987,TRUE,ASKAP,Dial2026,0.954
++FRB20250613A,69.137666667,-44.532936111,Dial2026,0.55,0.44,,,74.37,174.6,0.04,Dial2026,,,,,,0.0987,TRUE,ASKAP,Dial2026,0.999
+```
+
+- **No other cell changed.** I compared all cells of the 236 rows and 22 columns with the committed table: only this one differs. The line endings are the same too.
+- **All 146 decisions are now in the tables.**
+- **Checks:** `check_repo_csvs.py` no longer lists the P(O|x) of 20250613A, and its other messages are unchanged. The 56 offline tests pass. `reconcile_website.py` still gives 228 differences.
+- **QB1** is now part of prompt 3.2.
+
+#### Questions
+
+- **QB2. An old reference code in `FRB_pulses.csv`.** The row of 20191001A has `Bhandari+2020`, and the build adds it to `refs` in the FRB JSON, next to `Bhandari2020b`. Shall I change it to `Bhandari2020b`? I recommend yes, before prompt 1.3, so that the expected changes include it. The JSON then has the paper once. The other eight rows of that file have current codes.
+>A.
+
 ### Part 2: FRB JSONs
 
 ### Part 3: Host JSONs, code and trial
@@ -233,7 +307,23 @@ Use Opus. Log your work.
 
 ## Logs
 
+### Part 1, prompt 1.2 (2026-12-30, Claude Opus 5.6)
+
+- **Read** the answer to QB1 (yes: leave missing values out), and added it to prompt 3.2.
+- **Changed** one cell of `FRBs_base.csv`: P(O|x) of 20250613A, 0.954 to 0.999. A comparison of all cells shows no other change.
+- **Ran** `prompts/check_repo_csvs.py` (one message fewer), the offline tests (56 pass) and `reconcile_website.py` (228 differences, as before).
+- **Changed no code and no JSON.** One question (QB2) is open.
+
+### Part 1, prompt 1.1 (2026-12-30, Claude Opus 5.6)
+
+- **Baseline:** commit `27ae2638`. The two prompt docs had uncommitted edits; data and code had none.
+- **Ran** the offline tests (56 pass), `prompts/check_repo_csvs.py` and `reconcile_website.py` (228 differences, as before).
+- **Checked** the 146 rows of `reconcile_decisions.csv` against the tables: only P(O|x) of 20250613A in `FRBs_base.csv` is not applied.
+- **Built** 236 FRB and 146 host JSONs in a temporary folder, without network and `$FRB_GDB`, and compared them with the committed ones.
+- **Changed no data, no code and no JSON.** One question (QB1) is open.
+
 ### Creation of this doc (2026-12-30, Claude Fable 5.2)
 
 - **Written** in prompt 8c of `prompts_differences.md`. It takes over prompt 9 of `Even more Priority 2` and the four `Missing data` prompts of that doc.
+- **Recorded** the answers to QP53 (the rebuild comes before the missing data) and QP54 (the four moved hosts with no photometry are built without a survey query) in the Context and in Part 5.
 - **Nothing in it is executed yet.** The scripts `build_expected.py` and `build_audit.py`, and the files `build_expected.csv` and `build_batches.csv`, do not exist until Part 1 and prompt 3.5.
