@@ -28,6 +28,7 @@ Claude checks and recommends. A human makes each final decision.
 | `reconcile_ingest.csv` | 445 values that only one side has, with a `suggested_action` |
 | `reconcile_papers.csv` | 80 papers: DOI or link, how many open rows each settles, the PDF name to use, `have_pdf` |
 | `reconcile_website.py`, `reconcile_lib/` | The script that writes the four files above, and its modules |
+| `prompts_build+ingest.md` | The prompts for the rebuild of the JSONs and for the missing data (added by prompt 8c) |
 | `link_sheet_and_repo.md`, `link_sheet_and_repo.csv`, `link_sheet_refs.csv` | The mapping. The `.md` still describes the October state |
 
 The script and its modules were moved from `prompts/` to `website/` after they were written. Setup, prompt 1 corrected their paths.
@@ -289,36 +290,31 @@ Use Opus. Log your work.
 Let me know if you need me to download any additional PDFs.
 Use Opus. Log your work.
 
-9. I have filled in my decisions for Priority 2 in `website/reconcile_decisions.csv`. Then:
-(i) apply the changes that I approved. The `P_Ox` values are already in `public_hosts.csv` (prompt 2c), and the redshifts in both tables (prompt 3b); the P(O|x) of FRB20250613A in `FRBs_base.csv` (0.954 to 0.999) is not. The host positions and their references are already in `public_hosts.csv`, and in the two literature tables that needed them (prompts 4b and 4c). The FRB positions and ellipses are already in `FRBs_base.csv`, with `Coord_ref` for all FRBs (prompts 5b and 6b). The DMs and RMs are there too, with `DM_ref` and `RM_ref` (prompts 7b and 7c);
-(ii) write the reference of P(O|x) to the host JSONs (QP16): `build_hosts.py` copies the column `P_Ox_ref` of `public_hosts.csv` into `path`, as `"path": {"P_Ox": 0.761, "P_Ox_ref": "Marnoch2026"}`, and stops if a host has a `P_Ox` and no `P_Ox_ref`. In `valid_path` (`frb/galaxies/defs.py`), replace the unused `PATH_Ref` by `P_Ox_ref`. Add a test;
-(ii-b) do the same for the redshifts (QP21, QP22): `build_hosts.py` writes `z_ref` and `z_type` of `public_hosts.csv` into `redshift`, and stops if a host has a `z` and no `z_ref`. It calls `set_z` with `'phot'` when `z_type` is `phot`, and with `z_err` where there is one; now it always uses `'spec'`. `eff` (M81) is treated like `spec`, so that the physical offset is still computed. Add the new keys to `valid_z`. `set_z` gives no physical offset for a photometric redshift; say what that means for 20240119A and 20240229A. Add a test;
-(ii-c) do the same for the host positions (QP31): `build_hosts.py` writes `Coord_ref` of `public_hosts.csv` to the host JSON as `coord_ref`, next to `ra` and `dec`, and stops if a host has none. `frbgalaxy.py` must read and write this key. Add a test;
-(ii-d) do the same for the FRB positions (prompt 5b): `build_frbs.py` writes `Coord_ref` of `FRBs_base.csv` to the FRB JSON as `coord_ref`, and stops if an FRB has none. `frb.py` must read and write this key. Add a test;
-(ii-e) do the same for the DM and RM (prompt 7b): `build_frbs.py` writes `DM_ref` and `RM_ref` of `FRBs_base.csv` to the FRB JSON, and stops if an FRB has a DM or an RM without its reference. `frb.py` must read and write these keys. Add a test;
-(iii) run `reconcile_website.py` again, and report what is still open;
-(iv) write the commands to rebuild **all** hosts on `profx`, and **all** FRB JSONs (`coord_ref` and `DM_ref` are new in each), before the hosts. Include the folder names to check first (Priority 1, prompt 7), and say which hosts moved too far for `--keep-photom`.
+8b. I have read your analysis and answered the questions QP49-QP52 you posed.  
+Please proceed to update the line fluxes as we discussed and add the new
+literature file.
 Use Opus. Log your work.
+
+8c. Instead of executing prompt 9 in this doc, please create a new prompt
+doc named `prompts_build+ingest.md`.  Have it break apart the ingestion process
+into smaller steps, and have each step be a prompt.  
+It should include all of prompt 9 and also the missing data prompts from
+this doc.
+I am concerned with the build that we will accidentally overwrite the wrong
+part of the files.  Be sure to have us move slowly and with checks.
+Deprecate or remove these prompts from this doc.
+Use Fable for this step
+Log you work.
+
+9. **Moved (prompt 8c).** This prompt is now Parts 1 to 6 of `website/prompts_build+ingest.md`, in smaller steps. Do not execute it from here.
 
 ### Missing data
 
-For the hosts that are already in the Repo.
-In general, we should generate new tables in Galaxies/Literature/
-to hold the values from the literature.
-
-1. **Stellar masses of the DSA hosts (30 values).** Read Sharma2024. Establish what the paper reports (stellar mass, total formed mass, their errors), how that relates to `Literature/sharma2024_orig.csv` and `sharma2024_derived.csv`, and why five sheet values do not match the table (20220207C, 20220319D, 20221012A, 20221027A, 20221029A). Recommend what to add to the derived table.
-Use Opus. Log your work.
-
-2. **Plan for the values to ingest from papers (258).** Group them by paper and quantity, say which PDFs are needed, and propose the literature tables to create or extend in `frb/data/Galaxies/Literature/`, and the changes to `FRBs_base.csv` for the RMs. Flag the cases that need care: the RM sign in Verdi2026, upper and lower limits on the nebular SFR, values without an error, and the possible copy between 20230526A and 20231226A.
-Use Opus. Log your work.
-
-3. **Ingest, one paper at a time.** I have approved the plan and downloaded the PDFs. Check the sheet values of [paper] against the PDF and write the table.
-Use Opus. Log your work.
-
-4. **Values with no usable source (91).** For the sizes (`Reff`, `Reff_kpc`), the line fluxes with no reference, and the three SFRs marked `?`, say what can be traced to a paper and what should be dropped.
-Use Opus. Log your work.
+**Moved (prompt 8c).** The four prompts of this section are now Part 7 of `website/prompts_build+ingest.md`. Do not execute them from here.
 
 ### Wrap-up
+
+Run this after `website/prompts_build+ingest.md` is done.
 
 1. Update `website/link_sheet_and_repo.md` to the current state, and write a short summary of what changed in the Repo, what remains open, and the list of sheet-side errors for Tarraneh and Matteo.
 Use Fable. Log your work.
@@ -1692,11 +1688,170 @@ Two smaller points, for which I propose no change: Bhandari2022 prints 577.8 ± 
 
 **One small thing for the rebuild.** The build adds the references of `FRB_pulses.csv` to the JSON. That file still has an old-style code, `Bhandari+2020`, for 20191001A, which should be `Bhandari2020b`. I did not change it.
 
+#### Answers to prompt 8 (2026-12-30, Claude Opus 5.6)
+
+**Done: all 14 rows have a verdict** in `reconcile_decisions.csv`: 8 `keep repo`, 5 `keep sheet`, 1 `neither`. `decision` and `decided_by` are empty. I changed no Repo data.
+
+| FRB | Quantity | Sheet | Repo | Verdict |
+|---|---|---|---|---|
+| 20220912A | E(B-V) | 0.5311 | 0.203 | keep repo |
+| 20221027A | E(B-V) | 0.0216 | 0.0325 | keep repo |
+| 20240310A | E(B-V) | 0.0622 | 0.0093 | keep repo |
+| 20180301A | Hα, [NII], [OIII] (1e-16) | 3.49, 0.58, 1.13 | 16.97, 4.32, 12.75 | keep sheet (Eftekhari2023) |
+| 20180301A | nebular SFR | 1.93 | 3.24 | neither: 1.03, from the new fluxes |
+| 20201124A | Hα, [NII], [SII] 6717, 6731 (1e-15) | 7.4, 3.9, 2.9, 2.2 | 5.69, 2.53, 1.08, 0.84 | keep repo (Fong2021) |
+| 20221027A | SFR from the SED | 0.56 | 2.55 | keep sheet (Sharma2024) |
+| 20221029A | SFR from the SED | 5.21 | 44.93 | keep sheet (Sharma2024) |
+| 20191228A | nebular SFR | 0.50 | 0.028 | keep repo, as a lower limit |
+
+**E(B-V).** A new IRSA query at the host positions gives exactly the Repo values: 0.2030, 0.0325 and 0.0093. For 20240310A I found the slip in the sheet: IRSA gives 0.0622 at Dec +44.44, so the minus sign was lost. I did not find where the other two sheet values come from.
+
+**20180301A, line fluxes.** Both sides use the same Keck/DEIMOS spectrum, but the flux scale differs.
+
+- **Repo:** the pPXF fluxes, the same as in Bhandari2022. **Sheet:** Eftekhari2023, which uses the method of Gordon2023. That method normalises the spectrum to the photometry.
+- **The Repo fluxes are too bright for the galaxy.** With the *r*, *i* and *z* magnitudes, they need a rest-frame Hα equivalent width of 110 to 210 Å. The fluxes of Eftekhari2023 need 23 to 44 Å. The SFR from the SED (1.91) corresponds to an Hα flux of 10 before any dust, and the Repo has 17.
+- **The line ratios agree with this.** Hα/Hβ is 2.18 in Bhandari2022, which is not physical, and 3.53 in Eftekhari2023.
+- **This host stands out.** For the eleven other hosts in both tables, the Hα of Bhandari2022 is 0.3 to 1.5 times that of Eftekhari2023. Here it is 4.9 times.
+
+**20180301A, nebular SFR.** The published 1.93 comes from the fluxes that are too bright, lowered by a negative A_V (−0.78). With the fluxes of Eftekhari2023 the Repo code gives A_V = 0.59 and SFR = 1.03. The SED gives 1.91 (+0.64, −0.55).
+
+**20201124A, line fluxes.** The sheet mixes two papers. Its Hα, [NII] and [SII] are from Piro2021 (Table E.1), and its Hβ and [OIII] from Fong2021; the reference in the sheet, Bhandari2022, has only the Fong2021 values. Fong2021 has all the lines from one spectrum, scaled to the *r* magnitude. Hα and [NII] agree within the errors; the [SII] lines of Piro2021 are higher by about 2σ.
+
+**20221027A and 20221029A, SFR from the SED.** The Repo table `sharma2024_orig.csv` is not the published version for these two hosts. Supplementary Table 6 of Sharma2024 has the values of the sheet. I compared all 30 hosts of the Repo table with it: in the other 28, log M*, both SFRs and A_V agree.
+
+| Host | Quantity | Repo table | Published |
+|---|---|---|---|
+| 20221027A | log M* | 9.94 | 9.47 (+0.07, −0.04) |
+| | SFR (100 Myr) | 2.55 | 0.56 (+0.16, −0.09) |
+| | A_V, old stars | 0.20 | 0.20 (the same) |
+| 20221029A | log M* | 11.03 | 10.59 (+0.14, −0.10) |
+| | SFR (100 Myr) | 44.93 ± 0.0001 | 5.21 (+5.54, −2.52) |
+| | A_V, old stars | 1.50 | 0.80 (+0.38, −0.26) |
+
+The host JSONs have the total mass formed (`Mtotal`: 1.4e10 and 1.7e11), which is from the old fits too. The paper does not give this quantity.
+
+**20191228A, nebular SFR.** Both sides have the same Hα flux. The published 0.50 needs a large dust correction from an Hβ that is not detected (0.02 ± 0.02), so it has no real basis. The Repo value has no dust correction. The 2σ limit on Hβ gives Hα/Hβ > 5, so A_V > 1.6 and SFR > 0.09. The true value is therefore well above 0.028.
+
+**Papers.** You do not need to download anything for this prompt. For your folder: [Eftekhari2023](https://arxiv.org/abs/2307.03766), [Fong2021](https://arxiv.org/abs/2106.11993) and [Piro2021](https://arxiv.org/abs/2107.14339).
+
+#### Questions
+
+- **QP49. The verdicts.** Do you approve the 14 verdicts, and shall I sign them with your initials? The three questions below are about how to apply them.
+>A.  I approve; please sign JXP
+
+- **QP50. Line fluxes of 20180301A.** Shall I add a literature table `eftekhari2023_nebular.csv` with the four lines of this host? `Bad_EM_lines` would change from `Hbeta` to `Hgamma`: the new Hβ is good, and the only pPXF line left would be Hγ, on the old flux scale. I recommend yes. The alternative is to rescale the spectrum to the photometry on `profx` and run pPXF again.
+>A. Yes, add a new literature table and proceed as you suggest.
+
+- **QP51. The two hosts of Sharma2024.** Shall I put the published SFR, A_V and stellar mass (as `Mstar`) of 20221027A and 20221029A in `sharma2024_derived.csv`, and blank their `Mtotal`? I recommend yes. The table has no `Mstar` column yet. The other 28 hosts need one too (Missing data: M* of the DSA hosts), so I could add it for all 30 at once.
+>A. Yes, do so.
+
+- **QP52. Nebular SFR of 20191228A.** Shall I set `Spec_scaled` to `False` for this host in `public_hosts.csv`? The build then marks the SFR as a lower limit (`SFR_nebular_err` = −998). I recommend yes. The name of the column does not fit well, because the reason here is the dust, so I would explain it in `Comments`.
+>A.  Do as you recommend.
+
+#### Answers to prompt 8b (2026-12-30, Claude Opus 5.6)
+
+**Done.** The 14 rows are signed `JXP`, and the approved changes are in the tables. There are no new questions. The host JSONs change at the rebuild (prompt 9).
+
+| File | Change |
+|---|---|
+| `Literature/eftekhari2023_nebular.csv` (new) | Hα, Hβ, [NII] 6584 and [OIII] 5007 of 20180301A, from Table 3 of Eftekhari2023 (corrected for Galactic extinction). Asymmetric errors are stored as their mean |
+| `Literature/all_refs.csv` | The new table, with DOI 10.3847/1538-4357/acf843 |
+| `Literature/sharma2024_derived.csv` | New columns `Mstar`, `Mstar_loerr`, `Mstar_uperr` for all 30 hosts. Published SFR for 20221027A and 20221029A, published A_V for 20221029A, and a blank `Mtotal` for both |
+| `public_hosts.csv` | 20180301A: `Bad_EM_lines` from `Hbeta` to `Hgamma`. 20191228A: `Spec_scaled` = `False`. Both have the reason in `Comments` |
+| `frb/tests/test_build.py` | A new test: the literature fluxes of 20180301A replace those of pPXF, and Hγ is removed |
+
+**What the rebuild will change.** I built these hosts in a temporary folder, without survey queries:
+
+| Host | Quantity | Now | After the rebuild |
+|---|---|---|---|
+| 20180301A | Hα (1e-16) | 16.97 | 3.49 |
+| | nebular SFR | 3.24 | 1.03, with A_V = 0.59 |
+| 20221027A | SFR from the SED | 2.55 | 0.56 |
+| | log M* | none | 9.47 |
+| 20221029A | SFR from the SED | 44.93 | 5.21 |
+| | log M* | none | 10.59 |
+| 20191228A | nebular SFR | 0.028 | 0.028, marked as a lower limit |
+| The 28 other Sharma2024 hosts | log M* | none | 9.24 to 11.21; nothing else changes |
+
+For 20180301A and 20191228A I used a stand-in for the pPXF file, because the real files are only on `profx`.
+
+**Three things to know**
+
+- **`sharma2024_orig.csv` is unchanged.** It still has the older fits of the two hosts. If you run the notebook `Massage_Sharma2024.ipynb` again, it will bring them back into `sharma2024_derived.csv`.
+- **The other pPXF results of 20180301A stay in its JSON.** `Mstar_spec` (9.3e10) comes from the spectrum that is too bright, and is 21 times the mass from the SED (4.4e9). It should not be used.
+- **Stellar masses against the sheet:** 27 of the 30 agree. The other three are 20220207C (sheet 9.91, table 9.95), 20220319D (9.93, 10.10) and 20221012A (10.99, 10.96). The published table supports the Repo values; the sheet cites Law2024 for the first and the last. They belong to `Missing data`, prompt 1.
+
+#### Answers to prompt 8c (2026-12-30, Claude Fable 5.2)
+
+**The new doc is `website/prompts_build+ingest.md`.** It has everything of prompt 9 and of the four `Missing data` prompts, in 30 small prompts. Here, prompt 9 and the `Missing data` prompts are replaced by a note that points to it. Nothing else changed: no data, no code, no JSON.
+
+**How it guards the JSONs.** Every build follows five rules:
+
+1. **Staging:** a build writes to a folder outside the Repo.
+2. **Expected changes:** a file lists, before the build, every JSON key that should change, with the old and the new value.
+3. **Audit:** a script compares each staged JSON with the committed one, and sorts every difference into `expected`, `unexpected`, or `expected but missing`.
+4. **Promote:** only the JSONs that pass are copied into the Repo.
+5. **Small batches:** a pilot of about six hosts first, then batches of at most 40, with one commit each.
+
+If an audit shows anything unexpected, the work stops until you answer.
+
+**The parts**
+
+| Part | What | Prompts |
+|---|---|---|
+| 1 | Baseline, last table edits, the expected-changes file, the audit tool | 1.1 to 1.4 |
+| 2 | FRB JSONs: code for `coord_ref`, `DM_ref`, `RM_ref`; trial; build | 2.1 to 2.5 |
+| 3 | Host JSONs: code for `P_Ox_ref`, the redshift keys and `coord_ref`, one prompt each; trial on the laptop; batches | 3.1 to 3.5 |
+| 4 | Host JSONs on `profx`: pilot, then batches | 4.1 to 4.5 |
+| 5 | The seven hosts that moved, one at a time | 5.1 to 5.3 |
+| 6 | Final check | 6.1 |
+| 7 | Missing data: DSA stellar masses, plan, one paper at a time, values with no source | 7.1 to 7.7 |
+
+**What differs from the old prompts**
+
+- **The two new scripts** (`build_expected.py`, `build_audit.py`) are not written yet. They are prompts 1.3 and 1.4.
+- **The FRB JSONs come first.** They are simpler, and they test the method before any host is built.
+- **The seven moved hosts are apart.** `keep_photom` stops for them, and three of them need new survey queries.
+- **Each paper of the missing data** is checked in one prompt, and written and built in the next.
+- **Questions in the new doc** are numbered `QB1`, `QB2`, and so on.
+
+#### Questions
+
+- **QP53. Order.** The new doc does the rebuild first, and the missing data after it. The changes of the rebuild are already decided, so they are easier to check alone. The cost is that hosts with new literature values are built twice. Do you agree?
+>A.  yes, this is fine.
+
+- **QP54. The four moved hosts with no photometry** (20171020A, 20221022A, 20240312D, 20250613A). `keep_photom` stops for them, so they need another option. I recommend building them without any survey query, so that they stay without photometry, like the other 31 hosts of QP8. The alternative is to query the surveys for them now. Which do you prefer?
+>A. Build them without any survey query.
+
 ### Missing data
 
 ### Wrap-up
 
 ## Logs
+
+### Even more Priority 2, prompt 8c (2026-12-30, Claude Fable 5.2)
+
+- **Wrote** `website/prompts_build+ingest.md`: prompt 9 and the four `Missing data` prompts, as 30 smaller prompts in seven parts, with staging, an expected-changes file, an audit and a promote step for every build.
+- **Replaced** prompt 9 and the `Missing data` prompts in this doc by a note that points to the new doc. The Wrap-up prompt stays here.
+- **Changed no data, no code and no JSON.** Two questions (QP53, QP54) are in `Q&A/More Priority 2`.
+
+### Even more Priority 2, prompt 8b (2026-12-30, Claude Opus 5.6)
+
+- **Read** the answers to QP49 to QP52, and recorded `approve` and `JXP` for the 14 rows in `website/reconcile_decisions.csv`.
+- **Added** `eftekhari2023_nebular.csv` (20180301A) and its entry in `all_refs.csv`.
+- **Changed** `sharma2024_derived.csv` (`Mstar` for 30 hosts, published values for 20221027A and 20221029A) and two rows of `public_hosts.csv` (20180301A, 20191228A).
+- **Changed** `reconcile_lib/cmp_derived.py` and `reconcile_website.py`, which now take the DSA stellar masses from `sharma2024_derived.csv`, and a comment in `frb/galaxies/defs.py`.
+- **Added** the test `test_literature_lines`. The offline tests pass (`test_frb`, `test_offset`, `test_galaxies`, `test_frbhosts`, `test_build` without `test_host_build`). Trial builds of 31 hosts outside the Repo have the new values.
+- **Ran** `reconcile_website.py`: 228 differences, as before, because it compares the host JSONs, which are not rebuilt yet.
+
+### Even more Priority 2, prompt 8 (2026-12-30, Claude Opus 5.6)
+
+- **Queried** IRSA for the E(B-V) of 20220912A, 20221027A and 20240310A: the Repo values are confirmed.
+- **Read** Bhandari2022, Eftekhari2023, Fong2021, Piro2021, Gordon2023 and the supplement of Sharma2024.
+- **Compared** all 30 hosts of `sharma2024_orig.csv` with Supplementary Table 6 of Sharma2024: two have values from an older version of the fits.
+- **Recorded** 14 verdicts in `website/reconcile_decisions.csv`: 8 `keep repo`, 5 `keep sheet`, 1 `neither`. `decision` and `decided_by` are empty.
+- **Ran** `reconcile_website.py`: 228 differences, as before. Every Priority 1 and 2 row now has a verdict.
+- **Changed no Repo data and no code.** Four questions (QP49 to QP52) are open.
 
 ### Even more Priority 2, prompt 7c (2026-12-30, Claude Opus 5.6)
 

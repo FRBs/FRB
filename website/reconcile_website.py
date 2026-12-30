@@ -308,7 +308,7 @@ def build():
                 action = 'ingest from paper'
             elif r.get('sharma2024_logMstar') not in (None, ''):
                 action = 'ingest from repo table'
-                notes.append('Literature/sharma2024_orig.csv has logMstar = %.3f%s; the repo JSON holds only Mtotal.'
+                notes.append('Literature/sharma2024_derived.csv has Mstar (log = %.3f%s); the host JSON gets it at the next rebuild.'
                              % (r['sharma2024_logMstar'], '' if r.get('sharma2024_match') else ', which does NOT match the sheet'))
             elif not keys:
                 action = 'find the source first'
@@ -327,7 +327,7 @@ def build():
                 if q not in ('E(B-V)', 'P_host', 'z', 'is_zphot'):
                     notes.append('No error in the sheet.')
             ev = (r.get('evidence') or '').strip()
-            if ev and not any(ev[:25] in x for x in notes) and 'sharma2024_orig' not in ev and 'sheet flag' not in ev:
+            if ev and not any(ev[:25] in x for x in notes) and 'sharma2024_' not in ev and 'sheet flag' not in ev:
                 notes.append(ev)
         else:
             action = 'none: the repo value goes to the website'
@@ -534,8 +534,8 @@ def report(B):
     A(table(['Quantity (sheet only)'] + acts + ['Total'],
             [[q] + [ca[q][a] or '' for a in acts] + [sum(ca[q].values())] for q in ORDER if q in ca]))
     A('')
-    A('- **`ingest from repo table`:** stellar masses of DSA hosts. `Literature/sharma2024_orig.csv` has `logMstar` with errors, '
-      'but `sharma2024_derived.csv` carries only the total formed mass. Adding the column there fills these without the sheet.')
+    A('- **`ingest from repo table`:** stellar masses of DSA hosts. `Literature/sharma2024_derived.csv` has them in the column `Mstar` (QP51); '
+      'a rebuild of the host JSONs fills these without the sheet.')
     A('- **`find the source first`:** the sheet gives no usable reference (`?`, blank, a probable typo such as `Sharma2025`), or it is a size, for which the sheet has no reference column.')
     A('- **`none`:** E(B-V) for hosts whose JSON has no photometry section; the build fills it.\n')
     A('The repo-only values need no action; they go to the website as they are.\n')

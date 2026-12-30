@@ -126,3 +126,29 @@ def test_bad_em_lines(monkeypatch, tmp_path):
     assert 'Hbeta' not in new['neb_lines'] and 'Hbeta_err' not in new['neb_lines']
     assert 'AV_nebular' not in new['derived']
     assert np.isclose(new['derived']['SFR_nebular'], 1.60, atol=0.01)
+
+
+def test_literature_lines(monkeypatch, tmp_path):
+    """ Line fluxes of a literature table replace those of pPXF """
+    monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))
+    host_tbl = hosts.load_host_tbl()
+    row = host_tbl[host_tbl.FRB == '20180301A'].iloc[0].copy()
+
+    # pPXF fluxes, on another flux scale
+    ppxf_tbl = Table({'name': ['Halpha', 'Hbeta', 'Hgamma'],
+                      'flux': [1.697e-15, 7.77e-16, 2.72e-16], 'err': [2e-17, 6e-17, 7e-17]})
+    ppxf_tbl.meta = dict(EBV=0., METALS=0.2, LOGMSTAR=11.)
+    folder = tmp_path / 'Realfast' / 'Bhandari2022'
+    folder.mkdir(parents=True)
+    ppxf_tbl.write(folder / 'HG20180301A_DEIMOS_ppxf.ecsv', format='ascii.ecsv')
+    build_hosts.run(row, keep_photom=True, out_path=str(tmp_path))
+
+    new = host_json('20180301A', tmp_path)
+    assert np.isclose(new['neb_lines']['Halpha'], 3.49e-16)
+    assert new['neb_lines']['Halpha_ref'] == 'Eftekhari2023'
+    assert np.isclose(new['neb_lines']['Hbeta'], 9.9e-17)
+    # No flux is left on the pPXF scale
+    assert 'Hgamma' not in new['neb_lines']
+    # The SFR follows the new fluxes, with their dust correction
+    assert np.isclose(new['derived']['AV_nebular'], 0.59, atol=0.05)
+    assert np.isclose(new['derived']['SFR_nebular'], 1.03, atol=0.05)

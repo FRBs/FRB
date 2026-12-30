@@ -1,0 +1,239 @@
+# Build the JSONs and Ingest the Missing Data
+
+## Goals
+
+The checks of the differences between the FRB Repo and the Italian spreadsheet are done (see `prompts_differences.md`). The approved changes are in the Repo tables, but most of the FRB and host JSONs are still the old ones. This doc covers the last stage:
+
+1. Put the reference of each position, redshift, P(O|x), DM and RM into the JSONs (new code in the builds).
+2. Rebuild all FRB JSONs and all host JSONs, so that they match the tables.
+3. Fill in data that the sheet has and the Repo lacks, for the hosts that are already in the Repo.
+
+It replaces prompt 9 of `Even more Priority 2` and the four `Missing data` prompts of `prompts_differences.md`.
+
+**The main concern is that a build overwrites a part of a JSON that it should not touch.** So every step is small, nothing is written into the Repo before it has been compared with what we expect, and Xavier commits after each step.
+
+## Context
+
+### State on 2026-12-30
+
+| Item | State |
+|---|---|
+| `frb/data/FRBs/FRBs_base.csv` | 236 FRBs. Has the approved positions, ellipses, DMs and RMs, and the columns `Coord_ref`, `DM_ref` and `RM_ref` |
+| `frb/data/Galaxies/public_hosts.csv` | 148 hosts. Has the approved positions, redshifts and P(O\|x), and the columns `Coord_ref`, `P_Ox_ref`, `z_err`, `z_type` and `z_ref` |
+| Literature tables | Have the changes of prompts 4c and 8b (two host positions, `eftekhari2023_nebular.csv`, `sharma2024_derived.csv`) |
+| FRB JSONs (236) | Old, except four rebuilt for Priority 1. None has a reference key |
+| Host JSONs (148) | Old, except six rebuilt for Priority 1. None has a reference key |
+| Build code | Does not read the new reference columns yet |
+| `website/reconcile_decisions.csv` | 146 rows, all with a verdict and signed |
+
+**Known differences between the tables and the JSONs** (from `prompts/check_repo_csvs.py`):
+
+- **FRB positions:** 20220501C, 20221027A, 20230124A, 20230501A, 20240201A.
+- **FRB redshifts:** 20191106C, 20220717A, 20240119A, 20250316A.
+- **Host positions:** 20171020A (4.6″), 20211203C (0.5″), 20220610A (0.8″), 20221022A (5.8″), 20231229A (12.3″), 20240312D (0.5″), 20250613A (0.6″).
+- **Still to do in a table:** P(O|x) of 20250613A in `FRBs_base.csv` (0.954, should be 0.999).
+- **Not listed by that script:** DMs, RMs and ellipses of the FRBs changed in prompts 5b to 7c; P(O|x) and redshifts of the hosts; the line fluxes, SFRs and stellar masses of prompt 8b.
+
+### What can go wrong in a build
+
+| Risk | What happens | Guard |
+|---|---|---|
+| A survey does not respond | The host loses photometry bands | `keep_photom`: no survey is queried, the survey values of the JSON are kept |
+| A host moved by more than 0.5″ | `keep_photom` stops; the stored magnitudes belong to the old position | These hosts are built one at a time, at the end (Part 5) |
+| A folder in `$FRB_GDB` has the old reference name | The build does not find the pPXF, CIGALE or Galfit file, and the host loses `neb_lines`, `derived` or `morphology` | Check the folder names first (Priority 1, prompt 7 of `prompts_differences.md`); the audit flags every lost key |
+| A literature table is matched by position, within 1″ | A host that moved loses its values, with no warning | The audit flags every lost key |
+| Two literature tables give the same quantity | The last one in `all_refs.csv` wins | New tables go in a chosen place, and the audit shows the value that won |
+| A build stops halfway | Some JSONs are new, some old | Builds write to a staging folder, not into the Repo |
+| The build writes `NaN` | The file is not valid JSON | The audit checks this |
+| A host with no photometry gets a survey query | It gains photometry and E(B-V) that nobody checked | These 35 hosts are built without queries (QP8), unless Xavier decides otherwise |
+| Laptop and `profx` both change files | A pull overwrites work, or a commit has mixed changes | One machine at a time; commit and push before changing machine |
+
+### The guards
+
+Every build in this doc follows the same five rules.
+
+1. **Staging.** A build writes its JSONs to a folder outside the Repo (`$FRB_STAGE`), with the `out_path` argument of the builds. The Repo is not touched.
+2. **Expected changes.** Before a build, a file lists what should change: for each FRB or host, the key, the old value and the new value. It is made from the tables and the decisions, not from the build.
+3. **Audit.** A script compares each staged JSON with the committed one, key by key, and sorts every difference into `expected`, `unexpected`, or `expected but missing`. It writes a report.
+4. **Promote.** Only JSONs with no `unexpected` and no `expected but missing` entry are copied into the Repo. A JSON that fails stays as it was, and is looked at by hand.
+5. **Small batches, one commit each.** A pilot of a few hosts comes first. Xavier commits each batch after reading its report, so `git` can undo any batch on its own.
+
+**Stop rule:** if an audit shows anything unexpected, the work stops. Claude explains it in the Q&A, and nothing is promoted until Xavier answers.
+
+### Machines and rules
+
+- **Laptop:** the Repo is at `~/Astronomy/FRB/FRB` (branch `web_page_reconcile`). Plain `python3` runs the scripts. Claude works here. It can build FRB JSONs, and host JSONs without pPXF, CIGALE and Galfit products, into a staging folder.
+- **`profx`:** has `$FRB_GDB` (`/mnt/tank/Astronomy/Galaxy_DB/`). Only Xavier works there. The real host builds run there.
+- **Git:** Xavier runs all git write commands. Claude may run read-only git and `gh` commands, and opens the PR only when asked.
+- **JSONs in the Repo:** Claude does not write them, on either machine. It writes to staging, and Xavier runs the promote step.
+- **Tables:** Claude edits `FRBs_base.csv`, `public_hosts.csv` and the literature tables only in a prompt that says so.
+- **Reports from `profx`:** the audit reports go to `website/build_reports/` and are committed, so that Claude can read them on the laptop.
+- **`reconcile_website.py`** rewrites `reconcile_report.md` and three CSVs. It never writes `reconcile_decisions.csv`.
+- **Papers:** PDFs are in `~/Astronomy/FRB/website/papers/`. A value is taken only from a paper that Claude has read.
+
+### Order of the work
+
+| Part | What | Where | JSONs written to the Repo |
+|---|---|---|---|
+| 1 | Baseline, expected changes, audit tool | Laptop | None |
+| 2 | FRB JSONs: code, trial, build | Laptop | 236 FRB JSONs |
+| 3 | Host JSONs: code and trial | Laptop | None |
+| 4 | Host JSONs: pilot and batches | `profx` | About 141 host JSONs |
+| 5 | Host JSONs: the hosts that moved | `profx` | 7 host JSONs |
+| 6 | Close the rebuild | Laptop | None |
+| 7 | Missing data: plan, then one paper at a time | Both | Only the hosts of each paper |
+
+The rebuild (Parts 2 to 6) comes before the missing data (Part 7). The changes of the rebuild are known and already decided, so they are easier to check alone. Each paper of Part 7 then changes a few keys of a few hosts, on top of a clean state.
+
+## Prompts
+
+Each prompt ends with "Log your work": answers and questions go in the matching `Q&A` section, and a short entry in `Logs`. Questions are numbered `QB1`, `QB2`, and so on.
+
+### Part 1: Preparation
+
+1.1. **Baseline.** Read the Goals and Context above, and the answers to QP53 and QP54 in `prompts_differences.md`. Then:
+(i) check that the working tree is clean and say which commit is the baseline;
+(ii) run the offline tests, `prompts/check_repo_csvs.py` and `reconcile_website.py`, and record the results as the starting point;
+(iii) check every approved row of `website/reconcile_decisions.csv` against the tables, and list any that is not applied yet;
+(iv) list what in the committed JSONs the build cannot reproduce from the tables (values typed by hand, `NaN`, empty magnitudes).
+Change no data and no code.
+Use Opus. Log your work.
+
+1.2. **Last table edits.** Apply what prompt 1.1 found to be missing in the tables, starting with P(O|x) of 20250613A in `FRBs_base.csv` (0.954 to 0.999). Show me the `git diff` of each table, and confirm that no other cell changed.
+Use Opus. Log your work.
+
+1.3. **Expected changes.** Write `website/build_expected.py`. It reads the tables and the committed JSONs, and writes `website/build_expected.csv`: one row per JSON key that should change in the rebuild, with the old and the new value and the prompt or decision behind it. Include the keys that the new code will add (`coord_ref`, `DM_ref`, `RM_ref`, `P_Ox_ref`, `z_ref`, `z_type`), the reference codes that were renamed, and the changes of prompt 8b. Give me a summary by quantity, and the hosts with the most changes.
+Use Opus. Log your work.
+
+1.4. **Audit tool.** Write `website/build_audit.py`. It compares the JSONs of a staging folder with the committed ones, key by key, uses `build_expected.csv` to sort each difference (`expected`, `unexpected`, `expected but missing`), checks that each file is valid JSON without `NaN`, and writes a report. With `--promote` it copies into the Repo only the JSONs that passed, and lists the others. Test it on the ten JSONs that were rebuilt for Priority 1, and on a staged file that you damage on purpose. Do not promote anything.
+Use Opus. Log your work.
+
+### Part 2: FRB JSONs
+
+2.1. **Code.** Change `build_frbs.py` so that it writes `Coord_ref`, `DM_ref` and `RM_ref` of `FRBs_base.csv` to the FRB JSON, and stops if an FRB has a position, a DM or an RM without its reference. `frb.py` must read and write these keys. Add tests. Write no JSON in the Repo.
+Use Opus. Log your work.
+
+2.2. **Trial.** Build all 236 FRB JSONs into a staging folder on the laptop, and run the audit. Report the counts, and explain each difference that is not `expected`. Say whether anything in the FRB build needs the network or `$FRB_GDB`.
+Use Opus. Log your work.
+
+2.3. **Build.** I have read the trial report and answered your questions. Write the commands that I run to build the FRB JSONs into staging, audit them and promote them, and what I should see. Put them in prompt 2.4.
+Use Opus. Log your work.
+
+2.4. **Xavier runs the FRB build.** (The commands are written by prompt 2.3.) Then commit and push.
+
+2.5. **Check.** I have built and committed the FRB JSONs. Run `prompts/check_repo_csvs.py`, the offline tests and `reconcile_website.py`, and confirm that the FRB side is done. List anything that is left.
+Use Opus. Log your work.
+
+### Part 3: Host JSONs, code and trial
+
+One reference at a time. Each prompt changes code and tests only, and writes no JSON in the Repo.
+
+3.1. **P(O|x).** `build_hosts.py` copies the column `P_Ox_ref` of `public_hosts.csv` into `path`, as `"path": {"P_Ox": 0.761, "P_Ox_ref": "Marnoch2026"}`, and stops if a host has a `P_Ox` and no `P_Ox_ref` (QP16). In `valid_path` (`frb/galaxies/defs.py`), replace the unused `PATH_Ref` by `P_Ox_ref`. Add a test.
+Use Opus. Log your work.
+
+3.2. **Redshift.** `build_hosts.py` writes `z_ref` and `z_type` of `public_hosts.csv` into `redshift`, and stops if a host has a `z` and no `z_ref` (QP21, QP22). It calls `set_z` with `'phot'` when `z_type` is `phot`, and with `z_err` where there is one; now it always uses `'spec'`. `eff` (M81) is treated like `spec`, so that the physical offset is still computed. Add the new keys to `valid_z`. `set_z` gives no physical offset for a photometric redshift; say what that means for 20240119A and 20240229A. Add a test.
+Use Opus. Log your work.
+
+3.3. **Position.** `build_hosts.py` writes `Coord_ref` of `public_hosts.csv` to the host JSON as `coord_ref`, next to `ra` and `dec`, and stops if a host has none (QP31). `frbgalaxy.py` must read and write this key. Add a test.
+Use Opus. Log your work.
+
+3.4. **Trial on the laptop.** Build all 148 hosts into a staging folder with `keep_photom`, without pPXF, CIGALE and Galfit, and with every query blocked. Run the audit, ignoring the sections that need `$FRB_GDB`. Report:
+(i) whether any survey magnitude changed;
+(ii) every difference that is not `expected`;
+(iii) the hosts that cannot be built this way, and why.
+Then update `build_expected.csv` if the trial showed a change that is correct but was not listed, and say which.
+Use Opus. Log your work.
+
+3.5. **Batches.** Write `website/build_batches.csv`: each host, its batch, and the options of its build. Propose:
+(i) a pilot of about six hosts that covers every kind (pPXF, CIGALE and Galfit products; literature values only; no photometry; 20180301A; a host with a photometric redshift);
+(ii) batches of at most 40 hosts, the simplest first (hosts with nothing in `$FRB_GDB`), the hosts with pPXF, CIGALE and Galfit products last;
+(iii) a last group with the seven hosts that moved, which are not in any batch.
+List the folders of `$FRB_GDB` that each batch needs, with the names that the build will look for.
+Use Opus. Log your work.
+
+### Part 4: Host JSONs, pilot and batches on `profx`
+
+4.1. **Commands for the pilot.** Write the commands for `profx` and put them in prompt 4.2: setup and `git pull`, the check of the folder names, the tests (`test_build.py`, with `test_host_build`), the build of the pilot hosts into staging with `keep_photom`, the audit, and the report in `website/build_reports/`. Do not include the promote step. Say what I should see.
+Use Opus. Log your work.
+
+4.2. **Xavier runs the pilot.** (The commands are written by prompt 4.1.) Commit and push the report only.
+
+4.3. **Pilot report.** Read the report of the pilot. Explain every `unexpected` and `expected but missing` entry, and fix what needs fixing. If a fix changes code, I run the pilot again. If the pilot is clean, write the promote commands for it and the commands for the first batch, in prompt 4.4.
+Use Opus. Log your work.
+
+4.4. **Xavier runs a batch.** (The commands are written by prompt 4.3 or 4.5.) Promote, look at `git status` and `git diff --stat`, commit the JSONs and the report, and push.
+
+4.5. **Batch report.** I have run batch [name]. Read its report and check on the laptop that the committed JSONs match `build_expected.csv`. List the hosts that were not promoted and why. Then write the commands for the next batch in prompt 4.4, or say that the batches are done.
+Use Opus. Log your work.
+
+Repeat 4.4 and 4.5 until all batches are done.
+
+### Part 5: The hosts that moved
+
+`keep_photom` stops for these seven hosts. 20211203C, 20220610A and 20231229A have survey photometry in their JSONs, which belongs to the old position. 20171020A, 20221022A, 20240312D and 20250613A have none.
+
+5.1. **Plan.** For each of the seven hosts say how it should be built: with a new survey query, or without any survey (as the other hosts with no photometry, QP54). For the three with photometry, list the survey bands in the JSON now, and what a new query should return at the new position. For 20231229A, say what to expect given that its Pan-STARRS magnitudes are of the wrong detection. Write the commands in prompt 5.2, one host at a time, each into staging and with its own audit report.
+Use Opus. Log your work.
+
+5.2. **Xavier builds the moved hosts.** (The commands are written by prompt 5.1.) Commit and push the reports only.
+
+5.3. **Review.** Read the seven reports. For each host compare the old and the new photometry band by band, and the values that depend on it. Recommend which hosts to promote, and write the promote commands. A host with a lost band is built again, not promoted.
+Use Opus. Log your work.
+
+### Part 6: Close the rebuild
+
+6.1. **Final check.** All JSONs are rebuilt and committed. Then:
+(i) run all offline tests, `prompts/check_repo_csvs.py` and `reconcile_website.py`;
+(ii) check every committed JSON against the tables: positions, redshifts, P(O|x), DM, RM and all references;
+(iii) report the differences with the sheet that are still open, and the JSON keys that changed without being in `build_expected.csv`;
+(iv) update the State table in the Context of this doc.
+Use Opus. Log your work.
+
+### Part 7: Missing data
+
+For the hosts that are already in the Repo. Values from the literature go into new or extended tables in `frb/data/Galaxies/Literature/`. The counts are from `website/reconcile_ingest.csv`: 256 values to ingest from papers, 91 with no usable source, and 30 stellar masses of DSA hosts.
+
+7.1. **Stellar masses of the DSA hosts.** `sharma2024_derived.csv` has `Mstar` for all 30 hosts (prompt 8b of `prompts_differences.md`), and 27 agree with the sheet. Read Sharma2024 and Law2024 for the other three (20220207C, 20220319D, 20221012A), and say which value is right. Explain how the stellar mass, the total formed mass and their errors in the paper relate to `sharma2024_orig.csv` and `sharma2024_derived.csv`. Also say what to do with the notebook `Massage_Sharma2024.ipynb`, which would bring back the older fits of 20221027A and 20221029A. Change no data.
+Use Opus. Log your work.
+
+7.2. **Plan.** For the 256 values to ingest from papers: group them by paper and quantity, say which PDFs are needed, and propose the literature tables to create or extend, their place in `all_refs.csv`, and the changes to `FRBs_base.csv` for the RMs. For each table say which existing value it would replace in a JSON, if any. Flag the cases that need care: the RM sign in Verdi2026, upper and lower limits on the nebular SFR, values without an error, and the possible copy between 20230526A and 20231226A. Propose the order of the papers, the safest first. Change no data.
+Use Opus. Log your work.
+
+7.3. **One paper: check.** I have approved the plan and downloaded the PDF of [paper]. Check the sheet values of [paper] against the PDF, value by value. List the ones that agree, the ones that differ, and the ones that are not in the paper. Change no data.
+Use Opus. Log your work.
+
+7.4. **One paper: table and trial.** I have answered your questions on [paper]. Write its literature table and its entry in `all_refs.csv`, and add the new keys to `build_expected.csv`. Build the affected hosts into a staging folder on the laptop, as in prompt 3.4, and run the audit: only the new keys of these hosts may change. Add a test if the table has a new kind of value. Write the commands for `profx` in prompt 7.5.
+Use Opus. Log your work.
+
+7.5. **Xavier builds the hosts of the paper.** (The commands are written by prompt 7.4.) Audit, promote, commit and push.
+
+Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2.
+
+7.6. **Values with no usable source (91).** For the sizes (`Reff`, `Reff_kpc`), the line fluxes with no reference, and the three SFRs marked `?`, say what can be traced to a paper and what should be dropped.
+Use Opus. Log your work.
+
+7.7. **Close.** Run `reconcile_website.py` and report what is still only in the sheet, and why. Then I go to the Wrap-up prompt of `prompts_differences.md`.
+Use Opus. Log your work.
+
+## Q&A
+
+### Part 1: Preparation
+
+### Part 2: FRB JSONs
+
+### Part 3: Host JSONs, code and trial
+
+### Part 4: Host JSONs, pilot and batches
+
+### Part 5: The hosts that moved
+
+### Part 6: Close the rebuild
+
+### Part 7: Missing data
+
+## Logs
+
+### Creation of this doc (2026-12-30, Claude Fable 5.2)
+
+- **Written** in prompt 8c of `prompts_differences.md`. It takes over prompt 9 of `Even more Priority 2` and the four `Missing data` prompts of that doc.
+- **Nothing in it is executed yet.** The scripts `build_expected.py` and `build_audit.py`, and the files `build_expected.csv` and `build_batches.csv`, do not exist until Part 1 and prompt 3.5.

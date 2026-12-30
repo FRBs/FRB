@@ -34,9 +34,14 @@ def sfr_ha(flux, z):
 
 
 def sharma_orig():
-    """Published Sharma2024 table kept in the repo: {FRB: row}."""
-    return {r['FRB_TNS_name'].replace('FRB', '').strip(): r
-            for r in csv.DictReader(open(LIT + 'sharma2024_orig.csv', encoding='utf-8-sig'))}
+    """Sharma2024 table kept in the repo: {FRB: row}. logMstar is that of
+    sharma2024_derived.csv, which has the published value of all 30 hosts; two
+    rows of sharma2024_orig.csv are from older fits (QP51)."""
+    out = {r['FRB_TNS_name'].replace('FRB', '').strip(): r
+           for r in csv.DictReader(open(LIT + 'sharma2024_orig.csv', encoding='utf-8-sig'))}
+    for r in csv.DictReader(open(LIT + 'sharma2024_derived.csv', encoding='utf-8-sig')):
+        out[r['Name'][2:].strip()]['logMstar'] = '%.4f' % math.log10(float(r['Mstar']))
+    return out
 
 
 def same_paper(sr, rr):
@@ -131,8 +136,8 @@ def records():
                         p = float(sh[n]['logMstar'])
                         kw['sharma2024_logMstar'] = p
                         kw['sharma2024_match'] = abs(p - s) <= 0.0101
-                        ev.append('repo has only Mtotal (log %.3f); sharma2024_orig.csv logMstar=%.3f'
-                                  % (math.log10(d['Mtotal']), p) if 'Mtotal' in d else 'sharma2024_orig.csv logMstar=%.3f' % p)
+                        ev.append('repo has only Mtotal (log %.3f); sharma2024_derived.csv logMstar=%.3f'
+                                  % (math.log10(d['Mtotal']), p) if 'Mtotal' in d else 'sharma2024_derived.csv logMstar=%.3f' % p)
                     if q == 'SFR_SED' and 'SFR_photom' in d:
                         ev.append('repo has derived/SFR_photom=%.4g (%s)' % (d['SFR_photom'], d.get('SFR_photom_ref', 'repo CIGALE')))
                 out.append(C.rec(n, q, 'derived', st, evidence='; '.join(ev), same_paper=None, **kw))
