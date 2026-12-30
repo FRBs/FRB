@@ -23,7 +23,7 @@ It replaces prompt 9 of `Even more Priority 2` and the four `Missing data` promp
 | Literature tables | Have the changes of prompts 4c and 8b (two host positions, `eftekhari2023_nebular.csv`, `sharma2024_derived.csv`) |
 | FRB JSONs (236) | **Done** (Part 2, commit `41e340c4`): all agree with the table and have the reference keys |
 | Host JSONs (148) | Old, except six rebuilt for Priority 1. None has a reference key |
-| Build code | FRBs: writes the reference columns (prompt 2.1). Hosts: `P_Ox_ref`, `z_ref` and `z_type` (prompts 3.1 and 3.2); the position follows in 3.3 |
+| Build code | FRBs: writes the reference columns (prompt 2.1). Hosts: writes the reference columns (prompts 3.1 to 3.3) |
 | `website/reconcile_decisions.csv` | 146 rows, all with a verdict and signed |
 
 **Known differences between the tables and the JSONs** (from `prompts/check_repo_csvs.py`):
@@ -588,6 +588,31 @@ Nothing else changed, and all of it is in `build_expected.csv`. No JSON has a `N
 
 The 69 offline tests pass (65 before).
 
+#### Answers to prompt 3.3 (2026-12-30, Claude Opus 5.6)
+
+**Done.** The host build now writes `coord_ref` next to `ra` and `dec`. This was the last change of the build code. No JSON in the Repo changed, and there are no questions.
+
+| File | Change |
+|---|---|
+| `frb/builds/build_hosts.py` | New function `load_coord_ref`. The build stops if a host has no `Coord_ref`; all requested hosts are checked first |
+| `frb/galaxies/frbgalaxy.py` | New attribute `coord_ref`, written and read back. It is `None` for a JSON without the key, so the present JSONs still load |
+| `frb/tests/test_build.py`, `test_frbhosts.py` | New checks: the key is written and read, and the build stops if the reference is missing |
+| `docs/frbhost_class.rst` | `host.coord_ref` |
+
+**The eight hosts with HST positions are consistent.** For these the build ignores the `Coord` of `public_hosts.csv`, and takes the position from the HST table of Mannings2021. All eight have `Mannings2021` as `Coord_ref`, and the same position in both tables. A test now checks the reference.
+
+**Trial of all 148 hosts outside the Repo:**
+
+| Check | Result |
+|---|---|
+| Against the code of prompt 3.2 | One difference: `coord_ref` is new in all 148 hosts |
+| Against `build_expected.csv` | 1364 of 1367 changes are there, with the right value |
+| The other three | The survey photometry of 20211203C, 20220610A and 20231229A, which needs new queries (Part 5) |
+| Audit | 146 pass, 2 to review (20211203C and 20231229A), none fail |
+| Offline tests | 70 pass (69 before) |
+
+This trial used stand-in values for the pPXF, CIGALE and Galfit products, taken from the old JSONs. Prompt 3.4 does the trial without them, and `profx` the real build.
+
 ### Part 4: Host JSONs, pilot and batches
 
 ### Part 5: The hosts that moved
@@ -597,6 +622,14 @@ The 69 offline tests pass (65 before).
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 3, prompt 3.3 (2026-12-30, Claude Opus 5.6)
+
+- **Changed** `build_hosts.py` (writes `coord_ref`, and stops if it is missing) and `frbgalaxy.py` (writes and reads the key). Extended the tests and `docs/frbhost_class.rst`.
+- **Checked** that the eight hosts with an HST position have `Mannings2021` as reference.
+- **Built** the 148 hosts outside the Repo: only `coord_ref` is new, and 1364 of the 1367 expected changes are there. The other three need survey queries (Part 5).
+- **Ran** the offline tests: 70 pass.
+- **Changed no table and no JSON.** No question is open.
 
 ### Part 3, prompt 3.2 (2026-12-30, Claude Opus 5.6)
 

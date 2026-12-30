@@ -68,6 +68,9 @@ def test_frbhost():
     assert host121102.vet_one('morphology')
     # Vet all
     assert host121102.vet_all()
+    # Reference of the position
+    assert host121102.coord_ref is None
+    host121102.coord_ref = 'Bassa2017'
     # Write
     outfile = data_path('test_frbhost.json')
     host121102.write_to_json(outfile=outfile)
@@ -82,6 +85,7 @@ def test_read_frbhost():
     # Test
     assert host121102.frb.frb_name == 'FRB20121102A'
     assert np.isclose(host121102.morphology['b/a'], 0.25)
+    assert host121102.coord_ref == 'Bassa2017'
     assert host121102.vet_all()
 
 

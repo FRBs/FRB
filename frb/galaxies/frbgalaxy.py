@@ -48,6 +48,7 @@ class FRBGalaxy(object):
         neb_lines (dict):
         kinematics (dict):
         derived (dict):
+        coord_ref (str): Reference of the coordinate; None if not set
 
     """
     @classmethod
@@ -78,6 +79,9 @@ class FRBGalaxy(object):
         # Check cosmology
         if slf.cosmo.name != idict['cosmo'] and not override:
             raise AssertionError("Your cosmology does not match the expected.  Gotta deal..")
+
+        # Reference of the coordinate
+        slf.coord_ref = idict.get('coord_ref')
 
         # Fill me up
         for attr in slf.main_attr:
@@ -135,6 +139,7 @@ class FRBGalaxy(object):
 
         # Init
         self.coord = SkyCoord(ra=ra, dec=dec, unit='deg')
+        self.coord_ref = None
         self.frb = frb  # FRB object
         #
         self.name = ''
@@ -825,6 +830,8 @@ class FRBGalaxy(object):
         # Basics
         frbgal_dict['ra'] = self.coord.ra.value
         frbgal_dict['dec'] = self.coord.dec.value
+        if self.coord_ref is not None:
+            frbgal_dict['coord_ref'] = self.coord_ref
         frbgal_dict['FRB'] = self.frb.frb_name
         if self.frb.coord is not None:
             frbgal_dict['ra_FRB'] = self.frb.coord.ra.value

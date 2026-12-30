@@ -122,6 +122,9 @@ Coordinates
     host.coord
     # <SkyCoord (ICRS): (ra, dec) in deg (321.60521, -40.90022)>
 
+    # Reference of the coordinates
+    host.coord_ref
+
     # Associated FRB
     host.frb.frb_name
     # 'FRB20180924B'

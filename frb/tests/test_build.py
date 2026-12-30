@@ -147,14 +147,20 @@ def test_keep_photom(monkeypatch, tmp_path):
 
 
 def test_host_table_refs():
-    """ Every z and P_Ox of the host table has its reference """
-    for _, row in hosts.load_host_tbl().iterrows():
+    """ Every position, z and P_Ox of the host table has its reference """
+    host_tbl = hosts.load_host_tbl()
+    for _, row in host_tbl.iterrows():
+        assert build_hosts.load_coord_ref(row) == row.Coord_ref
         assert ('z_ref' in build_hosts.load_redshift(row)) == np.isfinite(row.z)
         path = build_hosts.load_path(row)
         assert set(path) == ({'P_Ox', 'P_Ox_ref'} if np.isfinite(row.P_Ox) else set())
+    # The build replaces these positions by those of Mannings2021
+    hst = host_tbl.FRB.isin(build_hosts.mannings2021_astrom.FRB.astype(str))
+    assert hst.any() and (host_tbl.Coord_ref[hst] == 'Mannings2021').all()
 
 
 @pytest.mark.parametrize('column, message', [
+    ('Coord_ref', 'has no Coord_ref'),
     ('P_Ox_ref', 'has a P_Ox but no P_Ox_ref'),
     ('z_ref', 'has a z but no z_ref'), ('z_type', 'has a bad z_type')])
 def test_host_missing_ref(monkeypatch, tmp_path, column, message):
@@ -170,8 +176,8 @@ def test_host_missing_ref(monkeypatch, tmp_path, column, message):
     assert not list(tmp_path.glob('*.json'))
 
 
-def test_host_redshift(monkeypatch, tmp_path):
-    """ The redshift goes to the JSON with its type and reference """
+def test_host_refs(monkeypatch, tmp_path):
+    """ The position and redshift go to the JSON with their references """
     monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))  # No CIGALE, pPXF
     tbl = hosts.load_host_tbl().set_index('FRB', drop=False)
     tbl[['Galfit_filter', 'Bad_EM_lines']] = np.nan  # Need a file
@@ -182,6 +188,7 @@ def test_host_redshift(monkeypatch, tmp_path):
         new = host_json(name, tmp_path)
         host = frbgalaxy.FRBHost.from_json(
             FRB.by_name('FRB'+name), str(tmp_path / f'FRB{name}_host.json'))
+        assert new['coord_ref'] == host.coord_ref == row.Coord_ref
         if name == '20210912A':
             assert 'redshift' not in new and 'physical' not in host.offsets
             assert host.z is None and host.z_err is None

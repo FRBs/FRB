@@ -119,6 +119,25 @@ def parse_survey_match(value) -> dict:
         choices[survey.strip()] = 'skip' if choice == 'skip' else int(choice)
     return choices
 
+def load_coord_ref(host_input) -> str:
+    """ Grab the reference of the position from a row of the host table
+
+    Args:
+        host_input (pandas.core.series.Series): Row of the host table
+            It needs the column Coord_ref
+
+    Raises:
+        ValueError: The host has no Coord_ref
+
+    Returns:
+        str: Reference
+    """
+    ref = host_input.get('Coord_ref')
+    if not isinstance(ref, str) or not ref.strip():
+        raise ValueError(f"{host_input.FRB} has no Coord_ref in the host table")
+    return ref.strip()
+
+
 def load_redshift(host_input) -> dict:
     """ Grab the redshift, its type and its reference from a row of the host table
 
@@ -354,6 +373,7 @@ def run(host_input:pandas.core.series.Series,
     Host = frbgalaxy.FRBHost(gal_coord.ra.value, 
                              gal_coord.dec.value, 
                              Frb)
+    Host.coord_ref = load_coord_ref(host_input)
 
     # File root
     file_root = Host.name if is_host else utils.name_from_coord(Host.coord)
@@ -793,6 +813,7 @@ def main(frbs:list, options:str=None, hosts_file:str=None, lit_refs:str=None,
     # Check the references of all of them before writing the first JSON
     names = [utils.parse_frb_name(frb, prefix='') for frb in frbs]
     for _, row in host_tbl[host_tbl.FRB.isin(names)].iterrows():
+        load_coord_ref(row)
         load_redshift(row)
         load_path(row)
 
