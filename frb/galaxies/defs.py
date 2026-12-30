@@ -279,7 +279,7 @@ valid_positional_error = [
 # P_Ox
 valid_path = [
     'P_Ox',   # Posterior for PATH
-    'PATH_Ref',   # Reference for PATH
+    'P_Ox_ref',   # Reference for P_Ox
 ]
 
 ##############################################################

@@ -138,10 +138,32 @@ def test_keep_photom(monkeypatch, tmp_path):
             if not key.endswith('_ref'):
                 assert np.isclose(old[key], new[key], rtol=1e-6), (name, key)
 
-    # P_Ox is written only when there is one
+    # P_Ox is written only when there is one, with its reference
     build_hosts.main(['20240318A'], options='keep_photom', out_path=str(tmp_path))
-    assert host_json('20230718A', tmp_path)['path']['P_Ox'] > 0.
+    row = hosts.load_host_tbl().set_index('FRB').loc['20230718A']
+    assert host_json('20230718A', tmp_path)['path'] == {
+        'P_Ox': row.P_Ox, 'P_Ox_ref': row.P_Ox_ref}
     assert 'P_Ox' not in host_json('20240318A', tmp_path).get('path', {})
+
+
+def test_host_table_refs():
+    """ Every P_Ox of the host table has its reference """
+    for _, row in hosts.load_host_tbl().iterrows():
+        path = build_hosts.load_path(row)
+        assert set(path) == ({'P_Ox', 'P_Ox_ref'} if np.isfinite(row.P_Ox) else set())
+
+
+def test_host_missing_ref(monkeypatch, tmp_path):
+    """ The build stops before it writes any JSON if a reference is missing """
+    monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))
+    host_tbl = hosts.load_host_tbl()
+    host_tbl.loc[host_tbl.FRB == '20220204A', 'P_Ox_ref'] = np.nan
+    tbl_file = tmp_path / 'hosts.csv'
+    host_tbl.to_csv(tbl_file, index=False)
+    with pytest.raises(ValueError, match='20220204A has a P_Ox but no P_Ox_ref'):
+        build_hosts.main(['20230718A', '20220204A'], options='keep_photom',
+                         hosts_file=str(tbl_file), out_path=str(tmp_path))
+    assert not list(tmp_path.glob('*.json'))
 
 
 def test_keep_photom_moved_host():

@@ -23,7 +23,7 @@ It replaces prompt 9 of `Even more Priority 2` and the four `Missing data` promp
 | Literature tables | Have the changes of prompts 4c and 8b (two host positions, `eftekhari2023_nebular.csv`, `sharma2024_derived.csv`) |
 | FRB JSONs (236) | **Done** (Part 2, commit `41e340c4`): all agree with the table and have the reference keys |
 | Host JSONs (148) | Old, except six rebuilt for Priority 1. None has a reference key |
-| Build code | FRBs: writes the reference columns (prompt 2.1). Hosts: not yet (Part 3) |
+| Build code | FRBs: writes the reference columns (prompt 2.1). Hosts: `P_Ox_ref` only (prompt 3.1); the redshift and the position follow in 3.2 and 3.3 |
 | `website/reconcile_decisions.csv` | 146 rows, all with a verdict and signed |
 
 **Known differences between the tables and the JSONs** (from `prompts/check_repo_csvs.py`):
@@ -527,6 +527,32 @@ You can delete the staging folder `~/Astronomy/FRB/staging/frbs`.
 
 ### Part 3: Host JSONs, code and trial
 
+#### Answers to prompt 3.1 (2026-12-30, Claude Opus 5.6)
+
+**Done.** The host build now writes `P_Ox_ref` next to `P_Ox`. No JSON in the Repo changed, and there are no questions.
+
+| File | Change |
+|---|---|
+| `frb/builds/build_hosts.py` | New function `load_path`: gives `P_Ox` and `P_Ox_ref` of a host, or nothing if it has no `P_Ox`. It stops if a `P_Ox` has no reference |
+| `frb/galaxies/defs.py` | `P_Ox_ref` replaces `PATH_Ref` in `valid_path`. Nothing used the old name |
+| `frb/tests/test_build.py` | Two new tests (every `P_Ox` of the table has its reference; the build stops if one is missing), and `test_keep_photom` now also checks the reference |
+| `docs/frbhost_class.rst` | Three lines on `host.path` |
+
+**Two things to know:**
+
+- **The check comes first.** All requested hosts are checked before the first JSON is written, as in the FRB build. One missing reference stops the whole batch.
+- **P(O|x) now comes from the table that the build was given.** Before, it always came from `public_hosts.csv`, even with another table in `--data_file`. The normal build is the same.
+
+**Checks:**
+
+| Check | Result |
+|---|---|
+| Hosts with a `P_Ox` in `public_hosts.csv` | 138, all with a reference |
+| Trial of all 148 hosts outside the Repo, against the same trial with the old code | One difference: `P_Ox_ref` is new in 138 hosts, with the value in `build_expected.csv` |
+| Offline tests | 65 pass (63 before) |
+
+The trial used stand-in values for the pPXF, CIGALE and Galfit products, so it is not the trial of prompt 3.4. The host changes that still wait for code are those of prompts 3.2 (341) and 3.3 (148).
+
 ### Part 4: Host JSONs, pilot and batches
 
 ### Part 5: The hosts that moved
@@ -536,6 +562,13 @@ You can delete the staging folder `~/Astronomy/FRB/staging/frbs`.
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 3, prompt 3.1 (2026-12-30, Claude Opus 5.6)
+
+- **Changed** `build_hosts.py` (writes `P_Ox_ref`, and stops if it is missing) and `defs.py` (`P_Ox_ref` replaces `PATH_Ref`). Added two tests, extended one, and added a note in `docs/frbhost_class.rst`.
+- **Built** the 148 hosts outside the Repo: the only change from the old code is `P_Ox_ref` in 138 hosts, as expected.
+- **Ran** the offline tests: 65 pass.
+- **Changed no table and no JSON.** No question is open.
 
 ### Part 2, prompt 2.5 (2026-12-30, Claude Opus 5.6)
 

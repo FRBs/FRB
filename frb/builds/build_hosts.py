@@ -119,6 +119,28 @@ def parse_survey_match(value) -> dict:
         choices[survey.strip()] = 'skip' if choice == 'skip' else int(choice)
     return choices
 
+def load_path(host_input) -> dict:
+    """ Grab P(O|x) and its reference from a row of the host table
+
+    Args:
+        host_input (pandas.core.series.Series): Row of the host table
+            It needs the columns P_Ox, P_Ox_ref
+
+    Raises:
+        ValueError: The host has a P_Ox without its reference
+
+    Returns:
+        dict: P_Ox and P_Ox_ref.  Empty if the host has no P_Ox
+    """
+    P_Ox = host_input.get('P_Ox')
+    if P_Ox is None or not np.isfinite(P_Ox):  # A NaN is not valid JSON
+        return {}
+    ref = host_input.get('P_Ox_ref')
+    if not isinstance(ref, str) or not ref.strip():
+        raise ValueError(f"{host_input.FRB} has a P_Ox but no P_Ox_ref in the host table")
+    return {'P_Ox': float(P_Ox), 'P_Ox_ref': ref.strip()}
+
+
 def search_for_file(projects, references, root:str,
                     prefix='ref', return_last_file=False):
     """ Search for a given data file
@@ -290,7 +312,7 @@ def run(host_input:pandas.core.series.Series,
 
     Raises:
         e: [description]
-        ValueError: [description]
+        ValueError: [description]; also if a reference is missing
     """
 
     frbname = utils.parse_frb_name(host_input.FRB)
@@ -672,17 +694,8 @@ def run(host_input:pandas.core.series.Series,
         Host.derived['SFR_nebular_err'] = -998.
 
     # Add PATH
-    hosts_file = importlib_resources.files('frb.data.Galaxies')/'public_hosts.csv'
-    hosts_df = pandas.read_csv(hosts_file, index_col=False)
-
-    indx = file_root == 'HG'+hosts_df.FRB.values
-    if np.any(indx):
-        # Get the row
-        host_row = hosts_df.loc[indx].iloc[0]
-        # Set P_Ox (a NaN is not valid JSON)
-        if np.isfinite(host_row.P_Ox):
-            Host.path['P_Ox'] = host_row.P_Ox
-        # Reference would go here
+    if is_host:
+        Host.path.update(load_path(host_input))
 
     # Vet all
     assert Host.vet_all()
@@ -738,6 +751,11 @@ def main(frbs:list, options:str=None, hosts_file:str=None, lit_refs:str=None,
         embed(header='Generate code to (i) load up the FRB table; (ii) generate a list')
     elif isinstance(frbs, list):
         pass
+
+    # Check the references of all of them before writing the first JSON
+    names = [utils.parse_frb_name(frb, prefix='') for frb in frbs]
+    for _, row in host_tbl[host_tbl.FRB.isin(names)].iterrows():
+        load_path(row)
 
     for frb in frbs:
         frb_name = utils.parse_frb_name(frb, prefix='')

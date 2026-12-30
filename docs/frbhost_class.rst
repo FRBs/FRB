@@ -383,6 +383,12 @@ Load probabilistic association results::
     print(path_tbl.columns)
     # ['FRB', 'RA', 'Dec', 'P_Ox', 'P_O', 'ang_size', ...]
 
+The P(O|x) of a host, and the reference it is taken from, are also stored
+with the host::
+
+    host.path
+    # {'P_Ox': 0.761, 'P_Ox_ref': 'Marnoch2026'}
+
 Writing to JSON
 ===============
 
