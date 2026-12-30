@@ -613,6 +613,144 @@ The 69 offline tests pass (65 before).
 
 This trial used stand-in values for the pPXF, CIGALE and Galfit products, taken from the old JSONs. Prompt 3.4 does the trial without them, and `profx` the real build.
 
+#### Answers to prompt 3.4 (2026-12-30, Claude Opus 5.6)
+
+**The trial is clean.** No survey magnitude changed, and no JSON has an unexpected change. `build_expected.csv` needs no update. Nothing was written into the Repo, and there are no questions.
+
+I ran the build as it is, with an empty `$FRB_GDB` and the network blocked. It built 122 of the 148 hosts. For the other 26, I then switched off only the option that stopped them, which built 24 more.
+
+| Audit with `--no-gdb` | Hosts | Passed | Not passed |
+|---|---|---|---|
+| Build as it is | 122 | 122 | |
+| One or two options switched off | 24 | 22 | 20191228A, 20231229A |
+| Not built | 2 | | 20211203C, 20220610A |
+
+Of the 1367 expected changes, 1331 are there. The other 36 are in the four hosts of the last column.
+
+**(i) Survey magnitudes.** All 809 survey magnitudes, of 84 hosts, have exactly the old value, and so have their errors and fluxes. The E(B-V) of 110 hosts is also the same. The three hosts not covered are 20211203C, 20220610A and 20231229A, which need new queries.
+
+**(ii) Differences that are not `expected`.** None is a problem:
+
+| Host | Difference | Why |
+|---|---|---|
+| 20191228A | `SFR_nebular_err` = -998 is missing | The build marks the SFR as a lower limit only if there is an SFR, and that needs the pPXF file. It should appear on `profx` |
+| 20231229A | 17 photometry keys are gone | Built without photometry: the old values belong to a position 12.3″ away. New query in Part 5 |
+
+The audit also ignored 639 lost values in 22 hosts. They are all pPXF, CIGALE or Galfit values, in `neb_lines`, `derived` and `morphology`.
+
+**(iii) Hosts that cannot be built this way:**
+
+| Why the build stopped | Hosts |
+|---|---|
+| No Galfit file | 19: 20121102A, 20180916B, 20180924B, 20181112A, 20190102C, 20190523A, 20190608B, 20190611B, 20190711A, 20190714A, 20191001A, 20191228A, 20200120E, 20200430A, 20200906A, 20201124A, 20210807D, 20211127I, 20211212A |
+| No pPXF file, and a line of `Bad_EM_lines` to remove | 4: 20180301A; and 20181112A, 20191228A, 20200906A, which also need Galfit |
+| The host moved by more than 0.5″ | 6: 20171020A, 20211203C, 20220610A, 20221022A, 20231229A, 20250613A |
+
+Four of the six that moved can be built with `skip_surveys`. 20211203C and 20220610A cannot: they have literature magnitudes and need a new E(B-V) from IRSA.
+
+**For the next prompts**
+
+- **Two hosts lose values without any warning from the build** if their folder in `$FRB_GDB` is not found: 20190614D (CIGALE) and 20201123A (pPXF). Only the audit shows it, so **never use `--no-gdb` on `profx`**. Without this option, the audit rejects all 22 hosts of this trial that lost such values.
+- **A missing Galfit file opens an IPython prompt**, and the build waits there. Type `exit`; the build then stops with an error. The check of the folder names (prompt 4.1) should prevent this.
+- **20240312D moved by 0.499″**, just below the limit of 0.5″. `keep_photom` accepts it, and gives the same JSON as `skip_surveys`, because this host has no photometry. It could go in a normal batch (prompt 3.5).
+
+#### Answers to prompt 3.5 (2026-12-30, Claude Opus 5.6)
+
+**Done.** `website/build_batches.csv` has one row for each of the 148 hosts: its batch, the options of its build, and the files and folders that it needs in `$FRB_GDB`. The one question, QB5, is answered below.
+
+| Batch | Hosts | Expected changes | What |
+|---|---|---|---|
+| `pilot` | 6 | 102 | See below |
+| `1` | 35 | 220 | No literature values: only survey photometry, or no photometry at all |
+| `2` | 33 | 270 | Literature values: CHIME, MeerTRAP and single papers |
+| `3` | 30 | 355 | Sharma2024 (DSA) |
+| `4` | 19 | 150 | CRAFT and Gordon2023 hosts without products |
+| `5` | 18 | 172 | With pPXF, CIGALE or Galfit products |
+| `moved` | 7 | 98 | Part 5 |
+
+**The pilot:**
+
+| Host | Covers |
+|---|---|
+| 20180924B | pPXF, CIGALE and Galfit; HST position; an empty error to leave out |
+| 20180301A | The host you asked for: pPXF and CIGALE, a line to remove, and line fluxes of Eftekhari2023 |
+| 20180916B | A host whose Galfit file has to be found first (QB5); CIGALE |
+| 20190614D | Photometric redshift with an error; CIGALE |
+| 20240119A | Photometric redshift without an error; no photometry |
+| 20230814F | Literature values only; no redshift; empty magnitudes to drop |
+
+**Options.** All hosts use `keep_photom`, with these exceptions:
+- **20171020A, 20221022A, 20240312D, 20250613A** (`moved`): `skip_surveys`.
+- **20211203C, 20220610A, 20231229A** (`moved`): no option, so the surveys are queried.
+
+`frb_build` takes one set of options for all its hosts, so each batch is one command.
+
+**Folders of `$FRB_GDB`.** Batches 1 to 4 and `moved` need none. The build looks for each file in every folder of the host, and takes the last one it finds. So a host does not need its files in all of these folders, only in one of them.
+
+*Pilot:*
+
+| Folder | Hosts |
+|---|---|
+| `CHIME/Marcote2020` | 20180916B |
+| `CRAFT/Bannister2019`, `CRAFT/Heintz2020`, `F4/simha2021a` | 20180924B |
+| **`CRAFT/shannon2025`** | 20180924B |
+| `F4/gordon2023` | 20180301A, 20180916B, 20180924B |
+| `F4/mannings2021` | 20180916B, 20180924B |
+| **`Realfast/Bhandari2022`** | 20180301A |
+| `Realfast/Law2020` | 20190614D |
+
+*Batch 5:*
+
+| Folder | Hosts |
+|---|---|
+| `CHIME/Bhardwaj2021`, **`CHIME/Kirsten2022`** | 20200120E |
+| **`CRAFT/Bhandari2020`** | 20190102C, 20190608B |
+| `CRAFT/Heintz2020` | 20181112A, 20190102C, 20190523A, 20190608B, 20190611B, 20190711A, 20190714A, 20191001A, 20200430A |
+| `CRAFT/Prochaska2019` | 20181112A |
+| **`CRAFT/shannon2025`** | 20181112A, 20190102C, 20190608B, 20190611B, 20190711A, 20190714A, 20191001A, 20191228A, 20200430A, 20200906A, 20210807D, 20211127I, 20211212A |
+| `CRAFT/Woodland2023` | 20191001A, 20210807D, 20211127I, 20211212A |
+| `F4/fong2021`, `F4/mannings2022` | 20201124A |
+| `F4/gordon2023` | 20121102A, 20181112A, 20190102C, 20190608B, 20190611B, 20190711A, 20190714A, 20191001A, 20200430A, 20200906A, 20201124A, 20210807D, 20211127I, 20211212A |
+| `F4/mannings2021` | 20121102A, 20190102C, 20190608B, 20190711A, 20190714A, 20191001A |
+| `MeerTRAP/rajwade2022` | 20201123A |
+| **`Realfast/Bhandari2022`** | 20190523A, 20190611B, 20190714A, 20191228A, 20200430A, 20200906A |
+| `Repeater/Bassa2017` | 20121102A |
+
+- **In bold:** the reference was renamed in December, so the folder may still have its old name: `CRAFT/shannon2024`, `CRAFT/Bhandari2019`, `CHIME/Kirsten2021` and `Realfast/Bhandari2021`. The last one is probably renamed already, because 20200906A was built on 28 December.
+- **File names** start with the FRB name, for example `HG20180924B_CIGALE.fits`, `HG20180924B_MUSE_ppxf.ecsv` and `HG20180924B_WFC3_F160W_galfit.fits` (or `_galight.json`). They are in the column `gdb_files`.
+- The check of prompt 4.1 should look for the files, not only the folders. Some folders may be empty or missing without any harm.
+
+**Checks.** The batches have each host of `public_hosts.csv` once, and all 1367 expected changes. I built the 145 hosts that need no query, one by one, with the options in the CSV, and with empty stand-in files under the names in the CSV. All were built, and the build read exactly the listed files. I cannot see `$FRB_GDB`, so I don't know which of the files are really there.
+
+**One correction to my answer to prompt 3.4.** It says that the check of the folder names should prevent the stop on a missing Galfit file. That is not enough for the three hosts of QB5, whose files are gone.
+
+**20240312D** could be in batch 1, as it moved by only 0.499″. I left it with the moved hosts, as you asked; the result is the same.
+
+#### Questions
+
+- **QB5. Three hosts without a Galfit file.** In October, the Galfit files of 20180916B, 20190608B and 20200120E were not on `profx`, and you decided to keep the `morphology` of the old JSONs (FU-Q4 in `prompts/add_frbs.md`). `rebuild_pr_hosts.py` did that, but it cannot write to a staging folder, and `frb_build` would stop at these hosts. Shall I add an option `keep_morphology` to `build_hosts.py`, as part of prompt 4.1? It would copy the `morphology` of the old JSON, like `keep_photom` does for the photometry, and need no Galfit file. I recommend yes. If you have found the files since, tell me, and we don't need the option.
+>A. I think we can (or should) find those missing galfit files; let us assume that we shall and not add that option yet
+
+**The option is not added**, and all three hosts have only `keep_photom` in `build_batches.csv`. Until its file is found, a host stays out of its batch: `frb_build` would stop there.
+
+| Host | File to find | Folders where the build looks | In the JSON now |
+|---|---|---|---|
+| 20180916B (pilot) | `HG20180916B_WFC3_F110W_galfit.fits` | `CHIME/Marcote2020`, `F4/mannings2021`, `F4/gordon2023` | n = 0.64, R_eff = 8.65″ |
+| 20190608B (batch 5) | `HG20190608B_WFC3_F160W_galfit.fits` | `CRAFT/Bhandari2020`, `CRAFT/Heintz2020`, `F4/mannings2021`, `F4/gordon2023`, `CRAFT/shannon2025` | n = 0.15, R_eff = 3.35″ |
+| 20200120E (batch 5) | `HG20200120E_SDSS_g_galfit.fits` | `CHIME/Bhardwaj2021`, `CHIME/Kirsten2022` | n = 1.53, R_eff = 242.5″ |
+
+**I looked for them** on the laptop, in the git history, and in `Astronomy/Research/FRB` on your Google Drive (`rclone`, listing and reading only). They are not there under these names. What is there does not give the values in the JSONs:
+
+| On Drive | Why it is not the file |
+|---|---|
+| `Galaxies/Galaxy_DB/CRAFT/Heintz2020/`: `HG20180916A_SDSS_i` and `HG20190608B_SDSS_i` | SDSS i, not the HST filters |
+| `F4/GDB_staging/mannings2024/all_final_models/`: fits of all three hosts, from 2024 and 2025 | Newer models with two Sersic components, for example n = 0.60 and 2.13 for 20180916B. That of 20200120E is in the r band. The file names also differ |
+
+- **Do not rename a file of `mannings2024` to fill the gap:** it would change the morphology. To adopt these newer fits is a separate decision.
+- **Where else to look:** the two HST files were in the old `Galaxy_DB` inside the Repo on `profx` on 13 October (`/home/xavier/Projects/FRBs/FRB/Galaxy_DB/`, gone since), so a backup of that disk, or the master copy under `/u/xavier/`. The file names may lack the letter (`HG20180916_...`, `HG180916_...`).
+- **How to know that a file is right:** the audit. It accepts the host only if the morphology is the same as in the JSON.
+- **20200120E (M81) will probably fail the audit even with the right file.** Its `reff_kpc` is 4.27 ± 0.40, which corresponds to a distance of 3.63 ± 0.34 Mpc, so it was probably not computed by this build. From z = 0.0008 the build gives 4.16 ± 0.003, unless the file has its own `reff_kpc`. If this happens, I will ask what to do. The other 18 hosts with Galfit values agree with the build.
+
 ### Part 4: Host JSONs, pilot and batches
 
 ### Part 5: The hosts that moved
@@ -622,6 +760,22 @@ This trial used stand-in values for the pPXF, CIGALE and Galfit products, taken 
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 3, prompt 3.5 (2026-12-30, Claude Opus 5.6)
+
+- **Wrote** `website/build_batches.csv`: a pilot of 6 hosts, five batches of 18 to 35, and the 7 hosts that moved.
+- **Listed** the files and folders of `$FRB_GDB` that the pilot and batch 5 need. Four folders have a reference that was renamed.
+- **Built** 145 hosts outside the Repo with the options in the CSV and stand-in product files: the build looks for exactly the listed files.
+- **Found**, in the October notes, that three hosts have no Galfit file on `profx`.
+- **After the answer to QB5** (find the Galfit files, no new option): removed `keep_morphology` from the CSV. Looked for the three files on the laptop, in git and on Google Drive: not found, only other fits of the same hosts.
+- **Changed no table, no code and no JSON.** No question is open.
+
+### Part 3, prompt 3.4 (2026-12-30, Claude Opus 5.6)
+
+- **Built** 146 of the 148 hosts outside the Repo, with an empty `$FRB_GDB` and the network blocked: 122 with the build as it is, 24 with one or two options switched off. 20211203C and 20220610A need a query.
+- **Audited** them with `--no-gdb`: 144 passed, no unexpected change. The two others are explained in the answers.
+- **Compared** the survey magnitudes with the committed ones: all 809 are identical.
+- **Changed no table, no code and no JSON**, and `build_expected.csv` needs no update. No question is open.
 
 ### Part 3, prompt 3.3 (2026-12-30, Claude Opus 5.6)
 
