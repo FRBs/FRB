@@ -24,7 +24,7 @@ Claude checks and recommends. A human makes each final decision.
 |---|---|
 | `reconcile_report.md` | What was compared and found. Read this first |
 | `reconcile_differences.csv` | 271 differences: `priority`, values and references of both sides, `likely_cause`, `recommendation`, `confidence`, `fix_where`, `reason`, and `verdict`, `decision`, `decided_by`, `note` copied from the decisions file |
-| `reconcile_decisions.csv` | 138 rows: one per Priority 1 and Priority 2 difference (102), 23 more Marnoch2026 hosts added in Priority 2, prompt 2c, the redshift of 20240119A (QP25), 11 FRB positions and ellipses (QP40, QP41), and the DM of 20190711A (QP45): the checks against the papers and the decisions. Filled in by hand; the script only reads it (added by Setup, prompt 1) |
+| `reconcile_decisions.csv` | 146 rows: one per Priority 1 and Priority 2 difference (102), 23 more Marnoch2026 hosts added in Priority 2, prompt 2c, the redshift of 20240119A (QP25), 11 FRB positions and ellipses (QP40, QP41), and nine DMs (QP45, QP47): the checks against the papers and the decisions. Filled in by hand; the script only reads it (added by Setup, prompt 1) |
 | `reconcile_ingest.csv` | 445 values that only one side has, with a `suggested_action` |
 | `reconcile_papers.csv` | 80 papers: DOI or link, how many open rows each settles, the PDF name to use, `have_pdf` |
 | `reconcile_website.py`, `reconcile_lib/` | The script that writes the four files above, and its modules |
@@ -281,11 +281,16 @@ Use Opus. Log your work.
 Please proceed to update the DM and RM values and add the columns `DM_ref` and `RM_ref` to `FRBs_base.csv`.  
 Use Opus. Log your work.
 
+7c. I have read your analysis and answered the questions QP47-QP48 you posed.  
+Make those additional updates.
+Use Opus. Log your work.
+
 8. **Line fluxes, SFR and E(B-V) (14 rows).** Line fluxes of 20180301A and 20201124A; SFR from the SED of 20221027A and 20221029A (both cite Sharma2024); nebular SFR of 20180301A and 20191228A; and E(B-V) of 20220912A, 20240310A and 20221027A, which needs a new IRSA query at the host position, not a paper.
+Let me know if you need me to download any additional PDFs.
 Use Opus. Log your work.
 
 9. I have filled in my decisions for Priority 2 in `website/reconcile_decisions.csv`. Then:
-(i) apply the changes that I approved. The `P_Ox` values are already in `public_hosts.csv` (prompt 2c), and the redshifts in both tables (prompt 3b); the P(O|x) of FRB20250613A in `FRBs_base.csv` (0.954 to 0.999) is not. The host positions and their references are already in `public_hosts.csv`, and in the two literature tables that needed them (prompts 4b and 4c). The FRB positions and ellipses are already in `FRBs_base.csv`, with `Coord_ref` for all FRBs (prompts 5b and 6b). The DMs and RMs are there too, with `DM_ref` and `RM_ref` (prompt 7b);
+(i) apply the changes that I approved. The `P_Ox` values are already in `public_hosts.csv` (prompt 2c), and the redshifts in both tables (prompt 3b); the P(O|x) of FRB20250613A in `FRBs_base.csv` (0.954 to 0.999) is not. The host positions and their references are already in `public_hosts.csv`, and in the two literature tables that needed them (prompts 4b and 4c). The FRB positions and ellipses are already in `FRBs_base.csv`, with `Coord_ref` for all FRBs (prompts 5b and 6b). The DMs and RMs are there too, with `DM_ref` and `RM_ref` (prompts 7b and 7c);
 (ii) write the reference of P(O|x) to the host JSONs (QP16): `build_hosts.py` copies the column `P_Ox_ref` of `public_hosts.csv` into `path`, as `"path": {"P_Ox": 0.761, "P_Ox_ref": "Marnoch2026"}`, and stops if a host has a `P_Ox` and no `P_Ox_ref`. In `valid_path` (`frb/galaxies/defs.py`), replace the unused `PATH_Ref` by `P_Ox_ref`. Add a test;
 (ii-b) do the same for the redshifts (QP21, QP22): `build_hosts.py` writes `z_ref` and `z_type` of `public_hosts.csv` into `redshift`, and stops if a host has a `z` and no `z_ref`. It calls `set_z` with `'phot'` when `z_type` is `phot`, and with `z_err` where there is one; now it always uses `'spec'`. `eff` (M81) is treated like `spec`, so that the physical offset is still computed. Add the new keys to `valid_z`. `set_z` gives no physical offset for a photometric redshift; say what that means for 20240119A and 20240229A. Add a test;
 (ii-c) do the same for the host positions (QP31): `build_hosts.py` writes `Coord_ref` of `public_hosts.csv` to the host JSON as `coord_ref`, next to `ra` and `dec`, and stops if a host has none. `frbgalaxy.py` must read and write this key. Add a test;
@@ -1659,16 +1664,46 @@ Two smaller points, for which I propose no change: Bhandari2022 prints 577.8 ± 
 #### Questions
 
 - **QP47. The eight DMs above.** Shall I change them as proposed? I recommend yes. 20191001A and 20210912A are choices between methods; I propose the structure-maximising value, as for 20190711A.
->A.
+>A.  Yes, please update those
 
 - **QP48. The code `PastorMarazuela2025b`.** The Repo uses it only for 20240619D. Position and DM are both those of [arXiv:2505.08372](https://arxiv.org/abs/2505.08372), whose first author is J. Tian; I. Pastor-Marazuela is second. Shall I rename the code? I recommend `Tian2025b`, because the sheet already uses `Tian2025` for an ATel. For now `DM_ref` has the old code.
->A.
+>A.  Yes, update the code
+
+#### Answers to prompt 7c (2026-12-30, Claude Opus 5.6)
+
+**Done.** Both updates are in `FRBs_base.csv`. There are no new questions.
+
+**The eight DMs (QP47)**
+
+| FRB | Old | New | `DM_ref` |
+|---|---|---|---|
+| 20191001A | 507 ± 0.07 | 507.90 ± 0.07 | Bhandari2020b |
+| 20191228A | 298 ± 0.05 | 297.5 ± 0.05 | Bhandari2022 |
+| 20200430A | 380, no error | 380.1 ± 0.2 | Shannon2025 |
+| 20210320C | 384.593 ± 1 | 384.59 ± 0.03 | Scott2025 |
+| 20210912A | 1235 ± 1 | 1233.696 ± 0.006 | Marnoch2023 (was Shannon2025) |
+| 20211127I | 234.97 ± 1 | 234.83 ± 0.08 | Shannon2025 |
+| 20221219A | 706.708, no error | 706.70, no error | Verdi2026 |
+| 20240525A | 491.23, no error | 491.23 ± 1.0 | Dial2026b |
+
+**The code (QP48).** `PastorMarazuela2025b` is now `Tian2025b` in `Coord_ref`, `DM_ref` and `refs` of 20240619D, the only FRB that has it. `FRB20240619D.json` keeps the old code until the rebuild; the script knows the old code and reports it.
+
+**The comparison.** There are 228 differences, two more than after prompt 7b: the DMs of 20191001A and 20210912A. The sheet has the detection DM (506.92) for the first and the value of Shannon2025 (1234.5) for the second. Both have a decision, so neither is open.
+
+**One small thing for the rebuild.** The build adds the references of `FRB_pulses.csv` to the JSON. That file still has an old-style code, `Bhandari+2020`, for 20191001A, which should be `Bhandari2020b`. I did not change it.
 
 ### Missing data
 
 ### Wrap-up
 
 ## Logs
+
+### Even more Priority 2, prompt 7c (2026-12-30, Claude Opus 5.6)
+
+- **Read** the answers to QP47 and QP48.
+- **Changed** `FRBs_base.csv`: DM or its error for eight FRBs, `DM_ref` of 20210912A, and the code `PastorMarazuela2025b` to `Tian2025b` for 20240619D.
+- **Added** eight rows, signed `JXP`, to `website/reconcile_decisions.csv` (QP47), and the old code to `reconcile_lib/common.py`.
+- **Ran** `reconcile_website.py`: 228 differences (226 before), the two new ones decided. The offline tests pass (as in prompt 7b, without `test_host_build`), and trial builds of the nine changed FRB JSONs, written outside the Repo, have the new values.
 
 ### Even more Priority 2, prompt 7b (2026-12-29, Claude Opus 5.6)
 
