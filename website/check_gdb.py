@@ -5,8 +5,9 @@
 
 Reads build_batches.csv, and looks for each file in the folders where the
 build looks. Prints the files that are missing, and the hosts that can be
-built, as a list for `frb_build Hosts --frb`. The exit code is 1 if a file is
-missing. It reads only; the standard library is enough.
+built, with one list for `frb_build Hosts --frb` for each set of options. The
+exit code is 1 if a file is missing. It reads only; the standard library is
+enough.
 """
 import csv
 import os
@@ -28,7 +29,7 @@ def main(batch):
     if not rows:
         sys.exit(f'No batch {batch} in build_batches.csv')
 
-    ready, n_missing = [], 0
+    ready, n_missing = {}, 0
     for row in rows:
         folders = [item.strip() for item in row['gdb_folders'].split(';') if item.strip()]
         missing = []
@@ -40,10 +41,11 @@ def main(batch):
             print(f"MISSING  {row['FRB']}: {entry}, in {' or '.join(folders)}")
         n_missing += len(missing)
         if not missing:
-            ready.append(row['FRB'])
+            ready.setdefault(row['options'], []).append(row['FRB'])
 
-    print(f'Batch {batch}: {len(ready)} of {len(rows)} hosts have all their files')
-    print(','.join(ready))
+    print(f'Batch {batch}: {sum(map(len, ready.values()))} of {len(rows)} hosts have all their files')
+    for options, names in ready.items():
+        print(f"{options or '(no option)'}: {','.join(names)}")
     return 1 if n_missing else 0
 
 

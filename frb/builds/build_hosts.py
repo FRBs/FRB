@@ -280,6 +280,38 @@ def load_survey_photom(frbname, coord, max_sep=0.5*units.arcsec):
     return survey_photom, photom.get('EBV')
 
 
+def load_morphology(frbname, z):
+    """ Load the morphology from the existing JSON file of a host
+
+    For hosts whose Galfit file is lost.
+
+    Args:
+        frbname (str): TNS name with the FRB prefix, e.g. FRB20121102A
+        z (float): Current host redshift (None if there is none)
+
+    Raises:
+        IOError: There is no JSON file for this host
+        ValueError: The JSON file has no morphology, or the redshift has
+            changed (reff_kpc depends on it)
+
+    Returns:
+        dict: The morphology, unchanged
+    """
+    json_file = files('frb').joinpath('data', 'Galaxies', frbname[3:],
+                                      f'{frbname}_host.json')
+    if not os.path.isfile(str(json_file)):
+        raise IOError(f"keep_morphology needs an existing JSON file: {json_file}")
+    with open(str(json_file), encoding='utf-8') as f:
+        old = json.load(f)
+    if not old.get('morphology'):
+        raise ValueError(f"keep_morphology: no morphology in {json_file}")
+    old_z = old.get('redshift', {}).get('z')
+    if (z is None) != (old_z is None) or (z is not None and not np.isclose(z, old_z, rtol=1e-6)):
+        raise ValueError(f"The redshift of the host of {frbname} changed from {old_z} to {z}. "
+                         "keep_morphology would keep the old reff_kpc.")
+    return old['morphology']
+
+
 def read_lit_table(lit_entry, coord=None):
     """ Reade a literature table
 
@@ -327,6 +359,7 @@ def run(host_input:pandas.core.series.Series,
         lit_refs:str=None,
         skip_surveys:bool=False,
         keep_photom:bool=False,
+        keep_morphology:bool=False,
         build_cigale:bool=False, is_host:bool=True,
         override:bool=False, out_path:str=None,
         outfile:str=None):
@@ -355,6 +388,10 @@ def run(host_input:pandas.core.series.Series,
             EBV) of the existing JSON file.  The literature photometry is read
             again from the tables.  Survey_match has no effect.
             Only for hosts. Defaults to False.
+        keep_morphology (bool, optional):
+            Do not read a Galfit file, but keep the morphology of the existing
+            JSON file.  For hosts whose Galfit file is lost.  No effect on a
+            host without a Galfit_filter.  Only for hosts. Defaults to False.
 
 
 
@@ -685,7 +722,12 @@ def run(host_input:pandas.core.series.Series,
         Host.calc_nebular_SFR('Hb')
 
     # Galfit
-    if isinstance(host_input.Galfit_filter, str):
+    if keep_morphology and isinstance(host_input.Galfit_filter, str):
+        if not is_host:
+            raise ValueError("keep_morphology only works for hosts")
+        Host.morphology.update(load_morphology(frbname, Host.z))
+        print("Keeping the morphology from the JSON file; no Galfit file is read")
+    elif isinstance(host_input.Galfit_filter, str):
         found_galfit, galfit_file = search_for_file(
             project_list, ref_list, '_galfit.fits',
             prefix=file_root+'_'+host_input.Galfit_filter)
@@ -780,7 +822,7 @@ def main(frbs:list, options:str=None, hosts_file:str=None, lit_refs:str=None,
     Args:
         frbs (list): [description]
         options (str, optional): Any of cigale, ppxf, skip_surveys,
-            keep_photom (see run()), comma separated. Defaults to None.
+            keep_photom, keep_morphology (see run()), comma separated. Defaults to None.
         hosts_file (str, optional): [description]. Defaults to None.
         lit_refs (str, optional): [description]. Defaults to None.
         override (bool, optional): [description]. Defaults to False.
@@ -791,6 +833,7 @@ def main(frbs:list, options:str=None, hosts_file:str=None, lit_refs:str=None,
     """
     # Options
     build_cigale, build_ppxf, skip_surveys, keep_photom = False, False, False, False
+    keep_morphology = False
     if options is not None:
         if 'cigale' in options:
             build_cigale = True
@@ -800,6 +843,8 @@ def main(frbs:list, options:str=None, hosts_file:str=None, lit_refs:str=None,
             skip_surveys = True
         if 'keep_photom' in options:
             keep_photom = True
+        if 'keep_morphology' in options:
+            keep_morphology = True
 
     # Read public host table
     host_tbl = hosts.load_host_tbl(hosts_file=hosts_file)
@@ -832,6 +877,7 @@ def main(frbs:list, options:str=None, hosts_file:str=None, lit_refs:str=None,
             run(host_tbl.iloc[ii], 
                 build_cigale=build_cigale, build_ppxf=build_ppxf,
                 skip_surveys=skip_surveys, keep_photom=keep_photom,
+                keep_morphology=keep_morphology,
                 is_host=is_host, lit_refs=lit_refs, override=override,
                 outfile=outfile, out_path=out_path)
             # Any additional ones are treated as candidates

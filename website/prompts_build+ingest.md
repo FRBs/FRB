@@ -196,10 +196,10 @@ Use Opus. Log your work.
 4.1. **Commands for the pilot.** Write the commands for `profx` and put them in prompt 4.2: setup and `git pull`, the check of the folder names, the tests (`test_build.py`, with `test_host_build`), the build of the pilot hosts into staging with `keep_photom`, the audit, and the report in `website/build_reports/`. Do not include the promote step. Say what I should see.
 Use Opus. Log your work.
 
-4.2. **Xavier runs the pilot.** (The commands are written by prompt 4.1.) On `profx`, in one terminal. The pilot has five hosts: 20180916B waits for its Galfit file (QB6).
+4.2. **Xavier runs the pilot.** (The commands are written by prompt 4.1.) On `profx`, in one terminal. The pilot has six hosts. 20180916B has its own build command, because it keeps the morphology of its old JSON (QB6).
 
 ```bash
-# (a) Setup. Commit and push the edits of prompt 4.1 first; then git status must show nothing
+# (a) Setup. Commit and push the edits of prompt 4.1 and QB6 first; then git status must show nothing
 cd /mnt/tank/Astronomy/FRBs/FRB
 conda activate astro
 git pull
@@ -215,26 +215,27 @@ python website/check_gdb.py pilot
 
 Expected:
 - (a) `Already up to date.`, nothing from `git status`, then `/mnt/tank/Astronomy/Galaxy_DB/`. `ls` says that the folder does not exist; if it does, empty it first.
-- (b) One `MISSING` line, for 20180916B, and `5 of 6 hosts have all their files`. **If another host is missing, stop here.**
+- (b) `6 of 6 hosts have all their files`, and no `MISSING` line. **If a file is missing, stop here.**
 
 ```bash
 # (c) Tests. The first line needs no network; the second queries the surveys and is slow
 python -m pytest -q frb/tests/test_build.py --deselect frb/tests/test_build.py::test_host_build
 python -m pytest -q frb/tests/test_build.py::test_host_build
 
-# (d) Build into the staging folder: a few seconds, no survey query
+# (d) Build into the staging folder: two commands, a few seconds each, no survey query
 frb_build Hosts --frb 20180301A,20180924B,20190614D,20230814F,20240119A --options keep_photom --out_path $FRB_STAGE
+frb_build Hosts --frb 20180916B --options keep_photom,keep_morphology --out_path $FRB_STAGE
 ls $FRB_STAGE | wc -l
 
 # (e) Audit. Copies nothing. Do not use --no-gdb or --promote
-python website/build_audit.py $FRB_STAGE --names 20180301A,20180924B,20190614D,20230814F,20240119A
+python website/build_audit.py $FRB_STAGE --names 20180301A,20180916B,20180924B,20190614D,20230814F,20240119A
 git status --short
 ```
 
 Expected:
-- (c) `17 passed, 1 deselected`; then `1 passed`, after about 2 minutes. If only the second fails, with a timeout or an error of a survey, go on: the pilot queries no survey. Tell Claude about it.
-- (d) `All done!`, then `5`. The lines `Assumed filter ... Skipping extinction` are harmless. If an IPython prompt opens, a Galfit file is missing: type `exit`, and stop.
-- (e) `5 JSONs: 5 passed`, and only `?? website/build_reports/pilot.md`. The report has 97 expected changes, and 0 unexpected and missing.
+- (c) `18 passed, 1 deselected`; then `1 passed`, after about 2 minutes. If only the second fails, with a timeout or an error of a survey, go on: the pilot queries no survey. Tell Claude about it.
+- (d) `All done!` twice, then `6`. The lines `Assumed filter ... Skipping extinction` are harmless. If an IPython prompt opens, a Galfit file is missing: type `exit`, and stop.
+- (e) `6 JSONs: 6 passed`, and only `?? website/build_reports/pilot.md`. The report has 102 expected changes, and 0 unexpected and missing.
 
 ```bash
 # (f) Commit and push the report only, also if a JSON failed
@@ -847,7 +848,28 @@ So the real pPXF, CIGALE and Galfit files give the values in the JSONs, which th
 #### Questions
 
 - **QB6. The three Galfit files.** They are on neither the laptop, Google Drive (where I looked in prompt 3.5) nor `profx`. Can you look in the master copy (`/u/xavier/Projects/FRB_Stuff/FRB/Galaxy_DB/`, on the machine that has it), or ask who made the fits? If they are lost, I recommend the option `keep_morphology` after all: it copies the `morphology` of the old JSON. The alternative is a new fit of the HST images, but this changes the published values. This does not block the pilot, nor batches 1 to 4; the three hosts keep their old JSONs until it is decided.
->A.
+>A. Yes, add the keep_morphology option
+
+**Done (QB6).** The three hosts keep the `morphology` of their old JSONs. No Galfit file is needed for them any more, so they are back in the pilot (20180916B) and in batch 5 (20190608B, 20200120E).
+
+```bash
+frb_build Hosts --frb 20180916B --options keep_photom,keep_morphology --out_path $FRB_STAGE
+```
+
+- **What it does:** it copies the `morphology` of the JSON in the Repo, unchanged, and reads no Galfit file. It stops if the JSON has no morphology, or if the redshift of the host has changed, because `reff_kpc` depends on it.
+- **Only for these three hosts.** They get their own command, so that all other hosts still read their Galfit files. `build_batches.csv` has the option, and `check_gdb.py` now lists the hosts by option.
+- **Rehearsal:** the six pilot hosts pass the audit (102 expected changes), and so do 20190608B and 20200120E (18). 20200120E keeps its `reff_kpc` of 4.27, so the problem that I expected in prompt 3.5 does not arise.
+- **Prompt 4.2** is updated for six hosts. The tables of prompt 4.1 above describe the state before this answer.
+
+**The fits in `F4/GDB_staging/mannings2024/all_final_models/` on Google Drive are not the missing files.** I compared them with the JSONs, after your question:
+
+| Host | JSON (one Sersic component) | `all_final_models` (two components) |
+|---|---|---|
+| 20180916B | F110W: n = 0.64, R_eff = 8.65″ | F110W: n = 0.60, 8.82″ and n = 2.13, 2.80″ |
+| 20190608B | F160W: n = 0.15, R_eff = 3.35″ | F160W: n = 1 (fixed), 1.80″ and n = 3.79, 0.57″ |
+| 20200120E | SDSS g: n = 1.53, R_eff = 242.5″ | SDSS r: n = 1 (fixed), 246.7″ and n = 4 (fixed), 64.8″ |
+
+The two HST files also lack the table of fit parameters that the build reads. To adopt these newer fits, for all hosts in that folder, is a separate decision for after the rebuild.
 
 ### Part 5: The hosts that moved
 
@@ -856,6 +878,14 @@ So the real pPXF, CIGALE and Galfit files give the values in the JSONs, which th
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 4, answer to QB6 (2026-12-30, Claude Opus 5.6)
+
+- **Added** the option `keep_morphology` to `build_hosts.py` (and to the help of `frb_build`), with a test.
+- **Compared** the fits of `mannings2024/all_final_models` on Google Drive with the JSONs: other fits, not the missing files.
+- **Updated** prompt 4.2 (six hosts), `build_batches.csv` and `check_gdb.py`.
+- **Rehearsed** the pilot and the two hosts of batch 5 in a temporary folder: all eight pass the audit.
+- **Changed no table and no JSON.** No question is open.
 
 ### Part 4, prompt 4.1 (2026-12-30, Claude Opus 5.6)
 

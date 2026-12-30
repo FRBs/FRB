@@ -146,6 +146,25 @@ def test_keep_photom(monkeypatch, tmp_path):
     assert 'P_Ox' not in host_json('20240318A', tmp_path).get('path', {})
 
 
+def test_keep_morphology(monkeypatch, tmp_path):
+    """ keep_morphology: no Galfit file, and the morphology is that of the Repo """
+    monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))  # No Galfit file
+
+    build_hosts.main(['20180916B'], options='keep_photom,keep_morphology', out_path=str(tmp_path))
+    old = host_json('20180916B')['morphology']
+    assert len(old) > 0
+    assert host_json('20180916B', tmp_path)['morphology'] == old
+
+    # reff_kpc depends on the redshift
+    z = host_json('20180916B')['redshift']['z']
+    assert build_hosts.load_morphology('FRB20180916B', z) == old
+    with pytest.raises(ValueError, match='redshift'):
+        build_hosts.load_morphology('FRB20180916B', 2*z)
+    # No morphology to keep
+    with pytest.raises(ValueError, match='no morphology'):
+        build_hosts.load_morphology('FRB20240119A', None)
+
+
 def test_host_table_refs():
     """ Every position, z and P_Ox of the host table has its reference """
     host_tbl = hosts.load_host_tbl()
