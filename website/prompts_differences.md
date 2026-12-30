@@ -65,7 +65,7 @@ The script and its modules were moved from `prompts/` to `website/` after they w
 ### Papers
 
 - **PDFs:** Xavier downloads them to `~/Astronomy/FRB/website/papers/`, named as in the `pdf` column of `reconcile_papers.csv` (for example `Shannon2025.pdf`). More will be added over time.
-- **There on 2026-12-29:** Bannister2019, Bhandari2020a, Bhandari2022, Bhardwaj2024, CHIME2025, Connor2025 (arXiv v2), Dial2026, Glowacki2024, Gordon2023, Gordon2025, Heintz2020, Ibik2024, Koss2022, Marnoch2026, Muller2026, Pastor-Marazuela2026, Rajwade2022, Rajwade2024, Ryder2023, Scott2025, Shannon2025, Sharma2024, Sherman2024, Tendulkar2017.
+- **There on 2026-12-29:** Bannister2019, Bhandari2020a, Bhandari2022, Bhardwaj2024, CHIME2025, Connor2025 (arXiv v2), Day2021 (saved as `Day2001.pdf`), Dial2026, Dong2026, Glowacki2024, Gordon2023, Gordon2025, Heintz2020, Ibik2024, Koss2022, Marnoch2026, McKinven2025, Muller2026, Pastor-Marazuela2026, Rajwade2022, Rajwade2024, Ryder2023, Scott2025, Shannon2025, Sharma2024, Sherman2024, Tendulkar2017.
 - **A row is settled only from a paper that Claude has read.** If the PDF is missing, the row stays open and the PDF is listed as needed.
 - **The Repo lists references per FRB or per host, not per number.** So a Repo value may come from any paper in its list, or from the Repo's own analysis (PATH runs, pPXF, Galfit, CIGALE).
 
@@ -234,6 +234,20 @@ Use Opus. Log your work.
 ### Priority 2 continues
 
 4. **Host positions (12 rows).** These are the shifts above 0.5″ that are not sheet typos, including 20231229A (12″), 20221022A (6.8″), 20181030A (4.6″) and 20171020A (4.6″). For each, find the position in the papers, and say whether the difference matters for the offset and for P_host.
+If I am missing papers that are needed for this step, let me know and I will grab them.
+Use Opus. Log your work.
+
+4b. I have read your analysis and answered the questions QP27-QP30 you posed.  Please
+read my responses and act accordingly.
+Then make updates to the file `public_hosts.csv`.
+Similar to what we did for `P(O|x)` and redshifts, we wish to include a reference
+for the host positions.  We willadd those, using `ref_coords` from the sheet when
+sensible.  Before doing so, discuss with me what you will do.
+Use Opus. Log your work.
+
+4c. I have read your analysis and answered the questions QP31-QP34 you posed.  
+Please make the updates to `public_hosts.csv` including the references.
+Also, update the coords in the literature tables now, i.e. before prompt 9
 Use Opus. Log your work.
 
 5. **FRB positions and ellipses, ASKAP (15 rows).** Use Shannon2025, Scott2025, Day2021 and the other papers listed for these rows. For each ellipse say what the paper gives: statistical and systematic parts, confidence level, and the convention for the position angle.
@@ -249,7 +263,7 @@ Use Opus. Log your work.
 Use Opus. Log your work.
 
 9. I have filled in my decisions for Priority 2 in `website/reconcile_decisions.csv`. Then:
-(i) apply the changes that I approved. The `P_Ox` values are already in `public_hosts.csv` (prompt 2c), and the redshifts in both tables (prompt 3b); the P(O|x) of FRB20250613A in `FRBs_base.csv` (0.954 to 0.999) is not;
+(i) apply the changes that I approved. The `P_Ox` values are already in `public_hosts.csv` (prompt 2c), and the redshifts in both tables (prompt 3b); the P(O|x) of FRB20250613A in `FRBs_base.csv` (0.954 to 0.999) is not. The host positions are in `public_hosts.csv` (prompt 4b), but two literature tables must get them too, or the build drops the stellar masses: `mahony2018_derived.csv` (20171020A) and `leung2025b_cigale_derived.csv` (20231229A);
 (ii) write the reference of P(O|x) to the host JSONs (QP16): `build_hosts.py` copies the column `P_Ox_ref` of `public_hosts.csv` into `path`, as `"path": {"P_Ox": 0.761, "P_Ox_ref": "Marnoch2026"}`, and stops if a host has a `P_Ox` and no `P_Ox_ref`. In `valid_path` (`frb/galaxies/defs.py`), replace the unused `PATH_Ref` by `P_Ox_ref`. Add a test;
 (ii-b) do the same for the redshifts (QP21, QP22): `build_hosts.py` writes `z_ref` and `z_type` of `public_hosts.csv` into `redshift`, and stops if a host has a `z` and no `z_ref`. It calls `set_z` with `'phot'` when `z_type` is `phot`, and with `z_err` where there is one; now it always uses `'spec'`. `eff` (M81) is treated like `spec`, so that the physical offset is still computed. Add the new keys to `valid_z`. `set_z` gives no physical offset for a photometric redshift; say what that means for 20240119A and 20240229A. Add a test;
 (iii) run `reconcile_website.py` again, and report what is still open;
@@ -259,18 +273,20 @@ Use Opus. Log your work.
 ### Missing data
 
 For the hosts that are already in the Repo.
+In general, we should generate new tables in Galaxies/Literature/
+to hold the values from the literature.
 
 1. **Stellar masses of the DSA hosts (30 values).** Read Sharma2024. Establish what the paper reports (stellar mass, total formed mass, their errors), how that relates to `Literature/sharma2024_orig.csv` and `sharma2024_derived.csv`, and why five sheet values do not match the table (20220207C, 20220319D, 20221012A, 20221027A, 20221029A). Recommend what to add to the derived table.
-Use Fable. Log your work.
+Use Opus. Log your work.
 
 2. **Plan for the values to ingest from papers (258).** Group them by paper and quantity, say which PDFs are needed, and propose the literature tables to create or extend in `frb/data/Galaxies/Literature/`, and the changes to `FRBs_base.csv` for the RMs. Flag the cases that need care: the RM sign in Verdi2026, upper and lower limits on the nebular SFR, values without an error, and the possible copy between 20230526A and 20231226A.
-Use Fable. Log your work.
+Use Opus. Log your work.
 
 3. **Ingest, one paper at a time.** I have approved the plan and downloaded the PDFs. Check the sheet values of [paper] against the PDF and write the table.
-Use Fable. Log your work.
+Use Opus. Log your work.
 
 4. **Values with no usable source (91).** For the sizes (`Reff`, `Reff_kpc`), the line fluxes with no reference, and the three SFRs marked `?`, say what can be traced to a paper and what should be dropped.
-Use Fable. Log your work.
+Use Opus. Log your work.
 
 ### Wrap-up
 
@@ -1130,11 +1146,165 @@ So 109 of the 129 published `P_Ox` values are now checked against a PDF (92 befo
 - **QP26. Errors of the two photometric redshifts.** Connor2025 gives none for 20240119A and 20240229A. Shall we leave `z_err` blank for them? I recommend yes.
 >A. Yes, leave them blank.
 
+#### Answers to prompt 4 (2026-12-29, Claude Opus 5.6)
+
+**Result.** Of the 12 positions, 5 should stay, 6 should change, and 1 is still open, although its Repo value is wrong. None of it changes a P(O|x), and only two offsets change by much. No Repo data are changed; `decision` and `decided_by` are yours (QP27).
+
+| Host | Shift | Verdict | Why | Offset now → new |
+|---|---|---|---|---|
+| 20231229A | 12.3″ | keep sheet | The Repo has the position printed in CHIME2025, but it is a spot in the outer disk of UGC 1234. The sheet has the nucleus | **18.3″ → 9.3″** (7.3 → 3.7 kpc) |
+| 20221022A | 6.8″ | **still open** | The Repo has a Milky Way star, not the galaxy. The sheet is about 4″ off too | 19.5″ → about 20″ |
+| 20220610A | 0.77″ | neither | HST resolves the host (Gordon2024). The sheet has the position of the burst | 0.75″ → 0.18″ (6.2 → 1.5 kpc) |
+| 20171020A | 4.6″ | keep sheet | LeeWaddell2023 and NED (1.0″) support the sheet. I found no source for the Repo value | 1109″ → 1113″ |
+| 20211203C | 0.53″ | keep sheet | Gordon2025, Shannon2025 and the Repo's PATH table all have the sheet position | 0.74″ → 0.60″ |
+| 20240312D | 0.50″ | keep sheet | The Repo is what Gordon2025 prints, but the nucleus and NED are at the sheet position | 6.88″ → 6.48″ |
+| 20250613A | 0.63″ | keep sheet | The Repo is what Dial2026 prints, but the galaxy is 0.04″ from the sheet in the image that the paper used | 0.41″ → 0.27″ |
+| 20181030A | 4.6″ | keep repo | The Repo is near the nucleus of NGC 3252 (NED 1.1″) | 50.5″ |
+| 20200120E | 1.7″ | keep repo | The Repo has the nucleus of M81 (NED 0.02″) | 1175″ |
+| 20230718A | 1.4″ | keep repo | The sheet has the H I position of Glowacki2024, not AllWISE as it says | 2.68″ |
+| 20180301A | 0.83″ | keep repo | The Repo position gives the offset of Bhandari2022 (10.2 kpc) | 2.08″ |
+| 20220319D | 0.54″ | keep repo | NED and Pan-STARRS are within 0.1″ of the Repo | 9.24″ |
+
+The offsets are the distance from the Repo's FRB position to the host (`ang_best`).
+
+**Does it matter?**
+- **For the offset:** clearly for 20231229A and 20220610A. For the other hosts the change is smaller than the FRB error. For 20171020A and 20181030A the FRB error (1008″ and 78″) makes any host position good enough.
+- **For P(O|x):** no value needs to change. I did not run PATH again. The published values stand, and in each field the same galaxy is still the host. 20220610A needs a decision (QP28).
+
+**The three cases to look at**
+
+- **20231229A.** Pan-STARRS splits this spiral into several detections. The position in CHIME2025, Table 2, is one of them, 12″ south of the nucleus. The text of the paper says that the host is UGC 1234, and NED puts UGC 1234 at the sheet position (0.5″). **The photometry in our host JSON is affected too:** its Pan-STARRS magnitudes (r = 15.35) are of that detection, while the paper has 14.27 for the galaxy.
+- **20221022A.** The Repo position is the one in NED. Gaia DR3 has a star there (0.1″; G = 11.96, parallax 2.0 mas). McKinven2025 says that the galaxy is blended with this star, TYC 4624-565-1. With the star masked, I measure a centre on the Pan-STARRS image at about 03h14m20.0s +86d52m01s, uncertain by about 2″. The preprint prints no host position.
+- **20220610A.** Ryder2023, Table 1, lists 23:24:17.569 −33:30:49.37 as a property of the burst, and the sheet entered it as the host. The Repo has the centre of the blended light in ground-based images, as Muller2026 and Shannon2025 do. HST shows several galaxies, and Gordon2024 names one, G1, as the host.
+
+**What applying the changes needs (for prompt 9)**
+- **Literature tables:** the build finds a host in them by position, within 1″. So `leung2025b_cigale_derived.csv` (20231229A) and `mahony2018_derived.csv` (20171020A) must get the new position too. Otherwise the build silently drops their M* and SFR.
+- **`--keep-photom`** stops when a host moves by more than 0.5″, which is the case for all seven. 20231229A, 20211203C and 20220610A have photometry in their JSONs, so they need new survey queries. The other four have none.
+
+**Papers**
+- **Please download [`McKinven2025.pdf`](https://www.nature.com/articles/s41586-024-08184-4)**, the published version. It is the only one needed to close this prompt.
+- **I read the arXiv versions of eight papers that are not in the folder:** [Mahony2018](https://arxiv.org/abs/1810.04354), [LeeWaddell2023](https://arxiv.org/abs/2305.17960), [Bhardwaj2021a](https://arxiv.org/abs/2103.01295), [Bhardwaj2021b](https://arxiv.org/abs/2108.12122), [Kirsten2022](https://arxiv.org/abs/2105.11445), [Law2024](https://arxiv.org/abs/2307.03344), [Ibik2024a](https://arxiv.org/abs/2409.11533) and [Gordon2024](https://arxiv.org/abs/2311.10815). For McKinven2025 I read [the preprint](https://arxiv.org/abs/2402.09304), and Wang2025b is [ATel 17257](https://www.astronomerstelegram.org/?read=17257). You need these PDFs only for your folder; Bhardwaj2021a, Kirsten2022 and Ibik2024a (possibly the Repo's Ibik2024b) are cited again in prompt 7.
+- **Images and catalogues used as a check:** NED, Gaia DR3, Pan-STARRS, Legacy Survey and DECaPS2. VizieR, SIMBAD, IRSA and the NOIRLab Data Lab did not respond.
+
+#### Questions
+
+- **QP27. The verdicts.** Do you approve the 10 rows other than 20220610A and 20221022A, and shall I sign them with your initials? For 20231229A, 20240312D and 20250613A this means leaving the printed position of the paper for the centre seen in the images. For the last two the change is small, so keeping the printed position is also defensible.
+>A.  Yes, sign them.  And it is ok to move to the centers measured from the images in all cases.
+
+- **QP28. 20220610A.** Do you want G1 (Gordon2024) as the host position? I recommend yes: it is the galaxy that the paper identifies. One drawback is that our photometry and P(O|x) = 1 are for the blended system. For G1 alone, Gordon2024 finds 0.87.
+>A.  Yes, use G1.
+
+- **QP29. 20221022A.** If the published McKinven2025 has no position either, shall I use my measured centre, with a note in `Comments`? I recommend yes. The present value is a star.
+>A. Yes.
+
+- **QP30. The position in CHIME2025.** Do you want to tell the CHIME authors about 20231229A? Their optical magnitude and stellar mass may be for the whole galaxy, but the printed position is not its centre.
+>A.  I will relay the message.
+
+#### Answers to prompt 4b (2026-12-29, Claude Opus 5.6)
+
+**Your answers are applied.** All 12 host position rows are signed `approve`, `JXP`, and seven positions changed in `public_hosts.csv`. The reference column is only proposed below; nothing of it is done.
+
+| Host | New `Coord` | Moved by | Offset from the FRB |
+|---|---|---|---|
+| 20171020A | 22h15m24.750s -19d35m07.01s | 4.6″ | 1109″ → 1113″ |
+| 20211203C | 13h38m15.030s -31d22m48.50s | 0.53″ | 0.74″ → 0.60″ |
+| 20220610A | 23h24m17.573s -33d30m49.725s (G1) | 0.79″ | 0.75″ → 0.18″ |
+| 20221022A | 03h14m22.06s +86d51m58.6s | 5.8″ | 19.5″ → 21.7″ |
+| 20231229A | 01h45m51.810s +35d06m39.19s | 12.3″ | 18.3″ → 9.3″ |
+| 20240312D | 03h26m29.474s -54d35m57.12s | 0.50″ | 6.88″ → 6.49″ |
+| 20250613A | 04h36m33.016s -44d31m58.49s | 0.64″ | 0.41″ → 0.27″ |
+
+**20221022A: a better centre than the one I gave in prompt 4.**
+- The published McKinven2025 prints no host position either, so I used a measured centre (QP29). But my provisional one (03h14m20.0s +86d52m01s) was 3″ off: I had measured it on a JPEG image.
+- I fitted the galaxy on the Pan-STARRS r and i FITS images, with the star masked. The two bands and three mask sizes agree within 0.4″.
+- **Independent check:** Fig. 1e of the paper draws an ellipse around the galaxy. I converted its centre to coordinates with 24 Gaia stars of the figure, and it is 0.3″ from my value.
+- The sheet is 1.7″ off, not 4″ as I wrote. The verdict is now `neither`. The method is described in `Comments`.
+
+**Not changed yet**
+- **Two literature tables** still have the old positions of 20171020A and 20231229A. If you rebuild these two hosts before prompt 9, they lose their stellar mass (and the SFR of 20171020A). I added the fix to prompt 9 (i).
+- **The host JSONs** have the old positions until the rebuild.
+
+**The reference of the host positions: for discussion**
+
+**1. The column.** I propose `Coord_ref` in `public_hosts.csv`, next to `Coord`, with one code per host. The build writes it to the JSON as `"coord_ref"`, next to `ra` and `dec`, and stops if a host has none. This needs a small change in `frbgalaxy.py` (read and write one more key), besides `build_hosts.py`.
+
+**2. The rule.** `Coord_ref` names the source of **the position that is in the Repo**. I would use the sheet's `ref_coords` where the two positions agree, and another code where they do not. The Repo's codes are used, for example `Leung+2025` for the sheet's `CHIME2025`.
+
+| Group | Hosts |
+|---|---|
+| The sheet's `ref_coords` | 112 |
+| `Mannings2021` (point 3) | 8 |
+| Another code (point 4) | 27 |
+| Not in the sheet: 20231020A, `Leung+2025` | 1 |
+
+Of the 112, 76 are printed in the PDF of the paper named (within 0.2″), and 27 match only the Repo's literature table of that paper. I could not confirm nine: 20180301A, 20190208A, 20190425A, 20191228A, 20200223B, 20221106A, 20231123B, 20240210A and 20240304B. For most of these the paper is missing, or its printed position is rounded or differs by 0.3 to 0.9″.
+
+**3. Eight hosts where the build ignores `Coord`.** For 20121102A, 20180916B, 20180924B, 20190102C, 20190608B, 20190711A, 20190714A and 20191001A, the build replaces the position by the HST one of Mannings2021. So the JSON does not have the position of `public_hosts.csv`, although they differ by 0.2″ at most. I recommend putting the HST positions into `public_hosts.csv` too, with `Mannings2021`, so that table, JSON and reference agree.
+
+**4. The 27 hosts with another code**
+
+| Code | Hosts | Reason |
+|---|---|---|
+| `Gordon2023` | 20210807D, 20211127I, 20211212A, 20220105A | Repo position; the sheet has Pan-STARRS or Shannon2025 |
+| `Muller2026` | 20230526A, 20230902A, 20231230D | Printed there, or in its Repo table (20231230D) |
+| `Gordon2025` | 20240201A, 20240615B | Printed there; the sheet has Pan-STARRS or Cutri2013 |
+| `Sharma2024` | 20220319D, 20221219A | Its Repo table; the sheet has Law2024 or Legacy Survey |
+| `Gordon2024` | 20220610A | G1 |
+| `LeeWaddell2023` | 20171020A | Mahony2018 prints only a catalogue name |
+| `Law2024` | 20220920A | Printed there; the sheet says Sharma2024 |
+| `Bhardwaj2021b` | 20181030A | Its Repo table |
+| `Fong2021` | 20201124A | Its Repo table; the sheet has Xu2022 |
+| `Cassanelli2023` | 20210603A | Its Repo table; the sheet has Pan-STARRS |
+| `Deller2026` | 20210912A | Its Repo table |
+| `Li2025` | 20220529A | Its Repo table; the sheet has Dong2026 |
+| `Bhardwaj2025` | 20240114A | Its Repo table; the sheet has Tian2024 |
+| `Eftekhari2025` | 20240209A | Its Repo table; Gordon2025 is 0.17″ away |
+| `NED` | 20200120E | The nucleus of M81 |
+| `FRB_IMG` | 20221022A, 20230718A, 20231229A, 20240312D, 20250613A | See point 5 |
+
+**5. A code for positions that no paper prints.** `FRB_IMG` would mean "centre of the galaxy in survey images, adopted by the FRB Repo", like `FRB_PATH` for P(O|x). The survey would be named in `Comments`: Pan-STARRS for 20221022A and 20231229A, Legacy Survey for 20240312D and 20250613A, DECaPS2 for 20230718A. I measured only 20221022A myself. For the other four I confirmed the adopted value on the images, to 0.3″ or better.
+
+#### Questions
+
+- **QP31. `Coord_ref`.** Do you agree with the column, the JSON key `coord_ref` and the check in the build (point 1)? I would fill the column next, and add the build code to prompt 9.
+>A. Yes, use that
+
+- **QP32. The rule and the codes.** Do you agree with points 2, 4 and 5? Please correct the table where you know better. The alternative is to copy `ref_coords` for all hosts, but for these 27 it would name a paper that does not give our position.
+>A. I agree with points 2, 4 and 5.
+
+- **QP33. The eight HST hosts.** Shall I put the Mannings2021 positions into `public_hosts.csv` (point 3)? I recommend yes. It changes no JSON.
+>A. Yes, put those in public_hosts.csv.
+
+- **QP34. P(O|x) of 20220610A.** The host position is now G1, but `P_Ox` is still 1 (`FRB_PATH`), which is for the blended system. Shall I change it to 0.87 with `Gordon2024`, its value for G1? I recommend yes, so that both numbers describe the same galaxy.
+>A.  No, keep it as 1
+
 ### Missing data
 
 ### Wrap-up
 
 ## Logs
+
+### Priority 2, prompt 4b (2026-12-29, Claude Opus 5.6)
+
+- **Read** the answers to QP27 to QP30, and the published McKinven2025. It has no host position.
+- **Measured** the centre of the host of 20221022A again, on Pan-STARRS FITS images. It replaces the provisional value of prompt 4, which was 3″ off, and agrees with Fig. 1e of the paper within 0.3″.
+- **Recorded** `approve` and `JXP` for the 12 host position rows in `website/reconcile_decisions.csv`. The verdict of 20221022A is now `neither`.
+- **Changed** `public_hosts.csv`: seven `Coord`, and the `Comments` of 20221022A.
+- **Wrote** the discussion of `Coord_ref` in `Q&A/Priority 2`, after comparing the 148 positions with the sheet, the PDFs and the literature tables. Nothing of it is applied.
+- **Found** that the build replaces the position of eight hosts by the one of Mannings2021.
+- **Extended** prompt 9 (i) with the two literature tables that must get the new positions, and updated the list of PDFs in the Context.
+- **Changed** two notes in `reconcile_lib/cmp_host.py`, and ran `reconcile_website.py`: 247 differences (252 before). All 66 rows with a verdict have a decision.
+- **Tests:** the offline tests of `test_build.py`, `test_frb.py` and `test_frbhosts.py` pass; `test_host_build` was not run. `prompts/check_repo_csvs.py` now lists the seven hosts whose JSON has the old position, and the two literature tables; prompt 9 fixes both.
+- **Changed no JSON, no literature table and no code of the package.** Four questions (QP31 to QP34) are in `Q&A/Priority 2`.
+
+### Priority 2, prompt 4 (2026-12-29, Claude Opus 5.6)
+
+- **Read** the host positions in Bhandari2022, CHIME2025, Dial2026, Glowacki2024, Gordon2023, Gordon2025, Muller2026, Ryder2023 and Shannon2025, in the arXiv versions of nine more papers, and in ATel 17257.
+- **Checked** the positions against NED, Gaia DR3 and survey images. VizieR, SIMBAD, IRSA and Data Lab did not respond.
+- **Recorded** the 12 verdicts in `website/reconcile_decisions.csv`: 5 `keep repo`, 5 `keep sheet`, 1 `neither`, 1 `still open`. `decision` and `decided_by` are empty.
+- **Found** that the Repo position of 20221022A is a Milky Way star, and that the one of 20231229A (from CHIME2025) is in the outer disk of the galaxy, which also affects its photometry.
+- **Ran** `reconcile_website.py`: 252 differences, as before, and 443 one-sided values. The new one is Hβ of 20200906A, which the rebuilt JSON leaves out on purpose (QP3); it should not be ingested.
+- **Changed no Repo data, no JSON and no code.** Four questions (QP27 to QP30) are in `Q&A/Priority 2`.
 
 ### Priority 2, answers to QP25 and QP26 (2026-12-29, Claude Opus 5.6)
 

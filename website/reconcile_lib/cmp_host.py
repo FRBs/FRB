@@ -88,8 +88,8 @@ POS = {
  '20220204A': ('possible typo', 'sheet host position is identical to the FRB position on both sides, so the FRB position was entered as the host; repo = Sharma2024 table'),
  '20220208A': ('possible typo', 'sheet Dec_deg (70.05067) disagrees with its DEJ2000s (+70:02:31.20 = 70.042); the sexagesimal equals the repo'),
  '20220319D': ('different paper', 'sheet cites Law2024, repo = Sharma2024 table'),
- '20220610A': ('different measurement', 'multi-component (merging) host according to the sheet note; repo = PATH centroid (0.03")'),
- '20221022A': ('unknown', 'both sides cite McKinven2025 for MCG+14-02-011 but the positions differ in RA and Dec'),
+ '20220610A': ('different measurement', 'sheet = position of the burst in Ryder2023; repo = component G1 of Gordon2024 (HST)'),
+ '20221022A': ('different measurement', 'McKinven2025 prints no host position; repo = centre measured on Pan-STARRS images with the star TYC 4624-565-1 masked'),
  '20230718A': ('different paper', 'sheet = AllWISE source position (its GalID), repo cites Shannon2025'),
  '20231229A': ('unknown', 'extended galaxy UGC 1234 (sheet semi-axes 25" x 13"); both sides cite CHIME2025 = Leung2025; repo position = leung2025b_cigale_derived.csv'),
  '20240312D': ('different paper', 'sheet = Legacy Survey position, repo cites Gordon2025'),
@@ -178,14 +178,14 @@ def records():
                 return 'different measurement', num_ev + ', more than rounding allows (%.2f")' % p['allow']
             pdiff = p['sep'] > TOL['pos'] and p['sep'] > p['allow']
             simple('host_position', '%.6f %.6f' % s, '%.6f %.6f' % r, PH + 'Coord',
-                   h['ref_coords'], rrefs, round(p['sep'], 3), p['sep'] <= TOL['pos'],
+                   h['ref_coords'], ph['Coord_ref'] or rrefs, round(p['sep'], 3), p['sep'] <= TOL['pos'],
                    '0.1 arcsec', why, repo_coord=ph['Coord'],
                    json_sep=None if js is None else round(js, 3))
         else:
             sr = num(h['RA_deg']); pc = C.parse_coord(ph['Coord'])
             simple('host_position', None if sr is None else h['RA_deg'] + ' ' + h['Dec_deg'],
                    None if pc is None else '%.6f %.6f' % pc[:2], PH + 'Coord',
-                   h['ref_coords'], rrefs, '', False, '0.1 arcsec', lambda: ('unknown', ''))
+                   h['ref_coords'], ph['Coord_ref'] or rrefs, '', False, '0.1 arcsec', lambda: ('unknown', ''))
 
         # 2. E(B-V) ----------------------------------------------------------
         sv, rv = num(h['E_B-V']), num(j.get('photom', {}).get('EBV'))

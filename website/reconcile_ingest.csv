@@ -161,6 +161,7 @@ id,FRB,quantity,group,only_in,value,error,ref,paper_in_repo,suggested_action,not
 20200223B:line_Hbeta,20200223B,line_Hbeta,host,sheet,1.17e-15,,Ibik2024,yes,ingest from paper,No error in the sheet.,,
 20200223B:line_NII6583,20200223B,line_NII6583,host,sheet,4.17e-15,,Ibik2024,yes,ingest from paper,No error in the sheet.,,
 20200223B:line_OIII5007,20200223B,line_OIII5007,host,sheet,2.94e-15,,Ibik2024,yes,ingest from paper,No error in the sheet.,,
+20200906A:line_Hbeta,20200906A,line_Hbeta,host,sheet,4.25e-16,1.4e-17,Bhandari2022,yes,ingest from paper,,,
 20210117A:line_Halpha,20210117A,line_Halpha,host,sheet,1.7e-17,,,no,find the source first,The sheet gives no usable reference (blank). No error in the sheet.,,
 20210410D:line_Halpha,20210410D,line_Halpha,host,sheet,1.5e-16,,Caleb2023,yes,ingest from paper,No error in the sheet.,,
 20220105A:line_Halpha,20220105A,line_Halpha,host,sheet,3.51e-16,6.6e-18,Muller2026,yes,ingest from paper,,,
