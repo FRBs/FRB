@@ -251,6 +251,63 @@ Use Opus. Log your work.
 
 4.4. **Xavier runs a batch.** (The commands are written by prompt 4.3 or 4.5.) Promote, look at `git status` and `git diff --stat`, commit the JSONs and the report, and push.
 
+**Now: promote the pilot, then build and promote batch 1** (35 hosts). On `profx`, in one terminal. The two get one commit each.
+
+```bash
+# (a) Setup. Commit and push the edits of prompt 4.3 first; then git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Promote the pilot: audit again, and copy into the Repo
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/pilot
+python website/build_audit.py $FRB_STAGE --names 20180301A,20180916B,20180924B,20190614D,20230814F,20240119A --promote
+git status --short
+git diff --stat -- frb/data | tail -1
+```
+
+Expected:
+- (a) Nothing from `git status`.
+- (b) `6 JSONs: 6 passed` and `Promoted: 6`; the six host JSONs and `website/build_reports/pilot.md` as modified; `6 files changed, 78 insertions(+), 85 deletions(-)`. **If anything else appears, stop here,** and undo with `git restore frb/data/Galaxies`.
+
+```bash
+# (c) Commit and push the pilot
+git add frb/data/Galaxies website/build_reports
+git commit -m "Rebuild the host JSONs of the pilot (6)"
+git push
+
+# (d) Build batch 1 into its own staging folder (which must not exist yet): about 15 seconds, no survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/batch1
+export HOSTS=20220717A,20220831A,20230203A,20230222A,20230311A,20230521B,20230703A,20230718A,20230730A,20230814B,20231005A,20231007B,20231017A,20231020A,20231025B,20231025C,20231202A,20231206A,20231220A,20240123A,20240203C,20240213A,20240215A,20240229A,20240318A,20240525A,20240615B,20241027B,20250206A,20250227A,20250316A,20250410E,20250507A,20250515A,20250704A
+ls $FRB_STAGE
+frb_build Hosts --frb $HOSTS --options keep_photom --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (e) Audit. Copies nothing
+python website/build_audit.py $FRB_STAGE --names $HOSTS
+```
+
+Expected:
+- (d) `ls` says that the folder does not exist; then `All done!` and `35`.
+- (e) `35 JSONs: 35 passed`. The report `website/build_reports/batch1.md` has 220 expected changes, and 0 unexpected and missing. **If a JSON does not pass, do not promote.** Commit and push the report only, and run prompt 4.5.
+
+```bash
+# (f) Promote batch 1, and look
+python website/build_audit.py $FRB_STAGE --names $HOSTS --promote
+git status --short | grep -v 'frb/data/Galaxies/.*_host.json'
+git diff --stat -- frb/data | tail -1
+
+# (g) Commit and push
+git add frb/data/Galaxies website/build_reports
+git commit -m "Rebuild the host JSONs of batch 1 (35)"
+git push
+```
+
+Expected (f): `Promoted: 35`; only `?? website/build_reports/batch1.md`; then `35 files changed, 350 insertions(+), 154 deletions(-)`.
+
+Do not run an audit again after its commit: the report would then list every change as missing. Next is prompt 4.5, for batch 1.
+
 4.5. **Batch report.** I have run batch [name]. Read its report and check on the laptop that the committed JSONs match `build_expected.csv`. List the hosts that were not promoted and why. Then write the commands for the next batch in prompt 4.4, or say that the batches are done.
 Use Opus. Log your work.
 
@@ -871,6 +928,38 @@ frb_build Hosts --frb 20180916B --options keep_photom,keep_morphology --out_path
 
 The two HST files also lack the table of fit parameters that the build reads. To adopt these newer fits, for all hosts in that folder, is a separate decision for after the rebuild.
 
+#### Answers to prompt 4.3 (2026-12-30, Claude Opus 5.6)
+
+**The pilot is clean, and can be promoted.** The commands for this, and for batch 1, are in prompt 4.4. QB6 was the last question, and it is answered. There are no new questions.
+
+| Pilot (commit `65dbf29a`) | Count |
+|---|---|
+| JSONs built, of 6 | 6 |
+| Passed | 6 |
+| Changes: expected | 102, all that are in `build_expected.csv` for these hosts |
+| Changes: unexpected, or expected but missing | 0 |
+
+So there is nothing to explain, and no fix to the build. 20190614D found its CIGALE file under the new name, and 20180916B kept its morphology.
+
+**What changes in batch 1** (220 changes in 35 hosts):
+
+- **All 35** get their new keys: `coord_ref`, and where they apply, `P_Ox`, `P_Ox_ref`, `z_ref` and `z_type`.
+- **Redshift:** 20250316A (0.0069 to 0.00635) and 20220717A (0.3633 to 0.36295), as approved. Their physical offsets follow.
+- **Averaged offsets and offset errors,** which follow the approved FRB ellipses: 20230814B, 20250206A, 20250410E, 20250507A, 20250515A and 20250704A.
+- **20240229A** has a photometric redshift, and loses its physical offset (QB3).
+- **No redshift section any more, instead of `NaN`** (QB1): 20231007B, 20231020A, 20231025C and 20231202A.
+
+**One test had to change.** `test_keep_photom` expected the empty magnitudes in the present JSON of 20220222C. This host is in batch 2, so the test would have failed after that batch. It now checks that no empty magnitude is written.
+
+**Rehearsal** in a temporary clone of the Repo:
+
+| Step | Result |
+|---|---|
+| Promote the pilot, build and promote batch 1 | 6 and 35 passed and promoted. The numbers in prompt 4.4 come from this run |
+| The same for batches 2 to 5 | 33, 30, 19 and 18 passed. Batch 5 used the real pPXF, CIGALE and Galfit files |
+| Tests with the new JSONs | The 18 offline tests of `test_build.py` and 20 others (FRBs, offsets, galaxies, hosts, photometry) pass, after batch 1 and after batch 5 |
+| `check_repo_csvs.py` after batch 1 | Only the known messages, with the seven hosts that moved |
+
 ### Part 5: The hosts that moved
 
 ### Part 6: Close the rebuild
@@ -878,6 +967,14 @@ The two HST files also lack the table of fit parameters that the build reads. To
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 4, prompt 4.3 (2026-12-30, Claude Opus 5.6)
+
+- **Read** the report of the pilot: 6 of 6 passed, 102 expected changes, none unexpected or missing.
+- **Wrote** the commands of prompt 4.4: promote the pilot; build, audit and promote batch 1.
+- **Rehearsed** them in a temporary clone, and batches 2 to 5 too: all JSONs pass.
+- **Changed** `test_keep_photom`, which would have failed after batch 2.
+- **Changed no table, no build code and no JSON; promoted nothing.** No question is open.
 
 ### Part 4, answer to QB6 (2026-12-30, Claude Opus 5.6)
 

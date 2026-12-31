@@ -130,9 +130,10 @@ def test_keep_photom(monkeypatch, tmp_path):
     build_hosts.main(names, options='keep_photom', out_path=str(tmp_path))
     for name in names:
         old, new = host_json(name)['photom'], host_json(name, tmp_path)['photom']
-        # Empty (null) magnitudes of the literature are not written
+        # Empty (null) magnitudes of the literature are not written; JSONs
+        #   built before December 2026 may still have them
         empty = {key for key in old if old[build_hosts.photom_filter(key)] is None}
-        assert (len(empty) > 0) == (name == '20220222C')
+        assert None not in new.values()
         assert set(new) == set(old) - empty
         for key in new:
             if not key.endswith('_ref'):
