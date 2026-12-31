@@ -1,29 +1,34 @@
 {
     "FRB": "FRB20221027A",
+    "coord_ref": "Sharma2024",
     "cosmo": "Planck18",
     "dec": 72.1009,
-    "dec_FRB": 72.100944,
+    "dec_FRB": 72.100972222,
     "derived": {
         "AV_old": 0.2024,
         "AV_old_loerr": 0.0681,
         "AV_old_ref": "Sharma2024",
         "AV_old_uperr": 0.0569,
-        "Mtotal": 13963683610.559362,
-        "Mtotal_loerr": 2138714906.7283385,
-        "Mtotal_ref": "Sharma2024",
-        "Mtotal_uperr": 1649806769.137148,
-        "SFR_SED": 2.5508,
-        "SFR_SED_loerr": 0.3049,
+        "Mstar": 2951210000.0,
+        "Mstar_loerr": 259674000.0,
+        "Mstar_ref": "Sharma2024",
+        "Mstar_uperr": 516159000.0,
+        "SFR_SED": 0.56,
+        "SFR_SED_loerr": 0.09,
         "SFR_SED_ref": "Sharma2024",
-        "SFR_SED_uperr": 0.3787
+        "SFR_SED_uperr": 0.16
     },
     "offsets": {
-        "ang_avg": 1.391989306143298,
-        "ang_avg_err": 0.6645481128991432,
-        "ang_best": 1.1177097216119076,
-        "ang_best_err": 0.718925228969275,
-        "physical": 7.330989947000084,
-        "physical_err": 4.715386763047674
+        "ang_avg": 1.6023484461820239,
+        "ang_avg_err": 0.6461060725396184,
+        "ang_best": 1.3619802491097912,
+        "ang_best_err": 0.6893692241000655,
+        "physical": 8.933145450177479,
+        "physical_err": 4.521530728354531
+    },
+    "path": {
+        "P_Ox": 0.616,
+        "P_Ox_ref": "Sharma2024"
     },
     "photom": {
         "DECaL_g": 23.705171522370797,
@@ -60,10 +65,12 @@
         "Pan-STARRS_i_flux_err": 0.0006039141494754032
     },
     "ra": 130.873,
-    "ra_FRB": 130.872,
+    "ra_FRB": 130.871791667,
     "redshift": {
         "z": 0.5422,
         "z_FRB": 0.5422,
-        "z_spec": 0.5422
+        "z_ref": "Sharma2024",
+        "z_spec": 0.5422,
+        "z_type": "spec"
     }
 }

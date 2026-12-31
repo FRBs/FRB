@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20230216A",
+    "coord_ref": "Sharma2024",
     "cosmo": "Planck18",
     "dec": 3.436834166666667,
     "dec_FRB": 3.436825,
@@ -8,6 +9,10 @@
         "AV_old_loerr": 0.0073,
         "AV_old_ref": "Sharma2024",
         "AV_old_uperr": 0.007,
+        "Mstar": 6663460000.0,
+        "Mstar_loerr": 103521000.0,
+        "Mstar_ref": "Sharma2024",
+        "Mstar_uperr": 64754000.0,
         "Mtotal": 9317512842.019571,
         "Mtotal_loerr": 134186877.18374252,
         "Mtotal_ref": "Sharma2024",
@@ -24,6 +29,10 @@
         "ang_best_err": 1.1745714603798494,
         "physical": 23.442842206213864,
         "physical_err": 7.623401471576185
+    },
+    "path": {
+        "P_Ox": 0.418,
+        "P_Ox_ref": "Sharma2024"
     },
     "photom": {
         "DECaL_g": 22.090906100963096,
@@ -98,20 +107,20 @@
         "Pan-STARRS_z_flux": 0.01649356077234716,
         "Pan-STARRS_z_flux_err": 0.0013672017779327256,
         "Pan-STARRS_z_ref": "Sharma2024",
-        "SDSS_g": 21.9671619,
+        "SDSS_g": 21.968083496734053,
         "SDSS_g_err": 0.27,
-        "SDSS_g_flux": 0.005931099834384879,
-        "SDSS_g_flux_err": 0.0014749411028811203,
+        "SDSS_g_flux": 0.005926067522665252,
+        "SDSS_g_flux_err": 0.0014736896716786379,
         "SDSS_g_ref": "Sharma2024",
-        "SDSS_i": 21.117133180000003,
+        "SDSS_i": 21.115125815436368,
         "SDSS_i_err": 0.24,
-        "SDSS_i_flux": 0.012976175848010306,
-        "SDSS_i_flux_err": 0.0028683599108829984,
+        "SDSS_i_flux": 0.013000189056430255,
+        "SDSS_i_flux_err": 0.002873667986634301,
         "SDSS_i_ref": "Sharma2024",
-        "SDSS_r": 21.238857069999998,
+        "SDSS_r": 21.2372404539367,
         "SDSS_r_err": 0.2,
-        "SDSS_r_flux": 0.011599978019500181,
-        "SDSS_r_flux_err": 0.002136794917340777,
+        "SDSS_r_flux": 0.011617262769380516,
+        "SDSS_r_flux_err": 0.002139978885933624,
         "SDSS_r_ref": "Sharma2024",
         "SDSS_u": 22.511399700000002,
         "SDSS_u_err": 0.3408997,
@@ -144,6 +153,8 @@
     "redshift": {
         "z": 0.531,
         "z_FRB": 0.531,
-        "z_spec": 0.531
+        "z_ref": "Sharma2024",
+        "z_spec": 0.531,
+        "z_type": "spec"
     }
 }

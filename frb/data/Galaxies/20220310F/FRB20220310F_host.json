@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20220310F",
+    "coord_ref": "Law2024",
     "cosmo": "Planck18",
     "dec": 73.49095694444445,
     "dec_FRB": 73.490833,
@@ -8,6 +9,10 @@
         "AV_old_loerr": 0.027,
         "AV_old_ref": "Sharma2024",
         "AV_old_uperr": 0.0607,
+        "Mstar": 9591800000.0,
+        "Mstar_loerr": 1216500000.0,
+        "Mstar_ref": "Sharma2024",
+        "Mstar_uperr": 2044100000.0,
         "Mtotal": 14702798319.828363,
         "Mtotal_loerr": 1647103192.9173698,
         "Mtotal_ref": "Sharma2024",
@@ -24,6 +29,10 @@
         "ang_best_err": 1.861485377690649,
         "physical": 4.44862493156395,
         "physical_err": 11.430557683527837
+    },
+    "path": {
+        "P_Ox": 0.97,
+        "P_Ox_ref": "Sharma2024"
     },
     "photom": {
         "DECaL_g": 22.05267923900986,
@@ -62,15 +71,15 @@
         "Pan-STARRS_z_flux": 0.019601461407609454,
         "Pan-STARRS_z_flux_err": 0.0001805361313522385,
         "Pan-STARRS_z_ref": "Sharma2024",
-        "WISE_W1": 19.996139526367188,
-        "WISE_W1_err": 0.23000000417232513,
-        "WISE_W1_flux": 0.03643712028861046,
-        "WISE_W1_flux_err": 0.007718760520219803,
+        "WISE_W1": 19.996140143902807,
+        "WISE_W1_err": 0.23,
+        "WISE_W1_flux": 0.03643711109247692,
+        "WISE_W1_flux_err": 0.007718758492664093,
         "WISE_W1_ref": "Sharma2024",
-        "WISE_W2": 20.477527618408203,
-        "WISE_W2_err": 0.36000001430511475,
-        "WISE_W2_flux": 0.023387758061289787,
-        "WISE_W2_flux_err": 0.007754731923341751,
+        "WISE_W2": 20.4775285099242,
+        "WISE_W2_err": 0.36,
+        "WISE_W2_flux": 0.023387757941226925,
+        "WISE_W2_flux_err": 0.0077547316023392,
         "WISE_W2_ref": "Sharma2024"
     },
     "ra": 134.72105791666667,
@@ -78,6 +87,8 @@
     "redshift": {
         "z": 0.478,
         "z_FRB": 0.478,
-        "z_spec": 0.478
+        "z_ref": "Sharma2024",
+        "z_spec": 0.478,
+        "z_type": "spec"
     }
 }

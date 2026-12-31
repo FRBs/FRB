@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20230307A",
+    "coord_ref": "Sharma2024",
     "cosmo": "Planck18",
     "dec": 71.69527500000001,
     "dec_FRB": 71.695638889,
@@ -8,6 +9,10 @@
         "AV_old_loerr": 0.0416,
         "AV_old_ref": "Sharma2024",
         "AV_old_uperr": 0.0414,
+        "Mstar": 57703200000.0,
+        "Mstar_loerr": 2963820000.0,
+        "Mstar_ref": "Sharma2024",
+        "Mstar_uperr": 3616480000.0,
         "Mtotal": 94275750852.7414,
         "Mtotal_loerr": 4780497876.212967,
         "Mtotal_ref": "Sharma2024",
@@ -18,12 +23,16 @@
         "SFR_SED_uperr": 0.0628
     },
     "offsets": {
-        "ang_avg": 1.9033694168863393,
-        "ang_avg_err": 0.19943317852105677,
+        "ang_avg": 1.90336941688634,
+        "ang_avg_err": 0.19943317852105663,
         "ang_best": 1.8927730727650505,
-        "ang_best_err": 0.19971448421120702,
-        "physical": 8.092903284154907,
-        "physical_err": 0.8539164194707498
+        "ang_best_err": 0.1997144842112069,
+        "physical": 8.09290328415491,
+        "physical_err": 0.8539164194707494
+    },
+    "path": {
+        "P_Ox": 0.968,
+        "P_Ox_ref": "Sharma2024"
     },
     "photom": {
         "DECaL_g": 19.643232172831667,
@@ -83,29 +92,29 @@
         "Pan-STARRS_z_flux": 0.10769824280322528,
         "Pan-STARRS_z_flux_err": 0.0019838749473628783,
         "Pan-STARRS_z_ref": "Sharma2024",
-        "SDSS_g": 20.621005120000003,
+        "SDSS_g": 20.62167359565221,
         "SDSS_g_err": 0.04,
-        "SDSS_g_flux": 0.020492641677309034,
-        "SDSS_g_flux_err": 0.0007549768198758446,
+        "SDSS_g_flux": 0.020480028470061126,
+        "SDSS_g_flux_err": 0.0007545121321481025,
         "SDSS_g_ref": "Sharma2024",
-        "SDSS_i": 19.054812809999998,
+        "SDSS_i": 19.053983436734057,
         "SDSS_i_err": 0.02,
-        "SDSS_i_flux": 0.08671113487283758,
-        "SDSS_i_flux_err": 0.0015972781324383358,
+        "SDSS_i_flux": 0.08677739716693525,
+        "SDSS_i_flux_err": 0.0015984987290032708,
         "SDSS_i_ref": "Sharma2024",
-        "SDSS_r": 19.52610557,
+        "SDSS_r": 19.525503532832666,
         "SDSS_r_err": 0.02,
-        "SDSS_r_flux": 0.05617689952961789,
-        "SDSS_r_flux_err": 0.001034816731420179,
+        "SDSS_r_flux": 0.05620805807415956,
+        "SDSS_r_flux_err": 0.0010353906930216275,
         "SDSS_r_ref": "Sharma2024",
         "SDSS_u": 21.10215101,
         "SDSS_u_err": 0.2767053,
         "SDSS_u_flux": 0.013156476377704632,
         "SDSS_u_flux_err": 0.003352993781621811,
-        "SDSS_z": 18.73126535,
+        "SDSS_z": 18.730533088607363,
         "SDSS_z_err": 0.09,
-        "SDSS_z_flux": 0.11681371994226795,
-        "SDSS_z_flux_err": 0.00968304708706491,
+        "SDSS_z_flux": 0.116892530088268,
+        "SDSS_z_flux_err": 0.009689579901489739,
         "SDSS_z_ref": "Sharma2024",
         "WISE_W1": 18.35805484058176,
         "WISE_W1_err": 0.05,
@@ -132,6 +141,8 @@
     "redshift": {
         "z": 0.2706,
         "z_FRB": 0.2706,
-        "z_spec": 0.2706
+        "z_ref": "Sharma2024",
+        "z_spec": 0.2706,
+        "z_type": "spec"
     }
 }

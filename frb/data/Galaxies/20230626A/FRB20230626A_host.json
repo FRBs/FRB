@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20230626A",
+    "coord_ref": "Sharma2024",
     "cosmo": "Planck18",
     "dec": 71.1336625,
     "dec_FRB": 71.133547,
@@ -8,6 +9,10 @@
         "AV_old_loerr": 0.06,
         "AV_old_ref": "Sharma2024",
         "AV_old_uperr": 0.0759,
+        "Mstar": 27663000000.0,
+        "Mstar_loerr": 2699860000.0,
+        "Mstar_ref": "Sharma2024",
+        "Mstar_uperr": 2606090000.0,
         "Mtotal": 44493851397.45816,
         "Mtotal_loerr": 3989656883.808853,
         "Mtotal_ref": "Sharma2024",
@@ -24,6 +29,10 @@
         "ang_best_err": 1.761486170567477,
         "physical": 3.7840770194940214,
         "physical_err": 8.585181355234482
+    },
+    "path": {
+        "P_Ox": 0.999,
+        "P_Ox_ref": "Sharma2024"
     },
     "photom": {
         "DECaL_g": 21.22071150204596,
@@ -103,6 +112,8 @@
     "redshift": {
         "z": 0.327,
         "z_FRB": 0.327,
-        "z_spec": 0.327
+        "z_ref": "Sharma2024",
+        "z_spec": 0.327,
+        "z_type": "spec"
     }
 }
