@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20200906A",
+    "coord_ref": "Bhandari2022",
     "cosmo": "Planck18",
     "dec": -14.083158333333333,
     "dec_FRB": -14.083008333,
@@ -108,7 +109,8 @@
         "physical_err": 2.4320279539245444
     },
     "path": {
-        "P_Ox": 1.0
+        "P_Ox": 0.998,
+        "P_Ox_ref": "Marnoch2026"
     },
     "photom": {
         "DECaL_g": 20.829833640212946,
@@ -234,6 +236,8 @@
     "redshift": {
         "z": 0.3688,
         "z_FRB": 0.3688,
-        "z_spec": 0.3688
+        "z_ref": "Bhandari2022",
+        "z_spec": 0.3688,
+        "z_type": "spec"
     }
 }

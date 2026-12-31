@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20121102A",
+    "coord_ref": "Mannings2021",
     "cosmo": "Planck18",
     "dec": 33.14789805555556,
     "dec_FRB": 33.14793156,
@@ -127,7 +128,8 @@
         "physical_err": 0.05132675654483613
     },
     "path": {
-        "P_Ox": 1.0
+        "P_Ox": 1.0,
+        "P_Ox_ref": "FRB_PATH"
     },
     "photom": {
         "EBV": 0.6798,
@@ -193,6 +195,8 @@
     "redshift": {
         "z": 0.19273,
         "z_FRB": 0.19273,
-        "z_spec": 0.19273
+        "z_ref": "Tendulkar2017",
+        "z_spec": 0.19273,
+        "z_type": "spec"
     }
 }

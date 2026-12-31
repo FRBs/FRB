@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20191228A",
+    "coord_ref": "Shannon2025",
     "cosmo": "Planck18",
     "dec": -29.594203999999998,
     "dec_FRB": -29.594116667,
@@ -15,6 +16,7 @@
         "Mstar_err": 6041608284.575709,
         "Mstar_spec": 28461985085.124126,
         "SFR_nebular": 0.028449631064324528,
+        "SFR_nebular_err": -998.0,
         "SFR_photom": 0.2002482571709272,
         "SFR_photom_err": 0.4562859736679772,
         "Z_photom": 0.012285008624873826,
@@ -58,24 +60,30 @@
         "physical": 4.212235892708741,
         "physical_err": 2.9607898821335192
     },
+    "path": {
+        "P_Ox": 0.987,
+        "P_Ox_ref": "Marnoch2026"
+    },
     "photom": {
         "EBV": 0.0208,
         "VLT_FORS2_I": 21.85793425839863,
         "VLT_FORS2_I_err": 0.0657321135495212,
         "VLT_FORS2_I_flux": 0.0065588287386161275,
         "VLT_FORS2_I_flux_err": 0.0003970814213519024,
-        "VLT_FORS2_I_ref": "Shannon2024",
+        "VLT_FORS2_I_ref": "Shannon2025",
         "VLT_FORS2_g": 23.28923353504509,
         "VLT_FORS2_g_err": -800.0,
         "VLT_FORS2_g_flux": 0.0017551190508589532,
         "VLT_FORS2_g_flux_err": -99.0,
-        "VLT_FORS2_g_ref": "Shannon2024"
+        "VLT_FORS2_g_ref": "Shannon2025"
     },
     "ra": 344.4308541666666,
     "ra_FRB": 344.430529167,
     "redshift": {
         "z": 0.2432,
         "z_FRB": 0.2432,
-        "z_spec": 0.2432
+        "z_ref": "Bhandari2022",
+        "z_spec": 0.2432,
+        "z_type": "spec"
     }
 }

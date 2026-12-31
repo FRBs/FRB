@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20190611B",
+    "coord_ref": "Heintz2020",
     "cosmo": "Planck18",
     "dec": -79.39724722222223,
     "dec_FRB": -79.39758333,
@@ -77,12 +78,16 @@
         "[OIII] 5007_err": 4.187041647947899e-18
     },
     "offsets": {
-        "ang_avg": 2.523309118879783,
-        "ang_avg_err": 1.0307603214901486,
+        "ang_avg": 2.510438934068705,
+        "ang_avg_err": 1.03674918754495,
         "ang_best": 2.193694189334669,
-        "ang_best_err": 1.082179671837123,
+        "ang_best_err": 1.0840554004255252,
         "physical": 11.736157055180142,
-        "physical_err": 5.789608529918105
+        "physical_err": 5.799643586496823
+    },
+    "path": {
+        "P_Ox": 0.803,
+        "P_Ox_ref": "Marnoch2026"
     },
     "photom": {
         "DECaL_g": 23.145782095255694,
@@ -114,33 +119,35 @@
         "GMOS_S_i_err": 0.15,
         "GMOS_S_i_flux": 0.004078319039365046,
         "GMOS_S_i_flux_err": 0.0005634405974709452,
-        "GMOS_S_i_ref": "Bhandari2021",
+        "GMOS_S_i_ref": "Bhandari2022",
         "GMOS_S_r": 22.13686196022309,
         "GMOS_S_r_err": 0.15,
         "GMOS_S_r_flux": 0.005072887254791331,
         "GMOS_S_r_flux_err": 0.0007008452742793205,
-        "GMOS_S_r_ref": "Bhandari2021",
+        "GMOS_S_r_ref": "Bhandari2022",
         "VLT_FORS2_I": 22.047152336423704,
         "VLT_FORS2_I_err": 0.0497644303895833,
         "VLT_FORS2_I_flux": 0.005509840915334437,
         "VLT_FORS2_I_flux_err": 0.000252542094007007,
-        "VLT_FORS2_I_ref": "Shannon2024",
+        "VLT_FORS2_I_ref": "Shannon2025",
         "VLT_FORS2_R": 22.556500377163395,
         "VLT_FORS2_R_err": 0.0153319161158228,
         "VLT_FORS2_R_flux": 0.0034466711061297475,
         "VLT_FORS2_R_flux_err": 4.867118923217966e-05,
-        "VLT_FORS2_R_ref": "Shannon2024",
+        "VLT_FORS2_R_ref": "Shannon2025",
         "VLT_FORS2_g": 23.278443740744514,
         "VLT_FORS2_g_err": 0.0271561029241168,
         "VLT_FORS2_g_flux": 0.001772647971366144,
         "VLT_FORS2_g_flux_err": 4.433693059850541e-05,
-        "VLT_FORS2_g_ref": "Shannon2024"
+        "VLT_FORS2_g_ref": "Shannon2025"
     },
     "ra": 320.7428208333333,
     "ra_FRB": 320.7455833,
     "redshift": {
         "z": 0.3778,
         "z_FRB": 0.3778,
-        "z_spec": 0.3778
+        "z_ref": "Heintz2020",
+        "z_spec": 0.3778,
+        "z_type": "spec"
     }
 }

@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20181112A",
+    "coord_ref": "Heintz2020",
     "cosmo": "Planck18",
     "dec": -52.970911111111114,
     "dec_FRB": -52.97094444,
@@ -97,6 +98,10 @@
         "physical": 1.8150852984607695,
         "physical_err": 34.87546920702524
     },
+    "path": {
+        "P_Ox": 0.761,
+        "P_Ox_ref": "Marnoch2026"
+    },
     "photom": {
         "DECaL_g": 22.697347498301415,
         "DECaL_g_err": 0.018636858289133088,
@@ -161,18 +166,20 @@
         "VLT_FORS2_I_err": 0.0131165041009466,
         "VLT_FORS2_I_flux": 0.012784782536273874,
         "VLT_FORS2_I_flux_err": 0.00015444971976789112,
-        "VLT_FORS2_I_ref": "Shannon2024",
+        "VLT_FORS2_I_ref": "Shannon2025",
         "VLT_FORS2_g": 22.27607114957387,
         "VLT_FORS2_g_err": 0.0087116243044816,
         "VLT_FORS2_g_flux": 0.004462431211030028,
         "VLT_FORS2_g_flux_err": 3.580522048055557e-05,
-        "VLT_FORS2_g_ref": "Shannon2024"
+        "VLT_FORS2_g_ref": "Shannon2025"
     },
     "ra": 327.3485833333333,
     "ra_FRB": 327.3484583,
     "redshift": {
         "z": 0.4755,
         "z_FRB": 0.4755,
-        "z_spec": 0.4755
+        "z_ref": "Prochaska2019",
+        "z_spec": 0.4755,
+        "z_type": "spec"
     }
 }

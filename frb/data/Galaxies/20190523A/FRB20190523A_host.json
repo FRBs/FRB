@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20190523A",
+    "coord_ref": "Heintz2020",
     "cosmo": "Planck18",
     "dec": 72.47075555555556,
     "dec_FRB": 72.46972222,
@@ -52,6 +53,10 @@
         "physical": 27.21877500459637,
         "physical_err": 22.638226839264362
     },
+    "path": {
+        "P_Ox": 0.8154,
+        "P_Ox_ref": "Bhandari2022"
+    },
     "photom": {
         "DECaL_g": 22.739593271996075,
         "DECaL_g_err": 0.06014545278277811,
@@ -70,33 +75,35 @@
         "Pan-STARRS_g_err": 0.1447030007839203,
         "Pan-STARRS_g_flux": 0.005235479630275804,
         "Pan-STARRS_g_flux_err": 0.0006977658198408954,
-        "Pan-STARRS_g_ref": "Bhandari2021",
+        "Pan-STARRS_g_ref": "Bhandari2022",
         "Pan-STARRS_i": 20.86087695054977,
         "Pan-STARRS_i_err": 0.07934699952602386,
         "Pan-STARRS_i_flux": 0.016430440766758765,
         "Pan-STARRS_i_flux_err": 0.0012007577623542533,
-        "Pan-STARRS_i_ref": "Bhandari2021",
+        "Pan-STARRS_i_ref": "Bhandari2022",
         "Pan-STARRS_r": 21.904429180046872,
         "Pan-STARRS_r_err": 0.14754100143909454,
         "Pan-STARRS_r_flux": 0.006283886356671411,
         "Pan-STARRS_r_flux_err": 0.0008539191029365195,
-        "Pan-STARRS_r_ref": "Bhandari2021",
+        "Pan-STARRS_r_ref": "Bhandari2022",
         "Pan-STARRS_y": 19.882588885163486,
         "Pan-STARRS_y_err": 0.1120460033416748,
         "Pan-STARRS_y_flux": 0.04045427666227611,
         "Pan-STARRS_y_flux_err": 0.004174807838425347,
-        "Pan-STARRS_y_ref": "Bhandari2021",
+        "Pan-STARRS_y_ref": "Bhandari2022",
         "Pan-STARRS_z": 20.62576665217792,
         "Pan-STARRS_z_err": 0.09241700172424316,
         "Pan-STARRS_z_flux": 0.020402967295487923,
         "Pan-STARRS_z_flux_err": 0.0017366843395876597,
-        "Pan-STARRS_z_ref": "Bhandari2021"
+        "Pan-STARRS_z_ref": "Bhandari2022"
     },
     "ra": 207.06432916666665,
     "ra_FRB": 207.065,
     "redshift": {
         "z": 0.66,
         "z_FRB": 0.66,
-        "z_spec": 0.66
+        "z_ref": "Ravi2019",
+        "z_spec": 0.66,
+        "z_type": "spec"
     }
 }

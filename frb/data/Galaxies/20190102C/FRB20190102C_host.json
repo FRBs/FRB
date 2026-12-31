@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20190102C",
+    "coord_ref": "Mannings2021",
     "cosmo": "Planck18",
     "dec": -79.4757,
     "dec_FRB": -79.47569444,
@@ -52,13 +53,10 @@
         "SMStar_err": 210999.5126009526,
         "SMStar_ref": "Mannings2021",
         "SSFR": 0.0158064121566383,
-        "SSFR_err": NaN,
         "SSFR_ref": "Mannings2021",
         "UV_SB": 0.0025759378211431,
-        "UV_SB_err": NaN,
         "UV_SB_ref": "Mannings2021",
         "UV_global": 27.2,
-        "UV_global_err": NaN,
         "UV_global_ref": "Mannings2021",
         "UVff": 0.357010874666116,
         "UVff_err": 0.2909736813462058,
@@ -134,6 +132,10 @@
         "physical": 2.259567759129439,
         "physical_err": 4.207863943847517
     },
+    "path": {
+        "P_Ox": 0.981,
+        "P_Ox_ref": "Marnoch2026"
+    },
     "photom": {
         "DECaL_g": 21.922659925362723,
         "DECaL_g_err": 0.02270113488123994,
@@ -168,22 +170,22 @@
         "VLT_FORS2_I_err": 0.0175260202858963,
         "VLT_FORS2_I_flux": 0.018292811476661928,
         "VLT_FORS2_I_flux_err": 0.00029528368274084956,
-        "VLT_FORS2_I_ref": "Shannon2024",
+        "VLT_FORS2_I_ref": "Shannon2025",
         "VLT_FORS2_g": 21.85670726963822,
         "VLT_FORS2_g_err": 0.0132677493217158,
         "VLT_FORS2_g_flux": 0.006566245050347316,
         "VLT_FORS2_g_flux_err": 8.023983443784394e-05,
-        "VLT_FORS2_g_ref": "Shannon2024",
+        "VLT_FORS2_g_ref": "Shannon2025",
         "VLT_FORS2_u": 23.020205915155906,
         "VLT_FORS2_u_err": 0.1783414388653209,
         "VLT_FORS2_u_flux": 0.0022486280725859857,
         "VLT_FORS2_u_flux_err": 0.0003693563539472042,
-        "VLT_FORS2_u_ref": "Shannon2024",
+        "VLT_FORS2_u_ref": "Shannon2025",
         "VLT_FORS2_z": 20.552722921291654,
         "VLT_FORS2_z_err": 0.0832701340974678,
         "VLT_FORS2_z_flux": 0.021822817752239387,
         "VLT_FORS2_z_flux_err": 0.0016736928847448642,
-        "VLT_FORS2_z_ref": "Shannon2024",
+        "VLT_FORS2_z_ref": "Shannon2025",
         "WFC3_F160W": 20.436375512803128,
         "WFC3_F160W_err": 0.006,
         "WFC3_F160W_flux": 0.024291245832708606,
@@ -206,6 +208,8 @@
     "redshift": {
         "z": 0.29117,
         "z_FRB": 0.29117,
-        "z_spec": 0.29117
+        "z_ref": "Heintz2020",
+        "z_spec": 0.29117,
+        "z_type": "spec"
     }
 }
