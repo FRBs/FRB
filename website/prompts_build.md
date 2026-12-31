@@ -493,12 +493,66 @@ Use Opus. Log your work.
 
 ### Part 5: The hosts that moved
 
-`keep_photom` stops for these seven hosts. 20211203C, 20220610A and 20231229A have survey photometry in their JSONs, which belongs to the old position. 20171020A, 20221022A, 20240312D and 20250613A have none, and are built without any survey query, so that they stay without photometry (QP54).
+`keep_photom` stops for these seven hosts. 20211203C and 20231229A have survey photometry in their JSONs, which was matched to the old position; 20220610A has literature photometry only (prompt 5.1). 20171020A, 20221022A, 20240312D and 20250613A have none, and are built without any survey query, so that they stay without photometry (QP54).
 
 5.1. **Plan.** The four hosts with no photometry are built without any survey query (QP54); say which option of the build does this, and check on the laptop that it leaves `photom` empty and makes no query. The three with photometry get a new survey query. For these three, list the survey bands in the JSON now, and what a new query should return at the new position. For 20231229A, say what to expect given that its Pan-STARRS magnitudes are of the wrong detection. Write the commands in prompt 5.2, one host at a time, each into staging and with its own audit report.
 Use Opus. Log your work.
 
-5.2. **Xavier builds the moved hosts.** (The commands are written by prompt 5.1.) Commit and push the reports only.
+5.2. **Xavier builds the moved hosts.** (The commands are written by prompt 5.1.) Commit and push the reports only. On `profx`, in one terminal. 20231229A is built without photometry (QB7).
+
+```bash
+# (a) Setup. Commit and push the edits of prompt 5.1 and QB7 first; then git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+export STAGING=/mnt/tank/Astronomy/FRBs/staging
+ls -d $STAGING/moved_*
+
+# (b) The four hosts without photometry: no survey query, a few seconds each
+for h in 20171020A 20221022A 20240312D 20250613A; do
+  frb_build Hosts --frb $h --options skip_surveys --out_path $STAGING/moved_$h > $STAGING/moved_$h.log 2>&1
+  python website/build_audit.py $STAGING/moved_$h --names $h
+done
+```
+
+Expected:
+- (a) Nothing from `git status`. `ls` says that there is no such folder; if there is one, remove it first.
+- (b) `1 JSONs: 1 passed`, four times.
+
+```bash
+# (c) 20211203C and 20220610A: survey queries, about 5 minutes each
+for h in 20211203C 20220610A; do
+  frb_build Hosts --frb $h --out_path $STAGING/moved_$h > $STAGING/moved_$h.log 2>&1
+  python website/build_audit.py $STAGING/moved_$h --names $h
+  grep "Couldn't reach\|Unreadable" $STAGING/moved_$h.log | grep -v "warnings.warn("
+done
+```
+
+Expected:
+- 20211203C: `1 JSONs: 1 REVIEW`, with 4 review entries, all `GALEX_NUV`. The last command gives one line, for Pan-STARRS.
+- 20220610A: `1 JSONs: 1 passed`. The last command gives a line for Pan-STARRS, and maybe one for SDSS.
+- Both hosts are too far south for Pan-STARRS and SDSS, so these lines do no harm. **If another survey is named, or 20211203C has more than 4 review entries, a survey did not answer.** Remove the folder of this host, and build it again later.
+- If the build stops with an error (a time-out), do the same.
+
+```bash
+# (d) 20231229A: no survey query, a few seconds
+h=20231229A
+frb_build Hosts --frb $h --options skip_surveys --out_path $STAGING/moved_$h > $STAGING/moved_$h.log 2>&1
+python website/build_audit.py $STAGING/moved_$h --names $h
+```
+
+Expected: `1 JSONs: 1 REVIEW`, with 17 review entries: the old Pan-STARRS magnitudes and the E(B-V), which all go away.
+
+```bash
+# (e) Commit and push the reports only. Do not promote
+git status --short
+git add website/build_reports
+git commit -m "Audit reports of the seven hosts that moved"
+git push
+```
+
+Expected (e): seven new files, `website/build_reports/moved_*.md`, and nothing else. Keep the staging folders: prompt 5.3 promotes from them.
 
 5.3. **Review.** Read the seven reports. For each host compare the old and the new photometry band by band, and the values that depend on it. Recommend which hosts to promote, and write the promote commands. A host with a lost band is built again, not promoted.
 Use Opus. Log your work.
@@ -1258,11 +1312,65 @@ You can delete the staging folders in `/mnt/tank/Astronomy/FRBs/staging/`. Next 
 
 ### Part 5: The hosts that moved
 
+#### Answers to prompt 5.1 (2026-12-30, Claude Opus 5.6)
+
+**The commands are in prompt 5.2.** Six of the seven hosts are simple. For 20231229A there is a question, QB7: please answer it before you run prompt 5.2. I worked on `profx`, and built all seven outside the Repo.
+
+**The four hosts with no photometry** (20171020A, 20221022A, 20240312D, 20250613A). The option is `skip_surveys`. I built them with the network blocked: no call was tried, none has a `photom` section, and all four pass the audit (50 expected changes).
+
+**The three others, with new queries at the new position:**
+
+| Host | Photometry in the JSON now | With a new query | Audit |
+|---|---|---|---|
+| 20211203C | Surveys: DECaL g, r, z; DELVE g, r, i, z; WISE W3, W4 (limits). Literature: SOAR, VISTA, VLT, WISE W1, W2 | **All bands stay, with the same values.** New: `GALEX_NUV` = 21.46 ± 0.41 | `REVIEW`, 4 entries |
+| 20220610A | **Literature only:** VLT/FORS2 g, R; HAWK-I J, Ks | The same. No survey has a source within 1″ | `passed` |
+| 20231229A | Pan-STARRS g, r, i, y | Pan-STARRS g, r, i, z, y, all different; new WISE W1 to W4 | `REVIEW`, 36 entries |
+
+- **20211203C moved by only 0.5″,** so the surveys give the same source as before. It is now 0.07″ from the host in DECaL and DELVE, instead of 0.46″.
+- **`GALEX_NUV` of 20211203C** is a weak detection (2.6 sigma), 0.6″ from the host. It is new because the old build did not have it. I see no reason to reject it, but it is yours to judge in prompt 5.3.
+- **A correction:** this doc said that 20220610A has survey photometry. It does not.
+
+**20231229A: the new Pan-STARRS magnitudes are wrong too.** Pan-STARRS splits this spiral (UGC 1234) into many detections, and none is the whole galaxy:
+
+| Band | JSON now (spot in the disk, 12.3″ away) | New query (detection at the nucleus, 0.3″) |
+|---|---|---|
+| g | 15.81 | 17.20 |
+| r | 15.35 | 16.38 |
+| i | 15.15 | 14.54 |
+| z | | 14.92 |
+| y | 16.66 | 14.91 |
+
+- The paper has r = 14.27 for the galaxy, so the new r is 2 mag too faint.
+- The bands do not belong together: r − i = 1.84 is not the colour of a spiral galaxy. The detection covers a different part of the galaxy in each band.
+- WISE (W1 = 15.69) is a point-source fit to a galaxy that is much larger than the WISE beam, so it is probably too faint as well.
+- `Mstar` comes from the literature (`Leung2025b_CIGALE`), and does not depend on this photometry.
+
+**A trap in the build.** If a survey does not answer the first check, the build only prints a warning, and goes on as if the host were outside the survey. The bands of this survey are then missing. So prompt 5.2 keeps the log of each build and looks for these warnings.
+
+#### Questions
+
+- **QB7. Shall 20231229A have no photometry?** I recommend yes: neither the old nor the new magnitudes describe the galaxy. The same was done in October for M81 (20200120E), where `Survey_match` skips the surveys. If you agree, I also set `Survey_match` of 20231229A in `public_hosts.csv` to `Pan-STARRS:skip,WISE:skip`, so that a later rebuild does not bring the magnitudes back. The r = 14.27 of the paper could be added as literature photometry in Part 7. The alternative is to take the new magnitudes as they are.
+>A. I agree (no photometry for 20231229A)
+
+**Done (QB7).** 20231229A is built with `skip_surveys`, and gets no `photom` section.
+
+- **`public_hosts.csv`:** `Survey_match` of 20231229A is now `Pan-STARRS:skip,WISE:skip`. No other cell changed. A later rebuild with survey queries then leaves these two surveys out. SDSS did not answer in my test, so I don't know if it has this galaxy; `skip_surveys` avoids it for now.
+- **Prompt 5.2** and `build_batches.csv` have only this option for the host. The audit says `REVIEW`, with 17 entries, because it cannot know that the magnitudes should go. That is right, and prompt 5.3 accepts them by name (`--reviewed`).
+- **For Part 7:** r = 14.27 of the paper could be added as literature photometry.
+
 ### Part 6: Close the rebuild
 
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 5, prompt 5.1 (2026-12-30, Claude Opus 5.6)
+
+- **Built** all seven moved hosts outside the Repo: four with `skip_surveys` and the network blocked, three with new survey queries. Five pass the audit; 20211203C and 20231229A need a review, as planned.
+- **Found** that Pan-STARRS has no usable magnitudes for 20231229A (QB7), that 20220610A has no survey photometry, and that the build skips a survey that does not answer.
+- **Wrote** the commands of prompt 5.2.
+- **After the answer to QB7 (no photometry for 20231229A):** set its `Survey_match` in `public_hosts.csv`, and updated prompt 5.2.
+- **Changed no code and no JSON.** No question is open.
 
 ### Part 4, prompt 4.13, batch 5 (2026-12-30, Claude Opus 5.6)
 

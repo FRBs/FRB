@@ -144,6 +144,6 @@ FRB,batch,options,photometry,z_type,expected_changes,gdb_products,gdb_files,gdb_
 20211203C,moved,,surveys+literature,spec,16,,,,new survey query at the new position (Part 5)
 20220610A,moved,,literature,spec,18,,,,new survey query at the new position (Part 5)
 20221022A,moved,skip_surveys,none,spec,13,,,,
-20231229A,moved,,surveys,spec,14,,,,new survey query at the new position (Part 5)
+20231229A,moved,skip_surveys,surveys,spec,14,,,,no photometry: Pan-STARRS splits the galaxy (QB7)
 20240312D,moved,skip_surveys,none,spec,11,,,,
 20250613A,moved,skip_surveys,none,spec,13,,,,

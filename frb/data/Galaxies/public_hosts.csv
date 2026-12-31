@@ -90,7 +90,7 @@ FRB,Coord,Coord_ref,P_Ox,P_Ox_ref,z,z_err,z_type,z_ref,Projects,References,CIGAL
 20190303A,13h51m59.86s +48d07m14.04s,Michilli2023,0.976179,Leung+2025,0.0644,,spec,Michilli2023,CHIME,leung2025,,,,,,,,,,
 20231206A,07h29m46.35s +56d15m11.68s,Leung+2025,0.989186,Leung+2025,0.0659,,spec,Rines2000,CHIME,leung2025,,,,,,,,,,
 20231223C,17h18m10.66s +29d29m45.05s,Leung+2025,0.95342,Leung+2025,0.1059,,spec,Leung+2025,CHIME,leung2025,,,,,,,,,,
-20231229A,01h45m51.810s +35d06m39.19s,FRB_IMG,0.998038,Leung+2025,0.019,,spec,Yu2022,CHIME,leung2025,,,,,,,Coord: nucleus of UGC 1234; confirmed on Pan-STARRS images to 0.3 arcsec. The position printed in Leung+2025 is in the outer disk,,,
+20231229A,01h45m51.810s +35d06m39.19s,FRB_IMG,0.998038,Leung+2025,0.019,,spec,Yu2022,CHIME,leung2025,,,,,,,Coord: nucleus of UGC 1234; confirmed on Pan-STARRS images to 0.3 arcsec. The position printed in Leung+2025 is in the outer disk,,,"Pan-STARRS:skip,WISE:skip"
 20231230A,04h51m09.39s +02d22m05.02s,Leung+2025,0.917597,Leung+2025,0.0298,,spec,Rines2003,CHIME,leung2025,,,,,,,,"DECaL_g,DECaL_r,DECaL_z",,
 20231230D,07h55m02.57s +08d30m50.57s,Muller2026,0.992,Marnoch2026,0.505,,spec,Muller2026,CRAFT,muller2026,,X-shooter,,,,,,,,
 20240117B,03h35m30.601s -15d51m08.36s,Gordon2025,0.984,Marnoch2026,0.643,,spec,Muller2026,CRAFT,muller2026,,X-shooter,,,,,,,,
