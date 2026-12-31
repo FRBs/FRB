@@ -1,4 +1,4 @@
-# Build the JSONs and Ingest the Missing Data
+# Build the JSONs
 
 ## Goals
 
@@ -6,7 +6,7 @@ The checks of the differences between the FRB Repo and the Italian spreadsheet a
 
 1. Put the reference of each position, redshift, P(O|x), DM and RM into the JSONs (new code in the builds).
 2. Rebuild all FRB JSONs and all host JSONs, so that they match the tables.
-3. Fill in data that the sheet has and the Repo lacks, for the hosts that are already in the Repo.
+3. Fill in data that the sheet has and the Repo lacks, for the hosts that are already in the Repo. **This is now in `prompts_ingest.md`.**
 
 It replaces prompt 9 of `Even more Priority 2` and the four `Missing data` prompts of `prompts_differences.md`.
 
@@ -80,7 +80,7 @@ Every build in this doc follows the same five rules.
 | 4 | Host JSONs: pilot and batches | `profx` | About 141 host JSONs |
 | 5 | Host JSONs: the hosts that moved | `profx` | 7 host JSONs |
 | 6 | Close the rebuild | Laptop | None |
-| 7 | Missing data: plan, then one paper at a time | Both | Only the hosts of each paper |
+| 7 | Missing data: plan, then one paper at a time (now in `prompts_ingest.md`) | Both | Only the hosts of each paper |
 
 The rebuild (Parts 2 to 6) comes before the missing data (Part 7). The changes of the rebuild are known and already decided, so they are easier to check alone. Each paper of Part 7 then changes a few keys of a few hosts, on top of a clean state. Xavier agreed to this order (QP53), knowing that hosts with new literature values are built twice.
 
@@ -568,29 +568,7 @@ Use Opus. Log your work.
 
 ### Part 7: Missing data
 
-For the hosts that are already in the Repo. Values from the literature go into new or extended tables in `frb/data/Galaxies/Literature/`. The counts are from `website/reconcile_ingest.csv`: 256 values to ingest from papers, 91 with no usable source, and 30 stellar masses of DSA hosts.
-
-7.1. **Stellar masses of the DSA hosts.** `sharma2024_derived.csv` has `Mstar` for all 30 hosts (prompt 8b of `prompts_differences.md`), and 27 agree with the sheet. Read Sharma2024 and Law2024 for the other three (20220207C, 20220319D, 20221012A), and say which value is right. Explain how the stellar mass, the total formed mass and their errors in the paper relate to `sharma2024_orig.csv` and `sharma2024_derived.csv`. Also say what to do with the notebook `Massage_Sharma2024.ipynb`, which would bring back the older fits of 20221027A and 20221029A. Change no data.
-Use Opus. Log your work.
-
-7.2. **Plan.** For the 256 values to ingest from papers: group them by paper and quantity, say which PDFs are needed, and propose the literature tables to create or extend, their place in `all_refs.csv`, and the changes to `FRBs_base.csv` for the RMs. For each table say which existing value it would replace in a JSON, if any. Flag the cases that need care: the RM sign in Verdi2026, upper and lower limits on the nebular SFR, values without an error, and the possible copy between 20230526A and 20231226A. Propose the order of the papers, the safest first. Change no data.
-Use Opus. Log your work.
-
-7.3. **One paper: check.** I have approved the plan and downloaded the PDF of [paper]. Check the sheet values of [paper] against the PDF, value by value. List the ones that agree, the ones that differ, and the ones that are not in the paper. Change no data.
-Use Opus. Log your work.
-
-7.4. **One paper: table and trial.** I have answered your questions on [paper]. Write its literature table and its entry in `all_refs.csv`, and add the new keys to `build_expected.csv`. Build the affected hosts into a staging folder on the laptop, as in prompt 3.4, and run the audit: only the new keys of these hosts may change. Add a test if the table has a new kind of value. Write the commands for `profx` in prompt 7.5.
-Use Opus. Log your work.
-
-7.5. **Xavier builds the hosts of the paper.** (The commands are written by prompt 7.4.) Audit, promote, commit and push.
-
-Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2.
-
-7.6. **Values with no usable source (91).** For the sizes (`Reff`, `Reff_kpc`), the line fluxes with no reference, and the three SFRs marked `?`, say what can be traced to a paper and what should be dropped.
-Use Opus. Log your work.
-
-7.7. **Close.** Run `reconcile_website.py` and report what is still only in the sheet, and why. Then I go to the Wrap-up prompt of `prompts_differences.md`.
-Use Opus. Log your work.
+**Moved.** Prompts 7.1 to 7.7 are now in `website/prompts_ingest.md`, with the same numbers and their own Context, Q&A and Logs. Do not execute them from here.
 
 ## Q&A
 
@@ -1360,9 +1338,12 @@ You can delete the staging folders in `/mnt/tank/Astronomy/FRBs/staging/`. Next 
 
 ### Part 6: Close the rebuild
 
-### Part 7: Missing data
-
 ## Logs
+
+### Part 7 moved (2026-12-30, Claude Opus 5.6)
+
+- **Moved** prompts 7.1 to 7.7 to `website/prompts_ingest.md`. This doc now ends with Part 6.
+- **Updated** the names of the two docs in `prompts_differences.md`.
 
 ### Part 5, prompt 5.1 (2026-12-30, Claude Opus 5.6)
 

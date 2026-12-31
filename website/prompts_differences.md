@@ -28,7 +28,8 @@ Claude checks and recommends. A human makes each final decision.
 | `reconcile_ingest.csv` | 445 values that only one side has, with a `suggested_action` |
 | `reconcile_papers.csv` | 80 papers: DOI or link, how many open rows each settles, the PDF name to use, `have_pdf` |
 | `reconcile_website.py`, `reconcile_lib/` | The script that writes the four files above, and its modules |
-| `prompts_build+ingest.md` | The prompts for the rebuild of the JSONs and for the missing data (added by prompt 8c) |
+| `prompts_build.md` | The prompts for the rebuild of the JSONs (added by prompt 8c) |
+| `prompts_ingest.md` | The prompts for the missing data (split off from `prompts_build.md`) |
 | `link_sheet_and_repo.md`, `link_sheet_and_repo.csv`, `link_sheet_refs.csv` | The mapping. The `.md` still describes the October state |
 
 The script and its modules were moved from `prompts/` to `website/` after they were written. Setup, prompt 1 corrected their paths.
@@ -306,15 +307,15 @@ Deprecate or remove these prompts from this doc.
 Use Fable for this step
 Log you work.
 
-9. **Moved (prompt 8c).** This prompt is now Parts 1 to 6 of `website/prompts_build+ingest.md`, in smaller steps. Do not execute it from here.
+9. **Moved (prompt 8c).** This prompt is now Parts 1 to 6 of `website/prompts_build.md`, in smaller steps. Do not execute it from here.
 
 ### Missing data
 
-**Moved (prompt 8c).** The four prompts of this section are now Part 7 of `website/prompts_build+ingest.md`. Do not execute them from here.
+**Moved (prompt 8c).** The four prompts of this section are now prompts 7.1 to 7.7 of `website/prompts_ingest.md`. Do not execute them from here.
 
 ### Wrap-up
 
-Run this after `website/prompts_build+ingest.md` is done.
+Run this after `website/prompts_build.md` and `website/prompts_ingest.md` are done.
 
 1. Update `website/link_sheet_and_repo.md` to the current state, and write a short summary of what changed in the Repo, what remains open, and the list of sheet-side errors for Tarraneh and Matteo.
 Use Fable. Log your work.
