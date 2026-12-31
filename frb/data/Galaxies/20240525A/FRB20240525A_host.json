@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20240525A",
+    "coord_ref": "Gordon2025",
     "cosmo": "Planck18",
     "dec": -6.889305555555555,
     "dec_FRB": -6.889611111,
@@ -11,11 +12,17 @@
         "physical": 5.35683764705913,
         "physical_err": 2.098425329957962
     },
+    "path": {
+        "P_Ox": 0.998,
+        "P_Ox_ref": "Marnoch2026"
+    },
     "ra": 6.782874999999999,
     "ra_FRB": 6.782875,
     "redshift": {
         "z": 0.3266,
         "z_FRB": 0.3266,
-        "z_spec": 0.3266
+        "z_ref": "Gordon2025",
+        "z_spec": 0.3266,
+        "z_type": "spec"
     }
 }

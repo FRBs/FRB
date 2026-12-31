@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20230730A",
+    "coord_ref": "Leung+2025",
     "cosmo": "Planck18",
     "dec": 33.16066388888889,
     "dec_FRB": 33.159296,
@@ -10,6 +11,10 @@
         "ang_best_err": 9.701810831190663,
         "physical": 17.931199412501723,
         "physical_err": 34.53201502465063
+    },
+    "path": {
+        "P_Ox": 0.951931,
+        "P_Ox_ref": "Leung+2025"
     },
     "photom": {
         "EBV": 0.537,
@@ -31,6 +36,8 @@
     "redshift": {
         "z": 0.2115,
         "z_FRB": 0.2115,
-        "z_spec": 0.2115
+        "z_ref": "Leung+2025",
+        "z_spec": 0.2115,
+        "z_type": "spec"
     }
 }

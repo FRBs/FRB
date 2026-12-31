@@ -1,21 +1,24 @@
 {
     "FRB": "FRB20241027B",
+    "coord_ref": "Gordon2025",
     "cosmo": "Planck18",
     "dec": -20.703722222222222,
     "dec_FRB": -20.703527778,
     "offsets": {
-        "ang_avg": 4.7071833351428545,
-        "ang_avg_err": 0.6376030097920139,
+        "ang_avg": 4.70718333514285,
+        "ang_avg_err": 0.637603009792014,
         "ang_best": 4.682950123937325,
-        "ang_best_err": 0.6380633562751953,
+        "ang_best_err": 0.638063356275195,
         "physical": 23.238147573132892,
-        "physical_err": 3.1662541862958995
+        "physical_err": 3.166254186295898
     },
     "ra": 36.030375,
     "ra_FRB": 36.029,
     "redshift": {
         "z": 0.336,
         "z_FRB": 0.336,
-        "z_spec": 0.336
+        "z_ref": "Gordon2025",
+        "z_spec": 0.336,
+        "z_type": "spec"
     }
 }

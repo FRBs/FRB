@@ -1,21 +1,19 @@
 {
     "FRB": "FRB20231025C",
+    "coord_ref": "Leung+2025",
     "cosmo": "Planck18",
     "dec": 33.23752777777778,
     "dec_FRB": 33.237985,
     "offsets": {
-        "ang_avg": 16.141587214957486,
-        "ang_avg_err": 7.9561030649493,
+        "ang_avg": 16.141587214957482,
+        "ang_avg_err": 7.956103064949298,
         "ang_best": 8.987443347962326,
-        "ang_best_err": 10.699595807775175,
-        "physical": NaN,
-        "physical_err": NaN
+        "ang_best_err": 10.699595807775177
+    },
+    "path": {
+        "P_Ox": 0.948,
+        "P_Ox_ref": "Leung+2025"
     },
     "ra": 71.97429166666664,
-    "ra_FRB": 71.977226,
-    "redshift": {
-        "z": NaN,
-        "z_FRB": NaN,
-        "z_spec": NaN
-    }
+    "ra_FRB": 71.977226
 }

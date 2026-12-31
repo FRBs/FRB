@@ -1,21 +1,28 @@
 {
     "FRB": "FRB20240215A",
+    "coord_ref": "Connor2025",
     "cosmo": "Planck18",
     "dec": 70.23227222222222,
     "dec_FRB": 70.232361,
     "offsets": {
-        "ang_avg": 0.9320221833493632,
-        "ang_avg_err": 0.4995740213331021,
+        "ang_avg": 0.9320221833493627,
+        "ang_avg_err": 0.4995740213331022,
         "ang_best": 0.4777579163167315,
         "ang_best_err": 0.6752260562904994,
         "physical": 1.69118945408702,
         "physical_err": 2.3901962615857753
+    },
+    "path": {
+        "P_Ox": 0.99,
+        "P_Ox_ref": "Connor2025"
     },
     "ra": 268.44154166666664,
     "ra_FRB": 268.44125,
     "redshift": {
         "z": 0.21,
         "z_FRB": 0.21,
-        "z_spec": 0.21
+        "z_ref": "Connor2025",
+        "z_spec": 0.21,
+        "z_type": "spec"
     }
 }

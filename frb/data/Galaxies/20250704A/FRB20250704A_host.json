@@ -1,21 +1,28 @@
 {
     "FRB": "FRB20250704A",
+    "coord_ref": "Dong2026",
     "cosmo": "Planck18",
     "dec": 24.960169444444443,
     "dec_FRB": 24.96,
     "offsets": {
-        "ang_avg": 5.896773058390098,
-        "ang_avg_err": 3.080585500646158,
+        "ang_avg": 3.929105204953218,
+        "ang_avg_err": 2.784220063056463,
         "ang_best": 1.3675021933841798,
-        "ang_best_err": 5.477618241113814,
+        "ang_best_err": 3.783343937366214,
         "physical": 2.9022891279481278,
-        "physical_err": 11.625306303087413
+        "physical_err": 8.029499352782137
+    },
+    "path": {
+        "P_Ox": 0.9,
+        "P_Ox_ref": "Dong2026"
     },
     "ra": 108.449625,
     "ra_FRB": 108.45,
     "redshift": {
         "z": 0.113,
         "z_FRB": 0.113,
-        "z_spec": 0.113
+        "z_ref": "Dong2026",
+        "z_spec": 0.113,
+        "z_type": "spec"
     }
 }

@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20230718A",
+    "coord_ref": "FRB_IMG",
     "cosmo": "Planck18",
     "dec": -40.45129722222222,
     "dec_FRB": -40.451931944,
@@ -12,7 +13,8 @@
         "physical_err": 0.446462155104865
     },
     "path": {
-        "P_Ox": 0.94
+        "P_Ox": 0.94,
+        "P_Ox_ref": "Glowacki2024"
     },
     "photom": {
         "DELVE_z": 15.98155907735347,
@@ -42,6 +44,8 @@
     "redshift": {
         "z": 0.0359,
         "z_FRB": 0.0359,
-        "z_spec": 0.0359
+        "z_ref": "Glowacki2024",
+        "z_spec": 0.0359,
+        "z_type": "spec"
     }
 }
