@@ -308,8 +308,10 @@ Expected (f): `Promoted: 35`; only `?? website/build_reports/batch1.md`; then `3
 
 Do not run an audit again after its commit: the report would then list every change as missing. Next is prompt 4.5, for batch 1.
 
-4.5. **Batch report.** I have run batch [name]. Read its report and check on the laptop that the committed JSONs match `build_expected.csv`. List the hosts that were not promoted and why. Then write the commands for the next batch in prompt 4.4, or say that the batches are done.
+4.5. **Batch report.** I have run batch 1. Read its report and check on the laptop that the committed JSONs match `build_expected.csv`. List the hosts that were not promoted and why. Then write the commands for the next batch in prompt 4.6, or say that the batches are done.
 Use Opus. Log your work.
+
+4.6 **Batch 2**
 
 Repeat 4.4 and 4.5 until all batches are done.
 
