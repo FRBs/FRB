@@ -1,6 +1,6 @@
 # Audit of `pilot`
 
-Written by `website/build_audit.py`. Compared with commit `761369cc`.
+Written by `website/build_audit.py`. Compared with commit `5f9bcd4d`.
 
 ## Summary
 
@@ -38,11 +38,11 @@ None.
 
 ## All JSONs
 
-| JSON | Status | expected | unexpected | missing | review | ignored |
-|---|---|---|---|---|---|---|
-| FRB20180301A_host.json | passed | 29 |  |  |  |  |
-| FRB20180916B_host.json | passed | 5 |  |  |  |  |
-| FRB20180924B_host.json | passed | 9 |  |  |  |  |
-| FRB20190614D_host.json | passed | 5 |  |  |  |  |
-| FRB20230814F_host.json | passed | 43 |  |  |  |  |
-| FRB20240119A_host.json | passed | 11 |  |  |  |  |
+| JSON | Status | expected | unexpected | missing | review | ignored | Promoted |
+|---|---|---|---|---|---|---|---|
+| FRB20180301A_host.json | passed | 29 |  |  |  |  | yes |
+| FRB20180916B_host.json | passed | 5 |  |  |  |  | yes |
+| FRB20180924B_host.json | passed | 9 |  |  |  |  | yes |
+| FRB20190614D_host.json | passed | 5 |  |  |  |  | yes |
+| FRB20230814F_host.json | passed | 43 |  |  |  |  | yes |
+| FRB20240119A_host.json | passed | 11 |  |  |  |  | yes |
