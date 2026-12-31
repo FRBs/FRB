@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20190303A",
+    "coord_ref": "Michilli2023",
     "cosmo": "Planck18",
     "dec": 48.12056666666667,
     "dec_FRB": 48.115997,
@@ -20,6 +21,10 @@
         "ang_best_err": 20.05359554636167,
         "physical": 21.088903023370666,
         "physical_err": 25.667384498611355
+    },
+    "path": {
+        "P_Ox": 0.976179,
+        "P_Ox_ref": "Leung+2025"
     },
     "photom": {
         "2MASS_h": 14.579505920410156,
@@ -109,6 +114,8 @@
     "redshift": {
         "z": 0.0644,
         "z_FRB": 0.0644,
-        "z_spec": 0.0644
+        "z_ref": "Michilli2023",
+        "z_spec": 0.0644,
+        "z_type": "spec"
     }
 }

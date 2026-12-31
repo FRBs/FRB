@@ -1,16 +1,17 @@
 {
     "FRB": "FRB20240209A",
+    "coord_ref": "Eftekhari2025",
     "cosmo": "Planck18",
     "dec": 86.0609,
     "dec_FRB": 86.0644444,
     "derived": {
         "Mstar": 218776162394.9552,
         "Mstar_loerr": 4979953444.731934,
-        "Mstar_ref": "Eftekhari2024",
+        "Mstar_ref": "Eftekhari2025",
         "Mstar_uperr": 5095951461.878601,
         "SFR_SED": 0.36,
         "SFR_SED_err": 999.0,
-        "SFR_SED_ref": "Eftekhari2024"
+        "SFR_SED_ref": "Eftekhari2025"
     },
     "offsets": {
         "ang_avg": 15.778499419210583,
@@ -20,13 +21,17 @@
         "physical": 39.697158925688456,
         "physical_err": 4.9302853005618
     },
+    "path": {
+        "P_Ox": 0.99,
+        "P_Ox_ref": "Shah2025"
+    },
     "photom": {
         "EBV": 0.1011,
         "GMOS_N_r": 16.789960076457316,
         "GMOS_N_r_err": 0.02,
         "GMOS_N_r_flux": 0.6982580700385601,
         "GMOS_N_r_flux_err": 0.012862388985068647,
-        "GMOS_N_r_ref": "Eftekhari2024",
+        "GMOS_N_r_ref": "Eftekhari2025",
         "Pan-STARRS_g": 18.108955192229285,
         "Pan-STARRS_g_err": 0.010061999782919884,
         "Pan-STARRS_g_flux": 0.20721343846845594,
@@ -69,6 +74,8 @@
     "redshift": {
         "z": 0.1384,
         "z_FRB": 0.1384,
-        "z_spec": 0.1384
+        "z_ref": "Eftekhari2025",
+        "z_spec": 0.1384,
+        "z_type": "spec"
     }
 }

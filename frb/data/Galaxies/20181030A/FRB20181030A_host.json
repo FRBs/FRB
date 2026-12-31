@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20181030A",
+    "coord_ref": "Bhardwaj2021b",
     "cosmo": "Planck18",
     "dec": 73.76497777777777,
     "dec_FRB": 73.751389,
@@ -94,6 +95,8 @@
     "redshift": {
         "z": 0.0039,
         "z_FRB": 0.0039,
-        "z_spec": 0.0039
+        "z_ref": "Bhardwaj2021b",
+        "z_spec": 0.0039,
+        "z_type": "spec"
     }
 }

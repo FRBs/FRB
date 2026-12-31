@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20231020B",
+    "coord_ref": "PastorMarazuela2025",
     "cosmo": "Planck18",
     "dec": -37.76984722222222,
     "dec_FRB": -37.769877778,
@@ -13,12 +14,16 @@
         "SFR_SED_ref": "PastorMarazuela2025"
     },
     "offsets": {
-        "ang_avg": 0.5038025690864596,
-        "ang_avg_err": 0.2631307355751516,
+        "ang_avg": 0.5038025690864595,
+        "ang_avg_err": 0.2631307355751515,
         "ang_best": 0.16173797915862714,
-        "ang_best_err": 0.43156224080289574,
+        "ang_best_err": 0.43156224080289596,
         "physical": 0.9925938198496757,
-        "physical_err": 2.648518395801798
+        "physical_err": 2.6485183958017995
+    },
+    "path": {
+        "P_Ox": 0.9984,
+        "P_Ox_ref": "PastorMarazuela2025"
     },
     "photom": {
         "DECaL_g": 22.720648579053048,
@@ -56,18 +61,15 @@
         "WISE_W3_err": 1.32,
         "WISE_W3_flux": 0.00039483993599919126,
         "WISE_W3_flux_err": 0.00048003254679624346,
-        "WISE_W3_ref": "PastorMarazuela2025",
-        "WISE_W4": null,
-        "WISE_W4_err": null,
-        "WISE_W4_flux": null,
-        "WISE_W4_flux_err": null,
-        "WISE_W4_ref": "PastorMarazuela2025"
+        "WISE_W3_ref": "PastorMarazuela2025"
     },
     "ra": 57.27816666666666,
     "ra_FRB": 57.278208333,
     "redshift": {
         "z": 0.4775,
         "z_FRB": 0.4775,
-        "z_spec": 0.4775
+        "z_ref": "PastorMarazuela2025",
+        "z_spec": 0.4775,
+        "z_type": "spec"
     }
 }

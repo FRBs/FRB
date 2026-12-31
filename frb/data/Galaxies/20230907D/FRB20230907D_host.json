@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20230907D",
+    "coord_ref": "PastorMarazuela2025",
     "cosmo": "Planck18",
     "dec": 8.658252777777777,
     "dec_FRB": 8.658091667,
@@ -13,12 +14,16 @@
         "SFR_SED_ref": "PastorMarazuela2025"
     },
     "offsets": {
-        "ang_avg": 1.0885412888083743,
-        "ang_avg_err": 0.4314185357122769,
+        "ang_avg": 1.0885412888083745,
+        "ang_avg_err": 0.4314185357122766,
         "ang_best": 0.941356050217936,
         "ang_best_err": 0.45583489051963694,
         "physical": 5.685142378852413,
         "physical_err": 2.7529288766485074
+    },
+    "path": {
+        "P_Ox": 0.9585,
+        "P_Ox_ref": "PastorMarazuela2025"
     },
     "photom": {
         "DECaL_g": 20.51617249830141,
@@ -68,6 +73,8 @@
     "redshift": {
         "z": 0.4638,
         "z_FRB": 0.4638,
-        "z_spec": 0.4638
+        "z_ref": "PastorMarazuela2025",
+        "z_spec": 0.4638,
+        "z_type": "spec"
     }
 }

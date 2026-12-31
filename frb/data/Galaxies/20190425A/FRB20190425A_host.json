@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20190425A",
+    "coord_ref": "Bhardwaj2024",
     "cosmo": "Planck18",
     "dec": 21.5767,
     "dec_FRB": 21.576388889,
@@ -13,18 +14,20 @@
         "SFR_SED_ref": "Bhardwaj2024"
     },
     "offsets": {
-        "ang_avg": 43.59750815483732,
-        "ang_avg_err": 10.800729472924841,
+        "ang_avg": 43.59750815483733,
+        "ang_avg_err": 10.80072947292484,
         "ang_best": 41.86170525846688,
-        "ang_best_err": 10.939322138156246,
+        "ang_best_err": 10.939322138156236,
         "physical": 27.025080235267065,
-        "physical_err": 7.0622077308547055
+        "physical_err": 7.062207730854698
     },
     "ra": 255.6625,
     "ra_FRB": 255.675,
     "redshift": {
         "z": 0.03122,
         "z_FRB": 0.03122,
-        "z_spec": 0.03122
+        "z_ref": "Abdurrouf2022",
+        "z_spec": 0.03122,
+        "z_type": "spec"
     }
 }

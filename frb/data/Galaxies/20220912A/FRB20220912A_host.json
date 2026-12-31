@@ -1,16 +1,17 @@
 {
     "FRB": "FRB20220912A",
+    "coord_ref": "Ravi2023b",
     "cosmo": "Planck18",
     "dec": 48.7066,
     "dec_FRB": 48.7066411,
     "derived": {
         "Mstar": 10000000000.0,
         "Mstar_loerr": 2056717652.7571783,
-        "Mstar_ref": "Ravi2023",
+        "Mstar_ref": "Ravi2023b",
         "Mstar_uperr": 2589254117.941662,
         "SFR_nebular": 0.1,
         "SFR_nebular_err": -998.0,
-        "SFR_nebular_ref": "Ravi2023"
+        "SFR_nebular_ref": "Ravi2023b"
     },
     "offsets": {
         "ang_avg": 0.5242710003282615,
@@ -19,6 +20,10 @@
         "ang_best_err": 0.004999906412386794,
         "physical": 0.7914103428125064,
         "physical_err": 0.007547923912211972
+    },
+    "path": {
+        "P_Ox": 0.95,
+        "P_Ox_ref": "Ravi2023b"
     },
     "photom": {
         "EBV": 0.203,
@@ -64,6 +69,8 @@
     "redshift": {
         "z": 0.0771,
         "z_FRB": 0.0771,
-        "z_spec": 0.0771
+        "z_ref": "Ravi2023b",
+        "z_spec": 0.0771,
+        "z_type": "spec"
     }
 }

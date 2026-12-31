@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20240304B",
+    "coord_ref": "Caleb2026",
     "cosmo": "Planck18",
     "dec": 11.81295277777778,
     "dec_FRB": 11.813016667,
@@ -10,12 +11,16 @@
         "Mstar_uperr": 548470.0
     },
     "offsets": {
-        "ang_avg": 0.5224413991136938,
-        "ang_avg_err": 0.2979110612433358,
+        "ang_avg": 0.5224413991136931,
+        "ang_avg_err": 0.29791106124333583,
         "ang_best": 0.23000120000257418,
-        "ang_best_err": 0.4174593039654067,
+        "ang_best_err": 0.4174593039654063,
         "physical": 1.9547359824753556,
-        "physical_err": 3.5479063703631306
+        "physical_err": 3.547906370363127
+    },
+    "path": {
+        "P_Ox": 0.975,
+        "P_Ox_ref": "Caleb2026"
     },
     "photom": {
         "EBV": 0.023,
@@ -35,6 +40,8 @@
     "redshift": {
         "z": 2.148,
         "z_FRB": 2.148,
-        "z_spec": 2.148
+        "z_ref": "Caleb2026",
+        "z_spec": 2.148,
+        "z_type": "spec"
     }
 }

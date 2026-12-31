@@ -1,16 +1,17 @@
 {
     "FRB": "FRB20200223B",
+    "coord_ref": "Alam2015",
     "cosmo": "Planck18",
     "dec": 28.83127777777778,
     "dec_FRB": 28.831,
     "derived": {
         "Mstar": 56000000000.0,
         "Mstar_loerr": 9300000000.0,
-        "Mstar_ref": "Ibik2024a",
+        "Mstar_ref": "Ibik2024",
         "Mstar_uperr": 11400000000.0,
         "SFR_SED": 0.59,
         "SFR_SED_err": 0.04,
-        "SFR_SED_ref": "Ibik2024a"
+        "SFR_SED_ref": "Ibik2024"
     },
     "offsets": {
         "ang_avg": 24.168915994488614,
@@ -19,6 +20,10 @@
         "ang_best_err": 16.04511599824923,
         "physical": 17.11761355945882,
         "physical_err": 19.30497838044632
+    },
+    "path": {
+        "P_Ox": 0.899,
+        "P_Ox_ref": "Ibik2024"
     },
     "photom": {
         "DECaL_g": 16.54287823282273,
@@ -100,6 +105,8 @@
     "redshift": {
         "z": 0.06024,
         "z_FRB": 0.06024,
-        "z_spec": 0.06024
+        "z_ref": "Cui2012",
+        "z_spec": 0.06024,
+        "z_type": "spec"
     }
 }
