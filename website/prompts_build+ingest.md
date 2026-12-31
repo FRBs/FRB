@@ -22,7 +22,7 @@ It replaces prompt 9 of `Even more Priority 2` and the four `Missing data` promp
 | `frb/data/Galaxies/public_hosts.csv` | 148 hosts. Has the approved positions, redshifts and P(O\|x), and the columns `Coord_ref`, `P_Ox_ref`, `z_err`, `z_type` and `z_ref` |
 | Literature tables | Have the changes of prompts 4c and 8b (two host positions, `eftekhari2023_nebular.csv`, `sharma2024_derived.csv`) |
 | FRB JSONs (236) | **Done** (Part 2, commit `41e340c4`): all agree with the table and have the reference keys |
-| Host JSONs (148) | 74 rebuilt (pilot, batches 1 and 2, Part 4): they agree with the tables and have the reference keys. The other 74 are old |
+| Host JSONs (148) | 104 rebuilt (pilot, batches 1 to 3, Part 4): they agree with the tables and have the reference keys. The other 44 are old |
 | Build code | FRBs: writes the reference columns (prompt 2.1). Hosts: writes the reference columns (prompts 3.1 to 3.3) |
 | `website/reconcile_decisions.csv` | 146 rows, all with a verdict and signed |
 
@@ -399,9 +399,54 @@ Do not run the audit again after the commit.
 4.9. **Batch report.** I have run batch 3. Read its report and check that the committed JSONs match `build_expected.csv`. List the hosts that were not promoted and why. Then write the commands for batch 4 in prompt 4.10.
 Use Opus. Log your work.
 
-4.10. **Batch 4**
+4.10. **Batch 4.** (The commands are written by prompt 4.9.) 19 hosts, of CRAFT and Gordon2023, without files in `$FRB_GDB`. On `profx`, in one terminal.
 
-Repeat 4.9 and 4.10 until all batches (4 and 5) are done.
+```bash
+# (a) Setup. Commit and push the edits of prompt 4.9 first; then git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build into its own staging folder (which must not exist yet): about 10 seconds, no survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/batch4
+export HOSTS=20190520B,20210117A,20210320C,20210410D,20220105A,20220501C,20220725A,20220918A,20221106A,20230526A,20230708A,20230902A,20231226A,20231230D,20240117B,20240201A,20240210A,20240304A,20240310A
+ls $FRB_STAGE
+frb_build Hosts --frb $HOSTS --options keep_photom --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (c) Audit. Copies nothing
+python website/build_audit.py $FRB_STAGE --names $HOSTS
+```
+
+Expected:
+- (a) Nothing from `git status`.
+- (b) `ls` says that the folder does not exist; then `All done!` and `19`.
+- (c) `19 JSONs: 19 passed`. The report `website/build_reports/batch4.md` has 150 expected changes, and 0 unexpected and missing. **If a JSON does not pass, do not promote.** Commit and push the report only, and run prompt 4.11.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names $HOSTS --promote
+git status --short | grep -v 'frb/data/Galaxies/.*_host.json'
+git diff --stat -- frb/data | tail -1
+
+# (e) Commit and push
+git add frb/data/Galaxies website/build_reports
+git commit -m "Rebuild the host JSONs of batch 4 (19)"
+git push
+```
+
+Expected (d): `Promoted: 19`; only `?? website/build_reports/batch4.md`; then `19 files changed, 214 insertions(+), 81 deletions(-)`. To undo (d) before the commit: `git restore frb/data/Galaxies`.
+
+Do not run the audit again after the commit.
+
+4.11. **Batch report.** I have run batch 4. Read its report and check that the committed JSONs match `build_expected.csv`. List the hosts that were not promoted and why. Then write the commands for batch 5, the last one, in prompt 4.12.
+Use Opus. Log your work.
+
+4.12. **Batch 5**
+
+4.13. **Batch report.** I have run batch 5. Read its report and check that the committed JSONs match `build_expected.csv`. List the hosts that were not promoted and why, and say whether the batches are done.
+Use Opus. Log your work.
 
 ### Part 5: The hosts that moved
 
@@ -1099,6 +1144,26 @@ The numbers in prompt 4.6 come from a rehearsal in a temporary clone of the Repo
 
 The numbers in prompt 4.8 come from a rehearsal in a temporary clone of the Repo: 30 passed and promoted. I added prompts 4.9 (the report of batch 3) and 4.10 (batch 4).
 
+#### Answers to prompt 4.9, batch 3 (2026-12-30, Claude Opus 5.6)
+
+**Batch 3 is done.** All 30 hosts were promoted, so there is no host to list. 104 of the 148 hosts are now rebuilt. The commands for batch 4 are in prompt 4.10. There are no new questions.
+
+| Check | Result |
+|---|---|
+| Report of batch 3 (commit `88aa253e`) | 30 of 30 passed and promoted; 355 expected changes, none unexpected or missing |
+| All 104 committed JSONs against those before the pilot (`5f9bcd4d`) | 947 of 947 expected changes, and no other |
+| The 30 committed JSONs against the staged ones | Identical |
+| Offline tests | 71 pass |
+| `check_repo_csvs.py` | Only the known messages, with the seven hosts that moved |
+
+**What changes in batch 4** (150 changes in 19 hosts). Little, apart from references:
+
+- **All 19** get the new keys, and in 17 reference codes are renamed.
+- **FRB position** in two host JSONs, 20220501C and 20240201A, with the offsets that follow. Best offset: 20220501C 0.30″ to 0.13″, 20240201A 3.33″ to 3.22″.
+- **No redshift, magnitude or derived quantity changes.**
+
+The numbers in prompt 4.10 come from a rehearsal in a temporary clone of the Repo: 19 passed and promoted. I added prompts 4.11 to 4.13, up to the report of batch 5. Batch 5 will have two build commands, because 20190608B and 20200120E keep the morphology of their old JSONs (QB6).
+
 ### Part 5: The hosts that moved
 
 ### Part 6: Close the rebuild
@@ -1106,6 +1171,13 @@ The numbers in prompt 4.8 come from a rehearsal in a temporary clone of the Repo
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 4, prompt 4.9, batch 3 (2026-12-30, Claude Opus 5.6)
+
+- **Checked** the 104 committed host JSONs of the pilot and batches 1 to 3 against `build_expected.csv`: 947 of 947 changes, and no other.
+- **Ran** the offline tests (71 pass) and `check_repo_csvs.py` (only known messages).
+- **Wrote** the commands of batch 4 in prompt 4.10, after a rehearsal in a temporary clone. Added prompts 4.11 to 4.13, and updated the State table.
+- **Changed no table, no code and no JSON.** No question is open.
 
 ### Part 4, prompt 4.7, batch 2 (2026-12-30, Claude Opus 5.6)
 
