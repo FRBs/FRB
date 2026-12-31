@@ -22,7 +22,7 @@ It replaces prompt 9 of `Even more Priority 2` and the four `Missing data` promp
 | `frb/data/Galaxies/public_hosts.csv` | 148 hosts. Has the approved positions, redshifts and P(O\|x), and the columns `Coord_ref`, `P_Ox_ref`, `z_err`, `z_type` and `z_ref` |
 | Literature tables | Have the changes of prompts 4c and 8b (two host positions, `eftekhari2023_nebular.csv`, `sharma2024_derived.csv`) |
 | FRB JSONs (236) | **Done** (Part 2, commit `41e340c4`): all agree with the table and have the reference keys |
-| Host JSONs (148) | 104 rebuilt (pilot, batches 1 to 3, Part 4): they agree with the tables and have the reference keys. The other 44 are old |
+| Host JSONs (148) | 123 rebuilt (pilot, batches 1 to 4, Part 4): they agree with the tables and have the reference keys. The other 25 are old: 18 in batch 5, 7 in Part 5 |
 | Build code | FRBs: writes the reference columns (prompt 2.1). Hosts: writes the reference columns (prompts 3.1 to 3.3) |
 | `website/reconcile_decisions.csv` | 146 rows, all with a verdict and signed |
 
@@ -443,7 +443,50 @@ Do not run the audit again after the commit.
 4.11. **Batch report.** I have run batch 4. Read its report and check that the committed JSONs match `build_expected.csv`. List the hosts that were not promoted and why. Then write the commands for batch 5, the last one, in prompt 4.12.
 Use Opus. Log your work.
 
-4.12. **Batch 5**
+4.12. **Batch 5, the last one.** (The commands are written by prompt 4.11.) 18 hosts, with pPXF, CIGALE or Galfit files in `$FRB_GDB`. On `profx`, in one terminal. There are two build commands: 20190608B and 20200120E keep the morphology of their old JSONs (QB6).
+
+```bash
+# (a) Setup. Commit and push the edits of prompt 4.11 first; then git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+echo $FRB_GDB
+python website/check_gdb.py 5
+
+# (b) Build into its own staging folder (which must not exist yet): about 20 seconds, no survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/batch5
+export HOSTS=20121102A,20181112A,20190102C,20190523A,20190611B,20190711A,20190714A,20191001A,20191228A,20200430A,20200906A,20201123A,20201124A,20210807D,20211127I,20211212A
+export HOSTS_KEEP=20190608B,20200120E
+ls $FRB_STAGE
+frb_build Hosts --frb $HOSTS --options keep_photom --out_path $FRB_STAGE
+frb_build Hosts --frb $HOSTS_KEEP --options keep_photom,keep_morphology --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names $HOSTS,$HOSTS_KEEP
+```
+
+Expected:
+- (a) Nothing from `git status`; `/mnt/tank/Astronomy/Galaxy_DB/`; then `18 of 18 hosts have all their files`, and no `MISSING` line. **If a file is missing, stop here.**
+- (b) `ls` says that the folder does not exist; then `All done!` twice, and `18`. If an IPython prompt opens, a Galfit file is missing: type `exit`, and stop.
+- (c) `18 JSONs: 18 passed`. The report `website/build_reports/batch5.md` has 172 expected changes, and 0 unexpected and missing. **If a JSON does not pass, do not promote.** Commit and push the report only, and run prompt 4.13.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names $HOSTS,$HOSTS_KEEP --promote
+git status --short | grep -v 'frb/data/Galaxies/.*_host.json'
+git diff --stat -- frb/data | tail -1
+
+# (e) Commit and push
+git add frb/data/Galaxies website/build_reports
+git commit -m "Rebuild the host JSONs of batch 5 (18)"
+git push
+```
+
+Expected (d): `Promoted: 18`; only `?? website/build_reports/batch5.md`; then `18 files changed, 223 insertions(+), 111 deletions(-)`. To undo (d) before the commit: `git restore frb/data/Galaxies`.
+
+Do not run the audit again after the commit.
 
 4.13. **Batch report.** I have run batch 5. Read its report and check that the committed JSONs match `build_expected.csv`. List the hosts that were not promoted and why, and say whether the batches are done.
 Use Opus. Log your work.
@@ -1164,6 +1207,30 @@ The numbers in prompt 4.8 come from a rehearsal in a temporary clone of the Repo
 
 The numbers in prompt 4.10 come from a rehearsal in a temporary clone of the Repo: 19 passed and promoted. I added prompts 4.11 to 4.13, up to the report of batch 5. Batch 5 will have two build commands, because 20190608B and 20200120E keep the morphology of their old JSONs (QB6).
 
+#### Answers to prompt 4.11, batch 4 (2026-12-30, Claude Opus 5.6)
+
+**Batch 4 is done.** All 19 hosts were promoted, so there is no host to list. 123 of the 148 hosts are now rebuilt. The commands for batch 5, the last one, are in prompt 4.12. There are no new questions.
+
+| Check | Result |
+|---|---|
+| Report of batch 4 (commit `548c72eb`) | 19 of 19 passed and promoted; 150 expected changes, none unexpected or missing |
+| All 123 committed JSONs against those before the pilot (`5f9bcd4d`) | 1097 of 1097 expected changes, and no other |
+| The 19 committed JSONs against the staged ones | Identical |
+| Offline tests | 71 pass |
+| `check_repo_csvs.py` | Only the known messages, with the seven hosts that moved |
+
+**What changes in batch 5** (172 changes in 18 hosts):
+
+- **All 18** get their new keys, and in 13 reference codes are renamed.
+- **The pPXF, CIGALE and Galfit values do not change.** This is the batch where they could have been lost.
+- **20191228A:** `SFR_nebular_err` = -998, which marks the SFR as a lower limit (QP52).
+- **Empty errors** (`NaN`) go away in 20190102C, 20190711A, 20190714A and 20191001A (QB1).
+- **Averaged offsets and offset errors** follow the FRB ellipses: 20190611B, 20201123A (45.0″ to 40.1″) and 20210807D.
+- **Literature SDSS magnitudes** of 20190608B and 20211212A, by less than 0.01 mag (QP7).
+- **20201124A** gets the FRB position of its FRB JSON; the difference is tiny.
+
+The numbers in prompt 4.12 come from a rehearsal in a temporary clone of the Repo, with the real `$FRB_GDB`: 18 passed and promoted.
+
 ### Part 5: The hosts that moved
 
 ### Part 6: Close the rebuild
@@ -1171,6 +1238,13 @@ The numbers in prompt 4.10 come from a rehearsal in a temporary clone of the Rep
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 4, prompt 4.11, batch 4 (2026-12-30, Claude Opus 5.6)
+
+- **Checked** the 123 committed host JSONs of the pilot and batches 1 to 4 against `build_expected.csv`: 1097 of 1097 changes, and no other.
+- **Ran** the offline tests (71 pass) and `check_repo_csvs.py` (only known messages).
+- **Wrote** the commands of batch 5 in prompt 4.12, after a rehearsal in a temporary clone with the real `$FRB_GDB`. Updated the State table.
+- **Changed no table, no code and no JSON.** No question is open.
 
 ### Part 4, prompt 4.9, batch 3 (2026-12-30, Claude Opus 5.6)
 
