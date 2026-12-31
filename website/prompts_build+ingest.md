@@ -22,7 +22,7 @@ It replaces prompt 9 of `Even more Priority 2` and the four `Missing data` promp
 | `frb/data/Galaxies/public_hosts.csv` | 148 hosts. Has the approved positions, redshifts and P(O\|x), and the columns `Coord_ref`, `P_Ox_ref`, `z_err`, `z_type` and `z_ref` |
 | Literature tables | Have the changes of prompts 4c and 8b (two host positions, `eftekhari2023_nebular.csv`, `sharma2024_derived.csv`) |
 | FRB JSONs (236) | **Done** (Part 2, commit `41e340c4`): all agree with the table and have the reference keys |
-| Host JSONs (148) | 123 rebuilt (pilot, batches 1 to 4, Part 4): they agree with the tables and have the reference keys. The other 25 are old: 18 in batch 5, 7 in Part 5 |
+| Host JSONs (148) | 141 rebuilt (Part 4): they agree with the tables and have the reference keys. The other 7 are the hosts that moved (Part 5) |
 | Build code | FRBs: writes the reference columns (prompt 2.1). Hosts: writes the reference columns (prompts 3.1 to 3.3) |
 | `website/reconcile_decisions.csv` | 146 rows, all with a verdict and signed |
 
@@ -1231,6 +1231,31 @@ The numbers in prompt 4.10 come from a rehearsal in a temporary clone of the Rep
 
 The numbers in prompt 4.12 come from a rehearsal in a temporary clone of the Repo, with the real `$FRB_GDB`: 18 passed and promoted.
 
+#### Answers to prompt 4.13, batch 5 (2026-12-30, Claude Opus 5.6)
+
+**The batches are done, and so is Part 4.** All 18 hosts of batch 5 were promoted, so there is no host to list. 141 of the 148 hosts are rebuilt. The other seven are the hosts that moved, which come next in Part 5. There are no new questions.
+
+| Check | Result |
+|---|---|
+| Report of batch 5 (commit `d030f6aa`) | 18 of 18 passed and promoted; 172 expected changes, none unexpected or missing |
+| All 141 committed JSONs against those before the pilot (`5f9bcd4d`) | 1269 of 1269 expected changes, and no other |
+| The 18 committed JSONs against the staged ones | Identical |
+| All 141 against `public_hosts.csv`: position, redshift, P(O\|x), their references, and `z_type` | No difference |
+| FRB position in the 141 host JSONs against the FRB JSONs | No difference |
+| `NaN` in the 141 JSONs | None |
+| Offline tests | 71 pass |
+| `check_repo_csvs.py` | Only the known messages, with the seven hosts that moved |
+
+The checks against `public_hosts.csv` and the FRB JSONs do not use `build_expected.csv`, so they also test that list.
+
+**pPXF, CIGALE and Galfit values.** In the 24 hosts of the pilot and batch 5, no key of `morphology`, `neb_lines` or `derived` is lost, with two exceptions that were expected:
+- the empty errors (`NaN`) of five hosts (QB1);
+- `Hgamma` of 20180301A, which went away with the line fluxes of Eftekhari2023 (QP50).
+
+**What is left of the rebuild:** 98 rows of `build_expected.csv`, all for the seven hosts that moved. Three of them stand for the new survey photometry of 20211203C, 20220610A and 20231229A, which cannot be predicted and is read by hand.
+
+You can delete the staging folders in `/mnt/tank/Astronomy/FRBs/staging/`. Next is prompt 5.1.
+
 ### Part 5: The hosts that moved
 
 ### Part 6: Close the rebuild
@@ -1238,6 +1263,13 @@ The numbers in prompt 4.12 come from a rehearsal in a temporary clone of the Rep
 ### Part 7: Missing data
 
 ## Logs
+
+### Part 4, prompt 4.13, batch 5 (2026-12-30, Claude Opus 5.6)
+
+- **Checked** the 141 committed host JSONs of Part 4 against `build_expected.csv` (1269 of 1269 changes, and no other), and against `public_hosts.csv` and the FRB JSONs (no difference).
+- **Ran** the offline tests (71 pass) and `check_repo_csvs.py` (only known messages).
+- **Part 4 is done.** The seven hosts that moved are left (Part 5). Updated the State table.
+- **Changed no table, no code and no JSON.** No question is open.
 
 ### Part 4, prompt 4.11, batch 4 (2026-12-30, Claude Opus 5.6)
 
