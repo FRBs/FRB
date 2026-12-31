@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20210410D",
+    "coord_ref": "Caleb2023",
     "cosmo": "Planck18",
     "dec": -79.318,
     "dec_FRB": -79.318194,
@@ -52,6 +53,10 @@
         "ang_best_err": 0.6125528311563043,
         "physical": 1.7989361759005766,
         "physical_err": 1.576013997500067
+    },
+    "path": {
+        "P_Ox": 0.9956501685,
+        "P_Ox_ref": "FRB_PATH"
     },
     "photom": {
         "DECaL_g": 22.11211656020478,
@@ -115,6 +120,8 @@
     "redshift": {
         "z": 0.1415,
         "z_FRB": 0.1415,
-        "z_spec": 0.1415
+        "z_ref": "Caleb2023",
+        "z_spec": 0.1415,
+        "z_type": "spec"
     }
 }

@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20210320C",
+    "coord_ref": "Shannon2025",
     "cosmo": "Planck18",
     "dec": -16.1225563,
     "dec_FRB": -16.122669722,
@@ -52,6 +53,10 @@
         "ang_best_err": 0.43541999257065717,
         "physical": 2.2691238647094285,
         "physical_err": 1.90606694580661
+    },
+    "path": {
+        "P_Ox": 0.999,
+        "P_Ox_ref": "Marnoch2026"
     },
     "photom": {
         "DECaL_g": 20.33970460369184,
@@ -133,12 +138,12 @@
         "VLT_FORS2_I_err": 0.0048262883526539,
         "VLT_FORS2_I_flux": 0.08620389521346819,
         "VLT_FORS2_I_flux_err": 0.0003831914728447704,
-        "VLT_FORS2_I_ref": "Shannon2024",
+        "VLT_FORS2_I_ref": "Shannon2025",
         "VLT_FORS2_g": 20.202252598576322,
         "VLT_FORS2_g_err": 0.0041884608732803,
         "VLT_FORS2_g_flux": 0.03013692621835343,
         "VLT_FORS2_g_flux_err": 0.0001162596731630851,
-        "VLT_FORS2_g_ref": "Shannon2024",
+        "VLT_FORS2_g_ref": "Shannon2025",
         "WISE_W1": 18.766044211604292,
         "WISE_W1_err": 0.067,
         "WISE_W1_flux": 0.11313117808582512,
@@ -160,6 +165,8 @@
     "redshift": {
         "z": 0.2797,
         "z_FRB": 0.2797,
-        "z_spec": 0.2797
+        "z_ref": "Gordon2023",
+        "z_spec": 0.2797,
+        "z_type": "spec"
     }
 }

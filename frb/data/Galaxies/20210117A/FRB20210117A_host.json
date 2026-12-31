@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20210117A",
+    "coord_ref": "Bhandari2023",
     "cosmo": "Planck18",
     "dec": -16.151491666666665,
     "dec_FRB": -16.151445278,
@@ -53,6 +54,10 @@
         "physical": 3.3208309107887697,
         "physical_err": 1.446284795973185
     },
+    "path": {
+        "P_Ox": 0.993,
+        "P_Ox_ref": "Marnoch2026"
+    },
     "photom": {
         "DECaL_g": 24.157781176018243,
         "DECaL_g_err": 0.2144137816700642,
@@ -77,33 +82,35 @@
         "VLT_FORS2_I_err": 0.0579529511213013,
         "VLT_FORS2_I_flux": 0.003327498996617221,
         "VLT_FORS2_I_flux_err": 0.00017761071783554987,
-        "VLT_FORS2_I_ref": "Shannon2024",
+        "VLT_FORS2_I_ref": "Shannon2025",
         "VLT_FORS2_g": 23.681726610444755,
         "VLT_FORS2_g_err": 0.0236586716713989,
         "VLT_FORS2_g_flux": 0.001222670264161771,
         "VLT_FORS2_g_flux_err": 2.664252533480722e-05,
-        "VLT_FORS2_g_ref": "Shannon2024",
+        "VLT_FORS2_g_ref": "Shannon2025",
         "VLT_HAWKI_H": 22.43099772275153,
         "VLT_HAWKI_H_err": -800.0,
         "VLT_HAWKI_H_flux": 0.003869019380683292,
         "VLT_HAWKI_H_flux_err": -99.0,
-        "VLT_HAWKI_H_ref": "Shannon2024",
+        "VLT_HAWKI_H_ref": "Shannon2025",
         "VLT_HAWKI_J": 22.664527604907754,
         "VLT_HAWKI_J_err": 0.1337623136467761,
         "VLT_HAWKI_J_flux": 0.0031202468421327604,
         "VLT_HAWKI_J_flux_err": 0.00038441329940333265,
-        "VLT_HAWKI_J_ref": "Shannon2024",
+        "VLT_HAWKI_J_ref": "Shannon2025",
         "VLT_HAWKI_Ks": 22.389461402374955,
         "VLT_HAWKI_Ks_err": -800.0,
         "VLT_HAWKI_Ks_flux": 0.004019901700722912,
         "VLT_HAWKI_Ks_flux_err": -99.0,
-        "VLT_HAWKI_Ks_ref": "Shannon2024"
+        "VLT_HAWKI_Ks_ref": "Shannon2025"
     },
     "ra": 339.9794583333333,
     "ra_FRB": 339.979195833,
     "redshift": {
         "z": 0.2145,
         "z_FRB": 0.2145,
-        "z_spec": 0.2145
+        "z_ref": "Bhandari2023",
+        "z_spec": 0.2145,
+        "z_type": "spec"
     }
 }

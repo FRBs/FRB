@@ -1,5 +1,6 @@
 {
     "FRB": "FRB20190520B",
+    "coord_ref": "Niu2022",
     "cosmo": "Planck18",
     "dec": -11.288472222222222,
     "dec_FRB": -11.288147,
@@ -56,6 +57,10 @@
         "physical": 5.256403749890446,
         "physical_err": 0.36302787068679976
     },
+    "path": {
+        "P_Ox": 0.9984,
+        "P_Ox_ref": "FRB_PATH"
+    },
     "photom": {
         "EBV": 0.2496,
         "SOAR_U": 23.216418148879992,
@@ -94,6 +99,8 @@
     "redshift": {
         "z": 0.241,
         "z_FRB": 0.241,
-        "z_spec": 0.241
+        "z_ref": "Niu2022",
+        "z_spec": 0.241,
+        "z_type": "spec"
     }
 }

@@ -1,15 +1,20 @@
 {
     "FRB": "FRB20220501C",
+    "coord_ref": "Shannon2025",
     "cosmo": "Planck18",
     "dec": -32.49070786111111,
-    "dec_FRB": -32.490730556,
+    "dec_FRB": -32.490722222,
     "offsets": {
-        "ang_avg": 0.6068028784437721,
-        "ang_avg_err": 0.31419911588742244,
-        "ang_best": 0.29738254428628524,
-        "ang_best_err": 0.44097848883428364,
-        "physical": 1.5993592916121133,
-        "physical_err": 2.3716356493312394
+        "ang_avg": 0.5393100690810875,
+        "ang_avg_err": 0.28171755321473124,
+        "ang_best": 0.13200497270300135,
+        "ang_best_err": 0.4952395595314019,
+        "physical": 0.7099387092078399,
+        "physical_err": 2.663458250420809
+    },
+    "path": {
+        "P_Ox": 0.984,
+        "P_Ox_ref": "Marnoch2026"
     },
     "photom": {
         "DECaL_g": 23.007049112246104,
@@ -29,18 +34,20 @@
         "VLT_FORS2_I_err": 0.0134479522751305,
         "VLT_FORS2_I_flux": 0.02417529582782875,
         "VLT_FORS2_I_flux_err": 0.0002994357405648338,
-        "VLT_FORS2_I_ref": "Shannon2024",
+        "VLT_FORS2_I_ref": "Shannon2025",
         "VLT_FORS2_g": 21.43924705513775,
         "VLT_FORS2_g_err": 0.0105046324262188,
         "VLT_FORS2_g_flux": 0.00964497646484723,
         "VLT_FORS2_g_flux_err": 9.331634339790839e-05,
-        "VLT_FORS2_g_ref": "Shannon2024"
+        "VLT_FORS2_g_ref": "Shannon2025"
     },
     "ra": 352.3792066666667,
-    "ra_FRB": 352.3791125,
+    "ra_FRB": 352.379166667,
     "redshift": {
         "z": 0.381,
         "z_FRB": 0.381,
-        "z_spec": 0.381
+        "z_ref": "Shannon2025",
+        "z_spec": 0.381,
+        "z_type": "spec"
     }
 }
