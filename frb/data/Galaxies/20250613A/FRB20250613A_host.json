@@ -11,7 +11,11 @@
         "Mstar_uperr": 47015000.0,
         "SFR_SED": 0.01,
         "SFR_SED_err": 0.015,
-        "SFR_SED_ref": "Dial2026"
+        "SFR_SED_ref": "Dial2026",
+        "Z_gas": 0.2239,
+        "Z_gas_loerr": 0.098,
+        "Z_gas_ref": "Dial2026",
+        "Z_gas_uperr": 0.156
     },
     "offsets": {
         "ang_avg": 0.666375163787627,
