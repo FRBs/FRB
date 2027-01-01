@@ -557,6 +557,45 @@ Expected (e): seven new files, `website/build_reports/moved_*.md`, and nothing e
 5.3. **Review.** Read the seven reports. For each host compare the old and the new photometry band by band, and the values that depend on it. Recommend which hosts to promote, and write the promote commands. A host with a lost band is built again, not promoted.
 Use Opus. Log your work.
 
+5.4. **Xavier promotes the moved hosts.** (The commands are written by prompt 5.3.) On `profx`, in one terminal, about one minute.
+
+```bash
+# (a) Setup. Commit and push the edits of prompt 5.3 first; then git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+export STAGING=/mnt/tank/Astronomy/FRBs/staging
+
+# (b) Promote the five hosts that passed
+for h in 20171020A 20220610A 20221022A 20240312D 20250613A; do
+  python website/build_audit.py $STAGING/moved_$h --names $h --promote
+done
+
+# (c) Promote the two hosts whose photometry was reviewed in prompt 5.3
+for h in 20211203C 20231229A; do
+  python website/build_audit.py $STAGING/moved_$h --names $h --reviewed $h --promote
+done
+
+# (d) Look
+git status --short
+git diff --shortstat -- frb/data
+```
+
+Expected:
+- (a) Nothing from `git status`.
+- (b) and (c) `1 JSONs: 1 passed` and `Promoted: 1`, seven times. 20211203C also shows `4 review`, and 20231229A `17 review`.
+- (d) 14 files: seven `FRB*_host.json` and seven `website/build_reports/moved_*.md`. Then `7 files changed, 115 insertions(+), 88 deletions(-)`.
+
+```bash
+# (e) Commit and push
+git add frb/data/Galaxies website/build_reports
+git commit -m "Rebuild the host JSONs of the seven hosts that moved"
+git push
+```
+
+Do not run the audit again after the commit. Then run prompt 6.1.
+
 ### Part 6: Close the rebuild
 
 6.1. **Final check.** All JSONs are rebuilt and committed. Then:
@@ -1336,9 +1375,45 @@ You can delete the staging folders in `/mnt/tank/Astronomy/FRBs/staging/`. Next 
 - **Prompt 5.2** and `build_batches.csv` have only this option for the host. The audit says `REVIEW`, with 17 entries, because it cannot know that the magnitudes should go. That is right, and prompt 5.3 accepts them by name (`--reviewed`).
 - **For Part 7:** r = 14.27 of the paper could be added as literature photometry.
 
+#### Answers to prompt 5.3 (2026-12-31, Claude Opus 5.6)
+
+**I recommend promoting all seven hosts.** No band is lost that should have stayed, and no audit has an unexpected or a missing change. The commands are in prompt 5.4. No question was open from the previous round, and there is no new one.
+
+| Host | Moved by | Photometry, old and new | P(O\|x) | Best offset | Audit | Promote? |
+|---|---|---|---|---|---|---|
+| 20171020A | 4.6″ | None, none | 0 → 0.9845 | 1108.6″ → 1113.0″ | passed | Yes |
+| 20211203C | 0.5″ | All bands the same; new `GALEX_NUV` | new: 0.998 | 0.74″ → 0.60″ | `REVIEW`, 4 entries | Yes, `--reviewed` |
+| 20220610A | 0.8″ | The same four literature bands | new: 1.0 | 0.75″ → 0.18″ | passed | Yes |
+| 20221022A | 5.8″ | None, none | new: 0.99 | 19.5″ → 21.7″ | passed | Yes |
+| 20231229A | 12.3″ | Pan-STARRS g, r, i, y removed (QB7) | new: 0.998 | 18.3″ → 9.3″ | `REVIEW`, 17 entries | Yes, `--reviewed` |
+| 20240312D | 0.5″ | None, none | none | 6.9″ → 6.5″ | passed | Yes |
+| 20250613A | 0.6″ | None, none | new: 0.999 | 0.41″ → 0.27″ | passed | Yes |
+
+**Band by band:**
+- **20211203C:** DECaL g, r, z, DELVE g, r, i, z, WISE W1 to W4, SOAR g, r, i, z, VISTA Y, J, Ks, VLT g, R and E(B-V) all have the same values as before. Two reference codes change from Shannon2024 to Shannon2025.
+- **`GALEX_NUV` of 20211203C** = 21.46 ± 0.41 is new. I recommend keeping it: it is 0.6″ from the host, and NUV light is expected from a galaxy that forms 16 Msun per year (Gordon2023). It is a weak detection, 2.6 sigma.
+- **20220610A:** VLT g and R, HAWK-I J and Ks, and E(B-V) have the same values. Four reference codes change from Shannon2024 to Shannon2025.
+- **20231229A:** the old magnitudes and their E(B-V) go away, as decided.
+
+**Values that depend on the photometry:** none changed. The SFRs and stellar masses of these hosts come from the literature. The offsets change because the positions changed, and were all expected.
+
+**20220610A was built while NOIRLab was down.** Its log says so twice. I accept this build: my test build of 2026-12-30 had NOIRLab and gave the same result, and a direct query then found no survey source within 3″. I tried to repeat that query today, but the server did not answer within a minute.
+
+**Checks:**
+- **The build code changed after six of the seven were built** (the upper limits of `prompts_ingest.md`). I built all seven again with today's code, in a temporary clone and with no survey query: each JSON is identical to the one in staging.
+- **I ran the commands of prompt 5.4 in that clone.** All seven were promoted, and `check_repo_csvs.py` then lists none of these hosts.
+- **The offline build, FRB and host tests that I ran there pass.** The full set is for prompt 6.1.
+
 ### Part 6: Close the rebuild
 
 ## Logs
+
+### Part 5, prompt 5.3 (2026-12-31, Claude Opus 5.6)
+
+- **Read** the seven audit reports and the build logs, and compared every key of the old and the new JSONs. I recommend promoting all seven.
+- **Built** the seven hosts again with today's code in a temporary clone: identical to staging. Rehearsed the promote there.
+- **Wrote** prompt 5.4, with the promote commands.
+- **Changed no table, no code and no JSON.** No question is open.
 
 ### Part 7 moved (2026-12-30, Claude Opus 5.6)
 
