@@ -67,7 +67,10 @@ RENAMED_EXTRA = {'Ravi2023': 'Ravi2023b', 'Hewitt2024': 'Hewitt2024b',
 # Literature tables of the ingest (prompts_ingest.md): table -> source
 INGEST = {'gordon2025_kband_derived.csv': 'prompt 7.4: Gordon2025, K band',
           'gordon2025_derived.csv': 'prompt 7.4: Gordon2025',
-          'bhardwaj2024_derived.csv': 'prompt 7.4: Bhardwaj2024 (QI18, QI19)'}
+          'bhardwaj2024_derived.csv': 'prompt 7.4: Bhardwaj2024 (QI18, QI19)',
+          'rajwade2022_derived.csv': 'prompt 7.4: Rajwade2022 (QI20)',
+          'glowacki2024_derived.csv': 'prompt 7.4: Glowacki2024 (QI21)',
+          'gordon2024_derived.csv': 'prompt 7.4: Gordon2024 (QI22)'}
 # Redshifts of the ingest, in public_hosts.csv: host -> source
 INGEST_Z = {'20230503E': 'prompt 7.4: Pastor-Marazuela2026 (QI14)'}
 

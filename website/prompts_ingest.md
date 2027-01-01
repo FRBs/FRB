@@ -316,6 +316,49 @@ Expected (d): `Promoted: 4`; then only the four host JSONs and the report. The d
 
 Do not run the audit again after the commit.
 
+**Rajwade2022, Gordon2024 and Glowacki2024** (3 hosts, one batch). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first. This can run before or after the build of Bhardwaj2024, but commit one before starting the other.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+echo $FRB_GDB
+ls $FRB_GDB/MeerTRAP/rajwade2022/HG20201123A_Goodman_ppxf.ecsv
+
+# (b) Build into its own staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/rajwade_gordon_glowacki
+export HOSTS=20201123A,20220610A,20230718A
+ls $FRB_STAGE
+frb_build Hosts --frb $HOSTS --options keep_photom --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names $HOSTS
+```
+
+Expected:
+- (a) Nothing from `git status`; `/mnt/tank/Astronomy/Galaxy_DB/`; and the name of the pPXF file. If `ls` does not find it, stop: 20201123A would lose its line fluxes.
+- (b) `ls` says that the folder does not exist; then `All done!`, and `3`.
+- (c) `3 JSONs: 3 passed`. The report `website/build_reports/rajwade_gordon_glowacki.md` has 16 expected changes (4 for 20201123A, 8 for 20220610A, 4 for 20230718A), and 0 unexpected and missing. If anything else appears, stop and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names $HOSTS --promote
+git status --short
+git diff -- frb/data
+
+# (e) Commit and push
+git add frb/data/Galaxies website/build_reports/rajwade_gordon_glowacki.md
+git commit -m "Derived values of Rajwade2022, Gordon2024 and Glowacki2024 (3 hosts)"
+git push
+```
+
+Expected (d): `Promoted: 3`; then only the three host JSONs and the report. The diff has the new keys in `derived`, and the last digits of some offsets and magnitudes, by rounding. To undo (d) before the commit: `git restore frb/data/Galaxies`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -462,7 +505,7 @@ The safest come first: those that add few keys and need no code change. "New" is
 | 2 | Pastor-Marazuela2026 | z and its type of 20230503E | `public_hosts.csv` | – | Nothing (corrected on 2026-12-31: a photometric redshift gives no offset in kpc, QB3) |
 | 3 | Bhandari2022 | P(O\|x) of 20190614D (2026-12-31: it is for another galaxy, QI16) | `public_hosts.csv` | – | Nothing |
 | 4 | Bhardwaj2024 | 3 SFR (4 with 20190425A, QI19) | Extend `bhardwaj2024_derived.csv` | No change | Nothing |
-| 5 | Ryder2023, Rajwade2022, Glowacki2024 | 2, 1, 1 | New: one `_derived.csv` each | At the end | Nothing |
+| 5 | Ryder2023 (replaced by Gordon2024, QI22), Rajwade2022, Glowacki2024 | 2, 1, 1 | New: one `_derived.csv` each | At the end | Nothing |
 | 6 | McKinven2025 | M*, SFR; RM | New: `mckinven2025_derived.csv`; `FRBs_base.csv` | At the end | Nothing |
 | 7 | **Code change** (point 4) | – | – | – | No JSON may change |
 | 8 | Tendulkar2017 | 4 lines | Extend `tendulkar2017_nebular.csv` | No change | Nothing |
@@ -486,7 +529,7 @@ The safest come first: those that add few keys and need no code change. "New" is
 
 - **The RM sign in Verdi2026: change it.** 17 FRBs are in both Sherman2024 (which the Repo uses) and Verdi2026. All 17 have the same size and the opposite sign. The sheet has the 15 new values as printed in Verdi2026, so they do not match the signs in the Repo or in the rest of the sheet. I read this on arXiv, and the paper does not mention it. Which of the two follows the usual convention is a question for the authors (QI6).
 - **Limits on the nebular SFR:** upper limits for 20220610A (< 0.3), 20220918A (< 0.09) and 20240117B (< 1.2): `SFR_nebular_err` = 999. Lower limit for 20220717A (0.65): −998.
-- **Values without an error:** in the sheet, 64 of the 246 values have no error, or 0. Some of them are upper limits, which the sheet does not mark for the lines. The 18 masses of Gordon2025 have none in the paper. They get −999 ("no error"), and I would not invent one. For M* of 20221022A (± 0.90) and 20201123A (± 0.30) the sheet has errors that I did not find in the papers.
+- **Values without an error:** in the sheet, 64 of the 246 values have no error, or 0. Some of them are upper limits, which the sheet does not mark for the lines. The 18 masses of Gordon2025 have none in the paper. They get −999 ("no error"), and I would not invent one. For M* of 20221022A (± 0.90) the sheet has an error that I did not find in the paper. (Corrected on 2026-12-31: the one of 20201123A, ± 0.30, is in Rajwade2022, Section 5.3.2.)
 - **20230526A and 20231226A: not a copy.** Muller2026 prints both, with different errors and different Hβ, [NII] and [OIII]. Hα is almost the same (88.01 ± 0.71 and 88.0 ± 1.2) and so is the redshift, so the same SFR (0.359) follows. But two things about 20230526A look odd: Hα/Hβ = 1.6, where 2.9 is the minimum without dust, and a larger mass in Gordon2025 (10.73, against 10.34) although it is 2 mag fainter in *R*. 20230708A has a low Hα/Hβ too (1.3). You are a coauthor of Muller2026, so you may be able to ask (QI8).
 - **The SFRs of Muller2026 are close to those without a correction for dust in the host.** The Repo's own SFRs have that correction. For 20221106A the Repo method gives 4.9 (A_V = 3.1), and the paper 0.54.
 - **20200223B:** the paper says that its SFR is not reliable ("N/A"). With its lines in the table, the build would compute one (2.9). The same happens for 20210410D (Caleb2023) and the Dong2026 hosts.
@@ -818,6 +861,65 @@ So 0.054 is probably from Duarte Puertas et al. (2022). I could not confirm it: 
 | All 148 hosts, before and after the edit | Only these 4 differ |
 | Offline tests | 78 pass. No new test: other tables already have `SFR_nebular` with an error |
 
+#### Ryder2023, Rajwade2022 and Glowacki2024: answers to prompt 7.3 (2026-12-31, Claude Opus 5.6)
+
+**Result.** All four values of the sheet are in the papers. Two can go in (QI20, QI21). The two of 20220610A are for three galaxies together, not for the host in the Repo, and I recommend to leave them out (QI22). No data are changed.
+
+| Host | Quantity | Sheet | Paper | |
+|---|---|---|---|---|
+| 20201123A | log M* | 11.2 ± 0.30 | About 11.2, with an error of 0.3 dex (Rajwade2022, Sect. 5.3.2) | Agrees |
+| 20230718A | SFR | 1.69 ± 0.5 | 1.69 (+0.49, −0.50) (Glowacki2024, Sect. 3.1) | Agrees, but it is from the radio continuum, not from the SED |
+| 20220610A | log M* | 10 ± 0.10 | 9.98 (+0.14, −0.07) (Ryder2023, Table 1) | Agrees when rounded, but it is for the whole system |
+| 20220610A | SFR (0 to 100 Myr) | 0.42 ± 0.80 | 0.42 (+0.83, −0.37) (Ryder2023, Table 1) | Agrees, errors rounded, but it is for the whole system |
+
+**20201123A: the Repo already has this mass under another name.** The paper fitted the spectrum with pPXF. The JSON has the result of that fit as `Mstar_spec` = 1.50e11, which is log M* = 11.18. What is missing is `Mstar`, the key for the published mass. The plan (7.2) said that this error is not in the paper. That was wrong, and I have corrected it: the paper says "We estimate 0.3 dex errors for each quantity".
+
+**20230718A:** the paper assumes that all of the radio flux (0.97 mJy) is from star formation. With that flux and the relation of Molnár et al. (2021) I get 1.5, consistent with 1.69.
+
+**20220610A: one galaxy or three?** Ryder2023 says: "We use the photometry and a stellar population model to estimate the total mass of the three components combined". HST later showed that they are separate galaxies. The host in the Repo is one of them, G1 (QP28). Gordon2024 fits G1 alone:
+
+| | Ryder2023, three components | Gordon2024, G1 only |
+|---|---|---|
+| log M* | 9.98 (+0.14, −0.07) | 9.69 ± 0.11 |
+| SFR, 0 to 100 Myr (Msun/yr) | 0.42 (+0.83, −0.37) | 1.67 (+2.41, −0.95) |
+
+I read Gordon2024 in its arXiv version (2311.10815), only for this comparison. The papers folder does not have the published PDF.
+
+#### Ryder2023, Rajwade2022 and Glowacki2024: questions
+
+- **QI20. 20201123A: write log M* = 11.2 ± 0.3 dex as `Mstar`, with `Mstar_ref` = `Rajwade2022`?** I recommend yes: it is the published value, and `Mstar_spec` stays as it is. One caution: for the 11 other hosts that have both, the pPXF mass differs from the SED mass by up to 1.9 dex. But this paper first scaled its spectrum to the r magnitude of the galaxy.
+>A. Yes, do as you recommend
+
+- **QI21. 20230718A: write 1.69 (+0.49, −0.50) as `SFR_radio`, with `SFR_radio_ref` = `Glowacki2024`?** I recommend yes. The sheet has it in its SED column, which is for Prospector fits. So the website would show it under another name than the sheet.
+>A. Yes, do as you recommend
+
+- **QI22. 20220610A: use Gordon2024 instead of Ryder2023?** I recommend yes, so that the mass and the SFR are for G1, like the host position. For this I need the published PDF of Gordon2024 in `~/Astronomy/FRB/website/papers/`. Until then both values stay blank. The other option is to ingest Ryder2023 for the whole system: you kept P(O|x) = 1 (QP34), which is for the whole system too.
+>A. Yes. I have put the Gordon2024 PDF in the papers folder.
+
+#### Rajwade2022, Gordon2024 and Glowacki2024: answers to prompt 7.4 (2026-12-31, Claude Opus 5.6)
+
+**The trial is clean.** All three hosts pass the audit, and no other value changes. There are no new questions.
+
+| Host | New values | Table (new) | Reference |
+|---|---|---|---|
+| 20201123A | log M* = 11.2 ± 0.3 dex | `rajwade2022_derived.csv` | `Rajwade2022` |
+| 20220610A | log M* = 9.69 ± 0.11; `SFR_SED` = 1.67 (+2.41, −0.95) | `gordon2024_derived.csv` | `Gordon2024` |
+| 20230718A | `SFR_radio` = 1.69 (+0.49, −0.50) | `glowacki2024_derived.csv` | `Glowacki2024` |
+
+- **Gordon2024:** I checked the values in Table 2 of your PDF (ApJL 963, L34). They are for source 1, which is G1, and its position there is the `Coord` of the Repo.
+- **Units:** the SFRs are in Msun/yr. `Mstar` is linear, so its errors are asymmetric (`Mstar_loerr`, `Mstar_uperr`).
+- **Photometry of 20220610A:** its magnitudes in the JSON are still those of the whole system, from Shannon2025, while the mass and the SFR are now those of G1.
+- **Place in `all_refs.csv`:** at the end, as planned. No earlier value is replaced.
+- **Comparison with the sheet:** the SFR of 20230718A will still be listed as only in the sheet, because the sheet has it as an SED value. The list now adds that the Repo has it as `SFR_radio`.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of the 3 hosts, without `--no-gdb` | 3 passed. 16 expected changes, 0 unexpected, 0 missing |
+| All 148 hosts, before and after the edit | Only these 3 differ |
+| Offline tests | 78 pass. No new test: the tables have no new kind of value |
+
+The laptop does not have the pPXF file of 20201123A. For the trial I made a stand-in from the values in its JSON; the build on `profx` reads the real one.
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -939,3 +1041,24 @@ So 0.054 is probably from Duarte Puertas et al. (2022). I could not confirm it: 
 - **Updated** `reconcile_ingest_decisions.csv`: three values `in table` (`decision` is still blank for you to sign), and the SFR of 20190425A from Panther2023 is `drop`, by your answer to QI19. As you answered, there is no question for M. Bhardwaj.
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI18 and QI19 are closed, and no question is open.
+
+### Prompt 7.3, Ryder2023, Rajwade2022 and Glowacki2024 (2026-12-31, Claude Opus 5.6)
+
+- **Compared** the four values of the sheet with the published PDFs: all are in the papers.
+- **Found** that the two of Ryder2023 (20220610A) are for three galaxies together. Gordon2024 has values for G1, the host in the Repo.
+- **Found** that the mass of 20201123A is already in its JSON as `Mstar_spec`, and that the paper gives its error (0.3 dex).
+- **Filled in** the four rows of `reconcile_ingest_decisions.csv`, and corrected the note on that error.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI20, QI21 and QI22.
+
+### Prompt 7.4, Rajwade2022, Gordon2024 and Glowacki2024 (2026-12-31, Claude Opus 5.6)
+
+- **Read** the published PDF of Gordon2024, which replaces Ryder2023 for 20220610A (QI22).
+- **Wrote** `rajwade2022_derived.csv`, `gordon2024_derived.csv` and `glowacki2024_derived.csv`, and their entries in `all_refs.csv`.
+- **Added** 16 rows to `build_expected.csv`, and the three tables to the list in `build_expected.py`.
+- **Updated** the list of mass references in `defs.py` (a comment), and `reconcile_lib/cmp_derived.py`, so that the comparison with the sheet mentions `SFR_radio`.
+- **Built** the 3 hosts outside the Repo with the command of prompt 7.5: all pass the audit. Built all 148 too: no other host changes. 78 offline tests pass.
+- **Updated** `reconcile_ingest_decisions.csv`: two values `in table` (`decision` is still blank for you to sign), and the two of Ryder2023 are `drop`, by your answer to QI22.
+- **Ran** `reconcile_website.py` by mistake, and put its three output files back as they were.
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI20, QI21 and QI22 are closed, and no question is open.

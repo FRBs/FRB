@@ -938,6 +938,10 @@ host,20200906A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3
 host,20200906A,redshift.z_ref,references: new keys,add,,"""Bhandari2022""",exact,3.2,prompt 3.2: new key
 host,20200906A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20201123A,coord_ref,references: new keys,add,,"""Rajwade2022""",exact,3.3,prompt 3.3: new key
+host,20201123A,derived.Mstar,derived quantity,add,,158489000000.0,exact,,prompt 7.4: Rajwade2022 (QI20)
+host,20201123A,derived.Mstar_loerr,derived quantity,add,,79056500000.0,exact,,prompt 7.4: Rajwade2022 (QI20)
+host,20201123A,derived.Mstar_ref,references: codes,add,,"""Rajwade2022""",exact,,prompt 7.4: Rajwade2022 (QI20)
+host,20201123A,derived.Mstar_uperr,derived quantity,add,,157738000000.0,exact,,prompt 7.4: Rajwade2022 (QI20)
 host,20201123A,offsets.ang_avg,offset,change,45.01583764992014,40.051356428864516,exact,,follows the FRB ellipse
 host,20201123A,offsets.ang_avg_err,offset,change,22.7995529803972,19.802580205643302,exact,,follows the FRB ellipse
 host,20201123A,offsets.ang_best_err,offset,change,28.862328362384275,23.543177657361642,exact,,follows the FRB ellipse
@@ -1043,6 +1047,14 @@ host,20220501C,redshift.z_ref,references: new keys,add,,"""Shannon2025""",exact,
 host,20220501C,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20220610A,coord_ref,references: new keys,add,,"""Gordon2024""",exact,3.3,prompt 3.3: new key
 host,20220610A,dec,position,change,-33.51372652777778,-33.5138125,exact,,decision 20220610A:host_position
+host,20220610A,derived.Mstar,derived quantity,add,,4897790000.0,exact,,prompt 7.4: Gordon2024 (QI22)
+host,20220610A,derived.Mstar_loerr,derived quantity,add,,1095890000.0,exact,,prompt 7.4: Gordon2024 (QI22)
+host,20220610A,derived.Mstar_ref,references: codes,add,,"""Gordon2024""",exact,,prompt 7.4: Gordon2024 (QI22)
+host,20220610A,derived.Mstar_uperr,derived quantity,add,,1411790000.0,exact,,prompt 7.4: Gordon2024 (QI22)
+host,20220610A,derived.SFR_SED,derived quantity,add,,1.67,exact,,prompt 7.4: Gordon2024 (QI22)
+host,20220610A,derived.SFR_SED_loerr,derived quantity,add,,0.95,exact,,prompt 7.4: Gordon2024 (QI22)
+host,20220610A,derived.SFR_SED_ref,references: codes,add,,"""Gordon2024""",exact,,prompt 7.4: Gordon2024 (QI22)
+host,20220610A,derived.SFR_SED_uperr,derived quantity,add,,2.41,exact,,prompt 7.4: Gordon2024 (QI22)
 host,20220610A,offsets.ang_avg,offset,change,0.8942282884951663,0.5713746497488974,exact,,follows the host position
 host,20220610A,offsets.ang_avg_err,offset,change,0.3834279789954572,0.2986434462148629,exact,,follows the host position
 host,20220610A,offsets.ang_best,offset,change,0.7513992675921369,0.1832935095938463,exact,,follows the host position
@@ -1109,6 +1121,10 @@ host,20230708A,photom.VLT_HAWKI_Ks_ref,references: codes,change,"""Shannon2024""
 host,20230708A,redshift.z_ref,references: new keys,add,,"""Shannon2025""",exact,3.2,prompt 3.2: new key
 host,20230708A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20230718A,coord_ref,references: new keys,add,,"""FRB_IMG""",exact,3.3,prompt 3.3: new key
+host,20230718A,derived.SFR_radio,derived quantity,add,,1.69,exact,,prompt 7.4: Glowacki2024 (QI21)
+host,20230718A,derived.SFR_radio_loerr,derived quantity,add,,0.5,exact,,prompt 7.4: Glowacki2024 (QI21)
+host,20230718A,derived.SFR_radio_ref,references: codes,add,,"""Glowacki2024""",exact,,prompt 7.4: Glowacki2024 (QI21)
+host,20230718A,derived.SFR_radio_uperr,derived quantity,add,,0.49,exact,,prompt 7.4: Glowacki2024 (QI21)
 host,20230718A,path.P_Ox_ref,references: new keys,add,,"""Glowacki2024""",exact,3.1,prompt 3.1: new key
 host,20230718A,redshift.z_ref,references: new keys,add,,"""Glowacki2024""",exact,3.2,prompt 3.2: new key
 host,20230718A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key

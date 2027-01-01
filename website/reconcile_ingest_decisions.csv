@@ -164,8 +164,8 @@ id,FRB,target_FRB,quantity,sheet_value,sheet_error,sheet_ref,status,target_table
 20250227A:RM,20250227A,20250227A,RM,5.08,0.07,Dong2026,ready to check,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"arXiv v1, allowed by QI5; check again when published"
 20250316A:RM,20250316A,20250316A,RM,16.79,0.85,Cook2025,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
 20250613A:RM,20250613A,20250613A,RM,-7162.3,0.9,Wang2025b,drop,,,,,,reject,JXP,No ATels (QI11)
-20201123A:logMstar,20201123A,20201123A,logMstar,11.2,0.30,Rajwade2022,ready to check,rajwade2022_derived.csv,Mstar,"Msun, linear",,,,,"Paper: about 11.2, no error given; the 0.30 of the sheet is not explained"
-20220610A:logMstar,20220610A,20220610A,logMstar,10,0.10,Ryder2023,ready to check,ryder2023_derived.csv,Mstar,"Msun, linear",,,,,"Paper: 9.98 (+0.14, -0.07)"
+20201123A:logMstar,20201123A,20201123A,logMstar,11.2,0.30,Rajwade2022,in table,rajwade2022_derived.csv,Mstar,"Msun, linear","about 11.2, error 0.3 dex",agrees,,,"Sect. 5.3.2, from pPXF. The JSON has the same fit as Mstar_spec (11.18) (QI20)"
+20220610A:logMstar,20220610A,20220610A,logMstar,10,0.10,Ryder2023,drop,ryder2023_derived.csv,Mstar,"Msun, linear",9.98 +0.14 -0.07,"number agrees, but it is for three galaxies",reject,JXP,"Table 1. The host in the Repo is G1 only. The table has 9.69 +- 0.11 from Gordon2024 instead (QI22)"
 20220725A:logMstar,20220725A,20220725A,logMstar,11.26,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",11.26,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
 20220918A:logMstar,20220918A,20220918A,logMstar,9.85,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",9.85,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
 20221022A:logMstar,20221022A,20221022A,logMstar,9.6,0.90,McKinven2025,ready to check,mckinven2025_derived.csv,Mstar,"Msun, linear",,,,,"Paper: about 9.6, no error found; the 0.90 of the sheet is not explained"
@@ -200,11 +200,11 @@ id,FRB,target_FRB,quantity,sheet_value,sheet_error,sheet_ref,status,target_table
 20191106C:SFR_SED,20191106C,20191106C,SFR_SED,4.75,1.29,Ibik2024,ready to check,ibik2024a_derived.csv,SFR_SED,Msun/yr,,,,,Published by Chang2015; Ibik2024 only quotes it
 20200120E:SFR_SED,20200120E,20200120E,SFR_SED,1.06,0.20,Rao2026,PDF needed,rao2026_derived.csv,SFR_SED,Msun/yr,,,,,
 20220529A:SFR_SED,20220529A,20220529A,SFR_SED,0.87,0.60,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
-20220610A:SFR_SED,20220610A,20220610A,SFR_SED,0.42,0.80,Ryder2023,ready to check,ryder2023_derived.csv,SFR_SED,Msun/yr,,,,,"Paper: 0.42 (+0.83, -0.37)"
+20220610A:SFR_SED,20220610A,20220610A,SFR_SED,0.42,0.80,Ryder2023,drop,ryder2023_derived.csv,SFR_SED,Msun/yr,0.42 +0.83 -0.37,"number agrees, but it is for three galaxies",reject,JXP,"Table 1. The host in the Repo is G1 only. The table has 1.67 (+2.41, -0.95) from Gordon2024 instead (QI22)"
 20220912A:SFR_SED,20220912A,20220912A,SFR_SED,0.1,0.10,Ravi2023b,PDF needed,ravi2023b_derived.csv,SFR_SED,Msun/yr,,,,,
 20221022A:SFR_SED,20221022A,20221022A,SFR_SED,0.47,0.05,McKinven2025,ready to check,mckinven2025_derived.csv,SFR_radio,Msun/yr,,,,,"From NVSS 1.4 GHz, about 0.47: column SFR_radio. No error in the paper"
 20230708A:SFR_SED,20230708A,20230708A,SFR_SED,0.04,0.02,Muller2026,ready to check,muller2026_derived.csv,SFR_SED,Msun/yr,,,,,
-20230718A:SFR_SED,20230718A,20230718A,SFR_SED,1.69,0.5,Glowacki2024,ready to check,glowacki2024_derived.csv,SFR_radio,Msun/yr,,,,,From the radio continuum: column SFR_radio
+20230718A:SFR_SED,20230718A,20230718A,SFR_SED,1.69,0.5,Glowacki2024,in table,glowacki2024_derived.csv,SFR_radio,Msun/yr,1.69 +0.49 -0.50,agrees,,,"Sect. 3.1. From the radio continuum: column SFR_radio (QI21)"
 20240312D:SFR_SED,20240312D,20240312D,SFR_SED,2,0.06,Jahns-Schindler2026,PDF needed,jahnsschindler2026_derived.csv,SFR_SED,Msun/yr,,,,,
 20250206A:SFR_SED,20250206A,20250206A,SFR_SED,0.03,0.02,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
 20250227A:SFR_SED,20250227A,20250227A,SFR_SED,0.51,0.14,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"

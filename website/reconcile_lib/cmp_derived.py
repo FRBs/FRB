@@ -140,6 +140,8 @@ def records():
                                   % (math.log10(d['Mtotal']), p) if 'Mtotal' in d else 'sharma2024_derived.csv logMstar=%.3f' % p)
                     if q == 'SFR_SED' and 'SFR_photom' in d:
                         ev.append('repo has derived/SFR_photom=%.4g (%s)' % (d['SFR_photom'], d.get('SFR_photom_ref', 'repo CIGALE')))
+                    if q == 'SFR_SED' and 'SFR_radio' in d:
+                        ev.append('repo has derived/SFR_radio=%.4g (%s)' % (d['SFR_radio'], d.get('SFR_radio_ref', 'no reference')))
                 out.append(C.rec(n, q, 'derived', st, evidence='; '.join(ev), same_paper=None, **kw))
                 continue
             diff = s - r[0]
