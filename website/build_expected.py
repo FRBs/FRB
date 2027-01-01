@@ -67,6 +67,8 @@ RENAMED_EXTRA = {'Ravi2023': 'Ravi2023b', 'Hewitt2024': 'Hewitt2024b',
 # Literature tables of the ingest (prompts_ingest.md): table -> source
 INGEST = {'gordon2025_kband_derived.csv': 'prompt 7.4: Gordon2025, K band',
           'gordon2025_derived.csv': 'prompt 7.4: Gordon2025'}
+# Redshifts of the ingest, in public_hosts.csv: host -> source
+INGEST_Z = {'20230503E': 'prompt 7.4: Pastor-Marazuela2026 (QI14)'}
 
 RTOL = 1e-6      # relative, for all numbers but the coordinates
 DEG_TOL = 1e-8   # degrees, for the coordinates
@@ -444,6 +446,8 @@ def host_source(name, key, old, new, changed, tables, decisions, renamed):
         return 'prompt 3.3: new key', '3.3'
     if key == 'path.P_Ox_ref':
         return 'prompt 3.1: new key', '3.1'
+    if head == 'redshift' and key in new and name in INGEST_Z:
+        return INGEST_Z[name], ''
     if key in ('redshift.z_ref', 'redshift.z_type'):
         return 'prompt 3.2: new key', '3.2'
     if is_nan(old.get(key)) and key not in new:

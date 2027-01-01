@@ -8,6 +8,7 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 | 2 | A. Muller | Low Hα/Hβ of 20230526A and 20230708A | Nothing: the fluxes go in as published, and are revised if needed |
 | 3 | A. Gordon, R. Shannon, L. Marnoch | HAWK-I Ks of 20230526A, 20230708A and 20240310A, and the stellar masses from them | The stellar mass of 20230526A, which is left out (QI12 in `prompts_ingest.md`), and the three Ks magnitudes, which stay in the JSONs for now (QI13) |
 | 4 | A. Gordon | Errors of the stellar masses in Gordon2025 | Nothing: the masses go in with an error of 0.3 dex, and are revised if needed |
+| 5 | I. Pastor-Marazuela | The photometric redshift of 20230503E | Nothing: 0.32 ± 0.15 goes in (QI14 in `prompts_ingest.md`), and is revised if needed |
 
 ## 1. The sign of the DSA-110 RMs
 
@@ -72,5 +73,23 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 >
 > 1. Is 0.3 dex a fair error for the 17 masses from the *K* band?
 > 2. The mass of 20241027B (11.55) is from Prospector. What is its error from the fit?
+
+**Answer:**
+
+## 5. The photometric redshift of FRB 20230503E
+
+**For:** Inés Pastor-Marazuela. **Status:** not asked.
+
+> Pastor-Marazuela et al. (2026, MNRAS 545, staf2144) gives two photometric redshifts for the host of FRB 20230503E:
+>
+> | Where | z_phot |
+> |---|---|
+> | Tables 1 and D1 | 0.32 ± 0.15 |
+> | Section 4.1.4 and Table D3 | 0.29 ± 0.26 (CIGALE) |
+>
+> Section 4.1.4 also says that the region is masked in DESI-DR10, and that there is no spectroscopic or photometric redshift constraint for this galaxy.
+>
+> 1. Where does 0.32 ± 0.15 come from, and which of the two values should we use?
+> 2. Is there a spectroscopic redshift by now?
 
 **Answer:**

@@ -107,7 +107,7 @@ FRB,Coord,Coord_ref,P_Ox,P_Ox_ref,z,z_err,z_type,z_ref,Projects,References,CIGAL
 20220222C,13h35m37.100s -28d01m35.530s,PastorMarazuela2025,0.9442,PastorMarazuela2025,0.853,,spec,PastorMarazuela2025,MeerTRAP,pastormarazuela2025,,,,,,,,,,,
 20220224C,11h06m42.580s -22d56m23.700s,PastorMarazuela2025,0.9964,PastorMarazuela2025,0.6271,,spec,PastorMarazuela2025,MeerTRAP,pastormarazuela2025,,,,,,,,,,,
 20230125D,10h00m49.230s -31d32m40.780s,PastorMarazuela2025,0.9781,PastorMarazuela2025,0.3265,,spec,PastorMarazuela2025,MeerTRAP,pastormarazuela2025,,,,,,,,,,,
-20230503E,15h53m42.380s -83d46m29.400s,PastorMarazuela2025,0.9733,PastorMarazuela2025,,,,,MeerTRAP,pastormarazuela2025,,,,,,,,,,,
+20230503E,15h53m42.380s -83d46m29.400s,PastorMarazuela2025,0.9733,PastorMarazuela2025,0.32,0.15,phot,PastorMarazuela2025,MeerTRAP,pastormarazuela2025,,,,,,,,,,,
 20230613A,23h47m24.700s -27d03m10.220s,PastorMarazuela2025,0.9993,PastorMarazuela2025,0.3923,,spec,PastorMarazuela2025,MeerTRAP,pastormarazuela2025,,,,,,,,,,,
 20230814F,09h06m28.860s -68d19m57.070s,PastorMarazuela2025,0.9199,PastorMarazuela2025,,,,,MeerTRAP,pastormarazuela2025,,,,,,,,,,,
 20230907D,12h28m34.250s +08d39m29.710s,PastorMarazuela2025,0.9585,PastorMarazuela2025,0.4638,,spec,PastorMarazuela2025,MeerTRAP,pastormarazuela2025,,,,,,,,,,,

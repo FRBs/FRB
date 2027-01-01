@@ -1842,9 +1842,15 @@ host,20230503E,photom.WISE_W4_err,photometry,remove,null,,exact,,empty magnitude
 host,20230503E,photom.WISE_W4_flux,photometry,remove,null,,exact,,empty magnitude of the paper
 host,20230503E,photom.WISE_W4_flux_err,photometry,remove,null,,exact,,empty magnitude of the paper
 host,20230503E,photom.WISE_W4_ref,references: codes,remove,"""PastorMarazuela2025""",,exact,,empty magnitude of the paper
-host,20230503E,redshift.z,redshift,remove,NaN,,exact,3.2,QB1: no NaN
-host,20230503E,redshift.z_FRB,redshift,remove,NaN,,exact,3.2,QB1: no NaN
+host,20230503E,redshift.z,redshift,add,,0.32,exact,,prompt 7.4: Pastor-Marazuela2026 (QI14)
+host,20230503E,redshift.z_FRB,redshift,add,,0.32,exact,,prompt 7.4: Pastor-Marazuela2026 (QI14)
+host,20230503E,redshift.z_FRB_err,redshift,add,,0.15,exact,,prompt 7.4: Pastor-Marazuela2026 (QI14)
+host,20230503E,redshift.z_err,redshift,add,,0.15,exact,,prompt 7.4: Pastor-Marazuela2026 (QI14)
+host,20230503E,redshift.z_phot,redshift,add,,0.32,exact,,prompt 7.4: Pastor-Marazuela2026 (QI14)
+host,20230503E,redshift.z_phot_err,redshift,add,,0.15,exact,,prompt 7.4: Pastor-Marazuela2026 (QI14)
+host,20230503E,redshift.z_ref,references: new keys,add,,"""PastorMarazuela2025""",exact,,prompt 7.4: Pastor-Marazuela2026 (QI14)
 host,20230503E,redshift.z_spec,redshift,remove,NaN,,exact,3.2,QB1: no NaN
+host,20230503E,redshift.z_type,redshift type,add,,"""phot""",exact,,prompt 7.4: Pastor-Marazuela2026 (QI14)
 host,20230613A,coord_ref,references: new keys,add,,"""PastorMarazuela2025""",exact,3.3,prompt 3.3: new key
 host,20230613A,path.P_Ox,P(O|x),add,,0.9993,exact,,public_hosts.csv: value not yet in the JSONs
 host,20230613A,path.P_Ox_ref,references: new keys,add,,"""PastorMarazuela2025""",exact,3.1,prompt 3.1: new key

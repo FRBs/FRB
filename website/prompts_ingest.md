@@ -236,6 +236,45 @@ Expected (d): `Promoted: 17`; only `?? website/build_reports/gordon2025.md`; the
 
 Do not run the audit again after the commit.
 
+**Pastor-Marazuela2026** (1 host, 20230503E). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build into its own staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/pastormarazuela2026
+ls $FRB_STAGE
+frb_build Hosts --frb 20230503E --options keep_photom --out_path $FRB_STAGE
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names 20230503E
+```
+
+Expected:
+- (a) Nothing from `git status`.
+- (b) `ls` says that the folder does not exist; then `All done!`. `No pPXF file to read` is normal: this host has none.
+- (c) `1 JSONs: 1 passed`. The report `website/build_reports/pastormarazuela2026.md` has 8 expected changes, all in `redshift`, and 0 unexpected and missing. If anything else appears, stop and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names 20230503E --promote
+git status --short
+git diff -- frb/data
+
+# (e) Commit and push
+git add frb/data/Galaxies/20230503E/FRB20230503E_host.json website/build_reports/pastormarazuela2026.md
+git commit -m "Photometric redshift of 20230503E (Pastor-Marazuela2026)"
+git push
+```
+
+Expected (d): `Promoted: 1`; then only the host JSON and the report. The diff has the new `redshift` section, and perhaps the last digit of the four offsets, by rounding. To undo (d) before the commit: `git restore frb/data/Galaxies/20230503E`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -379,7 +418,7 @@ The safest come first: those that add few keys and need no code change. "New" is
 | Step | Paper | Values | Tables | Place in `all_refs.csv` | Also changes |
 |---|---|---|---|---|---|
 | 1 | Gordon2025 | 18 M* | New: `gordon2025_kband_derived.csv` (17), `gordon2025_derived.csv` (20241027B) | After `gordon2023_photom.csv`, so that any later mass wins | Nothing |
-| 2 | Pastor-Marazuela2026 | z and its type of 20230503E | `public_hosts.csv` | – | New offset in kpc |
+| 2 | Pastor-Marazuela2026 | z and its type of 20230503E | `public_hosts.csv` | – | Nothing (corrected on 2026-12-31: a photometric redshift gives no offset in kpc, QB3) |
 | 3 | Bhandari2022 | P(O\|x) of 20190614D | `public_hosts.csv` | – | Nothing |
 | 4 | Bhardwaj2024 | 3 SFR | Extend `bhardwaj2024_derived.csv` | No change | Nothing |
 | 5 | Ryder2023, Rajwade2022, Glowacki2024 | 2, 1, 1 | New: one `_derived.csv` each | At the end | Nothing |
@@ -599,6 +638,56 @@ I also tried to check the five masses without a published *K* magnitude against 
 
 The plan was to finish the rebuild before the first paper (QP53). For the other 16 hosts the order makes no difference. If you prefer to keep the two steps apart, leave out the second `frb_build` line of prompt 7.5 and `,20240312D` in the two audit lines (then expect 16 JSONs and 64 changes), and build 20240312D after prompt 5.3.
 
+#### Pastor-Marazuela2026: answers to prompt 7.3 (2026-12-31, Claude Opus 5.6)
+
+**Result.** Both values of the sheet are in the paper (MNRAS 545, staf2144). But the paper gives a second photometric redshift for the same galaxy, so please choose one (QI14). No data are changed.
+
+| 20230503E | Sheet | Paper | |
+|---|---|---|---|
+| z | 0.32 ± 0.15 | 0.32 (+0.15, −0.15), Tables 1 and D1 | Agrees |
+| Photometric? | y | Yes: it is in the `zphot` column, and `zspec` is empty | Agrees |
+
+**The two redshifts in the paper**
+
+| Value | Where | Origin |
+|---|---|---|
+| 0.32 ± 0.15 | Tables 1 and D1 | Not explained. For the other hosts this column has the photometric redshifts of DESI-DR10. But Section 4.1.4 says that DESI-DR10 masks this region, so the galaxy is not in its catalogue |
+| 0.29 ± 0.26 | Section 4.1.4 and Table D3 | CIGALE, with the redshift left free. The paper calls it "loosely constrained" |
+
+The two agree within their errors. The paper has no spectroscopic redshift of this host.
+
+**What a redshift changes in the Repo**
+- **Host JSON:** it gets a `redshift` section (`z`, `z_phot`, `z_FRB`, their errors, `z_type` = `phot`, `z_ref` = `PastorMarazuela2025`). It has none now.
+- **No offset in kpc:** the build gives none for a photometric redshift (QB3). The plan (7.2) said that there would be one; I have corrected it.
+- **FRB JSON:** it changes only if the redshift also goes into `FRBs_base.csv` (QI15).
+
+**For prompt 7.6:** the paper is the source of the sheet's sizes (`Reff`) of its eight hosts that are in the Repo. All eight equal the half-light radii in arcsec of Table D1 (1.37″ for 20230503E). In `reconcile_ingest.csv` they are listed without a source.
+
+#### Pastor-Marazuela2026: questions
+
+- **QI14. Which redshift for 20230503E?** I recommend 0.32 ± 0.15: it is in the two main tables of the paper, and the sheet has it too. The other option is 0.29 ± 0.26, whose origin is explained. I added the question to `questions_to_ask.md` (number 5), and the value can be revised later. You are a coauthor of this paper.
+>A.  Yes, use 0.32 for now;  I will ask the author later, as per the questions
+
+- **QI15. Also in `FRBs_base.csv`?** The FRB JSON has only `z`, with no error and no type, so a reader cannot see that it is photometric. Of the three FRBs with a photometric redshift, 20240119A and 20240229A have it there, and 20190614D does not. I recommend to leave it out for 20230503E, because its error is large. Then only the host JSON changes.
+>A.  Agreed, leave it out for now
+
+#### Pastor-Marazuela2026: answers to prompt 7.4 (2026-12-31, Claude Opus 5.6)
+
+**The trial is clean.** 20230503E passes the audit. It gets a `redshift` section, and no other value changes. There are no new questions.
+
+- **Value:** 0.32 ± 0.15, photometric, as you answered (QI14). Question 5 of `questions_to_ask.md` asks the author, and the value is revised if needed.
+- **Where:** the row of 20230503E in `public_hosts.csv`. This paper needs no literature table and no entry in `all_refs.csv`.
+- **Reference:** `PastorMarazuela2025`, the code that the Repo already uses for this paper. The sheet calls it Pastor-Marazuela2026.
+- **Not in `FRBs_base.csv`** (QI15), so the FRB JSON does not change.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of 20230503E, without `--no-gdb` | 1 passed. 8 expected changes, 0 unexpected, 0 missing |
+| All 148 hosts, before and after the edit | Only 20230503E differs |
+| Offline tests | 78 pass. No new test: `test_host_refs` already covers a photometric redshift with an error |
+
+The 8 keys are `z`, `z_phot` and `z_FRB`, their three errors, `z_type` and `z_ref`. In `build_expected.csv` they replace two old rows, which said that `z` and `z_FRB` (then `NaN`) should go.
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -675,3 +764,21 @@ The plan was to finish the rebuild before the first paper (QP53). For the other 
 - **Changed** the errors of the 17 masses from −999 to 0.3 dex, at your request, and repeated the trial, the audit and the tests. Added question 4 to `questions_to_ask.md`.
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI12 and QI13 are closed, and no question is open.
+
+### Prompt 7.3, Pastor-Marazuela2026 (2026-12-31, Claude Opus 5.6)
+
+- **Compared** the redshift of 20230503E and its type with the published PDF: both agree with Tables 1 and D1.
+- **Found** a second value in the paper, 0.29 ± 0.26, in Section 4.1.4 and Table D3.
+- **Filled in** the two rows of `reconcile_ingest_decisions.csv`, and added question 5 to `questions_to_ask.md`.
+- **Corrected** the plan (7.2): this redshift gives no offset in kpc.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI14 and QI15.
+
+### Prompt 7.4, Pastor-Marazuela2026 (2026-12-31, Claude Opus 5.6)
+
+- **Wrote** the redshift of 20230503E (0.32 ± 0.15, `phot`, `PastorMarazuela2025`) into `public_hosts.csv`. Only this row changes.
+- **Updated** `build_expected.csv`: 8 new rows, two of which replace old ones. `build_expected.py` now has a list of the ingested redshifts, for the `source` column.
+- **Built** the host outside the Repo with the command of prompt 7.5: it passes the audit. Built all 148 too: no other host changes. 78 offline tests pass.
+- **Updated** the two rows of `reconcile_ingest_decisions.csv` to `in table` (`decision` is still blank for you to sign), and question 5 of `questions_to_ask.md`.
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI14 and QI15 are closed, and no question is open.

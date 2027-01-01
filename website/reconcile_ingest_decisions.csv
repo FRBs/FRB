@@ -1,6 +1,6 @@
 id,FRB,target_FRB,quantity,sheet_value,sheet_error,sheet_ref,status,target_table,column_name,unit,paper_value,verdict,decision,decided_by,note
-20230503E:z,20230503E,20230503E,z,0.32,0.15,Pastor-Marazuela2026,ready to check,public_hosts.csv,"z, z_err, z_ref",,,,,,
-20230503E:is_zphot,20230503E,20230503E,is_zphot,y,,Pastor-Marazuela2026,ready to check,public_hosts.csv,z_type,,,,,,
+20230503E:z,20230503E,20230503E,z,0.32,0.15,Pastor-Marazuela2026,in table,public_hosts.csv,"z, z_err, z_ref",,0.32 +0.15 -0.15,"agrees, but the paper has two values",,,"Tables 1 and D1. Section 4.1.4 and Table D3 have 0.29 +/- 0.26, from CIGALE (QI14)"
+20230503E:is_zphot,20230503E,20230503E,is_zphot,y,,Pastor-Marazuela2026,in table,public_hosts.csv,z_type,,phot,agrees,,,
 20181030A:P_host,20181030A,20181030A,P_host,1.0,,Bhardwaj2021b,drop,,,,,,reject,JXP,The Repo notes say that Bhardwaj2021b did not run PATH
 20190425A:P_host,20190425A,20190425A,P_host,0.79,,Bhardwaj2024a,drop,,,,,,reject,JXP,"Bhardwaj2024 only quotes it; it is from Panther2023, for the older header localization (about 10 arcmin)"
 20190614D:P_host,20190614D,20190614D,P_host,0.583,,Bhandari2022,ready to check,public_hosts.csv,"P_Ox, P_Ox_ref",,,,,,Paper: 0.5825 (Table A2)
