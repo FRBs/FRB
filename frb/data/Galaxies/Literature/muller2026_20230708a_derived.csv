@@ -1,0 +1,2 @@
+Name,ra,dec,Mstar,Mstar_loerr,Mstar_uperr,SFR_SED,SFR_SED_loerr,SFR_SED_uperr,age_mass,age_mass_loerr,age_mass_uperr,lg_sSFR,lg_sSFR_loerr,lg_sSFR_uperr,Z_gas,Z_gas_err
+HG20230708A,303.11554125,-55.35631000,9.333e+07,1.57e+07,2.15e+07,0.04,0.01,0.02,5.82,1.25,0.94,-9.62,0.24,0.27,0.4074,999.0

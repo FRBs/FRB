@@ -480,6 +480,47 @@ Expected (d): `Promoted: 1`; then only the host JSON and the report. The diff ha
 
 Do not run the audit again after the commit.
 
+**Muller2026** (12 hosts). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first, with the three new `muller2026_*.csv` tables, and commit any other build (Rajwade2024 too) before starting this one.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build into its own staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/muller2026
+export HOSTS=20220105A,20220610A,20220725A,20220918A,20221106A,20230526A,20230708A,20230902A,20231226A,20231230D,20240117B,20240201A
+ls $FRB_STAGE
+frb_build Hosts --frb $HOSTS --options keep_photom --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names $HOSTS
+```
+
+Expected:
+- (a) Nothing from `git status`. These hosts need no CIGALE, pPXF or Galfit file.
+- (b) `ls` says that the folder does not exist; then `All done!`, and `12`. Two warnings are normal: a negative A_V for 20230526A (−1.72) and for 20230708A (−2.30).
+- (c) `12 JSONs: 12 passed`. The report `website/build_reports/muller2026.md` has 204 expected changes, and 0 unexpected and missing. **If a JSON does not pass, do not promote.** Commit and push the report only, and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names $HOSTS --promote
+git status --short | grep -v 'frb/data/Galaxies/.*_host.json'
+git diff --stat -- frb/data | tail -1
+
+# (e) Commit and push
+git add frb/data/Galaxies website/build_reports/muller2026.md
+git commit -m "Line fluxes and derived values of Muller2026 (12 hosts)"
+git push
+```
+
+Expected (d): `Promoted: 12`; only `?? website/build_reports/muller2026.md`; then `12 files changed`. The last digits of some offsets and magnitudes change too, by rounding. To undo (d) before the commit: `git restore frb/data/Galaxies`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -652,7 +693,7 @@ The safest come first: those that add few keys and need no code change. "New" is
 - **Limits on the nebular SFR:** upper limits for 20220610A (< 0.3), 20220918A (< 0.09) and 20240117B (< 1.2): `SFR_nebular_err` = 999. Lower limit for 20220717A (0.65): −998.
 - **Values without an error:** in the sheet, 64 of the 246 values have no error, or 0. Some of them are upper limits, which the sheet does not mark for the lines. The 18 masses of Gordon2025 have none in the paper. They get −999 ("no error"), and I would not invent one. For M* of 20221022A (± 0.90) the sheet has an error that I did not find in the paper. (Corrected on 2026-12-31: the one of 20201123A, ± 0.30, is in Rajwade2022, Section 5.3.2.)
 - **20230526A and 20231226A: not a copy.** Muller2026 prints both, with different errors and different Hβ, [NII] and [OIII]. Hα is almost the same (88.01 ± 0.71 and 88.0 ± 1.2) and so is the redshift, so the same SFR (0.359) follows. But two things about 20230526A look odd: Hα/Hβ = 1.6, where 2.9 is the minimum without dust, and a larger mass in Gordon2025 (10.73, against 10.34) although it is 2 mag fainter in *R*. 20230708A has a low Hα/Hβ too (1.3). You are a coauthor of Muller2026, so you may be able to ask (QI8).
-- **The SFRs of Muller2026 are close to those without a correction for dust in the host.** The Repo's own SFRs have that correction. For 20221106A the Repo method gives 4.9 (A_V = 3.1), and the paper 0.54.
+- **The SFRs of Muller2026 are close to those without a correction for dust in the host.** The Repo's own SFRs have that correction. For 20221106A the Repo method gives 4.9 (A_V = 3.1), and the paper 0.54. (Added on 2026-12-31: they also seem to use the wrong distance, see the answers to prompt 7.3 for Muller2026.)
 - **20200223B:** the paper says that its SFR is not reliable ("N/A"). With its lines in the table, the build would compute one (2.9). The same happens for 20210410D (Caleb2023) and the Dong2026 hosts.
 - **Gordon2025, method of the masses:** 17 of the 18 are from the *K* band with one mass-to-light ratio (0.6). Only 20241027B is from Prospector. So I propose two tables, with the references `Gordon2025_Kband` and `Gordon2025`, as for `Leung2025b_CIGALE`.
 - **[OII]:** the three values (20171020A, 20181030A, 20190520B) seem to be the sum of the doublet. The Repo has only the two single lines (QI7).
@@ -1183,6 +1224,120 @@ For the trial I used copies of the CIGALE and Galfit files of this host, left on
 | All 148 hosts, before and after the edit | Only 20220717A differs, by these 6 keys |
 | Offline tests | 78 pass. No new test: both kinds of value are already in other tables |
 
+#### Muller2026: answers to prompt 7.3 (2026-12-31, Claude Opus 5.6)
+
+**Result.** All 68 sheet values have a counterpart in the published paper (ApJ 1001, 118), and 63 agree. The other 5 are errors in the sheet, or a range that the sheet turned into one value. But there is a problem in the paper itself: **its 12 nebular SFRs seem to use the comoving distance instead of the luminosity distance, so they are too low by (1+z)².** I recommend not to ingest them as published (QI31). No data are changed.
+
+| Values | Where | Agree | Differ |
+|---|---|---|---|
+| 48 line fluxes, 12 hosts | Table 2 | 46 | 2 |
+| 12 nebular SFRs | Table 3 | 11 | 1 |
+| 6 gas metallicities | Table 3 | 4 | 2 |
+| M* and SFR from the SED, 20230708A | Section 3.2 | 2 | 0 |
+
+**The five that differ:**
+
+| Host | Quantity | Sheet | Paper |
+|---|---|---|---|
+| 20220610A | [OIII] 5007 (erg/s/cm²) | 2.0e-17 | < 5.3e-17 |
+| 20230708A | Hα (erg/s/cm²) | 1.42e-16 | 1.402e-16 |
+| 20220918A | Nebular SFR (Msun/yr) | 0.009 | < 0.09 |
+| 20231230D | log(Z/Z☉) | +0.29 | 8.4 ± 0.2, so −0.29 |
+| 20230708A | log(Z/Z☉) | −0.54 ± 0.15 | Only a range: 12 + log(O/H) = 8.0 to 8.3 |
+
+- **Wrong FRB:** the four lines that the sheet lists under 20231230A belong to 20231230D. They agree with the paper once they are moved.
+- **Upper limits:** 14 of the 48 fluxes and 3 of the 12 SFRs are upper limits. The sheet does not say so. The paper does not give their confidence level.
+- **Extinction:** the fluxes are corrected for the Milky Way and not for dust in the host, as the Repo needs them.
+- **Errors of 20230708A:** the paper has log M* = 7.97 +0.09 −0.08 and SFR = 0.04 +0.02 −0.01. The sheet has only the larger error of each.
+- **Not in the sheet:** for 20230708A the paper also gives log sSFR = −9.62 +0.27 −0.24 and a mass-weighted age of 5.82 +0.94 −1.25 Gyr, both from Prospector. The Repo has keys for both.
+
+**The SFRs.** The paper names no relation and no formula, but it says that it uses the WMAP9 cosmology. I computed the SFR from the Hα fluxes of Table 2, with 7.94e-42 × L(Hα) (Salpeter IMF, no dust), in two ways. The last column is what the Repo's build would compute: luminosity distance, Chabrier IMF (× 0.63), and A_V from Hα/Hβ where both are detected.
+
+| Host | z | Paper | With the comoving distance | With the luminosity distance | The build (A_V) |
+|---|---|---|---|---|---|
+| 20240201A | 0.0427 | 0.106 | 0.106 | 0.115 | 0.256 (1.66) |
+| 20230708A | 0.1050 | 0.0262 | 0.0262 | 0.0320 | 0.0210 (0) |
+| 20230526A | 0.1570 | 0.359 | 0.359 | 0.481 | 0.314 (0) |
+| 20231226A | 0.1570 | 0.359 | 0.359 | 0.481 | 0.324 (0.04) |
+| 20220725A | 0.1926 | 3.97 | 3.98 | 5.66 | 4.83 (0.36) |
+| 20221106A | 0.2043 | 0.535 | 0.535 | 0.776 | 4.87 (3.07) |
+| 20220105A | 0.2784 | 0.425 | 0.425 | 0.694 | 0.663 (0.52) |
+| 20230902A | 0.3619 | 0.72 | 0.72 | 1.34 | 1.04 (0.24) |
+| 20220918A | 0.491 | < 0.09 | < 0.07 | < 0.17 | < 0.107 |
+| 20231230D | 0.505 | 2.00 | 2.00 | 4.53 | 2.93 |
+| 20240117B | 0.643 | < 1.2 | < 1.17 | < 3.15 | < 2.03 |
+| 20220610A | 1.017 | < 0.3 | < 0.29 | < 1.17 | < 0.744 |
+
+- **All nine measured SFRs follow the comoving distance,** to 0.5% or better. No other choice of constant or cosmology can do that, because the offset from the luminosity distance grows with z: a factor 1.09 for the nearest host, and about 4 for the farthest. Only the limit of 20220918A does not fit well (0.07, printed as 0.09).
+- **Two A_V values are not physical:** 20230526A (−1.7) and 20230708A (−2.3), because of their low Hα/Hβ (QI8). The build then uses 0 and prints a warning.
+- **Two hosts are AGN** in the BPT diagram of the paper: 20220725A and 20221106A. Their Hα is not only from star formation. The A_V of 20221106A also rests on a weak Hβ (4σ).
+
+**The metallicities.** I computed them again from Table 2 with the calibrations of Marino et al. (2013). The five single values agree with the paper. For 20230708A, [NII] is an upper limit, so both methods give upper limits: < 8.28 (N2) and < 8.19 (O3N2). I found no lower limit, so the 8.0 of the paper does not follow from its fluxes. The two limits that Section 3.1 quotes (O3N2 ≥ 0.6, N2 ≤ −0.4) do not match Table 2 either: I get ≥ 1.6 and ≤ −1.0.
+
+**For the table:** the JSONs have Z/Z☉, linear. With 8.69 for the Sun, as in the sheet, 8.4 ± 0.2 is 0.513 +0.300 −0.189, 8.5 ± 0.1 is 0.646 +0.167 −0.133, and 8.6 ± 0.1 is 0.813 +0.210 −0.167.
+
+#### Muller2026: questions
+
+- **QI30. Ingest the 48 line fluxes with the values of the paper?** I recommend yes, with error 999 for the 14 upper limits, and the four lines of "20231230A" under 20231230D. As you decided in QI8, 20230526A and 20230708A go in as published. The build also adds `AV_nebular` to the 8 hosts where both Hα and Hβ are detected.
+>A. Yes for all of this.
+
+- **QI31. Which nebular SFRs?** For Rajwade2024 you chose the published value. Here the published values seem to be wrong, so I recommend differently.
+  - **(a) Computed by the build,** last column of the table. I recommend this one. The three limits are marked as limits automatically.
+  - **(b) Published, × (1+z)².** This keeps the method of the paper (Salpeter, no dust), but these numbers are in no paper.
+  - **(c) Published, as printed.** I recommend against it until the authors answer.
+>A.  Go with (a)
+
+- **QI32. If (a): an SFR for the two AGN hosts, 20220725A (4.83) and 20221106A (4.87)?** I recommend none, with `Skip_SFR_nebular` = True in `public_hosts.csv`, as for 20200223B. The paper leaves out their metallicities for the same reason, but it does print their SFRs.
+>A. Yes, use Skip_SFR_nebular = True for these
+
+- **QI33. Shall I add the SFRs to `questions_to_ask.md`, for A. Muller?** I recommend yes. You are a coauthor, and the paper may need an erratum. The question on the metallicity limits of 20230708A can go with it.
+>A. Yes, add to the questions
+
+- **QI34. The metallicity of 20230708A.** I recommend an upper limit, 12 + log(O/H) < 8.3, so `Z_gas` = 0.407 with error 999. The alternative is the middle of the range, as in the sheet: 0.288 +0.119 −0.084. The other five metallicities go in as published.
+>A. Use an upper limit
+
+- **QI35. For 20230708A, add the sSFR and the age too?** I recommend yes, as `lg_sSFR` and `age_mass`, next to `Mstar` and `SFR_SED`. They come from the same fit, and the Gordon2023 hosts have them.
+>A. Sure, add those
+
+#### Muller2026: answers to prompt 7.4 (2026-12-31, Claude Opus 5.6)
+
+**The trial is clean.** The 12 hosts pass the audit, with 204 new keys. No other value changes. There are no new questions.
+
+| Table | Contents |
+|---|---|
+| `muller2026_nebular.csv` | Hα, Hβ, [NII] 6584 and [OIII] 5007 of 12 hosts. 14 of the 48 are upper limits (error 999) |
+| `muller2026_derived.csv` | `Z_gas` of 20230526A, 20230902A, 20231226A, 20231230D and 20240201A |
+| `muller2026_20230708a_derived.csv` | 20230708A: `Mstar`, `SFR_SED`, `age_mass`, `lg_sSFR`, and `Z_gas` < 0.407 |
+
+**What the build computes from the lines** (QI31, QI32). `SFR_nebular` is in Msun/yr, for a Chabrier IMF:
+
+| Host | `AV_nebular` | `SFR_nebular` |
+|---|---|---|
+| 20220105A | 0.52 | 0.663 |
+| 20220610A | – | < 0.744 |
+| 20220725A | 0.36 | none (AGN) |
+| 20220918A | – | < 0.107 |
+| 20221106A | 3.07 | none (AGN) |
+| 20230526A | 0 | 0.314 |
+| 20230708A | 0 | 0.0210 |
+| 20230902A | 0.24 | 1.04 |
+| 20231226A | 0.04 | 0.324 |
+| 20231230D | – | 2.93 |
+| 20240117B | – | < 2.03 |
+| 20240201A | 1.66 | 0.256 |
+
+- **Why 20230708A has its own table:** its metallicity is a limit (`Z_gas_err`), and the others have `Z_gas_loerr` and `Z_gas_uperr`. When one table has both kinds of columns for a quantity, the build loses the errors without a warning. I did not change the code, but a new test now stops such a table.
+- **AGN hosts:** `Skip_SFR_nebular` = True, with a comment, in `public_hosts.csv` for 20220725A and 20221106A.
+- **20220105A:** the metallicity of Muller2026 is not in the table, so `Z_gas` of Gordon2023 stays.
+- **Questions for A. Muller (QI33):** number 6 in `questions_to_ask.md`, ready to send.
+- **`build_expected.py`** now also gives a source to the A_V and SFR that follow from ingested lines.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of the 12 hosts, without `--no-gdb` | 12 passed. 204 expected changes, 0 unexpected, 0 missing |
+| All 148 hosts, before and after the edit | Only these 12 differ |
+| Offline tests | 79 pass: the 78 of before and the new one. I updated `test_skip_SFR_nebular`, which lists the hosts with the flag |
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -1380,3 +1535,25 @@ For the trial I used copies of the CIGALE and Galfit files of this host, left on
 - **Updated** the two rows of `reconcile_ingest_decisions.csv` to `in table` (`decision` is still blank for you to sign).
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI28 and QI29 are closed, and no question is open.
+
+### Prompt 7.3, Muller2026 (2026-12-31, Claude Opus 5.6)
+
+- **Compared** the 68 sheet values with Tables 2 and 3 and Section 3.2 of the published PDF: 63 agree and 5 differ. Table 2 was compared by a script, and Tables 2 and 3 were read on the page image too.
+- **Computed** the nebular SFRs again: the published ones seem to use the comoving distance, and are too low by (1+z)².
+- **Computed** the six metallicities again, and the A_V and SFRs that the build would give.
+- **Filled in** the 68 rows of `reconcile_ingest_decisions.csv`.
+- **Corrected** the remark on the SFRs of Muller2026 in the plan (point 5).
+- **Changed** no data, no code and no JSON.
+- **Open:** QI30 to QI35.
+
+### Prompt 7.4, Muller2026 (2026-12-31, Claude Opus 5.6)
+
+- **Wrote** three tables, `muller2026_nebular.csv`, `muller2026_derived.csv` and `muller2026_20230708a_derived.csv`, and their entries in `all_refs.csv`.
+- **Set** `Skip_SFR_nebular` for the two AGN hosts in `public_hosts.csv`.
+- **Added** 204 rows to `build_expected.csv`, and the three tables and the source of the computed A_V and SFR to `build_expected.py`.
+- **Tests:** added `test_literature_error_columns`, and updated the list of hosts in `test_skip_SFR_nebular`. 79 offline tests pass.
+- **Built** the 12 hosts outside the Repo with the command of prompt 7.5: all pass the audit. Built all 148 too: no other host changes.
+- **Added** question 6 to `questions_to_ask.md`, and updated two comments in `defs.py`.
+- **Updated** the 68 rows of `reconcile_ingest_decisions.csv`: 56 are `in table`, and the 12 published SFRs are `drop` (QI31).
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI30 to QI35 are closed, and no question is open.

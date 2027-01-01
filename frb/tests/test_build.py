@@ -395,7 +395,24 @@ def test_skip_SFR_nebular(monkeypatch, tmp_path):
         build_with_lines(monkeypatch, tmp_path, LINES, Skip_SFR_nebular='maybe')
     host_tbl = hosts.load_host_tbl()
     skip = [build_hosts.load_flag(row, 'Skip_SFR_nebular') for _, row in host_tbl.iterrows()]
-    assert list(host_tbl.FRB[[item is True for item in skip]]) == ['20200223B']
+    # AGN: 20200223B (Ibik2024), 20220725A and 20221106A (Muller2026)
+    assert set(host_tbl.FRB[[item is True for item in skip]]) == {
+        '20200223B', '20220725A', '20221106A'}
+
+
+def test_literature_error_columns():
+    """ A derived table has _err or _loerr/_uperr for a quantity, not both
+
+    The build reads the quantity once for each of these columns, and the
+    second read removes the errors of the first.
+    """
+    folder = files('frb') / 'data' / 'Galaxies' / 'Literature'
+    tables = sorted(folder.glob('*_derived.csv'))
+    assert len(tables) > 0
+    for table in tables:
+        columns = table.read_text().split('\n')[0].strip().split(',')
+        both = [col for col in columns if col.endswith('_loerr') and col[:-6]+'_err' in columns]
+        assert both == [], table.name
 
 
 def test_nebular_error_flags():

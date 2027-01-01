@@ -30,9 +30,9 @@ FRB,Coord,Coord_ref,P_Ox,P_Ox_ref,z,z_err,z_type,z_ref,Projects,References,CIGAL
 20220105A,13h55m12.9357s +22d27m59.442s,Gordon2023,0.957,Marnoch2026,0.2785,,spec,Gordon2023,"F4,CRAFT","gordon2023,shannon2025",,DEIMOS,,,,,,,,,
 20220501C,23h29m31.0096s -32d29m26.5483s,Shannon2025,0.984,Marnoch2026,0.381,,spec,Shannon2025,CRAFT,shannon2025,,X-shooter,,,,,,,,,
 20220610A,23h24m17.573s -33d30m49.725s,Gordon2024,1,FRB_PATH,1.017,,spec,Muller2026,"CRAFT,F4,CRAFT,CRAFT","ryder2023,gordon2024,shannon2025,muller2026",,X-shooter,,,,,,,,,
-20220725A,23h33m15.6900s -35d59m24.9608s,Shannon2025,0.999,Marnoch2026,0.1926,,spec,Shannon2025,CRAFT,shannon2025,,Goodman,,,,,,,,,
+20220725A,23h33m15.6900s -35d59m24.9608s,Shannon2025,0.999,Marnoch2026,0.1926,,spec,Shannon2025,CRAFT,shannon2025,,Goodman,,,,,SFR_nebular is not computed: AGN in the BPT diagram of Muller2026,,,,True
 20220918A,01h10m22.0148s -70d48m41.0290s,Shannon2025,0.973,Marnoch2026,0.491,,spec,Shannon2025,CRAFT,shannon2025,,X-shooter,,,,,,,,,
-20221106A,03h46m49.0683s -25d34m10.6598s,Shannon2025,0.995,Marnoch2026,0.2044,,spec,Shannon2025,CRAFT,shannon2025,,X-shooter,,,,,,,,,
+20221106A,03h46m49.0683s -25d34m10.6598s,Shannon2025,0.995,Marnoch2026,0.2044,,spec,Shannon2025,CRAFT,shannon2025,,X-shooter,,,,,SFR_nebular is not computed: AGN in the BPT diagram of Muller2026,,,,True
 20230526A,01h28m55.8265s -52d43m02.8984s,Muller2026,0.9999741496,FRB_PATH,0.157,,spec,Shannon2025,CRAFT,shannon2025,,X-shooter,,,,,,,,,
 20230708A,20h12m27.7299s -55d21m22.7160s,Shannon2025,0.997,Marnoch2026,0.105,,spec,Shannon2025,CRAFT,shannon2025,,X-shooter,,,,,,,,,
 20230718A,08h32m38.74s -40d27m04.67s,FRB_IMG,0.94,Glowacki2024,0.0359,,spec,Glowacki2024,"CRAFT,CRAFT","glowacki2024,shannon2025",,DEIMOS,,,,,Coord: adopted centre; confirmed on DECaPS2 r and z images to 0.3 arcsec,,,,

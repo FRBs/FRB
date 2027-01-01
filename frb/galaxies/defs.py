@@ -308,7 +308,7 @@ valid_derived_photom = [
     'Mstar',           # Stellar mass; linear in Msun. The method is set by Mstar_ref:
                       #   Prospector -- Gordon2023, Bhardwaj2021b, Michilli2023, Ibik2024a,
                       #     Moroianu2025, Ravi2023, Bhardwaj2025, Eftekhari2024, Caleb2026,
-                      #     Sharma2024, Gordon2025, Gordon2024
+                      #     Sharma2024, Gordon2025, Gordon2024, Muller2026
                       #   pPXF -- Rajwade2022
                       #   g-r color and r-band luminosity -- McKinven2025
                       #   A method suffix on the ref overrides this list,
@@ -335,7 +335,8 @@ valid_derived_photom = [
     'Z_photom',        # Metallicity from photometry; CIGALE
     'Z_spec',          # Metallicity from spectra; pPXF
     'Z_stellar',        # Stellar metallicity; Prospector
-    'Z_gas'            # Gas-phase metallicity; Prospector
+    'Z_gas'            # Gas-phase metallicity, linear in Zsun; Prospector (or strong lines if
+                      #   Muller2026, with 12+log(O/H) = 8.69 for the Sun)
     ]
 
 valid_derived_nebular = [

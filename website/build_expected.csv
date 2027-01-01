@@ -1042,6 +1042,20 @@ host,20211212A,photom.VLT_FORS2_g_ref,references: codes,change,"""Shannon2024"""
 host,20211212A,redshift.z_ref,references: new keys,add,,"""Gordon2023""",exact,3.2,prompt 3.2: new key
 host,20211212A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20220105A,coord_ref,references: new keys,add,,"""Gordon2023""",exact,3.3,prompt 3.3: new key
+host,20220105A,derived.AV_nebular,derived quantity,add,,0.5166093250642404,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,derived.SFR_nebular,derived quantity,add,,0.6625405110705243,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,neb_lines.Halpha,line flux,add,,3.51e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,neb_lines.Halpha_err,line flux,add,,6.6e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,neb_lines.Hbeta,line flux,add,,1.02e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,neb_lines.Hbeta_err,line flux,add,,1.2e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,neb_lines.Hbeta_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,neb_lines.[NII] 6584,line flux,add,,1.247e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,neb_lines.[NII] 6584_err,line flux,add,,6.8e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,neb_lines.[OIII] 5007,line flux,add,,4.9e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,neb_lines.[OIII] 5007_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20220105A,path.P_Ox,P(O|x),add,,0.957,exact,,decision 20220105A:P_host
 host,20220105A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20220105A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1073,6 +1087,20 @@ host,20220610A,derived.SFR_SED,derived quantity,add,,1.67,exact,,prompt 7.4: Gor
 host,20220610A,derived.SFR_SED_loerr,derived quantity,add,,0.95,exact,,prompt 7.4: Gordon2024 (QI22)
 host,20220610A,derived.SFR_SED_ref,references: codes,add,,"""Gordon2024""",exact,,prompt 7.4: Gordon2024 (QI22)
 host,20220610A,derived.SFR_SED_uperr,derived quantity,add,,2.41,exact,,prompt 7.4: Gordon2024 (QI22)
+host,20220610A,derived.SFR_nebular,derived quantity,add,,0.7443768467919358,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220610A,derived.SFR_nebular_err,derived quantity,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220610A,neb_lines.Halpha,line flux,add,,2.6e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220610A,neb_lines.Halpha_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220610A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220610A,neb_lines.Hbeta,line flux,add,,2.17e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220610A,neb_lines.Hbeta_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220610A,neb_lines.Hbeta_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220610A,neb_lines.[NII] 6584,line flux,add,,2e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220610A,neb_lines.[NII] 6584_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220610A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220610A,neb_lines.[OIII] 5007,line flux,add,,5.3e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220610A,neb_lines.[OIII] 5007_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220610A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20220610A,offsets.ang_avg,offset,change,0.8942282884951663,0.5713746497488974,exact,,follows the host position
 host,20220610A,offsets.ang_avg_err,offset,change,0.3834279789954572,0.2986434462148629,exact,,follows the host position
 host,20220610A,offsets.ang_best,offset,change,0.7513992675921369,0.1832935095938463,exact,,follows the host position
@@ -1081,6 +1109,7 @@ host,20220610A,offsets.physical,offset,change,6.208751735101793,1.51453953285114
 host,20220610A,offsets.physical_err,offset,change,3.3809090800763477,4.04625714528406,exact,,follows the host position
 host,20220610A,path.P_Ox,P(O|x),add,,1.0,exact,,public_hosts.csv: value not yet in the JSONs
 host,20220610A,path.P_Ox_ref,references: new keys,add,,"""FRB_PATH""",exact,3.1,prompt 3.1: new key
+host,20220610A,photom.*,photometry,requery,,,review,,prompt 5.1: new survey query at the new position
 host,20220610A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
 host,20220610A,photom.VLT_FORS2_g_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
 host,20220610A,photom.VLT_HAWKI_J_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1088,12 +1117,24 @@ host,20220610A,photom.VLT_HAWKI_Ks_ref,references: codes,change,"""Shannon2024""
 host,20220610A,ra,position,change,351.07346458333325,351.07322083333327,exact,,decision 20220610A:host_position
 host,20220610A,redshift.z_ref,references: new keys,add,,"""Muller2026""",exact,3.2,prompt 3.2: new key
 host,20220610A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
-host,20220610A,photom.*,photometry,requery,,,review,,prompt 5.1: new survey query at the new position
 host,20220725A,coord_ref,references: new keys,add,,"""Shannon2025""",exact,3.3,prompt 3.3: new key
+host,20220725A,derived.AV_nebular,derived quantity,add,,0.3634410568545548,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20220725A,derived.Mstar,derived quantity,add,,181970000000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20220725A,derived.Mstar_loerr,derived quantity,add,,90769000000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20220725A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20220725A,derived.Mstar_uperr,derived quantity,add,,181108000000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20220725A,neb_lines.Halpha,line flux,add,,6.587e-15,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220725A,neb_lines.Halpha_err,line flux,add,,1.8e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220725A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220725A,neb_lines.Hbeta,line flux,add,,2.02e-15,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220725A,neb_lines.Hbeta_err,line flux,add,,3.4e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220725A,neb_lines.Hbeta_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220725A,neb_lines.[NII] 6584,line flux,add,,4.326e-15,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220725A,neb_lines.[NII] 6584_err,line flux,add,,1.9e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220725A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220725A,neb_lines.[OIII] 5007,line flux,add,,1.079e-15,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220725A,neb_lines.[OIII] 5007_err,line flux,add,,2.4e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220725A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20220725A,path.P_Ox,P(O|x),add,,0.999,exact,,decision 20220725A:P_host
 host,20220725A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20220725A,photom.VLT_FORS2_I_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1107,6 +1148,20 @@ host,20220918A,derived.Mstar,derived quantity,add,,7079460000.0,exact,,"prompt 7
 host,20220918A,derived.Mstar_loerr,derived quantity,add,,3531330000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20220918A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20220918A,derived.Mstar_uperr,derived quantity,add,,7045920000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20220918A,derived.SFR_nebular,derived quantity,add,,0.10692784965710267,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,derived.SFR_nebular_err,derived quantity,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,neb_lines.Halpha,line flux,add,,2.2e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,neb_lines.Halpha_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,neb_lines.Hbeta,line flux,add,,1.11e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,neb_lines.Hbeta_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,neb_lines.Hbeta_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,neb_lines.[NII] 6584,line flux,add,,1e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,neb_lines.[NII] 6584_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,neb_lines.[OIII] 5007,line flux,add,,2.63e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,neb_lines.[OIII] 5007_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20220918A,path.P_Ox,P(O|x),add,,0.973,exact,,decision 20220918A:P_host
 host,20220918A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20220918A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1114,10 +1169,23 @@ host,20220918A,photom.VLT_HAWKI_Ks_ref,references: codes,change,"""Shannon2024""
 host,20220918A,redshift.z_ref,references: new keys,add,,"""Shannon2025""",exact,3.2,prompt 3.2: new key
 host,20220918A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20221106A,coord_ref,references: new keys,add,,"""Shannon2025""",exact,3.3,prompt 3.3: new key
+host,20221106A,derived.AV_nebular,derived quantity,add,,3.0653473671898537,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20221106A,derived.Mstar,derived quantity,add,,186209000000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20221106A,derived.Mstar_loerr,derived quantity,add,,92883400000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20221106A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20221106A,derived.Mstar_uperr,derived quantity,add,,185327000000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20221106A,neb_lines.Halpha,line flux,add,,7.92e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20221106A,neb_lines.Halpha_err,line flux,add,,1.1e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20221106A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20221106A,neb_lines.Hbeta,line flux,add,,9.4e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20221106A,neb_lines.Hbeta_err,line flux,add,,2.3e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20221106A,neb_lines.Hbeta_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20221106A,neb_lines.[NII] 6584,line flux,add,,8.13e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20221106A,neb_lines.[NII] 6584_err,line flux,add,,1.2e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20221106A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20221106A,neb_lines.[OIII] 5007,line flux,add,,2.73e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20221106A,neb_lines.[OIII] 5007_err,line flux,add,,2.2e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20221106A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20221106A,path.P_Ox,P(O|x),add,,0.995,exact,,decision 20221106A:P_host
 host,20221106A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20221106A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1125,6 +1193,24 @@ host,20221106A,photom.VLT_HAWKI_Ks_ref,references: codes,change,"""Shannon2024""
 host,20221106A,redshift.z_ref,references: new keys,add,,"""Shannon2025""",exact,3.2,prompt 3.2: new key
 host,20221106A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20230526A,coord_ref,references: new keys,add,,"""Muller2026""",exact,3.3,prompt 3.3: new key
+host,20230526A,derived.AV_nebular,derived quantity,add,,0.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230526A,derived.SFR_nebular,derived quantity,add,,0.3144863522805683,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230526A,derived.Z_gas,derived quantity,add,,0.6457,exact,,prompt 7.4: Muller2026 (QI34)
+host,20230526A,derived.Z_gas_loerr,derived quantity,add,,0.133,exact,,prompt 7.4: Muller2026 (QI34)
+host,20230526A,derived.Z_gas_ref,references: codes,add,,"""Muller2026""",exact,,prompt 7.4: Muller2026 (QI34)
+host,20230526A,derived.Z_gas_uperr,derived quantity,add,,0.167,exact,,prompt 7.4: Muller2026 (QI34)
+host,20230526A,neb_lines.Halpha,line flux,add,,8.801e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230526A,neb_lines.Halpha_err,line flux,add,,7.1e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230526A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230526A,neb_lines.Hbeta,line flux,add,,5.62e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230526A,neb_lines.Hbeta_err,line flux,add,,2e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230526A,neb_lines.Hbeta_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230526A,neb_lines.[NII] 6584,line flux,add,,2.267e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230526A,neb_lines.[NII] 6584_err,line flux,add,,5.2e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230526A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230526A,neb_lines.[OIII] 5007,line flux,add,,2.55e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230526A,neb_lines.[OIII] 5007_err,line flux,add,,1.5e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230526A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20230526A,path.P_Ox,P(O|x),add,,0.9999741496,exact,,public_hosts.csv: value not yet in the JSONs
 host,20230526A,path.P_Ox_ref,references: new keys,add,,"""FRB_PATH""",exact,3.1,prompt 3.1: new key
 host,20230526A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1132,6 +1218,39 @@ host,20230526A,photom.VLT_HAWKI_Ks_ref,references: codes,change,"""Shannon2024""
 host,20230526A,redshift.z_ref,references: new keys,add,,"""Shannon2025""",exact,3.2,prompt 3.2: new key
 host,20230526A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20230708A,coord_ref,references: new keys,add,,"""Shannon2025""",exact,3.3,prompt 3.3: new key
+host,20230708A,derived.AV_nebular,derived quantity,add,,0.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230708A,derived.Mstar,derived quantity,add,,93330000.0,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.Mstar_loerr,derived quantity,add,,15700000.0,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.Mstar_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.Mstar_uperr,derived quantity,add,,21500000.0,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.SFR_SED,derived quantity,add,,0.04,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.SFR_SED_loerr,derived quantity,add,,0.01,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.SFR_SED_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.SFR_SED_uperr,derived quantity,add,,0.02,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.SFR_nebular,derived quantity,add,,0.02097784668832613,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230708A,derived.Z_gas,derived quantity,add,,0.4074,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.Z_gas_err,derived quantity,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.Z_gas_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.age_mass,derived quantity,add,,5.82,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.age_mass_loerr,derived quantity,add,,1.25,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.age_mass_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.age_mass_uperr,derived quantity,add,,0.94,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.lg_sSFR,derived quantity,add,,-9.62,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.lg_sSFR_loerr,derived quantity,add,,0.24,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.lg_sSFR_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,derived.lg_sSFR_uperr,derived quantity,add,,0.27,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,neb_lines.Halpha,line flux,add,,1.402e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230708A,neb_lines.Halpha_err,line flux,add,,4.9e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230708A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230708A,neb_lines.Hbeta,line flux,add,,1.096e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230708A,neb_lines.Hbeta_err,line flux,add,,6e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230708A,neb_lines.Hbeta_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230708A,neb_lines.[NII] 6584,line flux,add,,1.37e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230708A,neb_lines.[NII] 6584_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230708A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230708A,neb_lines.[OIII] 5007,line flux,add,,4.42e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230708A,neb_lines.[OIII] 5007_err,line flux,add,,1.1e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230708A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20230708A,path.P_Ox,P(O|x),add,,0.997,exact,,decision 20230708A:P_host
 host,20230708A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20230708A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1147,10 +1266,28 @@ host,20230718A,path.P_Ox_ref,references: new keys,add,,"""Glowacki2024""",exact,
 host,20230718A,redshift.z_ref,references: new keys,add,,"""Glowacki2024""",exact,3.2,prompt 3.2: new key
 host,20230718A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20230902A,coord_ref,references: new keys,add,,"""Muller2026""",exact,3.3,prompt 3.3: new key
+host,20230902A,derived.AV_nebular,derived quantity,add,,0.2415097708425138,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20230902A,derived.Mstar,derived quantity,add,,17782800000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20230902A,derived.Mstar_loerr,derived quantity,add,,8870290000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20230902A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20230902A,derived.Mstar_uperr,derived quantity,add,,17698600000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20230902A,derived.SFR_nebular,derived quantity,add,,1.037525663455998,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230902A,derived.Z_gas,derived quantity,add,,0.6457,exact,,prompt 7.4: Muller2026 (QI34)
+host,20230902A,derived.Z_gas_loerr,derived quantity,add,,0.133,exact,,prompt 7.4: Muller2026 (QI34)
+host,20230902A,derived.Z_gas_ref,references: codes,add,,"""Muller2026""",exact,,prompt 7.4: Muller2026 (QI34)
+host,20230902A,derived.Z_gas_uperr,derived quantity,add,,0.167,exact,,prompt 7.4: Muller2026 (QI34)
+host,20230902A,neb_lines.Halpha,line flux,add,,3.674e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230902A,neb_lines.Halpha_err,line flux,add,,5.8e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230902A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230902A,neb_lines.Hbeta,line flux,add,,1.176e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230902A,neb_lines.Hbeta_err,line flux,add,,7e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230902A,neb_lines.Hbeta_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230902A,neb_lines.[NII] 6584,line flux,add,,1.006e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230902A,neb_lines.[NII] 6584_err,line flux,add,,4.5e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230902A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230902A,neb_lines.[OIII] 5007,line flux,add,,7.65e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230902A,neb_lines.[OIII] 5007_err,line flux,add,,6.5e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20230902A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20230902A,path.P_Ox,P(O|x),add,,0.999,exact,,decision 20230902A:P_host
 host,20230902A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20230902A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1158,10 +1295,28 @@ host,20230902A,photom.VLT_HAWKI_Ks_ref,references: codes,change,"""Shannon2024""
 host,20230902A,redshift.z_ref,references: new keys,add,,"""Shannon2025""",exact,3.2,prompt 3.2: new key
 host,20230902A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20231226A,coord_ref,references: new keys,add,,"""Shannon2025""",exact,3.3,prompt 3.3: new key
+host,20231226A,derived.AV_nebular,derived quantity,add,,0.04321513813152508,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20231226A,derived.Mstar,derived quantity,add,,21877600000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20231226A,derived.Mstar_loerr,derived quantity,add,,10912800000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20231226A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20231226A,derived.Mstar_uperr,derived quantity,add,,21774000000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20231226A,derived.SFR_nebular,derived quantity,add,,0.32418668803387574,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231226A,derived.Z_gas,derived quantity,add,,0.6457,exact,,prompt 7.4: Muller2026 (QI34)
+host,20231226A,derived.Z_gas_loerr,derived quantity,add,,0.133,exact,,prompt 7.4: Muller2026 (QI34)
+host,20231226A,derived.Z_gas_ref,references: codes,add,,"""Muller2026""",exact,,prompt 7.4: Muller2026 (QI34)
+host,20231226A,derived.Z_gas_uperr,derived quantity,add,,0.167,exact,,prompt 7.4: Muller2026 (QI34)
+host,20231226A,neb_lines.Halpha,line flux,add,,8.8e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231226A,neb_lines.Halpha_err,line flux,add,,1.2e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231226A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231226A,neb_lines.Hbeta,line flux,add,,3.02e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231226A,neb_lines.Hbeta_err,line flux,add,,2.7e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231226A,neb_lines.Hbeta_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231226A,neb_lines.[NII] 6584,line flux,add,,2.157e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231226A,neb_lines.[NII] 6584_err,line flux,add,,9.2e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231226A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231226A,neb_lines.[OIII] 5007,line flux,add,,3e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231226A,neb_lines.[OIII] 5007_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231226A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20231226A,path.P_Ox,P(O|x),add,,0.996,exact,,decision 20231226A:P_host
 host,20231226A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20231226A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1170,10 +1325,28 @@ host,20231226A,redshift.z_ref,references: new keys,add,,"""Shannon2025""",exact,
 host,20231226A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240201A,coord_ref,references: new keys,add,,"""Gordon2025""",exact,3.3,prompt 3.3: new key
 host,20240201A,dec_FRB,position of the FRB,change,14.087972222,14.088027778,exact,,decision 20240201A:FRB_ellipse
+host,20240201A,derived.AV_nebular,derived quantity,add,,1.6574274491664929,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20240201A,derived.Mstar,derived quantity,add,,16595900000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240201A,derived.Mstar_loerr,derived quantity,add,,8278250000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240201A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20240201A,derived.Mstar_uperr,derived quantity,add,,16517300000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240201A,derived.SFR_nebular,derived quantity,add,,0.2564686716680947,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240201A,derived.Z_gas,derived quantity,add,,0.8128,exact,,prompt 7.4: Muller2026 (QI34)
+host,20240201A,derived.Z_gas_loerr,derived quantity,add,,0.167,exact,,prompt 7.4: Muller2026 (QI34)
+host,20240201A,derived.Z_gas_ref,references: codes,add,,"""Muller2026""",exact,,prompt 7.4: Muller2026 (QI34)
+host,20240201A,derived.Z_gas_uperr,derived quantity,add,,0.21,exact,,prompt 7.4: Muller2026 (QI34)
+host,20240201A,neb_lines.Halpha,line flux,add,,3.319e-15,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240201A,neb_lines.Halpha_err,line flux,add,,3e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240201A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240201A,neb_lines.Hbeta,line flux,add,,6.46e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240201A,neb_lines.Hbeta_err,line flux,add,,1.3e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240201A,neb_lines.Hbeta_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240201A,neb_lines.[NII] 6584,line flux,add,,1.249e-15,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240201A,neb_lines.[NII] 6584_err,line flux,add,,2.3e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240201A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240201A,neb_lines.[OIII] 5007,line flux,add,,1.212e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240201A,neb_lines.[OIII] 5007_err,line flux,add,,9.3e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240201A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20240201A,offsets.ang_avg,offset,change,3.361178132331425,3.265575709881924,exact,,"follows the FRB position, FRB ellipse"
 host,20240201A,offsets.ang_avg_err,offset,change,0.4343648053663092,0.4655166130714984,exact,,"follows the FRB position, FRB ellipse"
 host,20240201A,offsets.ang_best,offset,change,3.3302738672158765,3.2247011511615074,exact,,"follows the FRB position, FRB ellipse"
@@ -1698,6 +1871,23 @@ host,20231230D,derived.Mstar,derived quantity,add,,91201100000.0,exact,,"prompt 
 host,20231230D,derived.Mstar_loerr,derived quantity,add,,45492300000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20231230D,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20231230D,derived.Mstar_uperr,derived quantity,add,,90769000000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20231230D,derived.SFR_nebular,derived quantity,add,,2.9319439590410403,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231230D,derived.Z_gas,derived quantity,add,,0.5129,exact,,prompt 7.4: Muller2026 (QI34)
+host,20231230D,derived.Z_gas_loerr,derived quantity,add,,0.189,exact,,prompt 7.4: Muller2026 (QI34)
+host,20231230D,derived.Z_gas_ref,references: codes,add,,"""Muller2026""",exact,,prompt 7.4: Muller2026 (QI34)
+host,20231230D,derived.Z_gas_uperr,derived quantity,add,,0.3,exact,,prompt 7.4: Muller2026 (QI34)
+host,20231230D,neb_lines.Halpha,line flux,add,,5.64e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231230D,neb_lines.Halpha_err,line flux,add,,2.6e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231230D,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231230D,neb_lines.Hbeta,line flux,add,,1.36e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231230D,neb_lines.Hbeta_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231230D,neb_lines.Hbeta_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231230D,neb_lines.[NII] 6584,line flux,add,,8.5e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231230D,neb_lines.[NII] 6584_err,line flux,add,,1.2e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231230D,neb_lines.[NII] 6584_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231230D,neb_lines.[OIII] 5007,line flux,add,,1.087e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231230D,neb_lines.[OIII] 5007_err,line flux,add,,6.5e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20231230D,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20231230D,path.P_Ox,P(O|x),add,,0.992,exact,,decision 20231230D:P_host
 host,20231230D,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20231230D,photom.VLT_FORS2_R_ref,references: codes,change,"""Muller2025""","""Muller2026""",exact,,code renamed: all_refs.csv
@@ -1709,6 +1899,20 @@ host,20240117B,derived.Mstar,derived quantity,add,,70794600000.0,exact,,"prompt 
 host,20240117B,derived.Mstar_loerr,derived quantity,add,,35313300000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240117B,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20240117B,derived.Mstar_uperr,derived quantity,add,,70459200000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240117B,derived.SFR_nebular,derived quantity,add,,2.0296866757895895,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,derived.SFR_nebular_err,derived quantity,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,neb_lines.Halpha,line flux,add,,2.18e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,neb_lines.Halpha_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,neb_lines.Hbeta,line flux,add,,1.068e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,neb_lines.Hbeta_err,line flux,add,,6.9e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,neb_lines.Hbeta_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,neb_lines.[NII] 6584,line flux,add,,1.08e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,neb_lines.[NII] 6584_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,neb_lines.[NII] 6584_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,neb_lines.[OIII] 5007,line flux,add,,6.8e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,neb_lines.[OIII] 5007_err,line flux,add,,5.6e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20240117B,path.P_Ox,P(O|x),add,,0.984,exact,,decision 20240117B:P_host
 host,20240117B,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20240117B,photom.VLT_FORS2_R_ref,references: codes,change,"""Muller2025""","""Muller2026""",exact,,code renamed: all_refs.csv

@@ -31,6 +31,9 @@ shannon2025_photom.csv,csv,Shannon2025,10.1017/pasa.2025.8
 sharma2024_photom.csv,csv,Sharma2024,10.1038/s41586-024-08074-9
 sharma2024_derived.csv,csv,Sharma2024,10.1038/s41586-024-08074-9
 muller2026_photom.csv,csv,Muller2026,10.3847/1538-4357/ae5060
+muller2026_nebular.csv,csv,Muller2026,10.3847/1538-4357/ae5060
+muller2026_derived.csv,csv,Muller2026,10.3847/1538-4357/ae5060
+muller2026_20230708a_derived.csv,csv,Muller2026,10.3847/1538-4357/ae5060
 michilli2023_derived.csv,csv,Michilli2023,10.3847/1538-4357/accf89
 ibik2024a_derived.csv,csv,Ibik2024,10.3847/1538-4357/ad0893
 moroianu2026_photom.csv,csv,Moroianu2026,10.3847/2041-8213/ae28c7

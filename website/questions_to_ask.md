@@ -9,6 +9,7 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 | 3 | A. Gordon, R. Shannon, L. Marnoch | HAWK-I Ks of 20230526A, 20230708A and 20240310A, and the stellar masses from them | The stellar mass of 20230526A, which is left out (QI12 in `prompts_ingest.md`), and the three Ks magnitudes, which stay in the JSONs for now (QI13) |
 | 4 | A. Gordon | Errors of the stellar masses in Gordon2025 | Nothing: the masses go in with an error of 0.3 dex, and are revised if needed |
 | 5 | I. Pastor-Marazuela | The photometric redshift of 20230503E | Nothing: 0.32 ± 0.15 goes in (QI14 in `prompts_ingest.md`), and is revised if needed |
+| 6 | A. Muller | The nebular SFRs of the 12 FURBY hosts, and the metallicity limits of 20230708A | Nothing: the Repo computes its own SFRs from the Hα fluxes (QI31 in `prompts_ingest.md`), and has an upper limit for the metallicity (QI34) |
 
 ## 1. The sign of the DSA-110 RMs
 
@@ -91,5 +92,28 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 >
 > 1. Where does 0.32 ± 0.15 come from, and which of the two values should we use?
 > 2. Is there a spectroscopic redshift by now?
+
+**Answer:**
+
+## 6. Nebular SFRs and a metallicity in Muller et al. (2026)
+
+**For:** August Muller. **Status:** not asked.
+
+> The nebular SFRs in Table 3 of Muller et al. (2026, ApJ 1001, 118) seem to be too low by a factor (1+z)². With the Hα fluxes of Table 2, the WMAP9 cosmology and SFR = 7.94e-42 × L(Hα), we get the published values if we use the comoving distance, but not with the luminosity distance:
+>
+> | FRB | z | Table 3 | Comoving distance | Luminosity distance |
+> |---|---|---|---|---|
+> | 20240201A | 0.0427 | 0.106 | 0.106 | 0.115 |
+> | 20230708A | 0.1050 | 0.0262 | 0.0262 | 0.0320 |
+> | 20230526A | 0.1570 | 0.359 | 0.359 | 0.481 |
+> | 20220725A | 0.1926 | 3.97 | 3.98 | 5.66 |
+> | 20220105A | 0.2784 | 0.425 | 0.425 | 0.694 |
+> | 20230902A | 0.3619 | 0.72 | 0.72 | 1.34 |
+> | 20231230D | 0.505 | 2.00 | 2.00 | 4.53 |
+>
+> 1. Which relation and which distance were used for these SFRs? If it was the comoving distance, is an erratum planned?
+> 2. The limit of 20220918A is < 0.09 in Table 3, but we get < 0.07 in the same way. Is it computed differently?
+> 3. For 20230708A, Section 3.1 gives O3N2 ≥ 0.6 and N2 ≤ −0.4. From Table 2 we get O3N2 ≥ 1.6 and N2 ≤ −1.0. Which are right?
+> 4. Since [N II] is an upper limit, both methods give an upper limit on its metallicity (about 8.2 and 8.3). Where does the lower limit of 8.0 come from?
 
 **Answer:**

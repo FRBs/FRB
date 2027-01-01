@@ -74,7 +74,10 @@ INGEST = {'gordon2025_kband_derived.csv': 'prompt 7.4: Gordon2025, K band',
           'mckinven2025_derived.csv': 'prompt 7.4: McKinven2025 (QI24, QI25)',
           'tendulkar2017_nebular.csv': 'prompt 7.4: Tendulkar2017 (QI26, QI27)',
           'rajwade2024_nebular.csv': 'prompt 7.4: Rajwade2024 (QI28)',
-          'rajwade2024_derived.csv': 'prompt 7.4: Rajwade2024 (QI29)'}
+          'rajwade2024_derived.csv': 'prompt 7.4: Rajwade2024 (QI29)',
+          'muller2026_nebular.csv': 'prompt 7.4: Muller2026 (QI30, QI31)',
+          'muller2026_derived.csv': 'prompt 7.4: Muller2026 (QI34)',
+          'muller2026_20230708a_derived.csv': 'prompt 7.4: Muller2026 (QI34, QI35)'}
 # Redshifts of the ingest, in public_hosts.csv: host -> source
 INGEST_Z = {'20230503E': 'prompt 7.4: Pastor-Marazuela2026 (QI14)'}
 # RMs of the ingest, in FRBs_base.csv: FRB -> source
@@ -491,6 +494,10 @@ def host_source(name, key, old, new, changed, tables, decisions, renamed):
     # Values of the literature tables
     if tables.get(base) in INGEST:
         return INGEST[tables[base]], ''
+    # A_V and SFR that the build computes from ingested lines
+    if (base in ('derived.AV_nebular', 'derived.SFR_nebular') and base not in tables
+            and tables.get('neb_lines.Halpha') in INGEST):
+        return INGEST[tables['neb_lines.Halpha']], ''
     if key.endswith('_ref') and key in old and key in new and renamed.get(old[key]) == new[key]:
         return 'code renamed: all_refs.csv', ''
     if head == 'photom':
