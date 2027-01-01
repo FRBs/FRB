@@ -1,7 +1,8 @@
 {
     "FRB": "FRB20211203C",
+    "coord_ref": "Shannon2025",
     "cosmo": "Planck18",
-    "dec": -31.380060555555556,
+    "dec": -31.38013888888889,
     "dec_FRB": -31.380266667,
     "derived": {
         "AV_old": 0.04,
@@ -46,12 +47,16 @@
         "z_SED_uperr": 0.0
     },
     "offsets": {
-        "ang_avg": 0.8892912185853965,
-        "ang_avg_err": 0.38820048361180004,
-        "ang_best": 0.7445429300324655,
-        "ang_best_err": 0.414308680231827,
-        "physical": 3.751050442297025,
-        "physical_err": 2.0873111482817057
+        "ang_avg": 0.781580284973066,
+        "ang_avg_err": 0.3681318515421403,
+        "ang_best": 0.5993283655144457,
+        "ang_best_err": 0.41077587838892876,
+        "physical": 3.019451048237187,
+        "physical_err": 2.069512687802371
+    },
+    "path": {
+        "P_Ox": 0.998,
+        "P_Ox_ref": "Marnoch2026"
     },
     "photom": {
         "DECaL_g": 20.652297176018244,
@@ -83,6 +88,10 @@
         "DELVE_z_flux": 0.05333740863284775,
         "DELVE_z_flux_err": 0.001363578413369539,
         "EBV": 0.0474,
+        "GALEX_NUV": 21.461472070553132,
+        "GALEX_NUV_err": 0.412182629,
+        "GALEX_NUV_flux": 0.009449550843045766,
+        "GALEX_NUV_flux_err": 0.003587372966183301,
         "SOAR_g": 20.32217338221998,
         "SOAR_g_err": 0.02403559028,
         "SOAR_g_flux": 0.026985510694836852,
@@ -122,12 +131,12 @@
         "VLT_FORS2_R_err": 0.0035897186578832,
         "VLT_FORS2_R_flux": 0.03182510117537943,
         "VLT_FORS2_R_flux_err": 0.00010522183839649169,
-        "VLT_FORS2_R_ref": "Shannon2024",
+        "VLT_FORS2_R_ref": "Shannon2025",
         "VLT_FORS2_g": 20.66196273159042,
         "VLT_FORS2_g_err": 0.0039311891943378,
         "VLT_FORS2_g_flux": 0.01973398990303629,
         "VLT_FORS2_g_flux_err": 7.145202262576263e-05,
-        "VLT_FORS2_g_ref": "Shannon2024",
+        "VLT_FORS2_g_ref": "Shannon2025",
         "WISE_W1": 19.44779718827095,
         "WISE_W1_err": 0.197,
         "WISE_W1_flux": 0.06037833309379785,
@@ -147,11 +156,13 @@
         "WISE_W4_flux": 3.9430665969848633,
         "WISE_W4_flux_err": -99.0
     },
-    "ra": 204.56247999999997,
+    "ra": 204.56262499999997,
     "ra_FRB": 204.5625,
     "redshift": {
         "z": 0.34386,
         "z_FRB": 0.34386,
-        "z_spec": 0.34386
+        "z_ref": "Gordon2023",
+        "z_spec": 0.34386,
+        "z_type": "spec"
     }
 }

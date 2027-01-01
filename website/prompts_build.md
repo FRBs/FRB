@@ -567,8 +567,8 @@ git pull
 git status --short
 export STAGING=/mnt/tank/Astronomy/FRBs/staging
 
-# (b) Promote the five hosts that passed
-for h in 20171020A 20220610A 20221022A 20240312D 20250613A; do
+# (b) Promote the four hosts that passed (20240312D is already in the Repo)
+for h in 20171020A 20220610A 20221022A 20250613A; do
   python website/build_audit.py $STAGING/moved_$h --names $h --promote
 done
 
@@ -584,13 +584,13 @@ git diff --shortstat -- frb/data
 
 Expected:
 - (a) Nothing from `git status`.
-- (b) and (c) `1 JSONs: 1 passed` and `Promoted: 1`, seven times. 20211203C also shows `4 review`, and 20231229A `17 review`.
-- (d) 14 files: seven `FRB*_host.json` and seven `website/build_reports/moved_*.md`. Then `7 files changed, 115 insertions(+), 88 deletions(-)`.
+- (b) and (c) `1 JSONs: 1 passed` and `Promoted: 1`, six times. 20211203C also shows `4 review`, and 20231229A `17 review`.
+- (d) 12 files: six `FRB*_host.json` and six `website/build_reports/moved_*.md`. Then `6 files changed`.
 
 ```bash
 # (e) Commit and push
 git add frb/data/Galaxies website/build_reports
-git commit -m "Rebuild the host JSONs of the seven hosts that moved"
+git commit -m "Rebuild the host JSONs of the hosts that moved (6)"
 git push
 ```
 
@@ -1403,6 +1403,8 @@ You can delete the staging folders in `/mnt/tank/Astronomy/FRBs/staging/`. Next 
 - **The build code changed after six of the seven were built** (the upper limits of `prompts_ingest.md`). I built all seven again with today's code, in a temporary clone and with no survey query: each JSON is identical to the one in staging.
 - **I ran the commands of prompt 5.4 in that clone.** All seven were promoted, and `check_repo_csvs.py` then lists none of these hosts.
 - **The offline build, FRB and host tests that I ran there pass.** The full set is for prompt 6.1.
+
+**Later the same day: 20240312D was already promoted.** Prompt 7.5 of `prompts_ingest.md` (commit `3f04a520`) put its new position into the Repo, together with its stellar mass from Gordon2025. Its older JSON in `moved_20240312D` has no mass, so the audit of prompt 5.4 rejected it, which is right. Nothing is to be built again, and I took this host out of prompt 5.4.
 
 ### Part 6: Close the rebuild
 

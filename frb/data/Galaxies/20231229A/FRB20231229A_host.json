@@ -1,7 +1,8 @@
 {
     "FRB": "FRB20231229A",
+    "coord_ref": "FRB_IMG",
     "cosmo": "Planck18",
-    "dec": 35.10783055555556,
+    "dec": 35.110886111111114,
     "dec_FRB": 35.112918,
     "derived": {
         "Mstar": 7413102413.009162,
@@ -10,37 +11,24 @@
         "Mstar_uperr": 3302090639.366887
     },
     "offsets": {
-        "ang_avg": 19.15902296799963,
-        "ang_avg_err": 10.151938097888408,
-        "ang_best": 18.316131786411326,
-        "ang_best_err": 10.186869621594136,
-        "physical": 7.3036424229262344,
-        "physical_err": 4.062061465417686
+        "ang_avg": 12.799075471687365,
+        "ang_avg_err": 7.570761406998207,
+        "ang_best": 9.299647122183432,
+        "ang_best_err": 8.340409285820773,
+        "physical": 3.70827738257558,
+        "physical_err": 3.325776850419988
     },
-    "photom": {
-        "EBV": 0.0428,
-        "Pan-STARRS_g": 15.808421162602645,
-        "Pan-STARRS_g_err": 0.00267999991774559,
-        "Pan-STARRS_g_flux": 1.7243742512789424,
-        "Pan-STARRS_g_flux_err": 0.004256395643193713,
-        "Pan-STARRS_i": 15.154228565091342,
-        "Pan-STARRS_i_err": 0.001664999988861382,
-        "Pan-STARRS_i_flux": 3.1499855986861993,
-        "Pan-STARRS_i_flux_err": 0.0048305711495495425,
-        "Pan-STARRS_r": 15.345560235218349,
-        "Pan-STARRS_r_err": 0.0018660000059753656,
-        "Pan-STARRS_r_flux": 2.6410456027667957,
-        "Pan-STARRS_r_flux_err": 0.0045390317546258035,
-        "Pan-STARRS_y": 16.656359606479462,
-        "Pan-STARRS_y_err": 0.016805000603199005,
-        "Pan-STARRS_y_flux": 0.789689114858496,
-        "Pan-STARRS_y_flux_err": 0.012222790391790467
+    "path": {
+        "P_Ox": 0.998038,
+        "P_Ox_ref": "Leung+2025"
     },
-    "ra": 26.46775,
+    "ra": 26.465874999999997,
     "ra_FRB": 26.467825,
     "redshift": {
         "z": 0.019,
         "z_FRB": 0.019,
-        "z_spec": 0.019
+        "z_ref": "Yu2022",
+        "z_spec": 0.019,
+        "z_type": "spec"
     }
 }

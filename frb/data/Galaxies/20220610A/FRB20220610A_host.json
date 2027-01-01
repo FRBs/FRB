@@ -1,15 +1,20 @@
 {
     "FRB": "FRB20220610A",
+    "coord_ref": "Gordon2024",
     "cosmo": "Planck18",
-    "dec": -33.51372652777778,
+    "dec": -33.5138125,
     "dec_FRB": -33.513849722,
     "offsets": {
-        "ang_avg": 0.8942282884951663,
-        "ang_avg_err": 0.3834279789954572,
-        "ang_best": 0.7513992675921369,
-        "ang_best_err": 0.40916640171042734,
-        "physical": 6.208751735101793,
-        "physical_err": 3.3809090800763477
+        "ang_avg": 0.5713746497359475,
+        "ang_avg_err": 0.2986434462083796,
+        "ang_best": 0.18329350954291565,
+        "ang_best_err": 0.48968855340587775,
+        "physical": 1.514539532430313,
+        "physical_err": 4.046257145500107
+    },
+    "path": {
+        "P_Ox": 1.0,
+        "P_Ox_ref": "FRB_PATH"
     },
     "photom": {
         "EBV": 0.0158,
@@ -17,28 +22,30 @@
         "VLT_FORS2_R_err": 0.0395755427123455,
         "VLT_FORS2_R_flux": 0.0012206181328184935,
         "VLT_FORS2_R_flux_err": 4.449204589394992e-05,
-        "VLT_FORS2_R_ref": "Shannon2024",
+        "VLT_FORS2_R_ref": "Shannon2025",
         "VLT_FORS2_g": 24.158711831201444,
         "VLT_FORS2_g_err": 0.0543859059807098,
         "VLT_FORS2_g_flux": 0.0007879801218664809,
         "VLT_FORS2_g_flux_err": 3.947092547406166e-05,
-        "VLT_FORS2_g_ref": "Shannon2024",
+        "VLT_FORS2_g_ref": "Shannon2025",
         "VLT_HAWKI_J": 22.111000163781743,
         "VLT_HAWKI_J_err": 0.0811974116083502,
         "VLT_HAWKI_J_flux": 0.0051951719781724755,
         "VLT_HAWKI_J_flux_err": 0.00038852394867113226,
-        "VLT_HAWKI_J_ref": "Shannon2024",
+        "VLT_HAWKI_J_ref": "Shannon2025",
         "VLT_HAWKI_Ks": 22.004413615244577,
         "VLT_HAWKI_Ks_err": 0.1007400813535076,
         "VLT_HAWKI_Ks_flux": 0.005731054628728761,
         "VLT_HAWKI_Ks_flux_err": 0.000531756154956763,
-        "VLT_HAWKI_Ks_ref": "Shannon2024"
+        "VLT_HAWKI_Ks_ref": "Shannon2025"
     },
-    "ra": 351.07346458333325,
+    "ra": 351.07322083333327,
     "ra_FRB": 351.0732625,
     "redshift": {
         "z": 1.017,
         "z_FRB": 1.017,
-        "z_spec": 1.017
+        "z_ref": "Muller2026",
+        "z_spec": 1.017,
+        "z_type": "spec"
     }
 }
