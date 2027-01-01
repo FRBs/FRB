@@ -400,6 +400,47 @@ Expected (d): `Promoted: 2`; then only the two JSONs and the report. The diff ha
 
 Do not run the audit again after the commit.
 
+**Tendulkar2017** (1 host, 20121102A). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first, and commit any other build before starting this one.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+echo $FRB_GDB
+ls $FRB_GDB/*/*/HG20121102A_*
+
+# (b) Build into its own staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/tendulkar2017
+ls $FRB_STAGE
+frb_build Hosts --frb 20121102A --options keep_photom --out_path $FRB_STAGE
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names 20121102A
+```
+
+Expected:
+- (a) Nothing from `git status`; `/mnt/tank/Astronomy/Galaxy_DB/`; and a list with `HG20121102A_CIGALE.fits` and `HG20121102A_WFC3_F160W_galfit.fits`, perhaps among others. This host needs both files.
+- (b) `ls` says that the folder does not exist; then `All done!`.
+- (c) `1 JSONs: 1 passed`. The report `website/build_reports/tendulkar2017.md` has 13 expected changes, and 0 unexpected and missing: 3 new keys for each of the 4 lines, and the error of [NII] 6584. If anything else appears, stop and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names 20121102A --promote
+git status --short
+git diff -- frb/data
+
+# (e) Commit and push
+git add frb/data/Galaxies/20121102A/FRB20121102A_host.json website/build_reports/tendulkar2017.md
+git commit -m "Four more lines of 20121102A (Tendulkar2017), and [NII] 6584 as an upper limit"
+git push
+```
+
+Expected (d): `Promoted: 1`; then only the host JSON and the report. The diff has the 13 changes, and the last digits of some other values, by rounding. To undo (d) before the commit: `git restore frb/data/Galaxies/20121102A`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -1010,6 +1051,55 @@ The laptop does not have the pPXF file of 20201123A. For the trial I made a stan
 | All 148 hosts, before and after the edit | Only 20221022A differs |
 | Offline tests | 78 pass. No new test: the values are of known kinds |
 
+#### Tendulkar2017: answers to prompt 7.3 (2026-12-31, Claude Opus 5.6)
+
+**Result.** All four line fluxes of 20121102A agree with Table 1 of the published paper (ApJL 834, L7). One of them, [NII] 6549, is an upper limit, which the sheet does not say. I recommend to ingest all four, corrected for Galactic extinction like the other lines of this host (QI26). No data are changed.
+
+| Line | Sheet | Table 1, as observed | | For our table, corrected with A_V = 2.42 |
+|---|---|---|---|---|
+| [OIII] 4959 | 1.71e-17 ± 1e-18 | 0.171(10)e-16 | Agrees | 1.332e-16 ± 7.8e-18 (× 7.79) |
+| [NII] 6549 | 2.1e-18, no error | < 0.021e-16 (3σ) | Agrees, but it is an upper limit | < 8.46e-18 (× 4.03) |
+| [SII] 6717 | 4e-18 ± 6e-19 | 0.040(6)e-16 | Agrees | 1.510e-17 ± 2.3e-18 (× 3.78) |
+| [SII] 6731 | 2.4e-18 ± 6e-19 | 0.024(6)e-16 | Agrees | 9.00e-18 ± 2.3e-18 (× 3.75) |
+
+All fluxes are in erg/s/cm².
+
+- **Extinction:** the paper gives A_λ/A_V for each line, and A_V = 2.42. You kept this correction for the lines that the Repo already has (QP2). With it I get the four fluxes in `tendulkar2017_nebular.csv` back, to four digits. So the new lines follow the same rule.
+- **Check:** [OIII] 5007/4959 is 3.3 ± 0.2 after the correction. The expected ratio is 3.0, so they are consistent.
+- **Nothing else follows:** A_V and the SFR of the host use only Hα and Hβ, so they do not change.
+- **Also in Table 1:** [OI] 6300 < 0.009e-16. The sheet does not have it, and it is not one of the lines that the Repo accepts.
+
+#### Tendulkar2017: questions
+
+- **QI26. Ingest the four lines, corrected with A_V = 2.42?** I recommend yes, with [NII] 6548 as an upper limit (error 999). The Repo names of the lines are [OIII] 4959, [NII] 6548, [SII] 6716 and [SII] 6731.
+>A. Yes, ingest the four lines
+
+- **QI27. Mark [NII] 6584 of this host as an upper limit too?** The Repo has it as 1.19e-17 with the error −999 ("no error"), so it looks like a detection. In Table 1 it is an upper limit (< 0.030e-16, as observed). I recommend to change the error to 999, in the same step. The flux stays. This would change a value that is already in the JSON, so the audit would list one change besides the new keys.
+>A. Use your recommendation
+
+#### Tendulkar2017: answers to prompt 7.4 (2026-12-31, Claude Opus 5.6)
+
+**The trial is clean.** 20121102A passes the audit. It gets four more lines, and [NII] 6584 is now marked as an upper limit. No other value changes. There are no new questions.
+
+| Line | Flux (erg/s/cm²) | Error | |
+|---|---|---|---|
+| [OIII] 4959 | 1.332e-16 | 7.8e-18 | New |
+| [NII] 6548 | 8.46e-18 | 999 (upper limit, 3σ) | New |
+| [SII] 6716 | 1.510e-17 | 2.3e-18 | New |
+| [SII] 6731 | 9.00e-18 | 2.3e-18 | New |
+| [NII] 6584 | 1.192e-17, as before | 999 (upper limit, 3σ) instead of −999 | Changed (QI27) |
+
+- **Where:** new columns in `tendulkar2017_nebular.csv`. Its entry in `all_refs.csv` does not change.
+- **The SFR and A_V of the host** do not change.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of 20121102A, without `--no-gdb` | 1 passed. 13 expected changes, 0 unexpected, 0 missing |
+| All 148 hosts, before and after the edit | Only 20121102A differs |
+| Offline tests | 78 pass. No new test: 20190523A already has a line with an upper limit |
+
+For the trial I used copies of the CIGALE and Galfit files of this host, left on the laptop by an earlier session. The build on `profx` reads the originals.
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -1172,3 +1262,20 @@ The laptop does not have the pPXF file of 20201123A. For the trial I made a stan
 - **Updated** the three rows of `reconcile_ingest_decisions.csv` to `in table` (`decision` is still blank for you to sign).
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI23, QI24 and QI25 are closed, and no question is open.
+
+### Prompt 7.3, Tendulkar2017 (2026-12-31, Claude Opus 5.6)
+
+- **Compared** the four line fluxes of 20121102A with Table 1 of the published PDF: all agree. [NII] 6549 is an upper limit.
+- **Computed** the correction for Galactic extinction, and tested it on the four lines that the Repo already has.
+- **Filled in** the four rows of `reconcile_ingest_decisions.csv`.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI26 and QI27.
+
+### Prompt 7.4, Tendulkar2017 (2026-12-31, Claude Opus 5.6)
+
+- **Added** four lines to `tendulkar2017_nebular.csv`, corrected with A_V = 2.42, and changed the error of [NII] 6584 from −999 to 999.
+- **Added** 13 rows to `build_expected.csv`, and the table to the list in `build_expected.py`.
+- **Built** the host outside the Repo with the command of prompt 7.5: it passes the audit. Built all 148 too: no other host changes. 78 offline tests pass.
+- **Updated** the four rows of `reconcile_ingest_decisions.csv` to `in table` (`decision` is still blank for you to sign).
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI26 and QI27 are closed, and no question is open.

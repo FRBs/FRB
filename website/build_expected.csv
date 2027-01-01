@@ -747,6 +747,19 @@ frb,20260608D,DM_ref,references: new keys,add,,"""Dial2026b""",exact,2.1,prompt 
 frb,20260608D,RM_ref,references: new keys,add,,"""Dial2026b""",exact,2.1,prompt 2.1: new key
 frb,20260608D,coord_ref,references: new keys,add,,"""Dial2026b""",exact,2.1,prompt 2.1: new key
 host,20121102A,coord_ref,references: new keys,add,,"""Mannings2021""",exact,3.3,prompt 3.3: new key
+host,20121102A,neb_lines.[NII] 6548,line flux,add,,8.457057720834641e-18,exact,,"prompt 7.4: Tendulkar2017 (QI26, QI27)"
+host,20121102A,neb_lines.[NII] 6548_err,line flux,add,,999.0,exact,,"prompt 7.4: Tendulkar2017 (QI26, QI27)"
+host,20121102A,neb_lines.[NII] 6548_ref,references: codes,add,,"""Tendulkar2017""",exact,,"prompt 7.4: Tendulkar2017 (QI26, QI27)"
+host,20121102A,neb_lines.[NII] 6584_err,line flux,change,-999.0,999.0,exact,,"prompt 7.4: Tendulkar2017 (QI26, QI27)"
+host,20121102A,neb_lines.[OIII] 4959,line flux,add,,1.3320609912642388e-16,exact,,"prompt 7.4: Tendulkar2017 (QI26, QI27)"
+host,20121102A,neb_lines.[OIII] 4959_err,line flux,add,,7.789830358270402e-18,exact,,"prompt 7.4: Tendulkar2017 (QI26, QI27)"
+host,20121102A,neb_lines.[OIII] 4959_ref,references: codes,add,,"""Tendulkar2017""",exact,,"prompt 7.4: Tendulkar2017 (QI26, QI27)"
+host,20121102A,neb_lines.[SII] 6716,line flux,add,,1.5100383995313647e-17,exact,,"prompt 7.4: Tendulkar2017 (QI26, QI27)"
+host,20121102A,neb_lines.[SII] 6716_err,line flux,add,,2.265057599297047e-18,exact,,"prompt 7.4: Tendulkar2017 (QI26, QI27)"
+host,20121102A,neb_lines.[SII] 6716_ref,references: codes,add,,"""Tendulkar2017""",exact,,"prompt 7.4: Tendulkar2017 (QI26, QI27)"
+host,20121102A,neb_lines.[SII] 6731,line flux,add,,8.999849390206649e-18,exact,,"prompt 7.4: Tendulkar2017 (QI26, QI27)"
+host,20121102A,neb_lines.[SII] 6731_err,line flux,add,,2.2499623475516623e-18,exact,,"prompt 7.4: Tendulkar2017 (QI26, QI27)"
+host,20121102A,neb_lines.[SII] 6731_ref,references: codes,add,,"""Tendulkar2017""",exact,,"prompt 7.4: Tendulkar2017 (QI26, QI27)"
 host,20121102A,path.P_Ox_ref,references: new keys,add,,"""FRB_PATH""",exact,3.1,prompt 3.1: new key
 host,20121102A,redshift.z_ref,references: new keys,add,,"""Tendulkar2017""",exact,3.2,prompt 3.2: new key
 host,20121102A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
