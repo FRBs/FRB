@@ -4,6 +4,12 @@
     "cosmo": "Planck18",
     "dec": -40.45129722222222,
     "dec_FRB": -40.451931944,
+    "derived": {
+        "SFR_radio": 1.69,
+        "SFR_radio_loerr": 0.5,
+        "SFR_radio_ref": "Glowacki2024",
+        "SFR_radio_uperr": 0.49
+    },
     "offsets": {
         "ang_avg": 2.7492489522820067,
         "ang_avg_err": 0.6010495456119618,
