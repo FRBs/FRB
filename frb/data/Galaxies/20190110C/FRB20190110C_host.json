@@ -5,6 +5,7 @@
     "dec": 41.443416666666664,
     "dec_FRB": 41.445,
     "derived": {
+        "AV_nebular": 2.723318960728562,
         "Mstar": 25000000000.0,
         "Mstar_loerr": 1700000000.0,
         "Mstar_ref": "Ibik2024",
@@ -12,9 +13,21 @@
         "SFR_SED": 0.54,
         "SFR_SED_err": 0.04,
         "SFR_SED_ref": "Ibik2024",
-        "SFR_nebular": 0.1575,
-        "SFR_nebular_err": 0.0006,
-        "SFR_nebular_ref": "Ibik2024"
+        "SFR_nebular": 0.7459124574419961
+    },
+    "neb_lines": {
+        "Halpha": 4.8042e-16,
+        "Halpha_err": 8e-20,
+        "Halpha_ref": "Ibik2024",
+        "Hbeta": 6.43e-17,
+        "Hbeta_err": 8e-19,
+        "Hbeta_ref": "Ibik2024",
+        "[NII] 6584": 1.703e-16,
+        "[NII] 6584_err": 9e-19,
+        "[NII] 6584_ref": "Ibik2024",
+        "[OIII] 5007": 2.93e-17,
+        "[OIII] 5007_err": 7e-19,
+        "[OIII] 5007_ref": "Ibik2024"
     },
     "offsets": {
         "ang_avg": 39.141697324067536,

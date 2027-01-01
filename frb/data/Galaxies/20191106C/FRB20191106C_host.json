@@ -5,13 +5,30 @@
     "dec": 42.99971388888889,
     "dec_FRB": 42.992708,
     "derived": {
+        "AV_nebular": 2.479477023035867,
         "Mstar": 26915348039.26914,
         "Mstar_loerr": 6962724889.580391,
         "Mstar_ref": "Leung2025b_CIGALE",
         "Mstar_uperr": 9392457437.74104,
-        "SFR_nebular": 1.53,
-        "SFR_nebular_err": -999.0,
-        "SFR_nebular_ref": "Ibik2024"
+        "SFR_nebular": 6.0014489509743765,
+        "SFR_photom": 4.75,
+        "SFR_photom_loerr": 1.27,
+        "SFR_photom_ref": "Chang2015",
+        "SFR_photom_uperr": 1.29
+    },
+    "neb_lines": {
+        "Halpha": 6.09e-15,
+        "Halpha_err": -999.0,
+        "Halpha_ref": "Ibik2024",
+        "Hbeta": 8.88e-16,
+        "Hbeta_err": -999.0,
+        "Hbeta_ref": "Ibik2024",
+        "[NII] 6584": 2.09e-15,
+        "[NII] 6584_err": -999.0,
+        "[NII] 6584_ref": "Ibik2024",
+        "[OIII] 5007": 1.27e-16,
+        "[OIII] 5007_err": -999.0,
+        "[OIII] 5007_ref": "Ibik2024"
     },
     "offsets": {
         "ang_avg": 32.331343977117996,
