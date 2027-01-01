@@ -5,10 +5,30 @@
     "dec": -47.33345416666667,
     "dec_FRB": -47.333503333,
     "derived": {
+        "AV_nebular": 0.2415097708425138,
         "Mstar": 17782800000.0,
         "Mstar_loerr": 8870290000.0,
         "Mstar_ref": "Gordon2025_Kband",
-        "Mstar_uperr": 17698600000.0
+        "Mstar_uperr": 17698600000.0,
+        "SFR_nebular": 1.037525663455998,
+        "Z_gas": 0.6457,
+        "Z_gas_loerr": 0.133,
+        "Z_gas_ref": "Muller2026",
+        "Z_gas_uperr": 0.167
+    },
+    "neb_lines": {
+        "Halpha": 3.674e-16,
+        "Halpha_err": 5.8e-18,
+        "Halpha_ref": "Muller2026",
+        "Hbeta": 1.176e-16,
+        "Hbeta_err": 7e-18,
+        "Hbeta_ref": "Muller2026",
+        "[NII] 6584": 1.006e-16,
+        "[NII] 6584_err": 4.5e-18,
+        "[NII] 6584_ref": "Muller2026",
+        "[OIII] 5007": 7.65e-17,
+        "[OIII] 5007_err": 6.5e-18,
+        "[OIII] 5007_ref": "Muller2026"
     },
     "offsets": {
         "ang_avg": 0.9210484624811428,

@@ -4,6 +4,28 @@
     "cosmo": "Planck18",
     "dec": -52.71747177777778,
     "dec_FRB": -52.717330556,
+    "derived": {
+        "AV_nebular": 0.0,
+        "SFR_nebular": 0.3144863522805683,
+        "Z_gas": 0.6457,
+        "Z_gas_loerr": 0.133,
+        "Z_gas_ref": "Muller2026",
+        "Z_gas_uperr": 0.167
+    },
+    "neb_lines": {
+        "Halpha": 8.801e-16,
+        "Halpha_err": 7.1e-18,
+        "Halpha_ref": "Muller2026",
+        "Hbeta": 5.62e-16,
+        "Hbeta_err": 2e-17,
+        "Hbeta_ref": "Muller2026",
+        "[NII] 6584": 2.267e-16,
+        "[NII] 6584_err": 5.2e-18,
+        "[NII] 6584_ref": "Muller2026",
+        "[OIII] 5007": 2.55e-16,
+        "[OIII] 5007_err": 1.5e-17,
+        "[OIII] 5007_ref": "Muller2026"
+    },
     "offsets": {
         "ang_avg": 0.7086827260329069,
         "ang_avg_err": 0.3431008559910759,
