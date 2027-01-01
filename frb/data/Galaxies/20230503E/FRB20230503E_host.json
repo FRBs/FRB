@@ -53,5 +53,15 @@
         "WISE_W3_ref": "PastorMarazuela2025"
     },
     "ra": 238.4265833333333,
-    "ra_FRB": 238.429958333
+    "ra_FRB": 238.429958333,
+    "redshift": {
+        "z": 0.32,
+        "z_FRB": 0.32,
+        "z_FRB_err": 0.15,
+        "z_err": 0.15,
+        "z_phot": 0.32,
+        "z_phot_err": 0.15,
+        "z_ref": "PastorMarazuela2025",
+        "z_type": "phot"
+    }
 }
