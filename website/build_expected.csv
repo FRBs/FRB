@@ -1817,7 +1817,26 @@ host,20231123A,path.P_Ox_ref,references: new keys,add,,"""Leung+2025""",exact,3.
 host,20231123A,redshift.z_ref,references: new keys,add,,"""Leung+2025""",exact,3.2,prompt 3.2: new key
 host,20231123A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20191106C,coord_ref,references: new keys,add,,"""Ibik2024""",exact,3.3,prompt 3.3: new key
-host,20191106C,derived.SFR_nebular_ref,references: codes,change,"""Ibik2024a""","""Ibik2024""",exact,,code renamed: all_refs.csv
+host,20191106C,derived.AV_nebular,derived quantity,add,,2.479477023035867,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,derived.SFR_nebular,derived quantity,change,1.53,6.001448950974379,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,derived.SFR_nebular_err,derived quantity,remove,-999.0,,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,derived.SFR_nebular_ref,references: codes,remove,"""Ibik2024""",,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,derived.SFR_photom,derived quantity,add,,4.75,exact,,"prompt 7.4: Ibik2024, quoting Chang2015 (QI38)"
+host,20191106C,derived.SFR_photom_loerr,derived quantity,add,,1.27,exact,,"prompt 7.4: Ibik2024, quoting Chang2015 (QI38)"
+host,20191106C,derived.SFR_photom_ref,references: codes,add,,"""Chang2015""",exact,,"prompt 7.4: Ibik2024, quoting Chang2015 (QI38)"
+host,20191106C,derived.SFR_photom_uperr,derived quantity,add,,1.29,exact,,"prompt 7.4: Ibik2024, quoting Chang2015 (QI38)"
+host,20191106C,neb_lines.Halpha,line flux,add,,6.09e-15,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,neb_lines.Halpha_err,line flux,add,,-999.0,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,neb_lines.Halpha_ref,references: codes,add,,"""Ibik2024""",exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,neb_lines.Hbeta,line flux,add,,8.88e-16,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,neb_lines.Hbeta_err,line flux,add,,-999.0,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,neb_lines.Hbeta_ref,references: codes,add,,"""Ibik2024""",exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,neb_lines.[NII] 6584,line flux,add,,2.09e-15,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,neb_lines.[NII] 6584_err,line flux,add,,-999.0,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,neb_lines.[NII] 6584_ref,references: codes,add,,"""Ibik2024""",exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,neb_lines.[OIII] 5007,line flux,add,,1.27e-16,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,neb_lines.[OIII] 5007_err,line flux,add,,-999.0,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20191106C,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Ibik2024""",exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
 host,20191106C,offsets.physical,offset,change,52.438956796353864,52.375094240749064,exact,,follows the redshift
 host,20191106C,offsets.physical_err,offset,change,48.133041283615356,48.07442266851552,exact,,follows the redshift
 host,20191106C,path.P_Ox,P(O|x),add,,0.984675,exact,,public_hosts.csv: value not yet in the JSONs
@@ -1925,16 +1944,44 @@ host,20180814A,path.P_Ox_ref,references: new keys,add,,"""Michilli_priv""",exact
 host,20180814A,redshift.z_ref,references: new keys,add,,"""Michilli2023""",exact,3.2,prompt 3.2: new key
 host,20180814A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20190110C,coord_ref,references: new keys,add,,"""Ibik2024""",exact,3.3,prompt 3.3: new key
+host,20190110C,derived.AV_nebular,derived quantity,add,,2.723318960728562,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
 host,20190110C,derived.Mstar_ref,references: codes,change,"""Ibik2024a""","""Ibik2024""",exact,,code renamed: all_refs.csv
 host,20190110C,derived.SFR_SED_ref,references: codes,change,"""Ibik2024a""","""Ibik2024""",exact,,code renamed: all_refs.csv
-host,20190110C,derived.SFR_nebular_ref,references: codes,change,"""Ibik2024a""","""Ibik2024""",exact,,code renamed: all_refs.csv
+host,20190110C,derived.SFR_nebular,derived quantity,change,0.1575,0.7459124574419961,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,derived.SFR_nebular_err,derived quantity,remove,0.0006,,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,derived.SFR_nebular_ref,references: codes,remove,"""Ibik2024""",,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,neb_lines.Halpha,line flux,add,,4.8042e-16,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,neb_lines.Halpha_err,line flux,add,,8e-20,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,neb_lines.Halpha_ref,references: codes,add,,"""Ibik2024""",exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,neb_lines.Hbeta,line flux,add,,6.43e-17,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,neb_lines.Hbeta_err,line flux,add,,8e-19,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,neb_lines.Hbeta_ref,references: codes,add,,"""Ibik2024""",exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,neb_lines.[NII] 6584,line flux,add,,1.703e-16,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,neb_lines.[NII] 6584_err,line flux,add,,9e-19,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,neb_lines.[NII] 6584_ref,references: codes,add,,"""Ibik2024""",exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,neb_lines.[OIII] 5007,line flux,add,,2.93e-17,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,neb_lines.[OIII] 5007_err,line flux,add,,7e-19,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20190110C,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Ibik2024""",exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
 host,20190110C,path.P_Ox,P(O|x),add,,0.779,exact,,public_hosts.csv: value not yet in the JSONs
 host,20190110C,path.P_Ox_ref,references: new keys,add,,"""Ibik2024""",exact,3.1,prompt 3.1: new key
 host,20190110C,redshift.z_ref,references: new keys,add,,"""Ibik2024""",exact,3.2,prompt 3.2: new key
 host,20190110C,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20200223B,coord_ref,references: new keys,add,,"""Alam2015""",exact,3.3,prompt 3.3: new key
+host,20200223B,derived.AV_nebular,derived quantity,add,,2.6867144547963857,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
 host,20200223B,derived.Mstar_ref,references: codes,change,"""Ibik2024a""","""Ibik2024""",exact,,code renamed: all_refs.csv
 host,20200223B,derived.SFR_SED_ref,references: codes,change,"""Ibik2024a""","""Ibik2024""",exact,,code renamed: all_refs.csv
+host,20200223B,neb_lines.Halpha,line flux,add,,8.63e-15,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20200223B,neb_lines.Halpha_err,line flux,add,,-999.0,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20200223B,neb_lines.Halpha_ref,references: codes,add,,"""Ibik2024""",exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20200223B,neb_lines.Hbeta,line flux,add,,1.17e-15,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20200223B,neb_lines.Hbeta_err,line flux,add,,-999.0,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20200223B,neb_lines.Hbeta_ref,references: codes,add,,"""Ibik2024""",exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20200223B,neb_lines.[NII] 6584,line flux,add,,4.17e-15,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20200223B,neb_lines.[NII] 6584_err,line flux,add,,-999.0,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20200223B,neb_lines.[NII] 6584_ref,references: codes,add,,"""Ibik2024""",exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20200223B,neb_lines.[OIII] 5007,line flux,add,,2.94e-15,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20200223B,neb_lines.[OIII] 5007_err,line flux,add,,-999.0,exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
+host,20200223B,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Ibik2024""",exact,,"prompt 7.4: Ibik2024 (QI36, QI37)"
 host,20200223B,path.P_Ox,P(O|x),add,,0.899,exact,,public_hosts.csv: value not yet in the JSONs
 host,20200223B,path.P_Ox_ref,references: new keys,add,,"""Ibik2024""",exact,3.1,prompt 3.1: new key
 host,20200223B,redshift.z_ref,references: new keys,add,,"""Cui2012""",exact,3.2,prompt 3.2: new key
