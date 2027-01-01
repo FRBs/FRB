@@ -50,7 +50,7 @@ def same_paper(sr, rr):
     if not s or not rr or rr.startswith('computed'):
         return None
     base = rr
-    for suf in ('_CIGALE', '_NEDLVS', '_SDSS'):   # method suffix on a repo code
+    for suf in ('_CIGALE', '_NEDLVS', '_SDSS', '_Kband'):   # method suffix on a repo code
         base = base.replace(suf, '')
     return C.ref_key(base, 'repo', host_json=True) in s
 

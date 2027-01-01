@@ -1060,6 +1060,10 @@ host,20220610A,redshift.z_ref,references: new keys,add,,"""Muller2026""",exact,3
 host,20220610A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20220610A,photom.*,photometry,requery,,,review,,prompt 5.1: new survey query at the new position
 host,20220725A,coord_ref,references: new keys,add,,"""Shannon2025""",exact,3.3,prompt 3.3: new key
+host,20220725A,derived.Mstar,derived quantity,add,,181970000000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20220725A,derived.Mstar_loerr,derived quantity,add,,90769000000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20220725A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20220725A,derived.Mstar_uperr,derived quantity,add,,181108000000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20220725A,path.P_Ox,P(O|x),add,,0.999,exact,,decision 20220725A:P_host
 host,20220725A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20220725A,photom.VLT_FORS2_I_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1069,6 +1073,10 @@ host,20220725A,photom.VLT_HAWKI_Ks_ref,references: codes,change,"""Shannon2024""
 host,20220725A,redshift.z_ref,references: new keys,add,,"""Shannon2025""",exact,3.2,prompt 3.2: new key
 host,20220725A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20220918A,coord_ref,references: new keys,add,,"""Shannon2025""",exact,3.3,prompt 3.3: new key
+host,20220918A,derived.Mstar,derived quantity,add,,7079460000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20220918A,derived.Mstar_loerr,derived quantity,add,,3531330000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20220918A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20220918A,derived.Mstar_uperr,derived quantity,add,,7045920000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20220918A,path.P_Ox,P(O|x),add,,0.973,exact,,decision 20220918A:P_host
 host,20220918A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20220918A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1076,6 +1084,10 @@ host,20220918A,photom.VLT_HAWKI_Ks_ref,references: codes,change,"""Shannon2024""
 host,20220918A,redshift.z_ref,references: new keys,add,,"""Shannon2025""",exact,3.2,prompt 3.2: new key
 host,20220918A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20221106A,coord_ref,references: new keys,add,,"""Shannon2025""",exact,3.3,prompt 3.3: new key
+host,20221106A,derived.Mstar,derived quantity,add,,186209000000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20221106A,derived.Mstar_loerr,derived quantity,add,,92883400000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20221106A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20221106A,derived.Mstar_uperr,derived quantity,add,,185327000000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20221106A,path.P_Ox,P(O|x),add,,0.995,exact,,decision 20221106A:P_host
 host,20221106A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20221106A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1101,6 +1113,10 @@ host,20230718A,path.P_Ox_ref,references: new keys,add,,"""Glowacki2024""",exact,
 host,20230718A,redshift.z_ref,references: new keys,add,,"""Glowacki2024""",exact,3.2,prompt 3.2: new key
 host,20230718A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20230902A,coord_ref,references: new keys,add,,"""Muller2026""",exact,3.3,prompt 3.3: new key
+host,20230902A,derived.Mstar,derived quantity,add,,17782800000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20230902A,derived.Mstar_loerr,derived quantity,add,,8870290000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20230902A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20230902A,derived.Mstar_uperr,derived quantity,add,,17698600000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20230902A,path.P_Ox,P(O|x),add,,0.999,exact,,decision 20230902A:P_host
 host,20230902A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20230902A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1108,6 +1124,10 @@ host,20230902A,photom.VLT_HAWKI_Ks_ref,references: codes,change,"""Shannon2024""
 host,20230902A,redshift.z_ref,references: new keys,add,,"""Shannon2025""",exact,3.2,prompt 3.2: new key
 host,20230902A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20231226A,coord_ref,references: new keys,add,,"""Shannon2025""",exact,3.3,prompt 3.3: new key
+host,20231226A,derived.Mstar,derived quantity,add,,21877600000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20231226A,derived.Mstar_loerr,derived quantity,add,,10912800000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20231226A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20231226A,derived.Mstar_uperr,derived quantity,add,,21774000000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20231226A,path.P_Ox,P(O|x),add,,0.996,exact,,decision 20231226A:P_host
 host,20231226A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20231226A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1116,6 +1136,10 @@ host,20231226A,redshift.z_ref,references: new keys,add,,"""Shannon2025""",exact,
 host,20231226A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240201A,coord_ref,references: new keys,add,,"""Gordon2025""",exact,3.3,prompt 3.3: new key
 host,20240201A,dec_FRB,position of the FRB,change,14.087972222,14.088027778,exact,,decision 20240201A:FRB_ellipse
+host,20240201A,derived.Mstar,derived quantity,add,,16595900000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240201A,derived.Mstar_loerr,derived quantity,add,,8278250000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240201A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20240201A,derived.Mstar_uperr,derived quantity,add,,16517300000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240201A,offsets.ang_avg,offset,change,3.361178132331425,3.265575709881924,exact,,"follows the FRB position, FRB ellipse"
 host,20240201A,offsets.ang_avg_err,offset,change,0.4343648053663092,0.4655166130714984,exact,,"follows the FRB position, FRB ellipse"
 host,20240201A,offsets.ang_best,offset,change,3.3302738672158765,3.2247011511615074,exact,,"follows the FRB position, FRB ellipse"
@@ -1130,6 +1154,10 @@ host,20240201A,ra_FRB,position of the FRB,change,149.905608333,149.905583333,exa
 host,20240201A,redshift.z_ref,references: new keys,add,,"""Albareti2017""",exact,3.2,prompt 3.2: new key
 host,20240201A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240210A,coord_ref,references: new keys,add,,"""Shannon2025""",exact,3.3,prompt 3.3: new key
+host,20240210A,derived.Mstar,derived quantity,add,,21379600000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240210A,derived.Mstar_loerr,derived quantity,add,,10664400000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240210A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20240210A,derived.Mstar_uperr,derived quantity,add,,21278300000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240210A,path.P_Ox,P(O|x),add,,0.954,exact,,decision 20240210A:P_host
 host,20240210A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20240210A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1137,6 +1165,10 @@ host,20240210A,photom.VLT_HAWKI_Ks_ref,references: codes,change,"""Shannon2024""
 host,20240210A,redshift.z_ref,references: new keys,add,,"""DaCosta1998""",exact,3.2,prompt 3.2: new key
 host,20240210A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240304A,coord_ref,references: new keys,add,,"""Shannon2025""",exact,3.3,prompt 3.3: new key
+host,20240304A,derived.Mstar,derived quantity,add,,9772370000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240304A,derived.Mstar_loerr,derived quantity,add,,4874580000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240304A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20240304A,derived.Mstar_uperr,derived quantity,add,,9726070000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240304A,path.P_Ox,P(O|x),add,,0.994,exact,,decision 20240304A:P_host
 host,20240304A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20240304A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1144,6 +1176,10 @@ host,20240304A,photom.VLT_HAWKI_Ks_ref,references: codes,change,"""Shannon2024""
 host,20240304A,redshift.z_ref,references: new keys,add,,"""Shannon2025""",exact,3.2,prompt 3.2: new key
 host,20240304A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240310A,coord_ref,references: new keys,add,,"""Shannon2025""",exact,3.3,prompt 3.3: new key
+host,20240310A,derived.Mstar,derived quantity,add,,9332540000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240310A,derived.Mstar_loerr,derived quantity,add,,4655190000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240310A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20240310A,derived.Mstar_uperr,derived quantity,add,,9288330000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240310A,path.P_Ox,P(O|x),add,,0.998,exact,,decision 20240310A:P_host
 host,20240310A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20240310A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1624,6 +1660,10 @@ host,20231230A,path.P_Ox_ref,references: new keys,add,,"""Leung+2025""",exact,3.
 host,20231230A,redshift.z_ref,references: new keys,add,,"""Rines2003""",exact,3.2,prompt 3.2: new key
 host,20231230A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20231230D,coord_ref,references: new keys,add,,"""Muller2026""",exact,3.3,prompt 3.3: new key
+host,20231230D,derived.Mstar,derived quantity,add,,91201100000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20231230D,derived.Mstar_loerr,derived quantity,add,,45492300000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20231230D,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20231230D,derived.Mstar_uperr,derived quantity,add,,90769000000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20231230D,path.P_Ox,P(O|x),add,,0.992,exact,,decision 20231230D:P_host
 host,20231230D,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20231230D,photom.VLT_FORS2_R_ref,references: codes,change,"""Muller2025""","""Muller2026""",exact,,code renamed: all_refs.csv
@@ -1631,6 +1671,10 @@ host,20231230D,photom.VLT_HAWKI_Ks_ref,references: codes,change,"""Muller2025"""
 host,20231230D,redshift.z_ref,references: new keys,add,,"""Muller2026""",exact,3.2,prompt 3.2: new key
 host,20231230D,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240117B,coord_ref,references: new keys,add,,"""Gordon2025""",exact,3.3,prompt 3.3: new key
+host,20240117B,derived.Mstar,derived quantity,add,,70794600000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240117B,derived.Mstar_loerr,derived quantity,add,,35313300000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240117B,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20240117B,derived.Mstar_uperr,derived quantity,add,,70459200000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240117B,path.P_Ox,P(O|x),add,,0.984,exact,,decision 20240117B:P_host
 host,20240117B,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20240117B,photom.VLT_FORS2_R_ref,references: codes,change,"""Muller2025""","""Muller2026""",exact,,code renamed: all_refs.csv
@@ -1958,12 +2002,20 @@ host,20231202A,redshift.z,redshift,remove,NaN,,exact,3.2,QB1: no NaN
 host,20231202A,redshift.z_FRB,redshift,remove,NaN,,exact,3.2,QB1: no NaN
 host,20231202A,redshift.z_spec,redshift,remove,NaN,,exact,3.2,QB1: no NaN
 host,20240203C,coord_ref,references: new keys,add,,"""Gordon2025""",exact,3.3,prompt 3.3: new key
+host,20240203C,derived.Mstar,derived quantity,add,,3162280000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240203C,derived.Mstar_loerr,derived quantity,add,,1577390000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240203C,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20240203C,derived.Mstar_uperr,derived quantity,add,,3147300000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240203C,path.P_Ox,P(O|x),add,,0.991,exact,,decision 20240203C:P_host
 host,20240203C,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20240203C,redshift.z_ref,references: new keys,add,,"""Gordon2025""",exact,3.2,prompt 3.2: new key
 host,20240203C,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240312D,coord_ref,references: new keys,add,,"""FRB_IMG""",exact,3.3,prompt 3.3: new key
 host,20240312D,dec,position,change,-54.599111111111114,-54.5992,exact,,decision 20240312D:host_position
+host,20240312D,derived.Mstar,derived quantity,add,,48977900000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240312D,derived.Mstar_loerr,derived quantity,add,,24430800000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240312D,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20240312D,derived.Mstar_uperr,derived quantity,add,,48745900000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240312D,offsets.ang_avg,offset,change,6.978822905306377,6.5925960382410445,exact,,follows the host position
 host,20240312D,offsets.ang_avg_err,offset,change,1.3550827044810754,1.357390355676308,exact,,follows the host position
 host,20240312D,offsets.ang_best,offset,change,6.880135561485554,6.4885189501087215,exact,,follows the host position
@@ -1974,16 +2026,28 @@ host,20240312D,ra,position,change,51.622625,51.62280833333333,exact,,decision 20
 host,20240312D,redshift.z_ref,references: new keys,add,,"""Gordon2025""",exact,3.2,prompt 3.2: new key
 host,20240312D,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240525A,coord_ref,references: new keys,add,,"""Gordon2025""",exact,3.3,prompt 3.3: new key
+host,20240525A,derived.Mstar,derived quantity,add,,66069300000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240525A,derived.Mstar_loerr,derived quantity,add,,32956200000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240525A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20240525A,derived.Mstar_uperr,derived quantity,add,,65756300000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240525A,path.P_Ox,P(O|x),add,,0.998,exact,,decision 20240525A:P_host
 host,20240525A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20240525A,redshift.z_ref,references: new keys,add,,"""Gordon2025""",exact,3.2,prompt 3.2: new key
 host,20240525A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240615B,coord_ref,references: new keys,add,,"""Gordon2025""",exact,3.3,prompt 3.3: new key
+host,20240615B,derived.Mstar,derived quantity,add,,128825000000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240615B,derived.Mstar_loerr,derived quantity,add,,64259600000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240615B,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20240615B,derived.Mstar_uperr,derived quantity,add,,128215000000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240615B,path.P_Ox,P(O|x),add,,0.999,exact,,decision 20240615B:P_host
 host,20240615B,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20240615B,redshift.z_ref,references: new keys,add,,"""Gordon2025""",exact,3.2,prompt 3.2: new key
 host,20240615B,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20241027B,coord_ref,references: new keys,add,,"""Gordon2025""",exact,3.3,prompt 3.3: new key
+host,20241027B,derived.Mstar,derived quantity,add,,354813000000.0,exact,,prompt 7.4: Gordon2025
+host,20241027B,derived.Mstar_loerr,derived quantity,add,,176985000000.0,exact,,prompt 7.4: Gordon2025
+host,20241027B,derived.Mstar_ref,references: codes,add,,"""Gordon2025""",exact,,prompt 7.4: Gordon2025
+host,20241027B,derived.Mstar_uperr,derived quantity,add,,353132000000.0,exact,,prompt 7.4: Gordon2025
 host,20241027B,redshift.z_ref,references: new keys,add,,"""Gordon2025""",exact,3.2,prompt 3.2: new key
 host,20241027B,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20250227A,coord_ref,references: new keys,add,,"""Dong2026""",exact,3.3,prompt 3.3: new key
@@ -2045,6 +2109,10 @@ host,20220717A,redshift.z_ref,references: new keys,add,,"""Rajwade2024""",exact,
 host,20220717A,redshift.z_spec,redshift,change,0.3633,0.36295,exact,,decision 20220717A:z
 host,20220717A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240318A,coord_ref,references: new keys,add,,"""Gordon2025""",exact,3.3,prompt 3.3: new key
+host,20240318A,derived.Mstar,derived quantity,add,,20417400000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240318A,derived.Mstar_loerr,derived quantity,add,,10184500000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240318A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
+host,20240318A,derived.Mstar_uperr,derived quantity,add,,20320700000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240318A,redshift.z_ref,references: new keys,add,,"""Gordon2025""",exact,3.2,prompt 3.2: new key
 host,20240318A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20250613A,coord_ref,references: new keys,add,,"""FRB_IMG""",exact,3.3,prompt 3.3: new key

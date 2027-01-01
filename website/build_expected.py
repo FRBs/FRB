@@ -64,6 +64,10 @@ RENAMED_EXTRA = {'Ravi2023': 'Ravi2023b', 'Hewitt2024': 'Hewitt2024b',
                  'Hewitt2023': 'Hewitt2024', 'Shannon2023': 'Shannon2025',
                  'Bhandari+2020': 'Bhandari2020b'}
 
+# Literature tables of the ingest (prompts_ingest.md): table -> source
+INGEST = {'gordon2025_kband_derived.csv': 'prompt 7.4: Gordon2025, K band',
+          'gordon2025_derived.csv': 'prompt 7.4: Gordon2025'}
+
 RTOL = 1e-6      # relative, for all numbers but the coordinates
 DEG_TOL = 1e-8   # degrees, for the coordinates
 
@@ -469,6 +473,8 @@ def host_source(name, key, old, new, changed, tables, decisions, renamed):
             return decisions[name, 'P_host'], ''
         return 'public_hosts.csv: value not yet in the JSONs', ''
     # Values of the literature tables
+    if tables.get(base) in INGEST:
+        return INGEST[tables[base]], ''
     if key.endswith('_ref') and key in old and key in new and renamed.get(old[key]) == new[key]:
         return 'code renamed: all_refs.csv', ''
     if head == 'photom':

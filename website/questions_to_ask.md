@@ -6,6 +6,8 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 |---|---|---|---|
 | 1 | V. Ravi, M. Sherman, F. Verdi | The sign of the DSA-110 RMs | The 15 RMs of Verdi2026. Perhaps also the 18 RMs of Sherman2024 that are in the Repo |
 | 2 | A. Muller | Low Hα/Hβ of 20230526A and 20230708A | Nothing: the fluxes go in as published, and are revised if needed |
+| 3 | A. Gordon, R. Shannon, L. Marnoch | HAWK-I Ks of 20230526A, 20230708A and 20240310A, and the stellar masses from them | The stellar mass of 20230526A, which is left out (QI12 in `prompts_ingest.md`), and the three Ks magnitudes, which stay in the JSONs for now (QI13) |
+| 4 | A. Gordon | Errors of the stellar masses in Gordon2025 | Nothing: the masses go in with an error of 0.3 dex, and are revised if needed |
 
 ## 1. The sign of the DSA-110 RMs
 
@@ -41,5 +43,34 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 > 1. Are these numbers right as printed? Could the UVB and VIS arms of X-shooter have a different flux scale or slit loss for these two hosts?
 > 2. The Hα of 20230526A (88.01 ± 0.71) is almost the same as that of 20231226A (88.0 ± 1.2), and both have an SFR of 0.359. Is this a coincidence?
 > 3. If a flux is wrong, do the SFR and the metallicity change too?
+
+**Answer:**
+
+## 3. HAWK-I Ks magnitudes of three CRAFT hosts
+
+**For:** Alexa Gordon, Ryan Shannon, Lachlan Marnoch. **Status:** not asked.
+
+> Three HAWK-I Ks magnitudes in Shannon et al. (2025, PASA, photometry table of the appendix) look too bright next to other data of the same galaxies (all AB, corrected for Galactic extinction):
+>
+> | FRB | HAWK-I Ks | VISTA Ks | Other bands |
+> |---|---|---|---|
+> | 20230526A | 17.13 ± 0.15 | 19.08 ± 0.19 | DES z = 19.90, VISTA J = 19.24 |
+> | 20240310A | 18.51 ± 0.07 | 19.36 ± 0.18 | VISTA J = 19.28, H = 19.27 |
+> | 20230708A | 18.75 ± 0.12 | none | DES z = 22.32 |
+>
+> 1. Are these Ks magnitudes right? For 20230526A the difference (1.95) is close to the Vega to AB offset in Ks (1.85).
+> 2. Gordon et al. (2025, ApJ 993, 119, Table 3) derive log M* = 10.73 for 20230526A and 9.97 for 20240310A from these magnitudes. With the VISTA Ks we get about 9.96 and 9.64. Should the masses be revised?
+> 3. Table 3 also has K-band masses for 20240312D and 20240525A, but Tables 1 and 2 list no K image for them. Which K magnitudes were used?
+
+**Answer:**
+
+## 4. Errors of the stellar masses in Gordon et al. (2025)
+
+**For:** Alexa Gordon. **Status:** not asked.
+
+> Table 3 of Gordon et al. (2025, ApJ 993, 119) gives log M* without errors for the 18 hosts marked "This Work". Footnote 22 says that the scatter of the mass-to-light relation is about 0.1 to 0.3 dex. In the FRB Repo we use an error of 0.3 dex for these masses.
+>
+> 1. Is 0.3 dex a fair error for the 17 masses from the *K* band?
+> 2. The mass of 20241027B (11.55) is from Prospector. What is its error from the fit?
 
 **Answer:**

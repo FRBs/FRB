@@ -166,27 +166,27 @@ id,FRB,target_FRB,quantity,sheet_value,sheet_error,sheet_ref,status,target_table
 20250613A:RM,20250613A,20250613A,RM,-7162.3,0.9,Wang2025b,drop,,,,,,reject,JXP,No ATels (QI11)
 20201123A:logMstar,20201123A,20201123A,logMstar,11.2,0.30,Rajwade2022,ready to check,rajwade2022_derived.csv,Mstar,"Msun, linear",,,,,"Paper: about 11.2, no error given; the 0.30 of the sheet is not explained"
 20220610A:logMstar,20220610A,20220610A,logMstar,10,0.10,Ryder2023,ready to check,ryder2023_derived.csv,Mstar,"Msun, linear",,,,,"Paper: 9.98 (+0.14, -0.07)"
-20220725A:logMstar,20220725A,20220725A,logMstar,11.26,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20220918A:logMstar,20220918A,20220918A,logMstar,9.85,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20220725A:logMstar,20220725A,20220725A,logMstar,11.26,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",11.26,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20220918A:logMstar,20220918A,20220918A,logMstar,9.85,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",9.85,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
 20221022A:logMstar,20221022A,20221022A,logMstar,9.6,0.90,McKinven2025,ready to check,mckinven2025_derived.csv,Mstar,"Msun, linear",,,,,"Paper: about 9.6, no error found; the 0.90 of the sheet is not explained"
-20221106A:logMstar,20221106A,20221106A,logMstar,11.27,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20230526A:logMstar,20230526A,20230526A,logMstar,10.73,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20221106A:logMstar,20221106A,20221106A,logMstar,11.27,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",11.27,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20230526A:logMstar,20230526A,20230526A,logMstar,10.73,,Gordon2025,wait: HAWK-I Ks,gordon2025_kband_derived.csv,Mstar,"Msun, linear",10.73,"agrees, but the value is doubtful",,,"From Ks = 17.14 of Shannon2025; VISTA has Ks = 19.08, which gives 9.96 (QI12)"
 20230708A:logMstar,20230708A,20230708A,logMstar,7.97,0.09,Muller2026,ready to check,muller2026_derived.csv,Mstar,"Msun, linear",,,,,
 20230718A:logMstar,20230718A,20230718A,logMstar,8.9,1.40,Glowacki2024,drop,,,,,,reject,JXP,"Not a stellar mass: 8.9 is log of the H I mass, 8.28e8 Msun (Table 2). The paper gives no stellar mass"
-20230902A:logMstar,20230902A,20230902A,logMstar,10.25,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20231226A:logMstar,20231226A,20231226A,logMstar,10.34,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20231230D:logMstar,20231230D,20231230D,logMstar,10.96,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20240117B:logMstar,20240117B,20240117B,logMstar,10.85,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20240201A:logMstar,20240201A,20240201A,logMstar,10.22,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20240203C:logMstar,20240203C,20240203C,logMstar,9.5,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20240210A:logMstar,20240210A,20240210A,logMstar,10.33,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20240304A:logMstar,20240304A,20240304A,logMstar,9.99,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20240310A:logMstar,20240310A,20240310A,logMstar,9.97,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20240312D:logMstar,20240312D,20240312D,logMstar,10.69,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20240318A:logMstar,20240318A,20240318A,logMstar,10.31,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20240525A:logMstar,20240525A,20240525A,logMstar,10.82,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20240615B:logMstar,20240615B,20240615B,logMstar,11.11,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
-20241027B:logMstar,20241027B,20241027B,logMstar,11.55,,Gordon2025,ready to check,gordon2025_derived.csv,Mstar,"Msun, linear",,,,,
+20230902A:logMstar,20230902A,20230902A,logMstar,10.25,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",10.25,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20231226A:logMstar,20231226A,20231226A,logMstar,10.34,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",10.34,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20231230D:logMstar,20231230D,20231230D,logMstar,10.96,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",10.96,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20240117B:logMstar,20240117B,20240117B,logMstar,10.85,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",10.85,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20240201A:logMstar,20240201A,20240201A,logMstar,10.22,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",10.22,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20240203C:logMstar,20240203C,20240203C,logMstar,9.5,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",9.50,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20240210A:logMstar,20240210A,20240210A,logMstar,10.33,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",10.33,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20240304A:logMstar,20240304A,20240304A,logMstar,9.99,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",9.99,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20240310A:logMstar,20240310A,20240310A,logMstar,9.97,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",9.97,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20240312D:logMstar,20240312D,20240312D,logMstar,10.69,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",10.69,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20240318A:logMstar,20240318A,20240318A,logMstar,10.31,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",10.31,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20240525A:logMstar,20240525A,20240525A,logMstar,10.82,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",10.82,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20240615B:logMstar,20240615B,20240615B,logMstar,11.11,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",11.11,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
+20241027B:logMstar,20241027B,20241027B,logMstar,11.55,,Gordon2025,in table,gordon2025_derived.csv,Mstar,"Msun, linear",11.55,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
 20250206A:logMstar,20250206A,20250206A,logMstar,8.61,0.06,Dong2026,ready to check,dong2026_derived.csv,Mstar,"Msun, linear",,,,,"arXiv v1, allowed by QI5; check again when published"
 20250227A:logMstar,20250227A,20250227A,logMstar,8.92,0.07,Dong2026,ready to check,dong2026_derived.csv,Mstar,"Msun, linear",,,,,"arXiv v1, allowed by QI5; check again when published"
 20250316A:logMstar,20250316A,20250316A,logMstar,9.11,0.03,Dong2026,ready to check,dong2026_derived.csv,Mstar,"Msun, linear",,,,,"arXiv v1, allowed by QI5; check again when published"

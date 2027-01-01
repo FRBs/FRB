@@ -25,6 +25,7 @@ NOTES = {
     'ibik2024b': 'arXiv:2409.11533 according to prompts/add_frbs.md; possibly the sheet\'s Ibik2024a (reviewers: no repo match); not merged',
     'ibik2024a': 'Reviewers: no repo match; possibly the repo\'s Ibik2024b; not merged',
     'leung2025b': 'ApJL 991, L25; repo codes are Leung2025b_CIGALE and Leung2025b_NEDLVS (one paper, two methods)',
+    'gordon2025': 'Repo also has Gordon2025_Kband (same paper and DOI, masses from the K band)',
     'michilli2023': 'Repo also has Michilli2023_SDSS (same paper and DOI)',
     'sharma2025': 'Probable typo (drag-fill) for Sharma2024',
     'sharma2026': 'Probable typo (drag-fill) for Sharma2024',

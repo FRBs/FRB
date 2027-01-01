@@ -24,6 +24,8 @@ bhandari2023_photom.csv,csv,Bhandari2023,10.3847/1538-4357/acc178
 caleb2023_photom.csv,csv,Caleb2023,10.1093/mnras/stad1839
 gordon2023_derived.csv,csv,Gordon2023,10.3847/1538-4357/ace5aa
 gordon2023_photom.csv,csv,Gordon2023,10.3847/1538-4357/ace5aa
+gordon2025_kband_derived.csv,csv,Gordon2025_Kband,10.3847/1538-4357/ae0298
+gordon2025_derived.csv,csv,Gordon2025,10.3847/1538-4357/ae0298
 eftekhari2023_nebular.csv,csv,Eftekhari2023,10.3847/1538-4357/acf843
 shannon2025_photom.csv,csv,Shannon2025,10.1017/pasa.2025.8
 sharma2024_photom.csv,csv,Sharma2024,10.1038/s41586-024-08074-9

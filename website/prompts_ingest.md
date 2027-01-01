@@ -193,13 +193,59 @@ Use Opus. Log your work.
 
 7.5. **Xavier builds the hosts of the paper.** (The commands are written by prompt 7.4.) Audit, promote, commit and push.
 
+**Gordon2025** (17 hosts). On `profx`, in one terminal. Commit and push the edits of prompt 7.4 on the laptop first. Prompt 7.2c can run before or after this, but commit one before starting the other. 20240312D is one of the hosts that moved, so it is built with `skip_surveys` (prompt 5.1 of `prompts_build.md`).
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+echo $FRB_GDB
+
+# (b) Build into its own staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/gordon2025
+export HOSTS=20220725A,20220918A,20221106A,20230902A,20231226A,20231230D,20240117B,20240201A,20240203C,20240210A,20240304A,20240310A,20240318A,20240525A,20240615B,20241027B
+ls $FRB_STAGE
+frb_build Hosts --frb $HOSTS --options keep_photom --out_path $FRB_STAGE
+frb_build Hosts --frb 20240312D --options skip_surveys --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names $HOSTS,20240312D
+```
+
+Expected:
+- (a) Nothing from `git status`; `/mnt/tank/Astronomy/Galaxy_DB/`. These hosts need no file from it.
+- (b) `ls` says that the folder does not exist; then `All done!` twice, and `17`.
+- (c) `17 JSONs: 17 passed`. The report `website/build_reports/gordon2025.md` has 79 expected changes, and 0 unexpected and missing: 4 for each host (`Mstar`, `Mstar_loerr`, `Mstar_uperr`, `Mstar_ref`), and 11 for the move of 20240312D. If its move is committed before, there are 68. **If a JSON does not pass, do not promote.** Commit and push the report only, and tell me.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names $HOSTS,20240312D --promote
+git status --short | grep -v 'frb/data/Galaxies/.*_host.json'
+git diff --stat -- frb/data | tail -1
+
+# (e) Commit and push
+git add frb/data/Galaxies website/build_reports/gordon2025.md
+git commit -m "Stellar masses of Gordon2025 (17 hosts)"
+git push
+```
+
+Expected (d): `Promoted: 17`; only `?? website/build_reports/gordon2025.md`; then `17 files changed`. The last digit of some magnitudes may change too, by rounding. To undo (d) before the commit: `git restore frb/data/Galaxies`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
+
+### Finishing up
 
 7.6. **Values with no usable source (91).** For the sizes (`Reff`, `Reff_kpc`), the line fluxes with no reference, and the three SFRs marked `?`, say what can be traced to a paper and what should be dropped.
 Use Opus. Log your work.
 
 7.7. **Close.** Run `reconcile_website.py` and report what is still only in the sheet, and why. Then I go to the Wrap-up prompt of `prompts_differences.md`.
 Use Opus. Log your work.
+
 
 ## Q&A
 
@@ -481,6 +527,78 @@ The names are those of the `pdf` column of `reconcile_papers.csv`, which also ha
 
 ### One paper at a time (7.3 to 7.5)
 
+#### Gordon2025: answers to prompt 7.3 (2026-12-31, Claude Opus 5.6)
+
+**Result.** All 18 stellar masses of the sheet are those of the paper (ApJ 993, 119, Table 3). None differs, and none is missing. But the paper's mass of 20230526A looks about 0.8 dex too high, so I recommend to leave it out for now (QI12). No data are changed.
+
+| Agree | FRBs (log M* in solar masses) |
+|---|---|
+| From the *K* band (17) | 20220725A 11.26, 20220918A 9.85, 20221106A 11.27, 20230526A 10.73, 20230902A 10.25, 20231226A 10.34, 20231230D 10.96, 20240117B 10.85, 20240201A 10.22, 20240203C 9.50, 20240210A 10.33, 20240304A 9.99, 20240310A 9.97, 20240312D 10.69, 20240318A 10.31, 20240525A 10.82, 20240615B 11.11 |
+| From Prospector (1) | 20241027B 11.55 |
+
+- **These 18 are all the masses that are new in the paper** ("This Work" in Table 3). It takes the other 19 from Gordon2023, Bhardwaj2021, Eftekhari2025 and Muller2026.
+- **Errors:** the paper gives none for a single host. It says that the method has a scatter of 0.1 to 0.3 dex. The plan was −999 ("no error"); Xavier then chose 0.3 dex for all of them (see the answers to prompt 7.4).
+- **Method:** a *K*-band mass-to-light ratio of 0.6. For ten hosts the *K* magnitudes are those of Shannon2025, and for seven they are the paper's own, which it does not print.
+
+**Check of the method.** I computed the masses again from the published *K* magnitudes, with the redshifts of the Repo.
+
+| Hosts | *K* magnitude | Paper − mine |
+|---|---|---|
+| The ten with Shannon2025 | Shannon2025 | −0.02 to 0.00 dex |
+| 20240117B | Muller2026 | −0.01 |
+| 20231230D | Muller2026 | −0.10 |
+| 20240203C, 20240318A, 20240615B | Not published | Not checked |
+| 20240312D, 20240525A | Not published, and Tables 1 and 2 list no *K* image | Not checked |
+
+So the masses are what the paper says they are. They are only as good as the *K* magnitudes, and two of those do not fit the other photometry in the JSONs:
+
+| Host | HAWK-I Ks | VISTA Ks | Other bands | log M*, paper | log M* with VISTA |
+|---|---|---|---|---|---|
+| 20230526A | 17.13 ± 0.15 | 19.08 ± 0.19 | z = 19.90, J = 19.24 | 10.73 | 9.96 |
+| 20240310A | 18.51 ± 0.07 | 19.36 ± 0.18 | J = 19.28, H = 19.27 | 9.97 | 9.64 |
+
+- **20230526A:** the other bands follow a smooth curve down to the VISTA value, so the HAWK-I value is the odd one. The difference of 1.95 mag is close to the Vega to AB offset in Ks (1.85), but I cannot prove that this is the cause. It also explains why this mass is larger than that of 20231226A, although the galaxy is 2 mag fainter in *R* (prompt 7.2).
+- **20240310A:** the difference in mass, 0.33 dex, is about the scatter of the method. I would ingest the published value.
+- **20221106A** differs in the same direction (0.21 dex), within the scatter.
+- **20230708A** has the same problem in its photometry: HAWK-I Ks = 18.75, and z = 22.32. Its mass is from Prospector in Muller2026, so I will look at it with that paper.
+
+I also tried to check the five masses without a published *K* magnitude against 2MASS and VISTA, but the VizieR service did not work.
+
+**For prompt 7.4:** two new tables, `gordon2025_kband_derived.csv` (17 hosts, or 16 without 20230526A; reference `Gordon2025_Kband`) and `gordon2025_derived.csv` (20241027B; reference `Gordon2025`). None of the 18 JSONs has a derived quantity now, so nothing is replaced.
+
+#### Gordon2025: questions
+
+- **QI12. The mass of 20230526A.** Shall I leave it out until the authors answer? I recommend yes. The other option is to ingest 10.73 as published, as for the fluxes of Muller2026, and revise it later. I have added the question to `questions_to_ask.md` (number 3). You are a coauthor of this paper.
+>A.  Yes, leave it out for now.  Add it to the `questions_to_ask.md` file.
+
+- **QI13. The HAWK-I Ks magnitudes of 20230526A and 20230708A.** They are already in the JSONs, from `shannon2025_photom.csv`. Shall I remove them with `Bad_photom` in `public_hosts.csv`? I recommend to wait for the answer of the authors, and to change nothing now. Until then they should not be used in an SED fit.
+>A.  Agreed, leave them for now
+
+#### Gordon2025: answers to prompt 7.4 (2026-12-31, Claude Opus 5.6)
+
+**The trial is clean.** All 17 hosts pass the audit. Each one gets a stellar mass, and nothing else changes. As you answered, 20230526A is left out (QI12), and the HAWK-I magnitudes stay (QI13). There are no new questions.
+
+| Table | Hosts | `Mstar_ref` |
+|---|---|---|
+| `gordon2025_kband_derived.csv` (new) | 16 | `Gordon2025_Kband` |
+| `gordon2025_derived.csv` (new) | 20241027B | `Gordon2025` |
+
+- **Values:** `Mstar` is linear. Turned back into log M*, the 17 staged masses are those of Table 3 of the PDF.
+- **Errors: 0.3 dex for all 17, as you asked afterwards (2026-12-31).** In linear units that is −50% (`Mstar_loerr`) and +100% (`Mstar_uperr`), as in `leung2025b_nedlvs_derived.csv`. It is our choice, not a published error: the paper only says that the *K*-band method has a scatter of about 0.1 to 0.3 dex. 20241027B is from Prospector, so that scatter does not apply to it directly. Question 4 of `questions_to_ask.md` asks the author.
+- **Place in `all_refs.csv`:** after the two tables of Gordon2023, so that any later mass wins.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of the 17 hosts, without `--no-gdb` | 17 passed. 79 expected changes, 0 unexpected, 0 missing |
+| All 148 hosts, with and without the new tables | Only these 17 differ, and only by the four `Mstar` keys |
+| Offline tests | 78 pass. No new test: the tables have no new kind of value |
+
+**20240312D** is one of the seven hosts that moved, and its new position is not committed yet. Its build here has both the move (11 changes) and the mass. So after this step:
+- its older staging folder (`moved_20240312D`) is out of date. The audit would reject it, because it has no mass;
+- six hosts are left for prompt 5.3 of `prompts_build.md`.
+
+The plan was to finish the rebuild before the first paper (QP53). For the other 16 hosts the order makes no difference. If you prefer to keep the two steps apart, leave out the second `frb_build` line of prompt 7.5 and `,20240312D` in the two audit lines (then expect 16 JSONs and 64 changes), and build 20240312D after prompt 5.3.
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -537,3 +655,23 @@ The names are those of the `pdf` column of `reconcile_papers.csv`, which also ha
 - **Ran** the offline tests: 78 pass (71 before).
 - **Wrote** the commands of prompt 7.2c.
 - **Changed no JSON** in the Repo. No question is open.
+
+### Prompt 7.3, Gordon2025 (2026-12-31, Claude Opus 5.6)
+
+- **Compared** the 18 masses of the sheet with Table 3 of the published PDF, with a script: all agree.
+- **Computed** 12 of the 17 *K*-band masses again from published magnitudes: 11 agree within 0.02 dex, and 20231230D within 0.10.
+- **Found** that the HAWK-I Ks of 20230526A is about 2 mag too bright, and so its mass about 0.8 dex too high.
+- **Filled in** `paper_value` and `verdict` for the 18 rows of `reconcile_ingest_decisions.csv`, and added question 3 to `questions_to_ask.md`.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI12 and QI13.
+
+### Prompt 7.4, Gordon2025 (2026-12-31, Claude Opus 5.6)
+
+- **Wrote** `gordon2025_kband_derived.csv` (16 hosts) and `gordon2025_derived.csv` (1), and their entries in `all_refs.csv`.
+- **Added** 68 rows to `build_expected.csv`. `build_expected.py` now has a list of the ingested tables, for the `source` column.
+- **Updated** the list of mass references in `defs.py`, and two files of `reconcile_lib`, so that the comparison with the sheet knows `Gordon2025_Kband`.
+- **Built** the 17 hosts outside the Repo with the commands of prompt 7.5: all pass the audit. Built all 148 too: no other host changes.
+- **Updated** `reconcile_ingest_decisions.csv`: 17 values `in table`, 20230526A waits. `decision` is still blank for you to sign.
+- **Changed** the errors of the 17 masses from −999 to 0.3 dex, at your request, and repeated the trial, the audit and the tests. Added question 4 to `questions_to_ask.md`.
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI12 and QI13 are closed, and no question is open.
