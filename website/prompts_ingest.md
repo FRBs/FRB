@@ -521,6 +521,47 @@ Expected (d): `Promoted: 12`; only `?? website/build_reports/muller2026.md`; the
 
 Do not run the audit again after the commit.
 
+**Ibik2024** (3 hosts). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first, with the two new tables `ibik2024_nebular.csv` and `chang2015_derived.csv`, and commit any other build (Muller2026 too) before starting this one.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build into its own staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/ibik2024
+export HOSTS=20190110C,20191106C,20200223B
+ls $FRB_STAGE
+frb_build Hosts --frb $HOSTS --options keep_photom --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names $HOSTS
+```
+
+Expected:
+- (a) Nothing from `git status`. These hosts need no CIGALE, pPXF or Galfit file.
+- (b) `ls` says that the folder does not exist; then `All done!`, and `3`. The message `Skip_SFR_nebular is True for HG20200223B` is normal.
+- (c) `3 JSONs: 3 passed`. The report `website/build_reports/ibik2024.md` has 49 expected changes, and 0 unexpected and missing. **If a JSON does not pass, do not promote.** Commit and push the report only, and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names $HOSTS --promote
+git status --short | grep -v 'frb/data/Galaxies/.*_host.json'
+git diff --stat -- frb/data | tail -1
+
+# (e) Commit and push
+git add frb/data/Galaxies website/build_reports/ibik2024.md
+git commit -m "Line fluxes of Ibik2024 (3 hosts), and nebular SFRs computed from them"
+git push
+```
+
+Expected (d): `Promoted: 3`; only `?? website/build_reports/ibik2024.md`; then `3 files changed`. The last digits of some offsets change too, by rounding. To undo (d) before the commit: `git restore frb/data/Galaxies`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -1338,6 +1379,94 @@ For the trial I used copies of the CIGALE and Galfit files of this host, left on
 | All 148 hosts, before and after the edit | Only these 12 differ |
 | Offline tests | 79 pass: the 78 of before and the new one. I updated `test_skip_SFR_nebular`, which lists the hosts with the flag |
 
+#### Ibik2024: answers to prompt 7.3 (2026-12-31, Claude Opus 5.6)
+
+**Result.** All 13 sheet values agree with Table 3 of the published paper (ApJ 961, 99): 12 line fluxes, and one SFR that the paper quotes from Chang et al. (2015). But two statements of the paper do not follow from its own fluxes, and one of them affects two SFRs that are already in the Repo (QI37). No data are changed.
+
+| Line (erg/s/cm²) | 20200223B (A) | 20190110C (B) | 20191106C (C) |
+|---|---|---|---|
+| Hα | 8.63e-15 | 4.8042(8)e-16 | 6.09e-15 |
+| Hβ | 1.17e-15 | 6.43(8)e-17 | 8.88e-16 |
+| [OIII] 5007 | 2.94e-15 | 2.93(7)e-17 | 1.27e-16 |
+| [NII] 6584 | 4.17e-15 | 1.703(9)e-16 | 2.09e-15 |
+| Spectrum | LAMOST | Gemini/GMOS, 1.0″ slit | SDSS |
+
+- **Extinction:** all are corrected for the Milky Way, as the Repo needs them.
+- **Errors:** A and C have none in the paper. It says that [OIII] is in a noisy region in both, and Hβ too in A, and it tries an error of 30%.
+- **The error of Hα in B, 0.02%, is probably a misprint.** The paper gives its luminosity to 0.35%, and its SFR to 0.4%.
+- **SFR of C:** the paper has 4.75 +1.29 −1.27. The sheet has only the larger error.
+
+**1. The paper says that the hosts have no dust, but its fluxes say that they do.** Without dust, Hα/Hβ is 2.86. Section 3.2 finds no "significant additional extinction", so the SFRs in Table 3 have no dust correction. From the fluxes of Table 3 I get:
+
+| Host | Hα/Hβ | A_V | SFR in the paper and the Repo | SFR that the build would compute | SFR from the photometry, in the paper |
+|---|---|---|---|---|---|
+| 20190110C | 7.5 | 2.72 | 0.1575 | 0.746 | 0.54 |
+| 20191106C | 6.9 | 2.48 | 1.53 | 6.00 | 4.75 |
+| 20200223B | 7.4 | 2.69 | N/A (AGN) | none (flag) | 0.59 |
+
+The published SFRs are for a Salpeter IMF, and those of the build for Chabrier. Otherwise the paper's calculation is right: I get 0.159 and 1.53, with the luminosity distance. For both hosts, the SFR with the dust correction is much closer to the one from the photometry.
+
+**2. The metallicities in the paper seem to miss a logarithm.** It uses 12 + log(O/H) = 8.90 + 0.57 × N2, and defines N2 as [NII]/Hα. In Pettini & Pagel (2004), N2 is the log of that ratio.
+
+| Host | Paper | With the ratio itself | With its log |
+|---|---|---|---|
+| 20190110C | 9.102 | 9.102 | 8.64 |
+| 20191106C | 9.10 | 9.10 | 8.64 |
+
+- So they are about solar, and not 2.7 times solar. The sheet and the Repo do not have these two values.
+- **20190417A has the same problem.** The sheet has log(Z/Z☉) = +0.22 from Ibik2024b, which is 8.91. Its arXiv version uses the same formula, also without the log. Then [NII]/Hα is about 0.018, and the right value would be about 7.9. That fits its low mass (7.6e7 Msun) much better.
+
+#### Ibik2024: questions
+
+- **QI36. Ingest the 12 line fluxes?** I recommend yes, with error −999 ("no error") for the eight of 20200223B and 20191106C, and the errors as printed for 20190110C. The build then adds `AV_nebular` to the three hosts. One caution: as far as I know, LAMOST calibrates only the relative flux, so the line ratios of 20200223B are safer than the fluxes. It gets no SFR, because of its flag.
+>A.  Yes, do your recommendation.
+
+- **QI37. Which `SFR_nebular` for 20190110C and 20191106C?** The JSONs have the published 0.1575 and 1.53 now.
+  - **(a) Computed by the build: 0.746 and 6.00.** I recommend this one. It agrees with the `AV_nebular` in the same JSON, and with the method of QI31. It means that I empty these cells of `ibik2024a_derived.csv`, so **two values that are already in the JSONs change**.
+  - **(b) Published,** as now. Then the JSONs have A_V of about 2.5 next to an SFR without a dust correction.
+>A. Yes, do your recommendation.
+
+- **QI38. The SFR of 20191106C, 4.75 +1.29 −1.27.** Ibik2024 only quotes it: it is from a fit to SDSS and WISE photometry by Chang et al. (2015, ApJS 219, 8).
+  - **(a) Ingest it with the reference `Chang2015`,** in its own small table, as `SFR_photom`. I recommend this one. `SFR_SED` is for Prospector.
+  - **(b) Leave it out.**
+>A. Use (a)
+
+- **QI39. Shall I add these points to `questions_to_ask.md`, for A. Ibik?** I recommend yes: the dust, the logarithm (for 20190417A too), and the error of Hα in 20190110C.
+>A. Yes, do your recommendation.
+
+- **QI40. The metallicity of 20190417A (Ibik2024b).** I recommend to leave it out until the author answers. It was waiting for the published PDF anyway.
+>A. Ok, leave it out for now.
+
+#### Ibik2024: answers to prompt 7.4 (2026-12-31, Claude Opus 5.6)
+
+**The trial is clean.** The 3 hosts pass the audit, with 49 expected changes: 43 new keys, and 6 changes to the published `SFR_nebular` of two hosts, as you decided in QI37. There are no new questions.
+
+| Table | Contents |
+|---|---|
+| `ibik2024_nebular.csv` (new) | Hα, Hβ, [NII] 6584 and [OIII] 5007 of the 3 hosts. Error −999 for 20200223B and 20191106C |
+| `chang2015_derived.csv` (new) | `SFR_photom` of 20191106C, 4.75 +1.29 −1.27, with the reference `Chang2015` |
+| `ibik2024a_derived.csv` (edited) | The two `SFR_nebular` columns are gone. So is the row of 20191106C, which had nothing else |
+
+**What changes in the JSONs,** besides the line fluxes and `SFR_photom`:
+
+| Host | `AV_nebular` (new) | `SFR_nebular` before | `SFR_nebular` after |
+|---|---|---|---|
+| 20190110C | 2.72 | 0.1575 ± 0.0006, Ibik2024 | 0.746 |
+| 20191106C | 2.48 | 1.53, no error, Ibik2024 | 6.00 |
+| 20200223B | 2.69 | none | none (AGN) |
+
+- **The computed SFRs have no error and no reference,** like all the SFRs that the build computes. So `SFR_nebular_err` and `SFR_nebular_ref` are removed for the two hosts.
+- **`build_expected.csv`:** two older rows, for the rename of the code in `SFR_nebular_ref`, are replaced, because that key is now removed.
+- **DOI of Chang2015:** 10.1088/0067-0049/219/1/8, checked at Crossref. The value is verified only in Ibik2024, which quotes it. We have no PDF of Chang et al. (2015).
+- **Questions for A. Ibik (QI39):** number 7 in `questions_to_ask.md`, ready to send.
+- **20190417A (QI40):** its metallicity stays out, and waits for the author.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of the 3 hosts, without `--no-gdb` | 3 passed. 49 expected changes, 0 unexpected, 0 missing |
+| All 148 hosts, before and after the edit | Only these 3 differ |
+| Offline tests | 79 pass. No new test: the tables have no new kind of value |
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -1557,3 +1686,23 @@ For the trial I used copies of the CIGALE and Galfit files of this host, left on
 - **Updated** the 68 rows of `reconcile_ingest_decisions.csv`: 56 are `in table`, and the 12 published SFRs are `drop` (QI31).
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI30 to QI35 are closed, and no question is open.
+
+### Prompt 7.3, Ibik2024 (2026-12-31, Claude Opus 5.6)
+
+- **Compared** the 13 sheet values with Table 3 of the published PDF, on the page image: all agree.
+- **Computed** A_V, the SFRs and the metallicities again from the fluxes. The paper's statement on dust and its metallicities do not follow from them.
+- **Read** the formula for the metallicity of 20190417A in the arXiv version of Ibik2024b, from an earlier session.
+- **Filled in** the 13 rows of `reconcile_ingest_decisions.csv`, and added a note to the metallicity of 20190417A.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI36 to QI40.
+
+### Prompt 7.4, Ibik2024 (2026-12-31, Claude Opus 5.6)
+
+- **Wrote** `ibik2024_nebular.csv` and `chang2015_derived.csv`, and their entries in `all_refs.csv`.
+- **Removed** the published `SFR_nebular` of 20190110C and 20191106C from `ibik2024a_derived.csv` (QI37).
+- **Added** 49 rows to `build_expected.csv`, in place of two older ones, and the two tables to `build_expected.py`.
+- **Built** the 3 hosts outside the Repo with the command of prompt 7.5: all pass the audit. Built all 148 too: no other host changes. 79 offline tests pass.
+- **Added** question 7 to `questions_to_ask.md`, and updated one comment in `defs.py`.
+- **Updated** the 13 rows of `reconcile_ingest_decisions.csv`: all are `in table`. 20190417A waits for the author.
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI36 to QI40 are closed, and no question is open.

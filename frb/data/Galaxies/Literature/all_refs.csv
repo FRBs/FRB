@@ -36,6 +36,8 @@ muller2026_derived.csv,csv,Muller2026,10.3847/1538-4357/ae5060
 muller2026_20230708a_derived.csv,csv,Muller2026,10.3847/1538-4357/ae5060
 michilli2023_derived.csv,csv,Michilli2023,10.3847/1538-4357/accf89
 ibik2024a_derived.csv,csv,Ibik2024,10.3847/1538-4357/ad0893
+ibik2024_nebular.csv,csv,Ibik2024,10.3847/1538-4357/ad0893
+chang2015_derived.csv,csv,Chang2015,10.1088/0067-0049/219/1/8
 moroianu2026_photom.csv,csv,Moroianu2026,10.3847/2041-8213/ae28c7
 moroianu2026_derived.csv,csv,Moroianu2026,10.3847/2041-8213/ae28c7
 ravi2023b_derived.csv,csv,Ravi2023b,10.3847/2041-8213/acc4b6

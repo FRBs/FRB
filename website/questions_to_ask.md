@@ -10,6 +10,7 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 | 4 | A. Gordon | Errors of the stellar masses in Gordon2025 | Nothing: the masses go in with an error of 0.3 dex, and are revised if needed |
 | 5 | I. Pastor-Marazuela | The photometric redshift of 20230503E | Nothing: 0.32 ± 0.15 goes in (QI14 in `prompts_ingest.md`), and is revised if needed |
 | 6 | A. Muller | The nebular SFRs of the 12 FURBY hosts, and the metallicity limits of 20230708A | Nothing: the Repo computes its own SFRs from the Hα fluxes (QI31 in `prompts_ingest.md`), and has an upper limit for the metallicity (QI34) |
+| 7 | A. Ibik | Dust, metallicities and one flux error in Ibik2024, and the metallicity of 20190417A in Ibik2024b | The metallicity of 20190417A, which is left out (QI40 in `prompts_ingest.md`). The Repo computes its own nebular SFRs from the fluxes (QI37) |
 
 ## 1. The sign of the DSA-110 RMs
 
@@ -115,5 +116,25 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 > 2. The limit of 20220918A is < 0.09 in Table 3, but we get < 0.07 in the same way. Is it computed differently?
 > 3. For 20230708A, Section 3.1 gives O3N2 ≥ 0.6 and N2 ≤ −0.4. From Table 2 we get O3N2 ≥ 1.6 and N2 ≤ −1.0. Which are right?
 > 4. Since [N II] is an upper limit, both methods give an upper limit on its metallicity (about 8.2 and 8.3). Where does the lower limit of 8.0 come from?
+
+**Answer:**
+
+## 7. Dust and metallicities in Ibik et al. (2024)
+
+**For:** Adaeze Ibik. **Status:** not asked.
+
+> These questions are on Table 3 and Section 3.2 of Ibik et al. (2024, ApJ 961, 99), and on the metallicity of the host of FRB 20190417A in the later paper.
+>
+> 1. **Dust.** The paper finds no significant additional extinction in the hosts. But the Hα and Hβ fluxes of Table 3 give ratios well above 2.86. Are these fluxes right, and should the SFRs have a dust correction? We get, for a Chabrier IMF:
+>
+> | FRB | Hα/Hβ | A_V | SFR in Table 3 (Hα) | SFR with the dust correction | SFR from the photometry, in Table 3 |
+> |---|---|---|---|---|---|
+> | 20190110C | 7.5 | 2.7 | 0.1575 | 0.75 | 0.54 |
+> | 20191106C | 6.9 | 2.5 | 1.53 | 6.0 | 4.75 |
+> | 20200223B | 7.4 | 2.7 | N/A | N/A | 0.59 |
+>
+> 2. **Metallicity.** The paper uses 12 + log(O/H) = 8.90 + 0.57 × N2, with N2 = [N II]/Hα. In Pettini & Pagel (2004), N2 is the logarithm of this ratio. With the logarithm we get 8.64 for both 20190110C and 20191106C, and not 9.102 and 9.10. Do you agree?
+> 3. **FRB 20190417A.** The arXiv version of the later paper gives 12 + log(O/H) = 8.91 with the same formula. With the logarithm we would get about 7.9, which also fits the low stellar mass better. Is that right, and what are the [N II] and Hα fluxes?
+> 4. **The error of Hα in 20190110C.** Table 3 has 4.8042(8)e-16, an error of 0.02%, but the luminosity and the SFR have errors of about 0.4%. Is it a misprint?
 
 **Answer:**
