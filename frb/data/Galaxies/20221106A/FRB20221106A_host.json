@@ -5,10 +5,25 @@
     "dec": -25.569627722222222,
     "dec_FRB": -25.56981,
     "derived": {
+        "AV_nebular": 3.0653473671898537,
         "Mstar": 186209000000.0,
         "Mstar_loerr": 92883400000.0,
         "Mstar_ref": "Gordon2025_Kband",
         "Mstar_uperr": 185327000000.0
+    },
+    "neb_lines": {
+        "Halpha": 7.92e-16,
+        "Halpha_err": 1.1e-17,
+        "Halpha_ref": "Muller2026",
+        "Hbeta": 9.4e-17,
+        "Hbeta_err": 2.3e-17,
+        "Hbeta_ref": "Muller2026",
+        "[NII] 6584": 8.13e-16,
+        "[NII] 6584_err": 1.2e-17,
+        "[NII] 6584_ref": "Muller2026",
+        "[OIII] 5007": 2.73e-16,
+        "[OIII] 5007_err": 2.2e-17,
+        "[OIII] 5007_ref": "Muller2026"
     },
     "offsets": {
         "ang_avg": 1.4505402008779187,
