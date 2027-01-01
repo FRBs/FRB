@@ -11,6 +11,7 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 | 5 | I. Pastor-Marazuela | The photometric redshift of 20230503E | Nothing: 0.32 ± 0.15 goes in (QI14 in `prompts_ingest.md`), and is revised if needed |
 | 6 | A. Muller | The nebular SFRs of the 12 FURBY hosts, and the metallicity limits of 20230708A | Nothing: the Repo computes its own SFRs from the Hα fluxes (QI31 in `prompts_ingest.md`), and has an upper limit for the metallicity (QI34) |
 | 7 | A. Ibik | Dust, metallicities and one flux error in Ibik2024, and the metallicity of 20190417A in Ibik2024b | The metallicity of 20190417A, which is left out (QI40 in `prompts_ingest.md`). The Repo computes its own nebular SFRs from the fluxes (QI37) |
+| 8 | Y. Dong | The gas metallicities, line fluxes and one RM in Dong2026 | Nothing: the values of arXiv v1 go in, with `Z_gas` from the lines (QI43 in `prompts_ingest.md`), and are revised when the paper is published |
 
 ## 1. The sign of the DSA-110 RMs
 
@@ -136,5 +137,19 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 > 2. **Metallicity.** The paper uses 12 + log(O/H) = 8.90 + 0.57 × N2, with N2 = [N II]/Hα. In Pettini & Pagel (2004), N2 is the logarithm of this ratio. With the logarithm we get 8.64 for both 20190110C and 20191106C, and not 9.102 and 9.10. Do you agree?
 > 3. **FRB 20190417A.** The arXiv version of the later paper gives 12 + log(O/H) = 8.91 with the same formula. With the logarithm we would get about 7.9, which also fits the low stellar mass better. Is that right, and what are the [N II] and Hα fluxes?
 > 4. **The error of Hα in 20190110C.** Table 3 has 4.8042(8)e-16, an error of 0.02%, but the luminosity and the SFR have errors of about 0.4%. Is it a misprint?
+
+**Answer:**
+
+## 8. Metallicities, line fluxes and an RM in Dong et al. (2026)
+
+**For:** Yuxin Dong. **Status:** not asked.
+
+> These questions are on version 1 of arXiv:2609.28629. I hope they are in time for the published version.
+>
+> 1. **The gas metallicity of FRB 20250515A.** Table 2 has log(Zgas/Z⊙) = −1.51 from Prospector, which is 12 + log(O/H) = 7.18. Table 3 has 8.612 from O3N2. Its stellar metallicity is −0.15 and its [N II]/Hα is 0.27, so the value of Table 2 seems wrong. Did the fit find a second solution? For the other hosts with a measurement the two tables differ by 0.1 to 0.4 dex, always with Table 2 lower.
+> 2. **FRB 20250410E.** Appendix C says that nebular marginalization is not included in its fit. Where do its log(Zgas/Z⊙) in Table 2 and its line fluxes in Table 3 come from? And is its Hβ a detection (0.066 ± 0.009), or a limit? The note of Table 3 can be read both ways.
+> 3. **The scaling of the line fluxes.** Are the fluxes of Table 3 scaled to the photometry, or are they those in the slit? From Hα, with the Balmer decrement and a Chabrier IMF, we get SFRs of 0.050 for FRB 20250227A and 0.073 for FRB 20250515A. Table 2 has 0.51 and 0.42.
+> 4. **The errors of 12 + log(O/H)** in Table 3 are 0.001 to 0.012. With the flux errors of the same table we get 0.006 to 0.017 from a Monte Carlo. Are they perhaps too small?
+> 5. **The RM of FRB 20220529A** in Table 4 is −0.4 ± 22.6. Note a says that it is the median of the absolute values, but that cannot be negative. Is it the median of the values with their sign?
 
 **Answer:**

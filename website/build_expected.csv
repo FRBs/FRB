@@ -637,6 +637,11 @@ frb,20241027B,DM_ref,references: new keys,add,,"""Dial2026b""",exact,2.1,prompt 
 frb,20241027B,coord_ref,references: new keys,add,,"""Gordon2025""",exact,2.1,prompt 2.1: new key
 frb,20241027B,refs,references: codes,change,"[""Gordon2025""]","[""Gordon2025"", ""Dial2026b""]",exact,,FRBs_base.csv: added: Dial2026b
 frb,20250227A,DM_ref,references: new keys,add,,"""Dong2026""",exact,2.1,prompt 2.1: new key
+frb,20250227A,RM.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: Dong2026 (QI44)
+frb,20250227A,RM.value,RM,add,,5.08,exact,,prompt 7.4: Dong2026 (QI44)
+frb,20250227A,RM_err.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: Dong2026 (QI44)
+frb,20250227A,RM_err.value,RM,add,,0.07,exact,,prompt 7.4: Dong2026 (QI44)
+frb,20250227A,RM_ref,references: new keys,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI44)
 frb,20250227A,coord_ref,references: new keys,add,,"""Simha2026""",exact,2.1,prompt 2.1: new key
 frb,20250227A,refs,references: codes,change,"[""Dong2026""]","[""Dong2026"", ""Simha2026""]",exact,,FRBs_base.csv: added: Simha2026
 frb,20250316A,DM_ref,references: new keys,add,,"""Dong2026""",exact,2.1,prompt 2.1: new key
@@ -665,6 +670,11 @@ frb,20221022A,eellipse.a,ellipse,change,18.0,22.0,exact,,decision 20221022A:FRB_
 frb,20220529A,DM.value,DM,change,249.4,245.6,exact,,decision 20220529A:DM
 frb,20220529A,DM_err.value,DM,change,3.5,0.8,exact,,decision 20220529A:DM
 frb,20220529A,DM_ref,references: new keys,add,,"""Dong2026""",exact,2.1,prompt 2.1: new key
+frb,20220529A,RM.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: Dong2026 (QI44)
+frb,20220529A,RM.value,RM,add,,-0.4,exact,,prompt 7.4: Dong2026 (QI44)
+frb,20220529A,RM_err.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: Dong2026 (QI44)
+frb,20220529A,RM_err.value,RM,add,,22.6,exact,,prompt 7.4: Dong2026 (QI44)
+frb,20220529A,RM_ref,references: new keys,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI44)
 frb,20220529A,coord_ref,references: new keys,add,,"""Li2025""",exact,2.1,prompt 2.1: new key
 frb,20220529A,refs,references: codes,change,"[""Li2025""]","[""Li2025"", ""Dong2026""]",exact,,FRBs_base.csv: added: Dong2026
 frb,20220717A,DM_ref,references: new keys,add,,"""Rajwade2024""",exact,2.1,prompt 2.1: new key
@@ -2342,11 +2352,103 @@ host,20241027B,derived.Mstar_uperr,derived quantity,add,,353132000000.0,exact,,p
 host,20241027B,redshift.z_ref,references: new keys,add,,"""Gordon2025""",exact,3.2,prompt 3.2: new key
 host,20241027B,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20250227A,coord_ref,references: new keys,add,,"""Dong2026""",exact,3.3,prompt 3.3: new key
+host,20250227A,derived.AV_nebular,derived quantity,add,,0.1634300072443008,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250227A,derived.AV_old,derived quantity,add,,0.1,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.AV_old_loerr,derived quantity,add,,0.06,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.AV_old_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.AV_old_uperr,derived quantity,add,,0.08,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.AV_young,derived quantity,add,,0.09,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.AV_young_loerr,derived quantity,add,,0.06,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.AV_young_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.AV_young_uperr,derived quantity,add,,0.08,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Mstar,derived quantity,add,,831800000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Mstar_loerr,derived quantity,add,,124000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Mstar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Mstar_uperr,derived quantity,add,,145000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Mtotal,derived quantity,add,,1318000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Mtotal_loerr,derived quantity,add,,222000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Mtotal_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Mtotal_uperr,derived quantity,add,,267000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.SFR_SED,derived quantity,add,,0.51,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.SFR_SED_loerr,derived quantity,add,,0.14,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.SFR_SED_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.SFR_SED_uperr,derived quantity,add,,0.14,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.SFR_nebular,derived quantity,add,,0.049681034255758136,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250227A,derived.Z_gas,derived quantity,add,,0.8128,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Z_gas_loerr,derived quantity,add,,0.0056,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Z_gas_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Z_gas_uperr,derived quantity,add,,0.00375,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Z_stellar,derived quantity,add,,0.1778,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Z_stellar_loerr,derived quantity,add,,0.0299,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Z_stellar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.Z_stellar_uperr,derived quantity,add,,0.0409,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.age_mass,derived quantity,add,,5.24,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.age_mass_loerr,derived quantity,add,,0.92,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.age_mass_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,derived.age_mass_uperr,derived quantity,add,,0.73,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250227A,neb_lines.Halpha,line flux,add,,3.6448e-15,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250227A,neb_lines.Halpha_err,line flux,add,,1.105e-16,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250227A,neb_lines.Halpha_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250227A,neb_lines.Hbeta,line flux,add,,1.1991e-15,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250227A,neb_lines.Hbeta_err,line flux,add,,5.8e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250227A,neb_lines.Hbeta_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250227A,neb_lines.[NII] 6584,line flux,add,,7.346e-16,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250227A,neb_lines.[NII] 6584_err,line flux,add,,2.97e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250227A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250227A,neb_lines.[OIII] 5007,line flux,add,,1.1927e-15,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250227A,neb_lines.[OIII] 5007_err,line flux,add,,4.62e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250227A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
 host,20250227A,path.P_Ox,P(O|x),add,,0.99,exact,,public_hosts.csv: value not yet in the JSONs
 host,20250227A,path.P_Ox_ref,references: new keys,add,,"""Dong2026""",exact,3.1,prompt 3.1: new key
 host,20250227A,redshift.z_ref,references: new keys,add,,"""Dong2026""",exact,3.2,prompt 3.2: new key
 host,20250227A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20250316A,coord_ref,references: new keys,add,,"""Dong2026""",exact,3.3,prompt 3.3: new key
+host,20250316A,derived.AV_nebular,derived quantity,add,,0.6045705538560081,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250316A,derived.AV_old,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.AV_old_loerr,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.AV_old_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.AV_old_uperr,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.AV_young,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.AV_young_loerr,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.AV_young_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.AV_young_uperr,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Mstar,derived quantity,add,,1288000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Mstar_loerr,derived quantity,add,,86000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Mstar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Mstar_uperr,derived quantity,add,,92100000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Mtotal,derived quantity,add,,2138000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Mtotal_loerr,derived quantity,add,,143000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Mtotal_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Mtotal_uperr,derived quantity,add,,153000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.SFR_SED,derived quantity,add,,0.04,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.SFR_SED_loerr,derived quantity,add,,0.02,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.SFR_SED_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.SFR_SED_uperr,derived quantity,add,,0.02,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.SFR_nebular,derived quantity,add,,0.04188506232570959,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250316A,derived.Z_gas,derived quantity,add,,0.8892,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Z_gas_loerr,derived quantity,add,,0.00409,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Z_gas_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Z_gas_uperr,derived quantity,add,,0.0041,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Z_stellar,derived quantity,add,,0.1202,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Z_stellar_loerr,derived quantity,add,,0.0131,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Z_stellar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.Z_stellar_uperr,derived quantity,add,,0.0147,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.age_mass,derived quantity,add,,6.95,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.age_mass_loerr,derived quantity,add,,0.65,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.age_mass_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,derived.age_mass_uperr,derived quantity,add,,0.57,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250316A,neb_lines.Halpha,line flux,add,,5.63248e-14,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250316A,neb_lines.Halpha_err,line flux,add,,1.4854e-15,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250316A,neb_lines.Halpha_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250316A,neb_lines.Hbeta,line flux,add,,1.58698e-14,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250316A,neb_lines.Hbeta_err,line flux,add,,5.655e-16,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250316A,neb_lines.Hbeta_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250316A,neb_lines.[NII] 6584,line flux,add,,1.37405e-14,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250316A,neb_lines.[NII] 6584_err,line flux,add,,3.819e-16,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250316A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250316A,neb_lines.[OIII] 5007,line flux,add,,1.28129e-14,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250316A,neb_lines.[OIII] 5007_err,line flux,add,,3.62e-16,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250316A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
 host,20250316A,offsets.physical,offset,change,3.422088885969038,3.1514410633137393,exact,,follows the redshift
 host,20250316A,offsets.physical_err,offset,change,0.00881862947739993,0.008121177439671513,exact,,follows the redshift
 host,20250316A,path.P_Ox,P(O|x),add,,1.0,exact,,public_hosts.csv: value not yet in the JSONs
@@ -2404,6 +2506,52 @@ host,20221022A,ra,position,change,48.5726,48.59191666666666,exact,,decision 2022
 host,20221022A,redshift.z_ref,references: new keys,add,,"""McKinven2025""",exact,3.2,prompt 3.2: new key
 host,20221022A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20220529A,coord_ref,references: new keys,add,,"""Li2025""",exact,3.3,prompt 3.3: new key
+host,20220529A,derived.AV_nebular,derived quantity,add,,1.9588969401361405,exact,,prompt 7.4: Dong2026 (QI41)
+host,20220529A,derived.AV_old,derived quantity,add,,2.76,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.AV_old_loerr,derived quantity,add,,0.31,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.AV_old_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.AV_old_uperr,derived quantity,add,,0.46,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.AV_young,derived quantity,add,,0.35,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.AV_young_loerr,derived quantity,add,,0.21,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.AV_young_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.AV_young_uperr,derived quantity,add,,0.28,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Mstar,derived quantity,change,2700000000.0,1318000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Mstar_loerr,derived quantity,change,700000000.0,295000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Mstar_ref,references: codes,change,"""Li2025""","""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Mstar_uperr,derived quantity,change,700000000.0,420000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Mtotal,derived quantity,add,,1738000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Mtotal_loerr,derived quantity,add,,450000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Mtotal_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Mtotal_uperr,derived quantity,add,,606000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.SFR_SED,derived quantity,add,,0.87,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.SFR_SED_loerr,derived quantity,add,,0.4,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.SFR_SED_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.SFR_SED_uperr,derived quantity,add,,0.61,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.SFR_nebular,derived quantity,add,,0.35349864935467357,exact,,prompt 7.4: Dong2026 (QI41)
+host,20220529A,derived.Z_gas,derived quantity,add,,0.6516,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Z_gas_loerr,derived quantity,add,,0.00449,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Z_gas_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Z_gas_uperr,derived quantity,add,,0.00603,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Z_stellar,derived quantity,add,,0.02042,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Z_stellar_loerr,derived quantity,add,,0.00596,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Z_stellar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.Z_stellar_uperr,derived quantity,add,,0.00842,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.age_mass,derived quantity,add,,2.02,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.age_mass_loerr,derived quantity,add,,1.4,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.age_mass_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,derived.age_mass_uperr,derived quantity,add,,1.45,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20220529A,neb_lines.Halpha,line flux,add,,1.645e-16,exact,,prompt 7.4: Dong2026 (QI41)
+host,20220529A,neb_lines.Halpha_err,line flux,add,,6.9e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20220529A,neb_lines.Halpha_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20220529A,neb_lines.Hbeta,line flux,add,,2.88e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20220529A,neb_lines.Hbeta_err,line flux,add,,1.5e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20220529A,neb_lines.Hbeta_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20220529A,neb_lines.[NII] 6584,line flux,add,,3.7e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20220529A,neb_lines.[NII] 6584_err,line flux,add,,1.5e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20220529A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20220529A,neb_lines.[OIII] 5007,line flux,add,,7.93e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20220529A,neb_lines.[OIII] 5007_err,line flux,add,,3.1e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20220529A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
 host,20220529A,path.P_Ox,P(O|x),add,,0.999,exact,,public_hosts.csv: value not yet in the JSONs
 host,20220529A,path.P_Ox_ref,references: new keys,add,,"""Li2025""",exact,3.1,prompt 3.1: new key
 host,20220529A,redshift.z_ref,references: new keys,add,,"""Li2025""",exact,3.2,prompt 3.2: new key
@@ -2433,6 +2581,10 @@ host,20240318A,redshift.z_ref,references: new keys,add,,"""Gordon2025""",exact,3
 host,20240318A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20250613A,coord_ref,references: new keys,add,,"""FRB_IMG""",exact,3.3,prompt 3.3: new key
 host,20250613A,dec,position,change,-44.533033333333336,-44.532913888888885,exact,,decision 20250613A:host_position
+host,20250613A,derived.Z_gas,derived quantity,add,,0.2239,exact,,prompt 7.4: Dial2026 (QI43)
+host,20250613A,derived.Z_gas_loerr,derived quantity,add,,0.098,exact,,prompt 7.4: Dial2026 (QI43)
+host,20250613A,derived.Z_gas_ref,references: codes,add,,"""Dial2026""",exact,,prompt 7.4: Dial2026 (QI43)
+host,20250613A,derived.Z_gas_uperr,derived quantity,add,,0.156,exact,,prompt 7.4: Dial2026 (QI43)
 host,20250613A,offsets.ang_avg,offset,change,0.7289480602673761,0.6663751637882112,exact,,follows the host position
 host,20250613A,offsets.ang_avg_err,offset,change,0.36463804731173655,0.3525530892135101,exact,,follows the host position
 host,20250613A,offsets.ang_best,offset,change,0.41016273297466443,0.26880630021283697,exact,,follows the host position
@@ -2450,6 +2602,50 @@ host,20240304B,path.P_Ox_ref,references: new keys,add,,"""Caleb2026""",exact,3.1
 host,20240304B,redshift.z_ref,references: new keys,add,,"""Caleb2026""",exact,3.2,prompt 3.2: new key
 host,20240304B,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20250704A,coord_ref,references: new keys,add,,"""Dong2026""",exact,3.3,prompt 3.3: new key
+host,20250704A,derived.AV_old,derived quantity,add,,0.12,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.AV_old_loerr,derived quantity,add,,0.08,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.AV_old_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.AV_old_uperr,derived quantity,add,,0.16,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.AV_young,derived quantity,add,,0.11,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.AV_young_loerr,derived quantity,add,,0.08,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.AV_young_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.AV_young_uperr,derived quantity,add,,0.18,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.Mstar,derived quantity,add,,123000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.Mstar_loerr,derived quantity,add,,27500000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.Mstar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.Mstar_uperr,derived quantity,add,,24900000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.Mtotal,derived quantity,add,,204200000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.Mtotal_loerr,derived quantity,add,,45700000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.Mtotal_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.Mtotal_uperr,derived quantity,add,,41300000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.SFR_SED,derived quantity,add,,0.02,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.SFR_SED_loerr,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.SFR_SED_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.SFR_SED_uperr,derived quantity,add,,0.02,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.SFR_nebular,derived quantity,add,,0.003992727331229058,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250704A,derived.Z_gas,derived quantity,add,,1.021,exact,,prompt 7.4: Dong2026 (QI43)
+host,20250704A,derived.Z_gas_err,derived quantity,add,,999.0,exact,,prompt 7.4: Dong2026 (QI43)
+host,20250704A,derived.Z_gas_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI43)
+host,20250704A,derived.Z_stellar,derived quantity,add,,0.02089,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.Z_stellar_loerr,derived quantity,add,,0.00801,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.Z_stellar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.Z_stellar_uperr,derived quantity,add,,0.0238,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.age_mass,derived quantity,add,,5.97,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.age_mass_loerr,derived quantity,add,,0.85,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.age_mass_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,derived.age_mass_uperr,derived quantity,add,,0.55,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250704A,neb_lines.Halpha,line flux,add,,2.28e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250704A,neb_lines.Halpha_err,line flux,add,,3.5e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250704A,neb_lines.Halpha_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250704A,neb_lines.Hbeta,line flux,add,,3e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250704A,neb_lines.Hbeta_err,line flux,add,,999.0,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250704A,neb_lines.Hbeta_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250704A,neb_lines.[NII] 6584,line flux,add,,9e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250704A,neb_lines.[NII] 6584_err,line flux,add,,999.0,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250704A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250704A,neb_lines.[OIII] 5007,line flux,add,,2e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250704A,neb_lines.[OIII] 5007_err,line flux,add,,1.56e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250704A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
 host,20250704A,offsets.ang_avg,offset,change,5.896773058390098,3.929105204957966,exact,,follows the FRB ellipse
 host,20250704A,offsets.ang_avg_err,offset,change,3.080585500646158,2.7842200630599514,exact,,follows the FRB ellipse
 host,20250704A,offsets.ang_best_err,offset,change,5.477618241113814,3.783343937357946,exact,,follows the FRB ellipse
@@ -2459,6 +2655,52 @@ host,20250704A,path.P_Ox_ref,references: new keys,add,,"""Dong2026""",exact,3.1,
 host,20250704A,redshift.z_ref,references: new keys,add,,"""Dong2026""",exact,3.2,prompt 3.2: new key
 host,20250704A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20250206A,coord_ref,references: new keys,add,,"""Dong2026""",exact,3.3,prompt 3.3: new key
+host,20250206A,derived.AV_nebular,derived quantity,add,,0.6501776468288494,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250206A,derived.AV_old,derived quantity,add,,0.08,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.AV_old_loerr,derived quantity,add,,0.06,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.AV_old_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.AV_old_uperr,derived quantity,add,,0.1,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.AV_young,derived quantity,add,,0.08,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.AV_young_loerr,derived quantity,add,,0.06,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.AV_young_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.AV_young_uperr,derived quantity,add,,0.11,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Mstar,derived quantity,add,,407400000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Mstar_loerr,derived quantity,add,,52600000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Mstar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Mstar_uperr,derived quantity,add,,49700000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Mtotal,derived quantity,add,,676100000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Mtotal_loerr,derived quantity,add,,101000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Mtotal_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Mtotal_uperr,derived quantity,add,,100000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.SFR_SED,derived quantity,add,,0.03,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.SFR_SED_loerr,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.SFR_SED_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.SFR_SED_uperr,derived quantity,add,,0.02,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.SFR_nebular,derived quantity,add,,0.03785496389980925,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250206A,derived.Z_gas,derived quantity,add,,0.5129,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Z_gas_loerr,derived quantity,add,,0.014,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Z_gas_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Z_gas_uperr,derived quantity,add,,0.0144,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Z_stellar,derived quantity,add,,0.0123,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Z_stellar_loerr,derived quantity,add,,0.00159,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Z_stellar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.Z_stellar_uperr,derived quantity,add,,0.0072,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.age_mass,derived quantity,add,,5.86,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.age_mass_loerr,derived quantity,add,,0.84,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.age_mass_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,derived.age_mass_uperr,derived quantity,add,,0.63,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250206A,neb_lines.Halpha,line flux,add,,1.219e-16,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250206A,neb_lines.Halpha_err,line flux,add,,5.9e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250206A,neb_lines.Halpha_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250206A,neb_lines.Hbeta,line flux,add,,3.38e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250206A,neb_lines.Hbeta_err,line flux,add,,1.8e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250206A,neb_lines.Hbeta_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250206A,neb_lines.[NII] 6584,line flux,add,,3.6e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250206A,neb_lines.[NII] 6584_err,line flux,add,,3e-19,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250206A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250206A,neb_lines.[OIII] 5007,line flux,add,,2.98e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250206A,neb_lines.[OIII] 5007_err,line flux,add,,3e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250206A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
 host,20250206A,offsets.ang_avg,offset,change,6.771773204851903,4.713150160617857,exact,,follows the FRB ellipse
 host,20250206A,offsets.ang_avg_err,offset,change,3.542896412935796,3.314153473046441,exact,,follows the FRB ellipse
 host,20250206A,offsets.ang_best_err,offset,change,5.884680683707258,4.237142670241198,exact,,follows the FRB ellipse
@@ -2468,6 +2710,51 @@ host,20250206A,path.P_Ox_ref,references: new keys,add,,"""Dong2026""",exact,3.1,
 host,20250206A,redshift.z_ref,references: new keys,add,,"""Dong2026""",exact,3.2,prompt 3.2: new key
 host,20250206A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20250410E,coord_ref,references: new keys,add,,"""Dong2026""",exact,3.3,prompt 3.3: new key
+host,20250410E,derived.AV_nebular,derived quantity,add,,0.6137179381391393,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250410E,derived.AV_old,derived quantity,add,,0.29,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.AV_old_loerr,derived quantity,add,,0.19,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.AV_old_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.AV_old_uperr,derived quantity,add,,0.27,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.AV_young,derived quantity,add,,0.27,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.AV_young_loerr,derived quantity,add,,0.17,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.AV_young_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.AV_young_uperr,derived quantity,add,,0.26,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.Mstar,derived quantity,add,,3020000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.Mstar_loerr,derived quantity,add,,729000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.Mstar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.Mstar_uperr,derived quantity,add,,1250000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.Mtotal,derived quantity,add,,5012000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.Mtotal_loerr,derived quantity,add,,1300000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.Mtotal_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.Mtotal_uperr,derived quantity,add,,2070000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.SFR_SED,derived quantity,add,,0.26,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.SFR_SED_loerr,derived quantity,add,,0.11,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.SFR_SED_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.SFR_SED_uperr,derived quantity,add,,0.18,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.SFR_nebular,derived quantity,add,,0.18582974999206353,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250410E,derived.Z_gas,derived quantity,add,,0.8913,exact,,prompt 7.4: Dong2026 (QI43)
+host,20250410E,derived.Z_gas_err,derived quantity,add,,999.0,exact,,prompt 7.4: Dong2026 (QI43)
+host,20250410E,derived.Z_gas_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI43)
+host,20250410E,derived.Z_stellar,derived quantity,add,,0.03802,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.Z_stellar_loerr,derived quantity,add,,0.0123,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.Z_stellar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.Z_stellar_uperr,derived quantity,add,,0.0195,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.age_mass,derived quantity,add,,4.75,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.age_mass_loerr,derived quantity,add,,0.36,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.age_mass_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,derived.age_mass_uperr,derived quantity,add,,0.73,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250410E,neb_lines.Halpha,line flux,add,,2.35e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250410E,neb_lines.Halpha_err,line flux,add,,5.3e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250410E,neb_lines.Halpha_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250410E,neb_lines.Hbeta,line flux,add,,6.6e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250410E,neb_lines.Hbeta_err,line flux,add,,9e-19,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250410E,neb_lines.Hbeta_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250410E,neb_lines.[NII] 6584,line flux,add,,6.1e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250410E,neb_lines.[NII] 6584_err,line flux,add,,999.0,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250410E,neb_lines.[NII] 6584_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250410E,neb_lines.[OIII] 5007,line flux,add,,5.7e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250410E,neb_lines.[OIII] 5007_err,line flux,add,,1.7e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250410E,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
 host,20250410E,offsets.ang_avg,offset,change,7.785359087196508,6.016265404758966,exact,,follows the FRB ellipse
 host,20250410E,offsets.ang_avg_err,offset,change,3.949405815633179,3.771545019219115,exact,,follows the FRB ellipse
 host,20250410E,offsets.ang_best_err,offset,change,5.1450588727518705,4.069487095278144,exact,,follows the FRB ellipse
@@ -2477,6 +2764,52 @@ host,20250410E,path.P_Ox_ref,references: new keys,add,,"""Dong2026""",exact,3.1,
 host,20250410E,redshift.z_ref,references: new keys,add,,"""Dong2026""",exact,3.2,prompt 3.2: new key
 host,20250410E,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20250507A,coord_ref,references: new keys,add,,"""Dong2026""",exact,3.3,prompt 3.3: new key
+host,20250507A,derived.AV_nebular,derived quantity,add,,0.23310337527030187,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250507A,derived.AV_old,derived quantity,add,,0.33,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.AV_old_loerr,derived quantity,add,,0.13,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.AV_old_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.AV_old_uperr,derived quantity,add,,0.19,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.AV_young,derived quantity,add,,0.33,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.AV_young_loerr,derived quantity,add,,0.15,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.AV_young_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.AV_young_uperr,derived quantity,add,,0.26,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Mstar,derived quantity,add,,1905000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Mstar_loerr,derived quantity,add,,284000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Mstar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Mstar_uperr,derived quantity,add,,282000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Mtotal,derived quantity,add,,3162000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Mtotal_loerr,derived quantity,add,,471000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Mtotal_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Mtotal_uperr,derived quantity,add,,553000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.SFR_SED,derived quantity,add,,0.17,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.SFR_SED_loerr,derived quantity,add,,0.08,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.SFR_SED_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.SFR_SED_uperr,derived quantity,add,,0.16,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.SFR_nebular,derived quantity,add,,0.27393586192775377,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250507A,derived.Z_gas,derived quantity,add,,0.6531,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Z_gas_loerr,derived quantity,add,,0.0015,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Z_gas_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Z_gas_uperr,derived quantity,add,,0.00151,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Z_stellar,derived quantity,add,,0.1175,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Z_stellar_loerr,derived quantity,add,,0.0284,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Z_stellar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.Z_stellar_uperr,derived quantity,add,,0.0867,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.age_mass,derived quantity,add,,6.74,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.age_mass_loerr,derived quantity,add,,0.85,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.age_mass_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,derived.age_mass_uperr,derived quantity,add,,0.72,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250507A,neb_lines.Halpha,line flux,add,,1.1491e-15,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250507A,neb_lines.Halpha_err,line flux,add,,3.09e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250507A,neb_lines.Halpha_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250507A,neb_lines.Hbeta,line flux,add,,3.689e-16,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250507A,neb_lines.Hbeta_err,line flux,add,,1.22e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250507A,neb_lines.Hbeta_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250507A,neb_lines.[NII] 6584,line flux,add,,1.901e-16,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250507A,neb_lines.[NII] 6584_err,line flux,add,,5.2e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250507A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250507A,neb_lines.[OIII] 5007,line flux,add,,7.416e-16,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250507A,neb_lines.[OIII] 5007_err,line flux,add,,2.31e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250507A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
 host,20250507A,offsets.ang_avg,offset,change,6.992367812532602,5.869587014143778,exact,,follows the FRB ellipse
 host,20250507A,offsets.ang_avg_err,offset,change,3.181838670547592,3.3145667445637215,exact,,follows the FRB ellipse
 host,20250507A,offsets.ang_best_err,offset,change,3.4665336759428302,3.3242080342971927,exact,,follows the FRB ellipse
@@ -2486,6 +2819,52 @@ host,20250507A,path.P_Ox_ref,references: new keys,add,,"""Dong2026""",exact,3.1,
 host,20250507A,redshift.z_ref,references: new keys,add,,"""Dong2026""",exact,3.2,prompt 3.2: new key
 host,20250507A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20250515A,coord_ref,references: new keys,add,,"""Dong2026""",exact,3.3,prompt 3.3: new key
+host,20250515A,derived.AV_nebular,derived quantity,add,,0.35283933230180237,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250515A,derived.AV_old,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.AV_old_loerr,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.AV_old_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.AV_old_uperr,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.AV_young,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.AV_young_loerr,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.AV_young_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.AV_young_uperr,derived quantity,add,,0.01,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Mstar,derived quantity,add,,3388000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Mstar_loerr,derived quantity,add,,226000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Mstar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Mstar_uperr,derived quantity,add,,327000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Mtotal,derived quantity,add,,5495000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Mtotal_loerr,derived quantity,add,,484000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Mtotal_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Mtotal_uperr,derived quantity,add,,671000000.0,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.SFR_SED,derived quantity,add,,0.42,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.SFR_SED_loerr,derived quantity,add,,0.09,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.SFR_SED_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.SFR_SED_uperr,derived quantity,add,,0.16,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.SFR_nebular,derived quantity,add,,0.07275286554462346,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250515A,derived.Z_gas,derived quantity,add,,0.8356,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Z_gas_loerr,derived quantity,add,,0.00384,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Z_gas_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Z_gas_uperr,derived quantity,add,,0.00386,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Z_stellar,derived quantity,add,,0.7079,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Z_stellar_loerr,derived quantity,add,,0.229,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Z_stellar_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.Z_stellar_uperr,derived quantity,add,,0.0683,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.age_mass,derived quantity,add,,7.95,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.age_mass_loerr,derived quantity,add,,0.7,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.age_mass_ref,references: codes,add,,"""Dong2026""",exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,derived.age_mass_uperr,derived quantity,add,,1.65,exact,,"prompt 7.4: Dong2026 (QI42, QI43)"
+host,20250515A,neb_lines.Halpha,line flux,add,,1.1205e-15,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250515A,neb_lines.Halpha_err,line flux,add,,3.48e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250515A,neb_lines.Halpha_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250515A,neb_lines.Hbeta,line flux,add,,3.449e-16,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250515A,neb_lines.Hbeta_err,line flux,add,,1.43e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250515A,neb_lines.Hbeta_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250515A,neb_lines.[NII] 6584,line flux,add,,3.036e-16,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250515A,neb_lines.[NII] 6584_err,line flux,add,,9.9e-18,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250515A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
+host,20250515A,neb_lines.[OIII] 5007,line flux,add,,4.088e-16,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250515A,neb_lines.[OIII] 5007_err,line flux,add,,1.38e-17,exact,,prompt 7.4: Dong2026 (QI41)
+host,20250515A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI41)
 host,20250515A,offsets.ang_avg,offset,change,11.57852851747246,10.515757393900852,exact,,follows the FRB ellipse
 host,20250515A,offsets.ang_avg_err,offset,change,4.597981606834567,4.495048675735516,exact,,follows the FRB ellipse
 host,20250515A,offsets.ang_best_err,offset,change,4.786444907964414,4.502978749652062,exact,,follows the FRB ellipse

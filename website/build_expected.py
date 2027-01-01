@@ -79,11 +79,17 @@ INGEST = {'gordon2025_kband_derived.csv': 'prompt 7.4: Gordon2025, K band',
           'muller2026_derived.csv': 'prompt 7.4: Muller2026 (QI34)',
           'muller2026_20230708a_derived.csv': 'prompt 7.4: Muller2026 (QI34, QI35)',
           'ibik2024_nebular.csv': 'prompt 7.4: Ibik2024 (QI36, QI37)',
-          'chang2015_derived.csv': 'prompt 7.4: Ibik2024, quoting Chang2015 (QI38)'}
+          'chang2015_derived.csv': 'prompt 7.4: Ibik2024, quoting Chang2015 (QI38)',
+          'dong2026_nebular.csv': 'prompt 7.4: Dong2026 (QI41)',
+          'dong2026_derived.csv': 'prompt 7.4: Dong2026 (QI42, QI43)',
+          'dong2026_limits_derived.csv': 'prompt 7.4: Dong2026 (QI43)',
+          'dial2026_derived.csv': 'prompt 7.4: Dial2026 (QI43)'}
 # Redshifts of the ingest, in public_hosts.csv: host -> source
 INGEST_Z = {'20230503E': 'prompt 7.4: Pastor-Marazuela2026 (QI14)'}
 # RMs of the ingest, in FRBs_base.csv: FRB -> source
-INGEST_RM = {'20221022A': 'prompt 7.4: McKinven2025 (QI23)'}
+INGEST_RM = {'20221022A': 'prompt 7.4: McKinven2025 (QI23)',
+             '20220529A': 'prompt 7.4: Dong2026 (QI44)',
+             '20250227A': 'prompt 7.4: Dong2026 (QI44)'}
 
 RTOL = 1e-6      # relative, for all numbers but the coordinates
 DEG_TOL = 1e-8   # degrees, for the coordinates

@@ -562,6 +562,48 @@ Expected (d): `Promoted: 3`; only `?? website/build_reports/ibik2024.md`; then `
 
 Do not run the audit again after the commit.
 
+**Dong2026 and Dial2026** (9 hosts, and the FRB JSONs of 20220529A and 20250227A). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first, with the three new `dong2026_*.csv` tables.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build into one staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/dong2026
+export HOSTS=20220529A,20250206A,20250227A,20250316A,20250410E,20250507A,20250515A,20250704A,20250613A
+ls $FRB_STAGE
+frb_build Hosts --frb $HOSTS --options skip_surveys --out_path $FRB_STAGE
+frb_build FRBs --frb 20220529A,20250227A --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names $HOSTS
+```
+
+Expected:
+- (a) Nothing from `git status`. These hosts have no survey photometry, and need no CIGALE, pPXF or Galfit file.
+- (b) `ls` says that the folder does not exist; then `All done!` twice, and `11`. The message `Upper limit on ['Hbeta'] for HG20250704A: no AV from its lines` is normal.
+- (c) `11 JSONs: 11 passed`. It also says `Not built (7)`, for the FRB JSONs of the other 7: that is right, because they do not change. The report `website/build_reports/dong2026.md` has 379 expected changes, and 0 unexpected and missing. **If a JSON does not pass, do not promote.** Commit and push the report only, and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names $HOSTS --promote
+git status --short
+git diff --stat -- frb/data | tail -1
+
+# (e) Commit and push
+git add frb/data/Galaxies frb/data/FRBs website/build_reports/dong2026.md
+git commit -m "Line fluxes, derived values and RMs of Dong2026, and Z_gas of Dial2026"
+git push
+```
+
+Expected (d): `Promoted: 11`; then 9 host JSONs, 2 FRB JSONs and the report; then `11 files changed`. The last digits of some offsets change too, by rounding. To undo (d) before the commit: `git restore frb/data`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -1467,6 +1509,119 @@ The published SFRs are for a Salpeter IMF, and those of the build for Chabrier. 
 | All 148 hosts, before and after the edit | Only these 3 differ |
 | Offline tests | 79 pass. No new test: the tables have no new kind of value |
 
+#### Dong2026 and Dial2026: answers to prompt 7.3 (2027-01-01, Claude Opus 5.6)
+
+**Result.** Of the 55 sheet values, 53 agree with the papers (two of them have a wrong error), 1 differs, and 1 is not in the paper. No data are changed. Both PDFs are arXiv v1 (2609.28629 and 2607.00505), as you allowed in QI5. arXiv has no newer version of either, and lists no journal.
+
+| Source | Sheet values | Agree | Exceptions |
+|---|---|---|---|
+| Dong2026, Table 3: line fluxes | 29 | 28 | [NII] 6548 of 20250206A is not in the paper |
+| Dong2026, Table 2: M* | 7 | 6 | 20250515A |
+| Dong2026, Table 2: SFR over 100 Myr | 8 | 8 | |
+| Dong2026, Table 2: log(Zgas/Z☉) | 8 | 8 | The error of 20250410E is wrong |
+| Dong2026, Table 4: RM | 2 | 2 | |
+| Dial2026, Section 2.2.4: log(Zgas/Z☉) of 20250613A, −0.65 +0.23 −0.25 | 1 | 1 | |
+
+**Errors in the sheet**
+
+| Host | Quantity | Sheet | Paper |
+|---|---|---|---|
+| 20250515A | log M* | 9.74 | 9.53 +0.04 −0.03. 9.74 is the mass formed |
+| 20250515A | error of [NII] 6584 | 1e-18 | 9.9e-18 |
+| 20250410E | error of log(Zgas/Z☉) | 0.26 | +0.15 −0.13. The 0.26 is in the next column, A_V |
+| 20250206A | [NII] 6548 | 3e-19 | Not there. The sheet lacks [OIII] 5007 of this host, 2.98e-17 |
+
+**In the paper, but not in the sheet:** [OIII] 5007 of 20250206A, and three 3σ upper limits: Hβ < 3e-17 and [NII] < 9e-18 for 20250704A, and [NII] < 6.1e-18 for 20250410E. The note of Table 3 can be read as if Hβ of 20250410E were a limit too. But the table prints a value with errors, 6.6e-18 ± 0.9e-18, which is 7σ. So I take it as a detection.
+
+The fluxes are corrected for the Milky Way, as the Repo needs them. The four RMs of Dong2026 that the Repo already has agree with Table 4.
+
+**1. Table 2 and Table 3 give different gas metallicities.** Table 2 has the one of the Prospector fit, and the sheet uses it. Table 3 has the one from the O3N2 line ratio. I get the values of Table 3 again from the fluxes, to 0.002.
+
+| Host | Table 2 (Prospector), as 12+log(O/H) | Table 3 (lines) | Difference |
+|---|---|---|---|
+| 20220529A | 8.20 | 8.504 | 0.30 |
+| 20250206A | 8.31 | 8.400 | 0.09 |
+| 20250227A | 8.51 | 8.600 | 0.09 |
+| 20250316A | 8.25 | 8.639 | 0.39 |
+| 20250410E | 7.93 | < 8.640 | – |
+| 20250507A | 8.37 | 8.505 | 0.14 |
+| **20250515A** | **7.18** | **8.612** | **1.43** |
+| 20250704A | 7.68 | < 8.699 | – |
+
+- **20250515A cannot be right in Table 2.** Its gas would have 3% of the solar metallicity, while its stars have 70%, and its [NII]/Hα is 0.27.
+- **20250410E:** Appendix C says that its fit was made without the nebular lines, so it is not clear where its Zgas and its line fluxes come from.
+- **The errors of Table 3 are very small** (0.001 to 0.012). From the flux errors I get 0.006 to 0.017, and the calibration adds more.
+
+**2. What the build would compute from the lines** (you agreed to this for these hosts in QI10):
+
+| Host | Hα/Hβ | `AV_nebular` | `SFR_nebular` | SFR over 100 Myr, Table 2 |
+|---|---|---|---|---|
+| 20220529A | 5.71 | 1.96 | 0.354 | 0.87 |
+| 20250206A | 3.61 | 0.65 | 0.0379 | 0.03 |
+| 20250227A | 3.04 | 0.16 | 0.0497 | **0.51** |
+| 20250316A | 3.55 | 0.60 | 0.0419 | 0.04 |
+| 20250410E | 3.56 | 0.61 | 0.186 | 0.26 |
+| 20250507A | 3.11 | 0.23 | 0.274 | 0.17 |
+| 20250515A | 3.25 | 0.35 | 0.0728 | **0.42** |
+| 20250704A | > 0.8 | – | 0.0040, without a dust correction | 0.02 |
+
+For 20250227A and 20250515A the lines give 10 and 6 times less than the fit. Star formation that has fallen in the last 100 Myr could explain it, but so could light lost outside the slit, if the fluxes are not scaled to the photometry. The fit matches the spectrum to the photometry (Appendix C), but the paper does not say whether the fluxes of Table 3 are scaled in this way.
+
+**3. The RM of 20220529A, −0.4 ± 22.6,** is not one measurement. It is a median over many bursts of this repeater, without its RM flare, and the "error" is the standard deviation. Note a also says that it is the median of the absolute values, which cannot be negative.
+
+**4. For step 12: the RM of 20250316A.** Dong2026 quotes +16.79 ± 0.85 from CHIME/FRB Collaboration 2025b (ApJL 989, L48, 10.3847/2041-8213/adf62f). The sheet has the same number, but cites Cook2025. So that is the PDF to download. `CHIME2025.pdf` in the folder is another paper (ApJS 280, 6).
+
+#### Dong2026 and Dial2026: questions
+
+- **QI41. The line fluxes: ingest 32?** I recommend yes: the 28 that agree, and the 4 that the sheet lacks ([OIII] of 20250206A, and the three limits, with error 999). [NII] 6548 of 20250206A is dropped. The errors are asymmetric in the paper, and the Repo has one error for a line, so I would take the larger one, as the sheet does.
+>A. Yes, do so.  And take the larger error
+
+- **QI42. M\* and SFR: the values of Table 2, with both errors?** I recommend yes, with 9.53 for 20250515A. `SFR_SED` goes in for all 8 hosts, and `Mstar` for 7. 20220529A keeps the `Mstar` of Li2025 (9.43), as you decided before; Dong2026 has 9.12. Shall I also add the other columns of Table 2 (`Mtotal`, `Z_stellar`, `AV_young`, `AV_old`, `age_mass`) for the 7 hosts? The Repo has these for the hosts of Gordon2023. I recommend yes, but not for 20220529A, because they belong to another mass.
+>A. Yes, follow your recommendations.  And, I've changed my mind.  Use Dong2026 instead of Li2025 for 20220529A.
+
+- **QI43. Which `Z_gas` for the 8 hosts of Dong2026?**
+  - **(a) Table 3, from the lines.** I recommend this one. It agrees with the fluxes in the same JSON, and the paper uses it for its conclusions. 20250410E and 20250704A get upper limits, in a small table of their own.
+  - **(b) Table 2, from Prospector,** as in the sheet and in Gordon2023. Then I would leave out 20250515A until the author answers.
+
+  20250613A (Dial2026) has only the Prospector value, −0.65, and it goes in as it is.
+>A. Agreed, use the lines.
+
+- **QI44. The RMs.** 5.08 ± 0.07 for 20250227A is a normal value, and I recommend to ingest it. For 20220529A I recommend to ingest −0.4 ± 22.6 too, because the Repo already has the DM of Dong2026 for it, which is the same kind of median. The other choice is to leave it out, because the RM of this source changes.
+>A. Do as you recommend.
+
+- **QI45. Shall I add these points to `questions_to_ask.md`, for Y. Dong?** I recommend yes: the metallicity of 20250515A, the fit of 20250410E, the scaling of the line fluxes, the small errors of 12+log(O/H), whether Hβ of 20250410E is a detection, and note a of Table 4. You are a coauthor, and the paper is not published yet, so it can still be corrected.
+>A. Yes, do so.
+
+#### Dong2026 and Dial2026: answers to prompt 7.4 (2027-01-01, Claude Opus 5.6)
+
+**The trial is clean.** The 9 host JSONs and 2 FRB JSONs pass the audit, with 379 expected changes: 375 new keys, and the stellar mass of 20220529A (4 keys). There is one new question, QI46, which does not hold up the build.
+
+| Table | Contents |
+|---|---|
+| `dong2026_nebular.csv` (new) | Hα, Hβ, [NII] 6584 and [OIII] 5007 of 8 hosts. The larger of the two errors; three upper limits with error 999 |
+| `dong2026_derived.csv` (new) | `Mtotal`, `Mstar`, `SFR_SED`, `Z_stellar`, `AV_young`, `AV_old` and `age_mass` of 8 hosts (Table 2), and `Z_gas` of 6 (Table 3) |
+| `dong2026_limits_derived.csv` (new) | `Z_gas` < 1.02 for 20250704A, and < 0.891 for 20250410E |
+| `dial2026_derived.csv` (extended) | `Z_gas` of 20250613A, 0.224 +0.156 −0.098 |
+| `FRBs_base.csv` | The RMs of 20220529A and 20250227A |
+
+- **20220529A:** its `Mstar` changes from 2.7e9 (Li2025) to 1.32e9 (Dong2026). My only reason to leave out its other columns of Table 2 was that they belong to the mass of Dong2026. Now that this is the mass in use, **I added those columns for it too.** The row in `li2025_derived.csv` stays, but Dong2026 comes later in `all_refs.csv` and wins.
+- **Computed by the build:** `AV_nebular` and `SFR_nebular`, with the values in the table of prompt 7.3. 20250704A gets no `AV_nebular`, because its Hβ is a limit, so its SFR of 0.0040 has no dust correction.
+- **The errors of `Z_gas`** are those of Table 3. They are probably too small (QI45), and have no calibration error.
+- **Questions for Y. Dong (QI45):** number 8 in `questions_to_ask.md`, ready to send.
+- **When the papers are published,** these values must be checked again. The reference in `all_refs.csv` is the arXiv number for both.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of the 11 JSONs, without `--no-gdb` | 11 passed. 379 expected changes, 0 unexpected, 0 missing |
+| All 148 hosts, before and after the edit | Only these 9 differ |
+| All 236 FRBs, against the Repo | Only these 2 differ |
+| Offline tests | 79 pass. No new test: the tables have no new kind of value |
+
+#### Dong2026: a question from prompt 7.4
+
+- **QI46. The nebular SFR of 20220529A from Li2025.** The sheet has 0.130, and it waits for the PDF of Li2025. The build now computes 0.354 from the lines of Dong2026, with A_V = 1.96. If I ingest the 0.130 later, it replaces the 0.354. I recommend to drop it, as for the published SFRs of Muller2026 and Ibik2024 (QI31, QI37). Then the PDF of Li2025 is not needed any more.
+>A. Yes, drop the Li2025 value. (Given in the chat, 2027-01-01)
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -1706,3 +1861,25 @@ The published SFRs are for a Salpeter IMF, and those of the build for Chabrier. 
 - **Updated** the 13 rows of `reconcile_ingest_decisions.csv`: all are `in table`. 20190417A waits for the author.
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI36 to QI40 are closed, and no question is open.
+
+### Prompt 7.3, Dong2026 and Dial2026 (2027-01-01, Claude Opus 5.6)
+
+- **Compared** the 55 sheet values with the arXiv versions, by script: 53 agree, 1 differs, and 1 is not in the paper. Two that agree have a wrong error. I checked Tables 2, 3 and 4 of Dong2026 on the page images, and read the value of Dial2026 in its text.
+- **Computed** the O3N2 metallicities, A_V and SFRs again from the fluxes. Tables 2 and 3 of Dong2026 disagree on the gas metallicity, by 1.4 dex for 20250515A.
+- **Checked** arXiv: both papers still have only version 1.
+- **Found** that the RM of 20250316A is from CHIME/FRB Collaboration 2025b, and not Cook2025 as in the sheet.
+- **Filled in** the 55 rows of `reconcile_ingest_decisions.csv`, and added a note to the RM of 20250316A.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI41 to QI45.
+
+### Prompt 7.4, Dong2026 and Dial2026 (2027-01-01, Claude Opus 5.6)
+
+- **Wrote** `dong2026_nebular.csv`, `dong2026_derived.csv` and `dong2026_limits_derived.csv`, and their entries in `all_refs.csv`. Added `Z_gas` to `dial2026_derived.csv`, and two RMs to `FRBs_base.csv`.
+- **20220529A** takes its stellar mass from Dong2026, by your answer to QI42, and the rest of Table 2 with it.
+- **Added** 379 rows to `build_expected.csv`, and the tables and RMs to `build_expected.py`.
+- **Built** the 11 JSONs outside the Repo with the commands of prompt 7.5: all pass the audit. Built all 148 hosts and 236 FRBs too: nothing else changes. 79 offline tests pass.
+- **Added** question 8 to `questions_to_ask.md`, and updated two comments in `defs.py`.
+- **Updated** the 55 rows of `reconcile_ingest_decisions.csv`: 54 are `in table`, and [NII] 6548 of 20250206A is `drop`. Added a row for the stellar mass of 20220529A.
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI41 to QI45 are closed.
+- **QI46** is answered: the nebular SFR of 20220529A from Li2025 is `drop` in `reconcile_ingest_decisions.csv`. No question is open.
