@@ -4,6 +4,16 @@
     "cosmo": "Planck18",
     "dec": -19.2876,
     "dec_FRB": -19.287722222,
+    "derived": {
+        "SFR_nebular": 0.65,
+        "SFR_nebular_err": -998.0,
+        "SFR_nebular_ref": "Rajwade2024"
+    },
+    "neb_lines": {
+        "Halpha": 1.907e-16,
+        "Halpha_err": 4.13e-17,
+        "Halpha_ref": "Rajwade2024"
+    },
     "offsets": {
         "ang_avg": 1.6664781060351317,
         "ang_avg_err": 0.7672833353659312,
