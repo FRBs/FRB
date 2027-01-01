@@ -1,21 +1,30 @@
 {
     "FRB": "FRB20240312D",
+    "coord_ref": "FRB_IMG",
     "cosmo": "Planck18",
-    "dec": -54.599111111111114,
+    "dec": -54.5992,
     "dec_FRB": -54.600972222,
-    "offsets": {
-        "ang_avg": 6.978822905306377,
-        "ang_avg_err": 1.3550827044810754,
-        "ang_best": 6.880135561485554,
-        "ang_best_err": 1.3586715305084431,
-        "physical": 6.889534700573998,
-        "physical_err": 1.360527648396911
+    "derived": {
+        "Mstar": 48977900000.0,
+        "Mstar_loerr": 24430800000.0,
+        "Mstar_ref": "Gordon2025_Kband",
+        "Mstar_uperr": 48745900000.0
     },
-    "ra": 51.622625,
+    "offsets": {
+        "ang_avg": 6.592596038238858,
+        "ang_avg_err": 1.3573903556764428,
+        "ang_best": 6.4885189501065295,
+        "ang_best_err": 1.3613745325800397,
+        "physical": 6.497383091160879,
+        "physical_err": 1.3632343431126714
+    },
+    "ra": 51.62280833333333,
     "ra_FRB": 51.623375,
     "redshift": {
         "z": 0.0495,
         "z_FRB": 0.0495,
-        "z_spec": 0.0495
+        "z_ref": "Gordon2025",
+        "z_spec": 0.0495,
+        "z_type": "spec"
     }
 }

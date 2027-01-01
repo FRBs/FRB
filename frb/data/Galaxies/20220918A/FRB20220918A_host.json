@@ -4,6 +4,12 @@
     "cosmo": "Planck18",
     "dec": -70.81139694444444,
     "dec_FRB": -70.811377778,
+    "derived": {
+        "Mstar": 7079460000.0,
+        "Mstar_loerr": 3531330000.0,
+        "Mstar_ref": "Gordon2025_Kband",
+        "Mstar_uperr": 7045920000.0
+    },
     "offsets": {
         "ang_avg": 0.719638466644031,
         "ang_avg_err": 0.3500993786763212,
