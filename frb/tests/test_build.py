@@ -88,6 +88,7 @@ def test_frb_missing_ref(tmp_path, column):
 def test_out_path(monkeypatch, tmp_path):
     """ frb_build --out_path writes there, and not into the Repo """
     monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))  # No CIGALE, pPXF
+    monkeypatch.setenv('FRB_GDB', str(tmp_path))  # build_path.py stops without it
     repo_files = [files('frb').joinpath('data', 'FRBs', 'FRB20230718A.json'),
                   files('frb').joinpath('data', 'Galaxies', '20230718A', 'FRB20230718A_host.json')]
     before = [os.stat(str(item)).st_mtime_ns for item in repo_files]

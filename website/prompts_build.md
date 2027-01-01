@@ -14,7 +14,7 @@ It replaces prompt 9 of `Even more Priority 2` and the four `Missing data` promp
 
 ## Context
 
-### State on 2026-12-30
+### State on 2026-12-31
 
 | Item | State |
 |---|---|
@@ -22,16 +22,17 @@ It replaces prompt 9 of `Even more Priority 2` and the four `Missing data` promp
 | `frb/data/Galaxies/public_hosts.csv` | 148 hosts. Has the approved positions, redshifts and P(O\|x), and the columns `Coord_ref`, `P_Ox_ref`, `z_err`, `z_type` and `z_ref` |
 | Literature tables | Have the changes of prompts 4c and 8b (two host positions, `eftekhari2023_nebular.csv`, `sharma2024_derived.csv`) |
 | FRB JSONs (236) | **Done** (Part 2, commit `41e340c4`): all agree with the table and have the reference keys |
-| Host JSONs (148) | 141 rebuilt (Part 4): they agree with the tables and have the reference keys. The other 7 are the hosts that moved (Part 5) |
+| Host JSONs (148) | **Done** (Parts 4 and 5, last commit `c306e77a`): all agree with the tables and have the reference keys |
 | Build code | FRBs: writes the reference columns (prompt 2.1). Hosts: writes the reference columns (prompts 3.1 to 3.3) |
 | `website/reconcile_decisions.csv` | 146 rows, all with a verdict and signed |
+| **The rebuild** | **Closed** by prompt 6.1. The missing data is in `prompts_ingest.md`, which has started |
 
 **Known differences between the tables and the JSONs** (from `prompts/check_repo_csvs.py`):
 
 - **FRB positions and redshifts:** none since the FRB build (Part 2).
-- **Host positions:** 20171020A (4.6″), 20211203C (0.5″), 20220610A (0.8″), 20221022A (5.8″), 20231229A (12.3″), 20240312D (0.5″), 20250613A (0.6″).
+- **Host positions:** none since Part 5.
 - **Still to do in a table:** nothing. P(O|x) of 20250613A in `FRBs_base.csv` is 0.999 since prompt 1.2.
-- **Not listed by that script:** P(O|x) and redshifts of the hosts; the line fluxes, SFRs and stellar masses of prompt 8b.
+- **Not listed by that script:** P(O|x), redshifts, references, line fluxes, SFRs and stellar masses. Prompt 6.1 checked them: no difference.
 
 ### What can go wrong in a build
 
@@ -1408,7 +1409,82 @@ You can delete the staging folders in `/mnt/tank/Astronomy/FRBs/staging/`. Next 
 
 ### Part 6: Close the rebuild
 
+#### Answers to prompt 6.1 (2026-12-31, Claude Opus 5.6)
+
+**The rebuild is complete.** All 236 FRB JSONs and all 148 host JSONs agree with the tables, and no key changed that was not expected. One step is left for you, on the laptop: run `reconcile_website.py` there (see (iii)). No question was open, and there is no new one.
+
+I checked commit `c306e77a` in a temporary clone on `profx`, so the steps that you run in parallel cannot have mixed in. It includes the first two changes of `prompts_ingest.md` (20190523A and the masses of Gordon2025).
+
+**(i) Tests and scripts**
+
+| Check | Result |
+|---|---|
+| Offline tests | 115 pass and 1 failed (fixed, see below). Skipped: those that need `galfit`, `eazy`, `pymc3`, a TNS key or `$FRB_GDB` |
+| `test_host_build`, with the surveys and `$FRB_GDB` | Passes, in 6 minutes |
+| Not run | `test_finder` and `test_frbsurveys`, which test the survey servers |
+| `check_repo_csvs.py` | No old position or redshift is left. It lists four known cases, and none is an error: the photometric redshift of 20190614D is not in `FRBs_base.csv`; 20200120E is 1175″ from its host (M81); one row each of two literature tables has no host |
+| `reconcile_website.py` | Ran on `profx` only with the old export of the sheet (see (iii)) |
+
+**The test that failed** is `test_out_path` in `test_build.py`, which was written in prompt 2.2. It needs `$FRB_GDB` to be set, and the tests on GitHub do not set it. I added one line to the test, and it now passes with and without `$FRB_GDB`. The last runs of the GitHub tests, on `data_audit` and on `main`, failed before this work; I did not find out why.
+
+**(ii) The JSONs against the tables**
+
+| Check | Result |
+|---|---|
+| All 148 host JSONs built again from today's tables and code, with `$FRB_GDB` and the survey photometry of the JSONs | All identical to the committed ones |
+| All 236 FRB JSONs built again | All the same; DM_ISM differs by at most 2 parts in 10¹³ |
+| FRB JSONs, value by value: position, ellipse axes, redshift, DM, RM, fluence, repeater and references | All agree with `FRBs_base.csv` |
+| Host JSONs, value by value: position, redshift, P(O\|x), their references, and the FRB position | All agree with `public_hosts.csv` and `FRBs_base.csv` |
+| Valid JSON, without `NaN` | All 384 |
+
+Three small things, for your information. None needs a change:
+- **P(O|x) is in both tables for 64 hosts.** Three differ by rounding only: 20231007B, 20231025C and 20231202A.
+- **Ten hosts have no P(O|x):** 20181030A, 20181220A, 20181223C, 20190418A, 20190425A, 20190614D, 20210603A, 20240312D, 20240318A and 20241027B.
+- **FRB20181112A** has one more reference in its JSON (Day2020) than in `FRBs_base.csv`. The build adds it from `FRB_pulses.csv`.
+
+**(iii) Changed keys, and differences with the sheet**
+
+*Keys that changed without being in `build_expected.csv`: none.* I compared all JSONs with those before the rebuild (`27ae2638`):
+
+| JSONs | Passed | Expected changes | Unexpected | Missing | Reviewed |
+|---|---|---|---|---|---|
+| 236 FRB | 236 | 742 | 0 | 0 | 0 |
+| 148 host | 148 | 1434 | 0 | 0 | 21 (the photometry of 20211203C and 20231229A, prompt 5.3) |
+
+*Differences with the sheet.* **The December export of the sheet is not on `profx`** (its folder is empty). So the committed `reconcile_report.md` is still the one of 2026-12-30, from before the host builds: 228 differences. To see what the rebuild changed, I compared the October export with the Repo of that day and with the Repo now:
+
+- **14 differences are gone:** the offsets of nine hosts, the SFR of 20221027A and 20221029A, and three line fluxes of 20180301A. All 14 are also in the December report.
+- **3 are new, and in all three I would keep the Repo value:** the redshifts of 20240119A and 20240229A are photometric (Connor2025), which the October sheet does not say; and `logMstar` of 20220319D is 10.10 in the Repo and 9.93 in the sheet (prompt 7.1).
+- **48 values are no longer missing in the Repo,** 47 of them stellar masses. One is newly missing: E(B-V) of 20231229A, on purpose (QB7).
+
+With the December export I therefore expect about 215 differences, and about 400 values that only one side has.
+
+**No difference is waiting for a decision.** All 67 rows of priority 1 and 2 in the report of 2026-12-30 are decided. That includes the two that it marks as `fix repo` (the nebular SFRs of 20121102A and 20200906A): the JSONs have the decided values. In the other rows the Repo value stays, or nothing needs to be done.
+
+**Please run this on the laptop,** to bring the report and its three CSVs up to date:
+
+```bash
+cd ~/Astronomy/FRB/FRB
+git pull
+python3 website/reconcile_website.py
+git status --short
+git add website/reconcile_report.md website/reconcile_differences.csv website/reconcile_ingest.csv website/reconcile_papers.csv
+git commit -m "Sheet comparison after the rebuild"
+git push
+```
+
+Or wait for prompt 7.7, which runs it again at the end.
+
+**(iv)** The State table in the Context is up to date.
+
 ## Logs
+
+### Part 6, prompt 6.1 (2026-12-31, Claude Opus 5.6)
+
+- **Checked** all 384 JSONs of commit `c306e77a`: against those before the rebuild, against the tables, and by building them all again. No unexpected change and no difference.
+- **Ran** the offline tests, `test_host_build` and `check_repo_csvs.py`. Ran `reconcile_website.py` with the October export only.
+- **Fixed** `test_out_path`, which failed when `$FRB_GDB` is not set.
+- **Updated** the State table. **Changed no table, no build code and no JSON.** No question is open: the rebuild is closed.
 
 ### Part 5, prompt 5.3 (2026-12-31, Claude Opus 5.6)
 
