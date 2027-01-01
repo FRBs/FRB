@@ -275,6 +275,47 @@ Expected (d): `Promoted: 1`; then only the host JSON and the report. The diff ha
 
 Do not run the audit again after the commit.
 
+**Bhardwaj2024** (4 hosts). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build into its own staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/bhardwaj2024
+export HOSTS=20181220A,20181223C,20190418A,20190425A
+ls $FRB_STAGE
+frb_build Hosts --frb $HOSTS --options keep_photom --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names $HOSTS
+```
+
+Expected:
+- (a) Nothing from `git status`.
+- (b) `ls` says that the folder does not exist; then `All done!`, and `4`. These hosts have no pPXF, CIGALE or Galfit file.
+- (c) `4 JSONs: 4 passed`. The report `website/build_reports/bhardwaj2024.md` has 12 expected changes, 3 for each host (`SFR_nebular`, `SFR_nebular_err`, `SFR_nebular_ref`), and 0 unexpected and missing. If anything else appears, stop and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names $HOSTS --promote
+git status --short
+git diff -- frb/data
+
+# (e) Commit and push
+git add frb/data/Galaxies website/build_reports/bhardwaj2024.md
+git commit -m "Nebular SFRs of Bhardwaj2024 (4 hosts)"
+git push
+```
+
+Expected (d): `Promoted: 4`; then only the four host JSONs and the report. The diff has the three new keys in each host, and the last digits of some offsets, by rounding. To undo (d) before the commit: `git restore frb/data/Galaxies`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -420,7 +461,7 @@ The safest come first: those that add few keys and need no code change. "New" is
 | 1 | Gordon2025 | 18 M* | New: `gordon2025_kband_derived.csv` (17), `gordon2025_derived.csv` (20241027B) | After `gordon2023_photom.csv`, so that any later mass wins | Nothing |
 | 2 | Pastor-Marazuela2026 | z and its type of 20230503E | `public_hosts.csv` | – | Nothing (corrected on 2026-12-31: a photometric redshift gives no offset in kpc, QB3) |
 | 3 | Bhandari2022 | P(O\|x) of 20190614D (2026-12-31: it is for another galaxy, QI16) | `public_hosts.csv` | – | Nothing |
-| 4 | Bhardwaj2024 | 3 SFR | Extend `bhardwaj2024_derived.csv` | No change | Nothing |
+| 4 | Bhardwaj2024 | 3 SFR (4 with 20190425A, QI19) | Extend `bhardwaj2024_derived.csv` | No change | Nothing |
 | 5 | Ryder2023, Rajwade2022, Glowacki2024 | 2, 1, 1 | New: one `_derived.csv` each | At the end | Nothing |
 | 6 | McKinven2025 | M*, SFR; RM | New: `mckinven2025_derived.csv`; `FRBs_base.csv` | At the end | Nothing |
 | 7 | **Code change** (point 4) | – | – | – | No JSON may change |
@@ -721,6 +762,62 @@ Positions and magnitudes of A and B are from `law2020_photom.ascii` in the Repo.
 >A.  Agreed, keep A for now.  This putative host is too uncertain to consider further.
 No need to ask the authors.
 
+#### Bhardwaj2024: answers to prompt 7.3 (2026-12-31, Claude Opus 5.6)
+
+**Result.** All three SFRs agree with Table 2 of the published paper (ApJL 971, L51), errors included. I recommend to ingest them as published. The source of one of them is unclear (QI18), and the same table has a better SFR for a fourth host (QI19). No data are changed.
+
+| Host | Sheet | Table 2, "SFR (Hα)", in Msun/yr | | SFR from the SED, already in the Repo |
+|---|---|---|---|---|
+| 20181220A | 3.000 ± 0.3 | 3.0 ± 0.3 | Agrees | 2.9 |
+| 20181223C | 0.054 ± 0.002 | 0.054 ± 0.002 | Agrees | 0.15 |
+| 20190418A | 0.150 ± 0.04 | 0.15 ± 0.04 | Agrees | 0.8 (+1.1, −0.6) |
+
+**Check of the numbers.** The paper gives the Hα flux of two hosts, and its formula (footnote e). I computed their SFRs again, with the Repo cosmology:
+
+| Host | Without host extinction | With the E(B−V) of footnote e | Paper |
+|---|---|---|---|
+| 20181220A | 1.99 | 3.1 to 3.6 | 3.0 ± 0.3 |
+| 20190418A | 0.152 | 0.175 to 0.18 | 0.15 ± 0.04 |
+
+The range is for two values of the extinction curve at Hα (2.53 and 3.33). The paper says that both are corrected for host extinction, but the one of 20190418A looks uncorrected. The difference is smaller than its error.
+
+**20181223C: footnotes f and g look swapped.** The paper takes two of its four SFRs from other papers:
+
+| Host | SFR (Hα) | Source in the footnote | What I found |
+|---|---|---|---|
+| 20181223C | 0.054 ± 0.002 | f: Panther2023 | That paper is about the host of 20190425A (UGC 10667). I did not find this galaxy or this number in it |
+| 20190425A | 1.5 ± 0.5 | g: Duarte Puertas et al. (2022) | Panther2023 gives 1 to 2 for UGC 10667, which is the same as 1.5 ± 0.5 |
+
+So 0.054 is probably from Duarte Puertas et al. (2022). I could not confirm it: VizieR and SDSS did not answer for this galaxy. I read Panther2023 on arXiv, only for this check; no value is taken from it.
+
+#### Bhardwaj2024: questions
+
+- **QI18. Ingest the three SFRs as published, with `SFR_nebular_ref` = `Bhardwaj2024`?** I recommend yes, also for 20181223C: the number is in Table 2 under the right galaxy, and only the footnote is in doubt. Shall I also add a question to M. Bhardwaj on the two footnotes to `questions_to_ask.md`? It is optional, because no value depends on it. You are a coauthor of this paper.
+>A. Yes, ingest the three SFRs.  No need to ask Bhardwaj
+
+- **QI19. Also take the SFR (Hα) of 20190425A, 1.5 ± 0.5, from the same table?** The Repo has none. The sheet has 0.154 ± 0.02 from Panther2023, which waits for its PDF. In the arXiv version that number is the sum of four small regions of the galaxy (0.018 + 0.086 + 0.018 + 0.032), so it is not the SFR of the whole galaxy. The paper itself gives about 1 to 2 for the whole. I recommend to take 1.5 ± 0.5 from Bhardwaj2024, and to drop 0.154.
+>A.  Agreed, take 1.5 ± 0.5 from Bhardwaj2024, and drop 0.154.
+
+#### Bhardwaj2024: answers to prompt 7.4 (2026-12-31, Claude Opus 5.6)
+
+**The trial is clean.** All four hosts pass the audit. Each one gets an SFR from Hα, and no other value changes. There are no new questions.
+
+| Host | `SFR_nebular` (Msun/yr) | `SFR_nebular_ref` |
+|---|---|---|
+| 20181220A | 3.0 ± 0.3 | `Bhardwaj2024` |
+| 20181223C | 0.054 ± 0.002 | `Bhardwaj2024` |
+| 20190418A | 0.15 ± 0.04 | `Bhardwaj2024` |
+| 20190425A | 1.5 ± 0.5 (QI19) | `Bhardwaj2024` |
+
+- **Where:** two new columns in `bhardwaj2024_derived.csv`, which has these four hosts already. Its entry in `all_refs.csv` does not change.
+- **20190425A:** 0.154 from Panther2023 is dropped. If the two line fluxes of Panther2023 are ingested later, this SFR stays: the build reads the literature tables after it computes an SFR from the lines.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of the 4 hosts, without `--no-gdb` | 4 passed. 12 expected changes, 0 unexpected, 0 missing |
+| All 148 hosts, before and after the edit | Only these 4 differ |
+| Offline tests | 78 pass. No new test: other tables already have `SFR_nebular` with an error |
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -824,3 +921,21 @@ No need to ask the authors.
 - **Corrected** the plan (7.2) and one line of `prompts_differences.md`, which called the value "confirmed".
 - **Changed** no data, no code and no JSON.
 - **Open:** QI16 and QI17.
+
+### Answers to QI16 and QI17, and prompt 7.3, Bhardwaj2024 (2026-12-31, Claude Opus 5.6)
+
+- **Closed Bhandari2022** with your answers: P(O|x) of 20190614D stays blank (`drop` in `reconcile_ingest_decisions.csv`), and galaxy A stays the host. Removed question 6 from `questions_to_ask.md`. No prompt 7.4 or 7.5 is needed.
+- **Compared** the three SFRs with Table 2 of the published PDF: all agree. Computed two of them again from the Hα fluxes.
+- **Found** that footnotes f and g of Table 2 are probably swapped. Not confirmed: VizieR and SDSS did not answer.
+- **Filled in** the three rows of `reconcile_ingest_decisions.csv`.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI18 and QI19.
+
+### Prompt 7.4, Bhardwaj2024 (2026-12-31, Claude Opus 5.6)
+
+- **Added** `SFR_nebular` and `SFR_nebular_err` of four hosts to `bhardwaj2024_derived.csv`. `all_refs.csv` does not change.
+- **Added** 12 rows to `build_expected.csv`, and the table to the list of ingested tables in `build_expected.py`.
+- **Built** the 4 hosts outside the Repo with the command of prompt 7.5: all pass the audit. Built all 148 too: no other host changes. 78 offline tests pass.
+- **Updated** `reconcile_ingest_decisions.csv`: three values `in table` (`decision` is still blank for you to sign), and the SFR of 20190425A from Panther2023 is `drop`, by your answer to QI19. As you answered, there is no question for M. Bhardwaj.
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI18 and QI19 are closed, and no question is open.

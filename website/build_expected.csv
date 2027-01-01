@@ -2075,15 +2075,27 @@ host,20210603A,coord_ref,references: new keys,add,,"""Cassanelli2023""",exact,3.
 host,20210603A,redshift.z_ref,references: new keys,add,,"""Cassanelli2023""",exact,3.2,prompt 3.2: new key
 host,20210603A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20181220A,coord_ref,references: new keys,add,,"""Bhardwaj2024""",exact,3.3,prompt 3.3: new key
+host,20181220A,derived.SFR_nebular,derived quantity,add,,3.0,exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
+host,20181220A,derived.SFR_nebular_err,derived quantity,add,,0.3,exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
+host,20181220A,derived.SFR_nebular_ref,references: codes,add,,"""Bhardwaj2024""",exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
 host,20181220A,redshift.z_ref,references: new keys,add,,"""Bhardwaj2024""",exact,3.2,prompt 3.2: new key
 host,20181220A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20181223C,coord_ref,references: new keys,add,,"""Bhardwaj2024""",exact,3.3,prompt 3.3: new key
+host,20181223C,derived.SFR_nebular,derived quantity,add,,0.054,exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
+host,20181223C,derived.SFR_nebular_err,derived quantity,add,,0.002,exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
+host,20181223C,derived.SFR_nebular_ref,references: codes,add,,"""Bhardwaj2024""",exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
 host,20181223C,redshift.z_ref,references: new keys,add,,"""Bhardwaj2024""",exact,3.2,prompt 3.2: new key
 host,20181223C,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20190418A,coord_ref,references: new keys,add,,"""Bhardwaj2024""",exact,3.3,prompt 3.3: new key
+host,20190418A,derived.SFR_nebular,derived quantity,add,,0.15,exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
+host,20190418A,derived.SFR_nebular_err,derived quantity,add,,0.04,exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
+host,20190418A,derived.SFR_nebular_ref,references: codes,add,,"""Bhardwaj2024""",exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
 host,20190418A,redshift.z_ref,references: new keys,add,,"""Bhardwaj2024""",exact,3.2,prompt 3.2: new key
 host,20190418A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20190425A,coord_ref,references: new keys,add,,"""Bhardwaj2024""",exact,3.3,prompt 3.3: new key
+host,20190425A,derived.SFR_nebular,derived quantity,add,,1.5,exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
+host,20190425A,derived.SFR_nebular_err,derived quantity,add,,0.5,exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
+host,20190425A,derived.SFR_nebular_ref,references: codes,add,,"""Bhardwaj2024""",exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
 host,20190425A,redshift.z_ref,references: new keys,add,,"""Abdurrouf2022""",exact,3.2,prompt 3.2: new key
 host,20190425A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20221022A,coord_ref,references: new keys,add,,"""FRB_IMG""",exact,3.3,prompt 3.3: new key

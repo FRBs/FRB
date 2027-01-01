@@ -3,7 +3,7 @@ id,FRB,target_FRB,quantity,sheet_value,sheet_error,sheet_ref,status,target_table
 20230503E:is_zphot,20230503E,20230503E,is_zphot,y,,Pastor-Marazuela2026,in table,public_hosts.csv,z_type,,phot,agrees,,,
 20181030A:P_host,20181030A,20181030A,P_host,1.0,,Bhardwaj2021b,drop,,,,,,reject,JXP,The Repo notes say that Bhardwaj2021b did not run PATH
 20190425A:P_host,20190425A,20190425A,P_host,0.79,,Bhardwaj2024a,drop,,,,,,reject,JXP,"Bhardwaj2024 only quotes it; it is from Panther2023, for the older header localization (about 10 arcmin)"
-20190614D:P_host,20190614D,20190614D,P_host,0.583,,Bhandari2022,ready to check,public_hosts.csv,"P_Ox, P_Ox_ref",,0.5825,"number agrees, but it is for another galaxy",,,"Table A2 has galaxy B of Law2020; the host in the Repo and in the sheet is galaxy A (QI16)"
+20190614D:P_host,20190614D,20190614D,P_host,0.583,,Bhandari2022,drop,public_hosts.csv,"P_Ox, P_Ox_ref",,0.5825,"number agrees, but it is for another galaxy",reject,JXP,"Table A2 has galaxy B of Law2020; the host in the Repo and in the sheet is galaxy A (QI16)"
 20240312D:P_host,20240312D,20240312D,P_host,0.99,,Jahns-Schindler2026,PDF needed,public_hosts.csv,"P_Ox, P_Ox_ref",,,,,,
 20121102A:line_NII6549,20121102A,20121102A,line_NII6549,2.1e-18,,Tendulkar2017,ready to check,tendulkar2017_nebular.csv,[NII] 6548,"erg/s/cm2, corrected for Galactic extinction",,,,,3 sigma upper limit. Correct for Galactic extinction as in the table (A_V = 2.42)
 20121102A:line_OIII4959,20121102A,20121102A,line_OIII4959,1.71e-17,1e-18,Tendulkar2017,ready to check,tendulkar2017_nebular.csv,[OIII] 4959,"erg/s/cm2, corrected for Galactic extinction",,,,,
@@ -213,10 +213,10 @@ id,FRB,target_FRB,quantity,sheet_value,sheet_error,sheet_ref,status,target_table
 20250507A:SFR_SED,20250507A,20250507A,SFR_SED,0.17,0.16,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
 20250515A:SFR_SED,20250515A,20250515A,SFR_SED,0.42,0.16,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
 20250704A:SFR_SED,20250704A,20250704A,SFR_SED,0.02,0.02,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
-20181220A:SFR_nebular,20181220A,20181220A,SFR_nebular,3.000,0.3,Bhardwaj2024a,ready to check,bhardwaj2024_derived.csv,SFR_nebular,Msun/yr,,,,,
-20181223C:SFR_nebular,20181223C,20181223C,SFR_nebular,0.054,0.002,Bhardwaj2024a,ready to check,bhardwaj2024_derived.csv,SFR_nebular,Msun/yr,,,,,The paper takes it from Panther2023 (note f of its Table 2): check
-20190418A:SFR_nebular,20190418A,20190418A,SFR_nebular,0.150,0.04,Bhardwaj2024a,ready to check,bhardwaj2024_derived.csv,SFR_nebular,Msun/yr,,,,,
-20190425A:SFR_nebular,20190425A,20190425A,SFR_nebular,0.154,0.02,Panther2023,PDF needed,panther2023_derived.csv,SFR_nebular,Msun/yr,,,,,
+20181220A:SFR_nebular,20181220A,20181220A,SFR_nebular,3.000,0.3,Bhardwaj2024a,in table,bhardwaj2024_derived.csv,SFR_nebular,Msun/yr,3.0 +- 0.3,agrees,,,Table 2
+20181223C:SFR_nebular,20181223C,20181223C,SFR_nebular,0.054,0.002,Bhardwaj2024a,in table,bhardwaj2024_derived.csv,SFR_nebular,Msun/yr,0.054 +- 0.002,agrees,,,"Table 2. Its footnote f (Panther2023) is probably swapped with g (Duarte Puertas 2022) (QI18)"
+20190418A:SFR_nebular,20190418A,20190418A,SFR_nebular,0.150,0.04,Bhardwaj2024a,in table,bhardwaj2024_derived.csv,SFR_nebular,Msun/yr,0.15 +- 0.04,agrees,,,Table 2
+20190425A:SFR_nebular,20190425A,20190425A,SFR_nebular,0.154,0.02,Panther2023,drop,,,,,,reject,JXP,"Sum of four regions, not the whole galaxy. The table has 1.5 +- 0.5 from Bhardwaj2024 instead (QI19)"
 20220105A:SFR_nebular,20220105A,20220105A,SFR_nebular,0.425,0.008,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
 20220529A:SFR_nebular,20220529A,20220529A,SFR_nebular,0.130,,Li2025,PDF needed,li2025_derived.csv,SFR_nebular,Msun/yr,,,,,
 20220610A:SFR_nebular,20220610A,20220610A,SFR_nebular,0.300,,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
