@@ -12,6 +12,9 @@ These prompts were Part 7 of `prompts_build.md`. They keep their numbers (7.1 to
 
 **The main concern is the same as in the rebuild: a build must not change a part of a JSON that it should not touch.** So every step is small, nothing is written into the Repo before it has been compared with what we expect, and Xavier commits after each step.
 
+Also, we are not to include any data that is not verified by a PDF of the paper
+as published, not from `arxiv`.
+
 ## Context
 
 ### The other docs
@@ -113,7 +116,8 @@ So no build in this doc needs the survey servers (NOIRLab, Pan-STARRS, SDSS). A 
 - **Git:** Xavier runs all git write commands. Claude may run read-only git and `gh` commands, and opens the PR only when asked.
 - **JSONs in the Repo:** Claude does not write them, on either machine. It writes to staging, and Xavier runs the promote step.
 - **Tables:** Claude edits `FRBs_base.csv`, `public_hosts.csv` and the literature tables only in a prompt that says so.
-- **Papers:** a value is taken only from a paper that Claude has read.
+- **Papers:** a value is taken only from a paper that Claude has read, in its published version. The only exceptions are Dong2026 and Dial2026, which are read on arXiv and may be revised later (QI5). The RMs of Verdi2026 wait for the answer on their sign (QI6). No ATels (QI11).
+- **Questions for authors** are collected in `website/questions_to_ask.md`. Xavier sends them.
 
 ## Prompts
 
@@ -122,8 +126,64 @@ Each prompt ends with "Log your work": answers and questions go in the matching 
 7.1. **Stellar masses of the DSA hosts.** `sharma2024_derived.csv` has `Mstar` for all 30 hosts (prompt 8b of `prompts_differences.md`), and 27 agree with the sheet. Read Sharma2024 and Law2024 for the other three (20220207C, 20220319D, 20221012A), and say which value is right. Explain how the stellar mass, the total formed mass and their errors in the paper relate to `sharma2024_orig.csv` and `sharma2024_derived.csv`. Also say what to do with the notebook `Massage_Sharma2024.ipynb`, which would bring back the older fits of 20221027A and 20221029A. Change no data.
 Use Opus. Log your work.
 
+7.1b. **Repair the notebook.** I have answered QI1 to QI3. Repair `Massage_Sharma2024.ipynb`: make `Mstar` and its errors from `logMstar`, as for `Mtotal`, and add a cell that replaces the values of 20221027A and 20221029A by those of Suppl. Table 6 of Sharma2024, and says why. Run it in a temporary folder, and compare its table with `sharma2024_derived.csv`: all values must be equal. Put it in the Repo only then. Change no data: `sharma2024_orig.csv` and `sharma2024_derived.csv` stay as they are.
+Use Opus. Log your work.
+
 7.2. **Plan.** For the 256 values to ingest from papers: group them by paper and quantity, say which PDFs are needed, and propose the literature tables to create or extend, their place in `all_refs.csv`, and the changes to `FRBs_base.csv` for the RMs. For each table say which existing value it would replace in a JSON, if any. Flag the cases that need care: the RM sign in Verdi2026, upper and lower limits on the nebular SFR, values without an error, and the possible copy between 20230526A and 20231226A. Propose the order of the papers, the safest first. Change no data.
 Use Opus. Log your work.
+
+7.2b. **Line fluxes: code change.** I have answered QI4 to QI11. Change the build so that it can read tables of line fluxes with blank cells and upper limits. No table of values and no JSON changes in this prompt, except where (v) says so.
+(i) **Blank cells.** In `build_hosts.py`, skip a line whose value is blank in a `_nebular.csv` table, as is done for the derived values. A value with a blank error gets −999 ("no error").
+(ii) **Upper limits.** A line with an error of 999 is an upper limit (3σ), as for the derived values. Compute no `AV_nebular` if Hα or Hβ is a limit. If the SFR comes from a line that is a limit, set `SFR_nebular_err` = 999. Also check the other code that uses these errors: `calc_lum` and `calc_logOH` in `nebular.py`, and `frb/figures/galaxies.py`. An error of −999 keeps its meaning.
+(iii) **[OII].** Add the key `[OII] total`, the sum of the doublet, to `valid_neb_lines` in `defs.py` (QI7).
+(iv) **SFRs that a paper calls unreliable.** Add a column `Skip_SFR_nebular` to `public_hosts.csv`, `True` for 20200223B only, with the reason in `Comments`. For such a host the build does not compute `SFR_nebular` from the lines (QI10). It has no effect until the lines of Ibik2024 are in.
+(v) **20190523A.** Prepare, but do not build into the Repo: in `heintz2020_nebular.csv`, change the error of its Hβ from −999 to 999, because Heintz2020 has < 3e-18. List the expected changes in `build_expected.csv`: `Hbeta_err` from −999 to 999, and a new `SFR_nebular_err` = 999. The SFR itself (0.085) must not change. Do this last, after (vi).
+(vi) **Proof that nothing else changes.** Update `build_expected.py`, which predicts the lines, A_V and SFR with its own code. Then build all 148 hosts on the laptop into two staging folders, with the old and the new code, as in prompt 3.4 of `prompts_build.md`, with every query blocked. The two sets must be identical. The laptop has no pPXF products, so cover those hosts with tests or with stand-in files.
+(vii) **Tests** in `frb/tests/test_build.py`: a blank cell, a limit on Hα, a limit on Hβ, a value without an error, `[OII] total`, and `Skip_SFR_nebular`. Run the offline tests.
+(viii) Update the comments in `defs.py` and the notes on the table format in `website/link_sheet_and_repo.md`, and write the commands for 20190523A in prompt 7.2c.
+If a step would change any other JSON, stop and tell me.
+Use Opus. Log your work.
+
+7.2c. **Xavier builds 20190523A.** (The commands are written by prompt 7.2b. They run on `profx`, because this host has CIGALE and Galfit files.) Audit, promote, commit and push. Commit and push the edits of prompt 7.2b on the laptop first.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+echo $FRB_GDB
+python website/check_gdb.py 5
+
+# (b) Build into its own staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/limit_20190523A
+ls $FRB_STAGE
+frb_build Hosts --frb 20190523A --options keep_photom --out_path $FRB_STAGE
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names 20190523A
+```
+
+Expected:
+- (a) Nothing from `git status`; `/mnt/tank/Astronomy/Galaxy_DB/`; then `18 of 18 hosts have all their files` (20190523A is in batch 5).
+- (b) `ls` says that the folder does not exist; then `All done!`. If an IPython prompt opens, the Galfit file is missing: type `exit`, and stop.
+- (c) `1 JSONs: 1 passed`. The report `website/build_reports/limit_20190523A.md` has 2 expected changes, and 0 unexpected and missing. **If it does not pass, do not promote.**
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names 20190523A --promote
+git status --short
+git diff -- frb/data
+
+# (e) Commit and push
+git add frb/data/Galaxies/20190523A website/build_reports/limit_20190523A.md
+git commit -m "20190523A: Hbeta and SFR_nebular are upper limits"
+git push
+```
+
+Expected (d): `Promoted: 1`; the JSON and the new report; and a diff with `Hbeta_err` from -999.0 to 999.0 and a new `SFR_nebular_err` of 999.0. The last digit of other numbers may differ by rounding. To undo (d) before the commit: `git restore frb/data/Galaxies/20190523A`.
+
+Do not run the audit again after the commit.
 
 7.3. **One paper: check.** I have approved the plan and downloaded the PDF of [paper]. Check the sheet values of [paper] against the PDF, value by value. List the ones that agree, the ones that differ, and the ones that are not in the paper. Change no data.
 Use Opus. Log your work.
@@ -145,7 +205,279 @@ Use Opus. Log your work.
 
 ### Stellar masses of the DSA hosts (7.1)
 
+#### Answers to prompt 7.1 (2026-12-30, Claude Fable 5.2)
+
+**Result.** For all three hosts the Repo has the value of Sharma2024, and I recommend that it stays. The sheet has an older fit of the same group: Law2024 for two hosts, and Ravi2023 for the third. No number in the sheet is a typing error. No data are changed.
+
+**The three hosts**
+
+| Host | Repo (`sharma2024_derived.csv`) | Sharma2024, Suppl. Table 6 | Law2024, Table 3 | Sheet | Where the sheet value is from |
+|---|---|---|---|---|---|
+| 20220207C | 9.948 (+0.031, −0.033) | 9.95 (+0.03, −0.03) | 9.91 (+0.03, −0.02) | 9.91 ± 0.03, `Law2024` | Law2024 |
+| 20220319D | 10.101 (+0.002, −0.004) | 10.10 (+0.00, −0.00) | 10.16 (+0.03, −0.06) | 9.93 ± 0.07, no reference | Ravi2023 (the discovery paper of this FRB), in its table of host properties: 9.93(7) |
+| 20221012A | 10.959 (+0.020, −0.016) | 10.96 (+0.02, −0.02) | 10.99 (+0.02, −0.02) | 10.99 ± 0.02, `Law2024` | Law2024 |
+
+All values are log M* in solar masses.
+
+**Why Sharma2024**
+- **It is the latest fit, by the same group.** Sharma2024 fits all 30 hosts again with one method. The 11 hosts of Law2024 are among them, and all 11 masses changed, by 0.01 to 0.24 dex.
+- **The sheet already uses Sharma2024 for the other eight hosts of Law2024.** For example 20220914A: the sheet has 9.24 (Sharma2024), not 9.48 (Law2024). So with Law2024 for two hosts the sheet mixes two fits.
+- **The JSON stays consistent.** `SFR_SED` and `AV_old` of these hosts are from the fit of Sharma2024. The mass should be from the same fit.
+- **The differences are small:** 0.04, 0.17 and 0.03 dex. Only 20220319D differs by more than the errors.
+
+**What differs between the fits.** All three use Prospector with a non-parametric star formation history.
+
+| Paper | Hosts | Sampler | IMF | Data |
+|---|---|---|---|---|
+| Ravi2023 | 20220319D | `emcee` | not checked | Its own photometry of this galaxy |
+| Law2024 | 11 | `emcee` | Chabrier | Mostly PS1, 2MASS and WISE. The paper says that the lack of UV data limits some fits |
+| Sharma2024 | 30 | `dynesty` | Kroupa | More bands, with GALEX and WIRC where available |
+
+**How the masses in the paper relate to the two tables**
+
+| Quantity | Sharma2024 (paper) | `sharma2024_orig.csv` | `sharma2024_derived.csv` | Host JSON |
+|---|---|---|---|---|
+| Stellar mass now (the mass that survives) | log M* in Suppl. Table 6: median and 68% interval, two decimals | `logMstar`, `logMstar_errl`, `logMstar_erru`, four decimals | `Mstar`, `Mstar_loerr`, `Mstar_uperr`, linear | `Mstar`, with `Mstar_ref` = `Sharma2024` |
+| Total mass formed | Not given. It is only a fit parameter (log M_f, Suppl. Table 4, prior 8 to 12) | `logmass`, `logmass_errl`, `logmass_erru` | `Mtotal`, `Mtotal_loerr`, `Mtotal_uperr`, linear | `Mtotal`, with `Mtotal_ref` = `Sharma2024` |
+
+- **The paper's definition** (Methods): Prospector gives the mass formed. The stellar mass is that mass times the surviving fraction, which accounts for the mass lost in winds and supernovae.
+- **`sharma2024_orig.csv`** is the table of the authors, with more digits than the paper. For 28 hosts its `logMstar` and errors round to the values of Suppl. Table 6; I checked all 30. The two others are 20221027A and 20221029A (older fits, QP51).
+- **The mass formed is higher by 0.15 to 0.23 dex** (median 0.20). So 59% to 72% of the mass formed survives.
+- **From log to linear:** `Mstar` = 10^`logMstar`. The errors are M × (10^`erru` − 1) and M × (1 − 10^−|`errl`|), both positive. The lower errors of the original table are negative. I converted the table back, and it returns the original values for all 28 hosts. `Mtotal` is made in the same way from `logmass`.
+- **20221027A and 20221029A:** `Mstar` is from Suppl. Table 6, with two decimals, and `Mtotal` is blank.
+- **All 30 host JSONs** already have the `Mstar` of the table. So the 30 "ingest from repo table" rows are done, and the next run of `reconcile_website.py` should list these three hosts as differences, not as missing values.
+
+**Two things to know about these numbers**
+- **The errors are statistical only, and some are tiny.** 20220319D has ±0.003 dex, which the paper prints as +0.00, −0.00. Real errors of SED masses are 0.1 dex or more. The website should not show them as the full error.
+- **`Mtotal` cannot be checked against a published PDF,** because the paper does not give it. The same holds for the extra digits (QI2).
+
+**The notebook `Massage_Sharma2024.ipynb`**
+
+It makes `sharma2024_derived.csv` from `sharma2024_orig.csv`. I ran its steps in memory, without writing a file. If it is run today, it:
+1. brings back the older fits of 20221027A and 20221029A: `SFR_SED` (2.55 and 44.9), `AV_old` of 20221029A (1.50) and `Mtotal` (1.4e10 and 1.7e11);
+2. removes the three `Mstar` columns for all 30 hosts, because it does not make them.
+
+All other numbers are the same as in the table of today. The outputs that are stored in the notebook are old (from before two of its fixes), so they do not show what it does now.
+
+**I recommend to repair it, not to remove it** (QI3). It is the only record of how the table is made. The repair is small:
+- make `Mstar` and its errors from `logMstar`, as for `Mtotal`;
+- add one cell that replaces the values of the two hosts by those of Suppl. Table 6, and says why;
+- run it into a temporary folder, and commit it only if the result is equal to the present table.
+
+`sharma2024_orig.csv` stays as the authors sent it. Until the repair, the notebook should not be run.
+
+**Papers**
+- **Sharma2024:** the PDF in the folder, and its Supplementary Information from the Nature site. The supplement has Suppl. Table 6 and was not in the folder.
+- **Law2024:** the published version (ApJ 967, 29), from the journal site. It was not in the folder.
+- **Ravi2023** ([arXiv:2301.01000](https://arxiv.org/abs/2301.01000)): read on arXiv only. It only explains where the sheet value comes from; no Repo value depends on it.
+- **I copied two PDFs into `~/Astronomy/FRB/website/papers/`:** `Law2024.pdf` and `Sharma2024_supplement.pdf`. Please remove them if you prefer your own downloads.
+
+#### Questions
+
+- **QI1. The three hosts.** Do you agree to keep the Sharma2024 values for 20220207C, 20220319D and 20221012A? I recommend yes. Then no table and no JSON changes, and the Wrap-up can report these three sheet cells to the Italian team (20220319D also has no reference there).
+>A.  Yes
+
+- **QI2. Values that are not in the published PDF.** Your new rule allows only data that are verified by the published paper. For the DSA hosts two things do not pass it strictly: `Mtotal` of 28 hosts (not in the paper at all), and the third and fourth decimals of `Mstar`, `SFR_SED` and `AV_old` (from the authors' table). I recommend to keep both, because they come from the authors and agree with the paper where it gives a value, and to keep `Mtotal` away from the website. The strict option is to blank `Mtotal` for all 30 hosts, as for the two of QP51. Which do you want?
+>A. Keep both as you recommend
+
+- **QI3. The notebook.** Shall I repair it as described above, in a short extra prompt (7.1b)? It changes the notebook only; `sharma2024_derived.csv` must come out the same. The other options are to remove the notebook, or to leave it with a warning in its first cell.
+>A. Repair it as you recommend
+
+#### Answers to prompt 7.1b (2026-12-30, Claude Opus 5.6)
+
+**Done.** The notebook now makes the present `sharma2024_derived.csv`. In a run in a temporary folder, all 30 rows and 15 columns are equal, with the same column order. There are no new questions, and no table or JSON changed.
+
+| Cell | Change |
+|---|---|
+| Names of the columns | `logMstar` and its errors become `Mstar`, `Mstar_loerr` and `Mstar_uperr` |
+| Log to linear | `Mstar` is converted in the same way as `Mtotal` |
+| New, with a note above it | The published values of 20221027A (`Mstar`, `SFR_SED`) and 20221029A (`Mstar`, `SFR_SED`, `AV_old`), and a blank `Mtotal` for both. It also rounds `Mstar` to six significant digits, as in the table |
+| Choice of the columns | `Mstar` goes last, as in the table |
+
+- **The notebook is safe to run again.** It writes over `sharma2024_derived.csv` in its folder. The values stay the same, but `git` will show all 30 rows as changed, because some numbers are written in another form (`12609600000.0` for `1.26096e+10`).
+- **The stored outputs are new,** from this run.
+- **Your answers QI1 and QI2 need no change in the Repo.** For the Wrap-up: report the stellar masses of 20220207C, 20220319D and 20221012A to the Italian team, and keep `Mtotal` away from the website.
+
 ### Plan (7.2)
+
+#### Answers to prompt 7.2 (2026-12-30, Claude Opus 5.6)
+
+**Result.** 118 of the 256 values can be checked now. 70 must wait, because their papers are only on arXiv. No planned value replaces one that is in a JSON today. The build needs a small code change first, because it cannot handle blank cells and upper limits in the tables of line fluxes.
+
+| Status | Values | Papers |
+|---|---|---|
+| Ready to check: the published PDF is in the folder | 118 | Muller2026 (68), Gordon2025 (18), Ibik2024 (13), Tendulkar2017 (4), Bhardwaj2024 (3), McKinven2025 (3), Pastor-Marazuela2026, Rajwade2024 and Ryder2023 (2 each), Bhandari2022, Glowacki2024 and Rajwade2022 (1 each) |
+| Published, PDF needed | 56 | 20 papers, listed below |
+| Not published: only on arXiv | 70 | Dong2026 (54), Verdi2026 (15), Dial2026 (1) |
+| Telegrams (ATels), not refereed papers | 2 | McKinven2022 (RM of 20220912A), Wang2025b (RM of 20250613A) |
+| Do not ingest | 10 | See below |
+
+**The plan for each value** is in a new file, `website/reconcile_ingest_decisions.csv`: one row per value, with `status`, `target_table`, `column_name`, `unit` and `note` (your answer to QS4). Prompt 7.3 fills in `paper_value` and `verdict`; `decision` and `decided_by` are yours. `reconcile_website.py` now reads this file and never writes it.
+
+**1. The ten values not to ingest**
+
+| Value | Why |
+|---|---|
+| 20230718A, stellar mass 8.9 (Glowacki2024) | It is the H I mass, 8.28e8 (Table 2). The paper gives no stellar mass |
+| 20200906A Hβ, 20191228A Hβ, 20181112A Hα | Left out on purpose, with `Bad_EM_lines` |
+| 20191228A, metallicity | It rests on the Hβ that is not detected, and has no error |
+| 20190425A, P(O\|x) = 0.79 | It is from Panther2023, for the older localization of about 10′. Bhardwaj2024 only quotes it |
+| 20181030A, P(O\|x) = 1 | The paper did not run PATH |
+| 20181030A and 20190303A, SFR from the SED | The same quantity is in the JSON as `SFR_photom` |
+| 20180301A, Hβ | Already in the JSON (QP50) |
+
+**2. Tables, in the proposed order**
+
+The safest come first: those that add few keys and need no code change. "New" is a new table. The place in `all_refs.csv` only matters where two tables have the same quantity.
+
+| Step | Paper | Values | Tables | Place in `all_refs.csv` | Also changes |
+|---|---|---|---|---|---|
+| 1 | Gordon2025 | 18 M* | New: `gordon2025_kband_derived.csv` (17), `gordon2025_derived.csv` (20241027B) | After `gordon2023_photom.csv`, so that any later mass wins | Nothing |
+| 2 | Pastor-Marazuela2026 | z and its type of 20230503E | `public_hosts.csv` | – | New offset in kpc |
+| 3 | Bhandari2022 | P(O\|x) of 20190614D | `public_hosts.csv` | – | Nothing |
+| 4 | Bhardwaj2024 | 3 SFR | Extend `bhardwaj2024_derived.csv` | No change | Nothing |
+| 5 | Ryder2023, Rajwade2022, Glowacki2024 | 2, 1, 1 | New: one `_derived.csv` each | At the end | Nothing |
+| 6 | McKinven2025 | M*, SFR; RM | New: `mckinven2025_derived.csv`; `FRBs_base.csv` | At the end | Nothing |
+| 7 | **Code change** (point 4) | – | – | – | No JSON may change |
+| 8 | Tendulkar2017 | 4 lines | Extend `tendulkar2017_nebular.csv` | No change | Nothing |
+| 9 | Rajwade2024 | Hα, SFR | New: `rajwade2024_nebular.csv`, `rajwade2024_derived.csv` | At the end | Nothing |
+| 10 | Muller2026 | 48 lines, 20 others | New: `muller2026_nebular.csv`, `muller2026_derived.csv` | After `muller2026_photom.csv` | New `AV_nebular` |
+| 11 | Ibik2024 | 12 lines, 1 SFR | New: `ibik2024_nebular.csv`; extend `ibik2024a_derived.csv` | Next to `ibik2024a_derived.csv` | New `AV_nebular`; see point 5 |
+| 12 | The RMs whose PDFs are needed | 12 | `FRBs_base.csv` | – | Only FRB JSONs |
+| 13 | The other papers, as their PDFs arrive | 44 | New or extended, see the CSV file | At the end | – |
+| 14 | Dong2026, Verdi2026, Dial2026 | 70 | See the CSV file | – | When they are published |
+
+**3. What would be replaced in a JSON: nothing.** I compared every planned key with the present host JSONs and `FRBs_base.csv`. Two cases to keep in mind:
+- **20220105A:** Muller2026 also has a metallicity for it, which the sheet does not list. The JSON has `Z_gas` from Gordon2023. I would leave it out of the table, or it would replace that value.
+- **The published nebular SFRs stay.** The build computes an SFR from new line fluxes, but the tables of derived values are read later and win: Ibik2024 (20190110C, 20191106C), Bhardwaj2021b, Niu2022 (20190520B), Mahony2018 (20171020A) and Ravi2023b.
+
+**4. The code change (step 7).** I read `build_hosts.py` and tested the first point:
+- **A blank cell in a `_nebular.csv` table is written to the JSON as `NaN`,** which is not valid JSON. The tables of derived values skip blanks; the line fluxes do not.
+- **An upper limit counts as a detection.** The build computes A_V and the SFR from it. This already happens for 20190523A: Hβ < 3e-18 gives an SFR of 0.085 without a flag.
+- **Proposal:** skip blanks; use error = 999 for upper limits of lines, as for the derived values; compute no A_V when Hα or Hβ is a limit; and mark an SFR from a limit as a limit. `heintz2020_nebular.csv` stays as it is, so that no JSON changes in this step. 20190523A is QI9.
+
+**5. Cases that need care**
+
+- **The RM sign in Verdi2026: change it.** 17 FRBs are in both Sherman2024 (which the Repo uses) and Verdi2026. All 17 have the same size and the opposite sign. The sheet has the 15 new values as printed in Verdi2026, so they do not match the signs in the Repo or in the rest of the sheet. I read this on arXiv, and the paper does not mention it. Which of the two follows the usual convention is a question for the authors (QI6).
+- **Limits on the nebular SFR:** upper limits for 20220610A (< 0.3), 20220918A (< 0.09) and 20240117B (< 1.2): `SFR_nebular_err` = 999. Lower limit for 20220717A (0.65): −998.
+- **Values without an error:** in the sheet, 64 of the 246 values have no error, or 0. Some of them are upper limits, which the sheet does not mark for the lines. The 18 masses of Gordon2025 have none in the paper. They get −999 ("no error"), and I would not invent one. For M* of 20221022A (± 0.90) and 20201123A (± 0.30) the sheet has errors that I did not find in the papers.
+- **20230526A and 20231226A: not a copy.** Muller2026 prints both, with different errors and different Hβ, [NII] and [OIII]. Hα is almost the same (88.01 ± 0.71 and 88.0 ± 1.2) and so is the redshift, so the same SFR (0.359) follows. But two things about 20230526A look odd: Hα/Hβ = 1.6, where 2.9 is the minimum without dust, and a larger mass in Gordon2025 (10.73, against 10.34) although it is 2 mag fainter in *R*. 20230708A has a low Hα/Hβ too (1.3). You are a coauthor of Muller2026, so you may be able to ask (QI8).
+- **The SFRs of Muller2026 are close to those without a correction for dust in the host.** The Repo's own SFRs have that correction. For 20221106A the Repo method gives 4.9 (A_V = 3.1), and the paper 0.54.
+- **20200223B:** the paper says that its SFR is not reliable ("N/A"). With its lines in the table, the build would compute one (2.9). The same happens for 20210410D (Caleb2023) and the Dong2026 hosts.
+- **Gordon2025, method of the masses:** 17 of the 18 are from the *K* band with one mass-to-light ratio (0.6). Only 20241027B is from Prospector. So I propose two tables, with the references `Gordon2025_Kband` and `Gordon2025`, as for `Leung2025b_CIGALE`.
+- **[OII]:** the three values (20171020A, 20181030A, 20190520B) seem to be the sum of the doublet. The Repo has only the two single lines (QI7).
+- **Metallicity:** the sheet has log(Z/Z☉), and the JSONs have Z/Z☉ (linear). The papers give 12 + log(O/H), with 8.69 for the Sun. The methods differ between papers, so the values are not one uniform set.
+- **SFR from radio data:** 20230718A and 20221022A go to `SFR_radio`, not `SFR_SED`.
+- **Extinction:** the line fluxes of Muller2026 and Ibik2024 are corrected for the Milky Way. Those of Tendulkar2017 and Rajwade2024 are not, and need it when the table is made.
+
+**Errors in the sheet that I have already seen** (prompt 7.3 will check every value):
+
+| Host | Quantity | Sheet | Paper |
+|---|---|---|---|
+| 20231230D | log Z (Muller2026) | +0.29 | −0.29 (8.4 − 8.69) |
+| 20220918A | SFR limit | 0.009 | 0.09 |
+| 20220610A | [OIII] limit | 2.0e-17 | 5.3e-17 |
+| 20230708A | Hα | 1.42e-16 | 1.402e-16 |
+| 20231230A | four lines | listed here | they belong to 20231230D |
+| 20240304B | "nebular" SFR 0.15, gas metallicity | Caleb2025 | On arXiv: an SFR from the SED, and the metallicity of the stars |
+| 20250515A | log M* | 9.74 | On arXiv: 9.53; 9.74 is the mass formed |
+
+**6. RMs in `FRBs_base.csv` (32).** For each: `RM`, `RM_err` and `RM_ref`, and the paper is added to `refs` where it is missing. None of the 32 has an RM now.
+
+| Status | FRBs |
+|---|---|
+| PDF in the folder | 20221022A (McKinven2025) |
+| Published, PDF needed | 20190110C, 20190208A, 20190303A, 20200223B (Ng2024); 20180814A, 20181030A, 20190417A (McKinven2023); 20180301A (Kumar2023); 20190520B (AnnaThomas2023); 20240114A (Tian2024); 20240209A (Zhang2026); 20250316A (Cook2025) |
+| ATels | 20220912A, 20250613A |
+| Not published | The 15 of Verdi2026; 20220529A and 20250227A (Dong2026) |
+
+Several of these are repeaters whose RM changes. The sheet gives 20000 without an error for 20190520B, whose RM changes sign, so one number says little.
+
+**7. PDFs to download, with the most values first**
+
+| Values | Papers |
+|---|---|
+| 8 to 11 each | Lee-Waddell2023 (10.1017/pasa.2023.27), Chen2025 (10.3847/1538-4357/adb84d), Bhardwaj2021b (10.3847/2041-8213/ac223b) |
+| 2 to 4 each | Ng2024 (10.3847/1538-4357/adb0bc), Jahns-Schindler2026 (10.1093/mnras/stag2241), Panther2023, McKinven2023, Ravi2023b, Caleb2025 (10.1126/science.adz2675) |
+| 1 each | Caleb2023, Kumar2023, AnnaThomas2023, Tian2024 (10.1093/mnras/stae2013), Zhang2026 (10.3847/1538-4357/aeb940), Cook2025, Rao2026 (10.3847/1538-4357/aec4cd), Li2025 (10.1126/science.adq3225), Ibik2024a, Bruni2025 (10.1051/0004-6361/202453233), Eftekhari2025 |
+
+The names are those of the `pdf` column of `reconcile_papers.csv`, which also has the ADS links. Four of these papers were on arXiv when the sheet was made, and are published now: Ng2024, Jahns-Schindler2026, Rao2026 and Zhang2026.
+
+#### Questions
+
+- **QI4. The plan.** Do you approve the tables, the order, and the ten values not to ingest? With a yes I start with Gordon2025 (prompt 7.3).
+>A.  Yes, I agree.
+
+- **QI5. Papers that are not published.** Dong2026 and Verdi2026 are submitted to ApJ, and Dial2026 to MNRAS. I found no published version of any of them. By your rule their 70 values wait. I recommend this. The Repo already uses values from them (for example the DMs of Verdi2026, `dial2026_derived.csv`), and P(O|x) of Marnoch2026, also on arXiv. I would leave those as they are, and check them when the papers come out. Agreed?
+>A.  Let's add these in but no others;  and we may revise them later.
+
+- **QI6. The RM sign.** When Verdi2026 is published, shall I store its RMs with the sign changed, to match Sherman2024? I recommend yes. Before that, could you ask Vikram Ravi or Myles Sherman which sign is right? If it is that of Verdi2026, the 18 RMs of Sherman2024 in the Repo are the ones to change.
+>A.  Do not put the RMs in yet, but do hold a separate file of "questions_to_ask.md" that I will ask later.
+
+- **QI7. [OII].** Shall I add a key `[OII] 3727` for the sum of the doublet? I recommend yes. The alternative is to leave out the three values.
+>A.  Yes, include this key
+
+- **QI8. 20230526A and 20230708A.** Do you want to ask A. Muller about the low Hα/Hβ before we ingest these fluxes? I recommend to ingest them as published, and to ask in parallel.
+>A.  Add this to the `questions_to_ask.md` file that I will ask later.
+
+- **QI9. The code change.** Do you approve point 4? It would be a small prompt of its own (7.2b), with tests, before Tendulkar2017. Shall it also fix 20190523A, so that its Hβ and SFR are marked as upper limits? I recommend yes to both, with 20190523A as a separate batch, because it changes a JSON.
+>A. Yes to both
+
+- **QI10. SFRs that the paper does not give.** For 20200223B, 20210410D and later the Dong2026 hosts, shall the build keep the SFR that it computes from the published lines? I recommend no for 20200223B, because the paper calls it unreliable, and yes for the others. This needs a small switch in the build, in the same prompt as QI9.
+>A. Agreed as you suggest
+
+- **QI11. ATels.** Do the two RMs from ATels pass your rule? They are published, but not refereed. I recommend to look for the same RMs in a refereed paper first, and to leave them out until then.
+>A.  No ATels. Leave them out 
+
+#### What follows from your answers (2026-12-31, Claude Opus 5.6)
+
+- **The code change** is now prompt 7.2b, and the build of 20190523A is prompt 7.2c. I have only written them; no code is changed.
+- **QI5:** I read "add these in but no others" as: the values of Dong2026 (54) and Dial2026 (1) are ingested from arXiv, and no other paper gets this exception. Verdi2026 has only RMs, and by QI6 those wait. So 173 values are ready to check, 56 need a PDF, 15 wait and 12 are dropped.
+- **QI6 and QI8:** `website/questions_to_ask.md` has both questions, ready to send. The fluxes of 20230526A and 20230708A go in as published, as I recommended.
+- **The order of point 2** stays. Dong2026 and Dial2026 come after Ibik2024, because Dong2026 also needs the code change.
+- **`reconcile_ingest_decisions.csv`** has the new status of these values. The 12 dropped ones are signed `reject`, `JXP` (QI4, QI11).
+- **Another upper limit without a flag:** [NII] 6584 of 20121102A (< 0.030 in Tendulkar2017, before the correction for extinction) also has the error −999. Your answer to QI9 covers 20190523A only, so I left it out of 7.2b. It fits in the step of Tendulkar2017, which changes the same table.
+
+#### Answers to prompt 7.2b (2026-12-31, Claude Opus 5.6)
+
+**Done.** The build now reads line-flux tables with blank cells and upper limits. With the old and the new code, all 148 host JSONs are identical. No JSON in the Repo changed, and there are no new questions.
+
+| Point | What changed |
+|---|---|
+| (i) Blank cells | A line with a blank flux (or −999) is skipped. A blank error becomes −999 |
+| (ii) Upper limits | No `AV_nebular` if Hα or Hβ has an error of 999. An SFR from a limit gets `SFR_nebular_err` = 999 |
+| (iii) [OII] | New key `[OII] total`. `reconcile_ingest_decisions.csv` has the new name for its three values, and the comparison with the sheet reads the key |
+| (iv) `Skip_SFR_nebular` | New last column of `public_hosts.csv`, `True` for 20200223B only. The reason in `Comments` is AGN contamination, from Ibik2024 |
+| (v) 20190523A | The error of its Hβ in `heintz2020_nebular.csv` is now 999. Two rows are added to `build_expected.csv` |
+| (vii) Tests | 7 new ones. All 78 offline tests pass |
+| (viii) Notes | `defs.py`, and a table of the format in section 6 of `link_sheet_and_repo.md` |
+
+**The proof (vi).** I built all 148 hosts with both codes, with every network call blocked.
+
+| Check | Result |
+|---|---|
+| Old code against new code, before (v) | All 148 JSONs are identical |
+| After (v) | Only 20190523A differs: `Hbeta_err` from −999 to 999, and the new `SFR_nebular_err` = 999. The SFR stays 0.0854 |
+| `build_expected.py`, old against new | Same list before (v). Only the two rows are new after it |
+| Audit of the staged 20190523A, without its CIGALE and Galfit files | Passed, with the 2 expected changes |
+
+- **What the trial could not use:** the real files of `$FRB_GDB`. The 12 hosts with pPXF lines used stand-in files with the fluxes of their JSONs. CIGALE was left out of both sets, and the morphology was kept from the JSONs.
+- **Moved hosts:** six hosts were built with `skip_surveys`, and two of these (20211203C and 20220610A) with the same invented E(B-V) in both sets.
+
+**Choices that the prompt does not cover**
+- **Hα is a limit and Hβ is detected:** the SFR still comes from Hα, so it is a limit.
+- **Only Hβ is a limit:** the SFR from Hα is a value without a dust correction, as for a host without Hβ.
+- **`Spec_scaled` = `False` and an SFR from a limit:** it stays an upper limit, with a warning. Before, it would have become a lower limit. No host has this now.
+- **A word other than True or False** in `Spec_scaled` or `Skip_SFR_nebular` stops the build.
+- **`calc_logOH`** returns nothing if one of its lines is a limit, and errors of −999 if a line has no error. **`calc_lum`** gives an error of 999 for a limit.
+- **Figures:** the SFR-mass plot and the BPT plot draw limits with arrows. The BPT plot leaves out a galaxy whose Hα or Hβ is a limit.
+
+**Seen, and not changed**
+- **Two older problems in `frb/figures/galaxies.py`:** `sub_bpt` stops with an error unless it is given the SDSS data (`bptdat`), because `resource_filename` is not imported. `sub_sfms` cannot build the path of the PRIMUS files, which are not on the laptop either. I tested my edits with stand-in data.
+- **`nebular.py` does not import `dust_extinction.parameter_averages`.** The build is not affected, because `photom.py` loads it. A script that only loads a host and computes a luminosity with dust stops with an error.
+- **The SFR-mass plot draws a lower limit (−998) with a down arrow,** as if it were an upper limit. This concerns 20181030A, 20191228A and 20220912A.
+
+**Until prompt 7.2c is done,** the JSON of 20190523A does not agree with its table.
 
 ### One paper at a time (7.3 to 7.5)
 
@@ -158,3 +490,50 @@ Use Opus. Log your work.
 - **Moved** the seven prompts of Part 7 of `prompts_build.md` here, with their numbers. Only two references to other prompts now name that doc.
 - **Wrote** the Context from that doc, `prompts_differences.md` and `reconcile_ingest.csv`.
 - **None of the prompts is executed yet.** No question is open.
+
+### Prompt 7.1 (2026-12-30, Claude Fable 5.2)
+
+- **Model:** the prompt asks for Opus. The session ran on Fable 5.2, and I did not change it.
+- **Read** Sharma2024 (the PDF in the folder, and its Supplementary Information from the Nature site), Law2024 (published version, from the ApJ site) and Ravi2023 (arXiv only).
+- **Compared** the stellar masses of the three hosts in the two tables, the two papers and the sheet. The Repo has the Sharma2024 values; the sheet has Law2024 (20220207C, 20221012A) and Ravi2023 (20220319D).
+- **Checked** `logMstar` of all 30 hosts of `sharma2024_orig.csv` against Suppl. Table 6 (28 agree; the other two are the known older fits), the conversion to `sharma2024_derived.csv`, and that all 30 host JSONs have the `Mstar` of the table.
+- **Ran** the steps of `Massage_Sharma2024.ipynb` in memory, and compared the result with the table. Nothing was written.
+- **Copied** `Law2024.pdf` and `Sharma2024_supplement.pdf` into `~/Astronomy/FRB/website/papers/`.
+- **Changed** no data, no code and no JSON. Only this doc.
+- **Open:** QI1, QI2 and QI3.
+
+### Prompt 7.1b (2026-12-30, Claude Opus 5.6)
+
+- **Wrote** prompt 7.1b from the answer to QI3, and executed it.
+- **Changed** `frb/data/Galaxies/Literature/Massage_Sharma2024.ipynb`: two cells added, three edited, all outputs new.
+- **Ran** it in a temporary folder and compared its table with `sharma2024_derived.csv`: every value is equal.
+- **Compared** log M* and its errors in `sharma2024_orig.csv` with Suppl. Table 6 again, this time with a script: 28 hosts agree, and the other two are 20221027A and 20221029A.
+- **Corrected** two details in the answers to 7.1: the surviving fraction is 59% to 72% (not 71%), and the sampler of Ravi2023 is `emcee`.
+- **Changed** no data and no JSON. QI1, QI2 and QI3 are closed.
+
+### Prompt 7.2 (2026-12-30, Claude Opus 5.6)
+
+- **Wrote** the plan, and `website/reconcile_ingest_decisions.csv` with one row for each of the 256 values: status, target table, column, unit and note. This is the second file of QS4.
+- **Changed** `website/reconcile_website.py`: it reads the new file for the sheet-only values. I tested it in memory, so the report and the three CSVs are not rewritten. The next run will list 255 values to ingest, not 256 (Hβ of 20180301A is in the JSON), and none of the 30 DSA masses.
+- **Checked** which PDFs in the folder are the published versions. Dial2026 and Dong2026 are arXiv versions, and so are Connor2025 and Marnoch2026, which are not needed here. Searched Crossref and arXiv for published versions of the arXiv papers.
+- **Read** the tables with these values in the 13 published PDFs, and Dong2026. Downloaded seven arXiv versions into a scratch folder for the plan only: Verdi2026, Ibik2024a, Ng2024, Caleb2023, Ravi2023b, Li2025 and Caleb2025.
+- **Compared** the 18 masses of Gordon2025 (all agree), the lines of Muller2026 (three problems), and the RM signs of Verdi2026 and Sherman2024. The full check, value by value, is prompt 7.3.
+- **Changed** no data and no JSON.
+- **Open:** QI4 to QI11.
+
+### Answers to QI4 to QI11, and prompt 7.2b (2026-12-31, Claude Opus 5.6)
+
+- **Wrote** prompts 7.2b and 7.2c. They are not executed yet.
+- **Created** `website/questions_to_ask.md`, with the question on the RM signs and the one on the two Hα/Hβ ratios.
+- **Updated** `website/reconcile_ingest_decisions.csv` with your decisions, and the rule on papers in the Context.
+- **Changed** no data, no code and no JSON. No question is open.
+
+### Prompt 7.2b (2026-12-31, Claude Opus 5.6)
+
+- **Changed the code:** `build_hosts.py`, `nebular.py`, `defs.py`, `frb/figures/galaxies.py`, and the offline tests in `test_build.py`.
+- **Changed the tables:** the new column `Skip_SFR_nebular` and one comment in `public_hosts.csv`, and the error of Hβ of 20190523A in `heintz2020_nebular.csv`.
+- **Changed in `website/`:** `build_expected.py` (same rules, in its own code), two rows in `build_expected.csv`, `reconcile_lib/cmp_host.py`, `reconcile_ingest_decisions.csv`, and `link_sheet_and_repo.md` and `.csv`.
+- **Built** all 148 hosts outside the Repo with the old and the new code: identical, except for the two planned values of 20190523A.
+- **Ran** the offline tests: 78 pass (71 before).
+- **Wrote** the commands of prompt 7.2c.
+- **Changed no JSON** in the Repo. No question is open.

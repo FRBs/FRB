@@ -9,6 +9,8 @@ Writes, in website/ (the folder of this script):
 Reads, and never writes, website/reconcile_decisions.csv: the file where the
 checks against the papers and the decisions are recorded by hand. Its
 verdict, decision, decided_by and note are copied into the CSVs above.
+Also reads, and never writes, website/reconcile_ingest_decisions.csv: the same
+for the sheet-only values to ingest (made in prompt 7.2 of prompts_ingest.md).
 
 Read-only on the sheet export and on the repo data. Standard library only.
 
@@ -34,6 +36,7 @@ import onesided as OS                   # noqa: E402
 
 OUT = HERE
 DECISIONS = os.path.join(OUT, 'reconcile_decisions.csv')
+INGEST_DECISIONS = os.path.join(OUT, 'reconcile_ingest_decisions.csv')
 PDF_DIR = os.path.expanduser('~/Astronomy/FRB/website/papers')
 
 # ------------------------------------------------------------------ decisions
@@ -229,19 +232,19 @@ def prompt_for(d, base):
     return {'z': 'P2.3', 'host_position': 'P2.4', 'DM': 'P2.7', 'RM': 'P2.7'}.get(q, 'P2.8')
 
 
-def read_decisions():
-    """{id: row} of reconcile_decisions.csv, or {} when there is no file.
+def read_decisions(path=DECISIONS):
+    """{id: row} of a decisions file, or {} when there is no file.
     The file is only ever read here ('utf-8-sig' copes with a spreadsheet export)."""
-    if not os.path.exists(DECISIONS):
+    if not os.path.exists(path):
         return {}
-    with open(DECISIONS, newline='', encoding='utf-8-sig') as f:
+    with open(path, newline='', encoding='utf-8-sig') as f:
         rows = [{(k or '').strip(): (v or '').strip() for k, v in r.items()} for r in csv.DictReader(f)]
     out = {}
     for r in rows:
         if not r.get('id'):
             continue
         if r['id'] in out:
-            sys.exit('reconcile_decisions.csv has the id %s twice' % r['id'])
+            sys.exit('%s has the id %s twice' % (os.path.basename(path), r['id']))
         out[r['id']] = r
     return out
 
@@ -263,6 +266,7 @@ def build():
     H, F, D = C.load_sheet()
     base = C.load_repo()[1]
     dec = read_decisions()
+    ing_dec = {**dec, **read_decisions(INGEST_DECISIONS)}   # for the one-sided values
     recs = cmp_host.records() + cmp_frb.records() + cmp_derived.records()
     cat = {p['key']: p for p in PP.catalogue()}
     real = {k for k, p in cat.items() if p['kind'] in ('paper', 'ATel')}
@@ -339,8 +343,8 @@ def build():
         ingest.append(dict(id=r['id'], FRB=n, quantity=q, group=r['group'],
                            only_in='sheet' if sheet else 'repo', value=val, error=err,
                            ref=ref, paper_in_repo=in_repo, suggested_action=action,
-                           note=' '.join(notes), decision=dec.get(r['id'], {}).get('decision', ''),
-                           decided_by=dec.get(r['id'], {}).get('decided_by', ''),
+                           note=' '.join(notes), decision=ing_dec.get(r['id'], {}).get('decision', ''),
+                           decided_by=ing_dec.get(r['id'], {}).get('decided_by', ''),
                            _keys=keys))
     ingest.sort(key=lambda d: (d['only_in'] != 'sheet', ORDER.index(qname(d['quantity'])), d['FRB'], d['quantity']))
 

@@ -137,7 +137,7 @@ Example: 20121102A, Bassa2017 *r*: sheet 25.46, repo literature table 25.46, rep
 | `NII6583_flux` | `[NII] 6584` | 11 / 14 |
 | `NII6549_flux` | `[NII] 6548` | no overlap |
 | `SII6717_flux`, `SII6731_flux` | `[SII] 6716`, `[SII] 6731` | 0 / 1 each |
-| `OII_flux` | `[OII] 3726` + `[OII] 3729` (the repo keeps the doublet separately) | no overlap |
+| `OII_flux` | `[OII] total` (the sum, for papers that give only that); or `[OII] 3726` + `[OII] 3729` | no overlap |
 
 The repo values are in erg/s/cm². Multiply by 1e17 to get the sheet units. The repo has line fluxes for only about 15 hosts; the sheet has them for about 45. A repo value comes from one of two places:
 - the repo's own pPXF fit of the spectrum, which is corrected for Galactic extinction before the fit (no `_ref` key);
@@ -151,6 +151,17 @@ The repo values are in erg/s/cm². Multiply by 1e17 to get the sheet units. The 
 | `heintz2020_nebular.csv` | 20190711A, 20190523A | yes | in the paper; Hβ only |
 | `tendulkar2017_nebular.csv` | 20121102A | no | when the table was made (A_V = 2.42; the published values are not corrected) |
 | `marcote2020_nebular.csv` | 20180916B | no | when the table was made (published core fluxes × 6.1 for Hα and [NII], × 15 for [OIII]) |
+
+**Format of a `<paper>_nebular.csv` table** (prompt 7.2b of `prompts_ingest.md`). Each line has a column with its key (for example `Halpha`, `[OII] total`) and one with `_err`, in erg/s/cm². A line without an `_err` column is not read.
+
+| Case | Flux | Error | What the build does |
+|---|---|---|---|
+| Detection | value | 1σ error | Uses it |
+| Not measured | blank (or `-999`) | blank | Skips the line. A flux that pPXF gave for the same line stays; remove it with `Bad_EM_lines` if the flux scales differ |
+| No error in the paper | value | blank (or `-999`) | Writes −999, and uses the flux as a detection |
+| Upper limit | the 3σ limit | `999` | Computes no `AV_nebular` if Hα or Hβ is a limit. An `SFR_nebular` from a limit gets `SFR_nebular_err` = 999 |
+
+Two columns of `public_hosts.csv` change the SFR from the lines. `Spec_scaled` = `False` makes it a lower limit (−998), unless it is an upper limit. `Skip_SFR_nebular` = `True` leaves it out, for an SFR that the paper calls unreliable. An SFR in a `_derived.csv` table still goes in.
 
 So for 20121102A, the sheet (Tendulkar2017 as published, 6.52 for Hα) and the repo (26.1) differ **by convention only**. The pPXF values agree with Heintz2020 and Bhandari2022, which were fit the same way. Please confirm (Q7) which convention each sheet line flux follows.
 

@@ -225,7 +225,13 @@ valid_photom = valid_filters + ['EBV']  # Galactic
 
 ##############################################################
 # Line measurements -- Use ppxf naming only!
-#   Not corrected for internal dust extinction
+#   Corrected for Galactic extinction, but not for internal dust extinction
+#   Errors:
+#     _err = 999.0  -- the flux is an upper limit (3 sigma).  build_hosts
+#       computes no AV_nebular from it, and an SFR_nebular from it is a limit too
+#     _err = -999.0 -- no error.  The flux is used as a detection
+#   In a <paper>_nebular.csv table, a blank flux (or -999) is not measured and
+#   is skipped; a flux with a blank error gets -999.0
 
 valid_neb_lines = [  
     'Halpha',  # Halpha flux erg/s/cm^2; pPXF
@@ -235,6 +241,7 @@ valid_neb_lines = [
     '[NII] 6584',  # [NII] 6584 flux erg/s/cm^2; pPXF
     '[OII] 3726',  # [OII] flux erg/s/cm^2; pPXF
     '[OII] 3729',  # [OII] flux erg/s/cm^2; pPXF
+    '[OII] total',  # [OII] 3726 + 3729 flux erg/s/cm^2, for papers that give only the sum
     '[OIII] 4959',  # [OII] 4959 flux erg/s/cm^2; 
     '[OIII] 5007',  # [OII] 5007 flux erg/s/cm^2; pPXF
     '[SII] 6716',  # [SII] 6716 flux erg/s/cm^2; pPXF
@@ -287,7 +294,8 @@ valid_path = [
 ##############################################################
 # Derived quantities
 #   Errors follow the host-table photometry convention above:
-#     _err = 999.0  -- the value is an upper limit
+#     _err = 999.0  -- the value is an upper limit.  For SFR_nebular this is
+#       also set by build_hosts when the line that it uses is an upper limit
 #     _err = -999.0 -- no error/measurement
 #     _err = -998.0 -- the value is a lower limit.  For SFR_nebular this is
 #       set by build_hosts when the host's Spec_scaled flag (public_hosts.csv)

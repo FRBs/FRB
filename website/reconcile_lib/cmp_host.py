@@ -326,7 +326,7 @@ def records():
             if x == 0 and not e:
                 x = None
             if s == 'OII':
-                r = nl.get('[OII] 3726', 0) + nl.get('[OII] 3729', 0) or None
+                r = nl.get('[OII] total') or nl.get('[OII] 3726', 0) + nl.get('[OII] 3729', 0) or None
                 rr, re_ = None, None
             else:
                 r, rr, re_ = num(nl.get(k)), nl.get(k + '_ref'), nl.get(k + '_err')

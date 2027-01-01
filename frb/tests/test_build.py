@@ -16,6 +16,7 @@ from astropy.table import Table
 from frb.scripts import build
 from frb.builds import build_frbs
 from frb.builds import build_hosts
+from frb.defs import frb_cosmo
 from frb.galaxies import frbgalaxy
 from frb.galaxies import hosts
 from frb.frb import FRB, load_frb_data
@@ -305,3 +306,109 @@ def test_literature_lines(monkeypatch, tmp_path):
     # The SFR follows the new fluxes, with their dust correction
     assert np.isclose(new['derived']['AV_nebular'], 0.59, atol=0.05)
     assert np.isclose(new['derived']['SFR_nebular'], 1.03, atol=0.05)
+
+
+def build_with_lines(monkeypatch, tmp_path, lines, **columns):
+    """ Build a host without lines in the Repo from a table of line fluxes
+
+    Args:
+        lines (dict): Columns of the _nebular.csv table; '' is a blank cell
+        **columns: Values of the host table to replace
+
+    Returns:
+        dict: The JSON of the host
+    """
+    name = '20230718A'
+    monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))  # No CIGALE, pPXF
+    row = hosts.load_host_tbl().set_index('FRB', drop=False).loc[name].copy()
+    for column, value in columns.items():
+        row[column] = value
+    coord = SkyCoord(row.Coord, frame='icrs')
+    # A second host, so that no column is empty
+    header = ['ra', 'dec'] + list(lines)
+    table = tmp_path / 'paper_nebular.csv'
+    table.write_text('\n'.join([','.join(header),
+        ','.join(str(item) for item in [coord.ra.deg, coord.dec.deg, *lines.values()]),
+        ','.join(['10.', '10.'] + ['1e-16']*len(lines))]) + '\n')
+    refs = tmp_path / 'refs.csv'
+    refs.write_text(f'Table,Reference,Format\n{table},Paper2026,csv\n')
+    build_hosts.run(row, keep_photom=True, lit_refs=str(refs), out_path=str(tmp_path))
+    assert 'NaN' not in (tmp_path / f'FRB{name}_host.json').read_text()
+    return host_json(name, tmp_path)
+
+
+LINES = {'Halpha': 5e-16, 'Halpha_err': 1e-17, 'Hbeta': 1e-16, 'Hbeta_err': 5e-18}
+
+
+def nebular_SFR(new, method, AV=None):
+    """ SFR of the lines of a host JSON, with this A_V only """
+    return build_hosts.nebular.calc_SFR(new['neb_lines'], method, new['redshift']['z'],
+                                        frb_cosmo, AV=AV).value
+
+
+def test_lines_blank(monkeypatch, tmp_path):
+    """ A blank line flux is skipped, a blank error is -999 (no error) """
+    new = build_with_lines(monkeypatch, tmp_path, {
+        **LINES, 'Hbeta': '', 'Hbeta_err': '', '[NII] 6584': -999., '[NII] 6584_err': -999.,
+        '[OIII] 5007': 2e-16, '[OIII] 5007_err': '', '[OII] total': 3e-16, '[OII] total_err': 1e-17})
+    assert new['neb_lines'] == {
+        'Halpha': 5e-16, 'Halpha_err': 1e-17, 'Halpha_ref': 'Paper2026',
+        '[OIII] 5007': 2e-16, '[OIII] 5007_err': -999., '[OIII] 5007_ref': 'Paper2026',
+        # The sum of the doublet is a valid key
+        '[OII] total': 3e-16, '[OII] total_err': 1e-17, '[OII] total_ref': 'Paper2026'}
+    assert 'AV_nebular' not in new['derived'] and 'SFR_nebular_err' not in new['derived']
+    assert np.isclose(new['derived']['SFR_nebular'], nebular_SFR(new, 'Ha'))
+
+
+def test_lines_no_error(monkeypatch, tmp_path):
+    """ A flux without an error is a detection """
+    new = build_with_lines(monkeypatch, tmp_path, {**LINES, 'Halpha_err': '', 'Hbeta_err': -999.})
+    assert new['neb_lines']['Halpha_err'] == new['neb_lines']['Hbeta_err'] == -999.
+    AV = new['derived']['AV_nebular']
+    assert AV > 1. and 'SFR_nebular_err' not in new['derived']
+    assert np.isclose(new['derived']['SFR_nebular'], nebular_SFR(new, 'Ha', AV=AV))
+
+
+@pytest.mark.parametrize('change, method, is_limit', [
+    ({'Halpha_err': 999.}, 'Ha', True),
+    # Halpha is detected: the SFR is a value, without a dust correction
+    ({'Hbeta_err': 999.}, 'Ha', False),
+    ({'Halpha': '', 'Halpha_err': '', 'Hbeta_err': 999.}, 'Hb', True)])
+def test_lines_upper_limit(monkeypatch, tmp_path, change, method, is_limit):
+    """ An upper limit gives no A_V, and an SFR from it is an upper limit """
+    new = build_with_lines(monkeypatch, tmp_path, {**LINES, **change})
+    assert 'AV_nebular' not in new['derived']
+    assert np.isclose(new['derived']['SFR_nebular'], nebular_SFR(new, method))
+    assert new['derived'].get('SFR_nebular_err') == (999. if is_limit else None)
+    # A spectrum that is not scaled does not turn it into a lower limit
+    new = build_with_lines(monkeypatch, tmp_path, {**LINES, **change}, Spec_scaled='False')
+    assert new['derived']['SFR_nebular_err'] == (999. if is_limit else -998.)
+
+
+def test_skip_SFR_nebular(monkeypatch, tmp_path):
+    """ Skip_SFR_nebular: no SFR from the lines; the lines and A_V stay """
+    new = build_with_lines(monkeypatch, tmp_path, LINES, Skip_SFR_nebular=True)
+    assert 'SFR_nebular' not in new['derived'] and 'SFR_nebular_err' not in new['derived']
+    assert 'AV_nebular' in new['derived'] and new['neb_lines']['Halpha'] == 5e-16
+    with pytest.raises(ValueError, match='bad Skip_SFR_nebular'):
+        build_with_lines(monkeypatch, tmp_path, LINES, Skip_SFR_nebular='maybe')
+    host_tbl = hosts.load_host_tbl()
+    skip = [build_hosts.load_flag(row, 'Skip_SFR_nebular') for _, row in host_tbl.iterrows()]
+    assert list(host_tbl.FRB[[item is True for item in skip]]) == ['20200223B']
+
+
+def test_nebular_error_flags():
+    """ Luminosity and metallicity with an upper limit, or without an error """
+    nebular = build_hosts.nebular
+    lines = {**LINES, '[NII] 6584': 1e-16, '[NII] 6584_err': 5e-18,
+             '[OIII] 5007': 2e-16, '[OIII] 5007_err': 5e-18}
+    logOH, errp, errm = nebular.calc_logOH(lines, 'O3N2')
+    assert 8. < logOH < 9. and 0. < errp < 0.1 and 0. < errm < 0.1
+    assert nebular.calc_logOH({**lines, '[NII] 6584_err': -999.}, 'O3N2') == (logOH, -999., -999.)
+    assert nebular.calc_logOH({**lines, '[NII] 6584_err': 999.}, 'O3N2') == (None, None, None)
+
+    Lum, Lum_err = nebular.calc_lum(lines, 'Halpha', 0.1, frb_cosmo)
+    assert np.isclose((Lum_err/Lum).value, 0.02)
+    for flag in (999., -999.):
+        Lum2, Lum_err = nebular.calc_lum({**lines, 'Halpha_err': flag}, 'Halpha', 0.1, frb_cosmo)
+        assert Lum2 == Lum and Lum_err.value == flag

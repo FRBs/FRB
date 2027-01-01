@@ -15,6 +15,7 @@ from astropy.wcs import WCS
 #from photutils import SkyEllipticalAperture
 
 from frb.figures import utils
+from frb.galaxies import nebular
 
 primus_path = importlib_resources.files('frb.data.Public')
 
@@ -160,6 +161,12 @@ def sub_bpt(ax_BPT, galaxies, clrs, markers, show_kewley=True, SDSS_clr='BuGn',
 
     # Loop on the Galaxies
     for kk,galaxy in enumerate(galaxies):
+        # Upper limits (error of 999) on the lines
+        limits = [line for line in ['[NII] 6584', 'Halpha', '[OIII] 5007', 'Hbeta']
+                  if nebular.is_upper_limit(galaxy.neb_lines, line)]
+        if 'Halpha' in limits or 'Hbeta' in limits:
+            print(f"Not plotting {galaxy.name}: Halpha or Hbeta is an upper limit")
+            continue
         # Parse the emission lines
         NII, NII_err = galaxy.calc_nebular_lum('[NII] 6584')
         Ha, Ha_err = galaxy.calc_nebular_lum('Halpha')
@@ -182,10 +189,16 @@ def sub_bpt(ax_BPT, galaxies, clrs, markers, show_kewley=True, SDSS_clr='BuGn',
         logx, xerr = utils.log_me(x0, x0_err)
         logy, yerr = utils.log_me(y0, y0_err)
         # Upper limit on [NII]/Ha?
-        if NII_err.value < 0.:
+        if NII_err.value < 0. or '[NII] 6584' in limits:
             xerr = None
             # Left arrow
             plt.arrow(logx, logy, -0.05, 0., fc=clrs[kk], ec=clrs[kk],
+                      head_width=0.02, head_length=0.05)
+        # Upper limit on [OIII]/Hb?
+        if '[OIII] 5007' in limits:
+            yerr = None
+            # Down arrow
+            plt.arrow(logx, logy, 0., -0.05, fc=clrs[kk], ec=clrs[kk],
                       head_width=0.02, head_length=0.05)
         # Plot
         ax_BPT.errorbar([logx], [logy], xerr=xerr, yerr=yerr,
@@ -288,7 +301,10 @@ def sub_sfms(ax_M, galaxies, clrs, markers, show_legend=True):
         # SFR
         # Try Nebular first
         if 'SFR_nebular' in galaxy.derived.keys():
-            if 'SFR_nebular_err' in galaxy.derived.keys():
+            if np.isclose(galaxy.derived.get('SFR_nebular_err', -999.), 999.):
+                # Upper limit
+                logS, sig_logS = np.log10(galaxy.derived['SFR_nebular']), None
+            elif 'SFR_nebular_err' in galaxy.derived.keys():
                 logS, sig_logS = utils.log_me(galaxy.derived['SFR_nebular'], galaxy.derived['SFR_nebular_err'])
             else:
                 logS, sig_logS = utils.log_me(galaxy.derived['SFR_nebular'], 0.3*galaxy.derived['SFR_nebular'])

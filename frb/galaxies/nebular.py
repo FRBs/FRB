@@ -27,6 +27,24 @@ Ha_conversion = 0.63 * 7.9e-42 * units.Msun/units.yr   # Kennicutt 1998 + Chabri
 # e.g. https://ned.ipac.caltech.edu/level5/March14/Madau/Madau3.html
 
 
+def is_upper_limit(neb_lines, line):
+    """
+    Is this line flux an upper limit, i.e. is its error 999?
+
+    See the conventions in frb.galaxies.defs
+
+
+    Args:
+        neb_lines (dict):  Line fluxes and errors
+        line (str): Name of the line
+
+
+    Returns:
+        bool: False for a line without an error, or that is not in neb_lines
+    """
+    return bool(np.isclose(neb_lines.get(line+'_err', -999.), 999.))
+
+
 def calc_dust_extinct(neb_lines, method):
     """
     Estimate the Visual extinction A_V based on input nebular emission lines
@@ -101,6 +119,8 @@ def calc_logOH(neb_lines, method):
 
     Returns:
         tuple: 12+log(O/H), sigma+, sigma-
+            All None if a line is missing or is an upper limit.
+            The sigmas are -999. if a line has no error (-999.)
     """
 
     if method == 'O3N2':
@@ -109,6 +129,9 @@ def calc_logOH(neb_lines, method):
         for iline in req_lines:
             if iline not in neb_lines.keys():
                 print("One or more lines missing for logOH calculation.  Returning None's")
+                return None, None, None
+            if is_upper_limit(neb_lines, iline):
+                print(f"{iline} is an upper limit: no logOH calculation.  Returning None's")
                 return None, None, None
         # Proceed
         x0 = neb_lines['[NII] 6584'] / neb_lines['Halpha']
@@ -131,7 +154,11 @@ def calc_logOH(neb_lines, method):
     logOH = 8.987 - 0.297*log_o3n2 - 0.0592*(log_o3n2)**2 - 0.009*(log_o3n2)**3
     logOH_errp = log_03n2_errp
     logOH_errm = log_03n2_errm      
- 
+
+    # No error on one of the lines?
+    if any(neb_lines[iline+'_err'] < 0. for iline in req_lines):
+        logOH_errp, logOH_errm = -999., -999.
+
     # Return 
     return logOH, logOH_errp, logOH_errm
 
@@ -140,7 +167,8 @@ def calc_lum(neb_lines, line, z, cosmo, AV=None):
     """
     Calculate the line luminosity (and error) from input nebular line emission
 
-    Error is -999.*erg/s if input line flux has negative error
+    Error is -999.*erg/s if input line flux has negative error, and
+    999.*erg/s if the flux (and so the luminosity) is an upper limit
 
 
     Args:
@@ -175,7 +203,9 @@ def calc_lum(neb_lines, line, z, cosmo, AV=None):
     Lum = flux * units.erg/units.s/units.cm**2 * 10**(al/2.5) * (4*np.pi * DL**2)
 
     # Error
-    if neb_lines[line+'_err'] > 0.:
+    if is_upper_limit(neb_lines, line):
+        Lum_err = 999. * units.erg/units.s
+    elif neb_lines[line+'_err'] > 0.:
         flux_err = neb_lines[line+'_err']
         Lum_err = flux_err * units.erg/units.s/units.cm**2 * 10**(al/2.5) * (4*np.pi * DL**2)
     else:

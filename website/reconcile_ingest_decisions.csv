@@ -1,0 +1,257 @@
+id,FRB,target_FRB,quantity,sheet_value,sheet_error,sheet_ref,status,target_table,column_name,unit,paper_value,verdict,decision,decided_by,note
+20230503E:z,20230503E,20230503E,z,0.32,0.15,Pastor-Marazuela2026,ready to check,public_hosts.csv,"z, z_err, z_ref",,,,,,
+20230503E:is_zphot,20230503E,20230503E,is_zphot,y,,Pastor-Marazuela2026,ready to check,public_hosts.csv,z_type,,,,,,
+20181030A:P_host,20181030A,20181030A,P_host,1.0,,Bhardwaj2021b,drop,,,,,,reject,JXP,The Repo notes say that Bhardwaj2021b did not run PATH
+20190425A:P_host,20190425A,20190425A,P_host,0.79,,Bhardwaj2024a,drop,,,,,,reject,JXP,"Bhardwaj2024 only quotes it; it is from Panther2023, for the older header localization (about 10 arcmin)"
+20190614D:P_host,20190614D,20190614D,P_host,0.583,,Bhandari2022,ready to check,public_hosts.csv,"P_Ox, P_Ox_ref",,,,,,Paper: 0.5825 (Table A2)
+20240312D:P_host,20240312D,20240312D,P_host,0.99,,Jahns-Schindler2026,PDF needed,public_hosts.csv,"P_Ox, P_Ox_ref",,,,,,
+20121102A:line_NII6549,20121102A,20121102A,line_NII6549,2.1e-18,,Tendulkar2017,ready to check,tendulkar2017_nebular.csv,[NII] 6548,"erg/s/cm2, corrected for Galactic extinction",,,,,3 sigma upper limit. Correct for Galactic extinction as in the table (A_V = 2.42)
+20121102A:line_OIII4959,20121102A,20121102A,line_OIII4959,1.71e-17,1e-18,Tendulkar2017,ready to check,tendulkar2017_nebular.csv,[OIII] 4959,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20121102A:line_SII6717,20121102A,20121102A,line_SII6717,4e-18,6e-19,Tendulkar2017,ready to check,tendulkar2017_nebular.csv,[SII] 6716,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20121102A:line_SII6731,20121102A,20121102A,line_SII6731,2.4e-18,6e-19,Tendulkar2017,ready to check,tendulkar2017_nebular.csv,[SII] 6731,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20171020A:line_Halpha,20171020A,20171020A,line_Halpha,2.857e-15,0,Lee-Waddell2023,PDF needed,leewaddell2023_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20171020A:line_Hbeta,20171020A,20171020A,line_Hbeta,1e-15,0,Lee-Waddell2023,PDF needed,leewaddell2023_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20171020A:line_NII6549,20171020A,20171020A,line_NII6549,4.7e-17,0,Lee-Waddell2023,PDF needed,leewaddell2023_nebular.csv,[NII] 6548,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20171020A:line_NII6583,20171020A,20171020A,line_NII6583,1.39e-16,0,Lee-Waddell2023,PDF needed,leewaddell2023_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20171020A:line_OII,20171020A,20171020A,line_OII,1.094e-15,0,Lee-Waddell2023,PDF needed,leewaddell2023_nebular.csv,[OII] total,"erg/s/cm2, corrected for Galactic extinction",,,,,Sum of the doublet (QI7)
+20171020A:line_OIII4959,20171020A,20171020A,line_OIII4959,1.529e-15,0,Lee-Waddell2023,PDF needed,leewaddell2023_nebular.csv,[OIII] 4959,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20171020A:line_OIII5007,20171020A,20171020A,line_OIII5007,4.49e-15,0,Lee-Waddell2023,PDF needed,leewaddell2023_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20171020A:line_SII6717,20171020A,20171020A,line_SII6717,1.83e-16,0,Lee-Waddell2023,PDF needed,leewaddell2023_nebular.csv,[SII] 6716,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20171020A:line_SII6731,20171020A,20171020A,line_SII6731,1.59e-16,0,Lee-Waddell2023,PDF needed,leewaddell2023_nebular.csv,[SII] 6731,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20180301A:line_Hbeta,20180301A,20180301A,line_Hbeta,9.9e-17,4e-18,Eftekhari2023,drop,,,,,,reject,JXP,"Already in the JSON, from eftekhari2023_nebular.csv (QP50)"
+20181030A:line_Halpha,20181030A,20181030A,line_Halpha,9.076e-14,3.89e-15,Bhardwaj2021b,PDF needed,bhardwaj2021b_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20181030A:line_Hbeta,20181030A,20181030A,line_Hbeta,3.162e-14,9e-15,Bhardwaj2021b,PDF needed,bhardwaj2021b_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20181030A:line_NII6583,20181030A,20181030A,line_NII6583,2.549e-14,1.01e-14,Bhardwaj2021b,PDF needed,bhardwaj2021b_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20181030A:line_OII,20181030A,20181030A,line_OII,1.383e-13,4.12e-15,Bhardwaj2021b,PDF needed,bhardwaj2021b_nebular.csv,[OII] total,"erg/s/cm2, corrected for Galactic extinction",,,,,Sum of the doublet (QI7)
+20181030A:line_OIII5007,20181030A,20181030A,line_OIII5007,2.448e-14,7.37e-15,Bhardwaj2021b,PDF needed,bhardwaj2021b_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20181030A:line_SII6717,20181030A,20181030A,line_SII6717,1.916e-14,6.96e-15,Bhardwaj2021b,PDF needed,bhardwaj2021b_nebular.csv,[SII] 6716,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20181030A:line_SII6731,20181030A,20181030A,line_SII6731,1.423e-14,4.17e-15,Bhardwaj2021b,PDF needed,bhardwaj2021b_nebular.csv,[SII] 6731,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20181112A:line_Halpha,20181112A,20181112A,line_Halpha,6.4e-17,3e-17,Heintz2020,drop,,,,,,reject,JXP,Bad_EM_lines has Halpha for this host. It would also replace the SFR_nebular from Hbeta (0.371)
+20190110C:line_Halpha,20190110C,20190110C,line_Halpha,4.804e-16,8e-20,Ibik2024,ready to check,ibik2024_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20190110C:line_Hbeta,20190110C,20190110C,line_Hbeta,6.43e-17,8e-19,Ibik2024,ready to check,ibik2024_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20190110C:line_NII6583,20190110C,20190110C,line_NII6583,1.703e-16,9e-19,Ibik2024,ready to check,ibik2024_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20190110C:line_OIII5007,20190110C,20190110C,line_OIII5007,2.93e-17,7e-19,Ibik2024,ready to check,ibik2024_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20190425A:line_Halpha,20190425A,20190425A,line_Halpha,1.395e-14,6e-17,Panther2023,PDF needed,panther2023_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20190425A:line_NII6583,20190425A,20190425A,line_NII6583,4.58e-15,2e-17,Panther2023,PDF needed,panther2023_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20190520B:line_Halpha,20190520B,20190520B,line_Halpha,7e-16,1e-17,Chen2025,PDF needed,chen2025_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20190520B:line_Hbeta,20190520B,20190520B,line_Hbeta,2.5e-16,3e-17,Chen2025,PDF needed,chen2025_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20190520B:line_NII6549,20190520B,20190520B,line_NII6549,3e-17,1e-17,Chen2025,PDF needed,chen2025_nebular.csv,[NII] 6548,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20190520B:line_NII6583,20190520B,20190520B,line_NII6583,2e-17,1e-17,Chen2025,PDF needed,chen2025_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20190520B:line_OII,20190520B,20190520B,line_OII,1.7e-15,2e-16,Chen2025,PDF needed,chen2025_nebular.csv,[OII] total,"erg/s/cm2, corrected for Galactic extinction",,,,,Sum of the doublet (QI7)
+20190520B:line_OIII4959,20190520B,20190520B,line_OIII4959,4.8e-16,3e-17,Chen2025,PDF needed,chen2025_nebular.csv,[OIII] 4959,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20190520B:line_OIII5007,20190520B,20190520B,line_OIII5007,1.62e-15,4e-17,Chen2025,PDF needed,chen2025_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20190520B:line_SII6717,20190520B,20190520B,line_SII6717,3e-17,1e-17,Chen2025,PDF needed,chen2025_nebular.csv,[SII] 6716,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20190520B:line_SII6731,20190520B,20190520B,line_SII6731,1.9e-17,1e-17,Chen2025,PDF needed,chen2025_nebular.csv,[SII] 6731,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20191106C:line_Halpha,20191106C,20191106C,line_Halpha,6.09e-15,,Ibik2024,ready to check,ibik2024_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20191106C:line_Hbeta,20191106C,20191106C,line_Hbeta,8.88e-16,,Ibik2024,ready to check,ibik2024_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20191106C:line_NII6583,20191106C,20191106C,line_NII6583,2.09e-15,,Ibik2024,ready to check,ibik2024_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20191106C:line_OIII5007,20191106C,20191106C,line_OIII5007,1.27e-16,,Ibik2024,ready to check,ibik2024_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20191228A:line_Hbeta,20191228A,20191228A,line_Hbeta,2e-18,2e-18,Bhandari2022,drop,,,,,,reject,JXP,Bad_EM_lines: not detected (0.02 +- 0.02)
+20200223B:line_Halpha,20200223B,20200223B,line_Halpha,8.63e-15,,Ibik2024,ready to check,ibik2024_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20200223B:line_Hbeta,20200223B,20200223B,line_Hbeta,1.17e-15,,Ibik2024,ready to check,ibik2024_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20200223B:line_NII6583,20200223B,20200223B,line_NII6583,4.17e-15,,Ibik2024,ready to check,ibik2024_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20200223B:line_OIII5007,20200223B,20200223B,line_OIII5007,2.94e-15,,Ibik2024,ready to check,ibik2024_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20200906A:line_Hbeta,20200906A,20200906A,line_Hbeta,4.25e-16,1.4e-17,Bhandari2022,drop,,,,,,reject,JXP,QP3: left out on purpose (Bad_EM_lines)
+20210410D:line_Halpha,20210410D,20210410D,line_Halpha,1.5e-16,,Caleb2023,PDF needed,caleb2023_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20220105A:line_Halpha,20220105A,20220105A,line_Halpha,3.51e-16,6.6e-18,Muller2026,ready to check,muller2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20220105A:line_Hbeta,20220105A,20220105A,line_Hbeta,1.02e-16,1.2e-17,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20220105A:line_NII6583,20220105A,20220105A,line_NII6583,1.247e-16,6.8e-18,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20220105A:line_OIII5007,20220105A,20220105A,line_OIII5007,4.9e-17,0,Muller2026,ready to check,muller2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
+20220529A:line_Halpha,20220529A,20220529A,line_Halpha,1.65e-16,7e-18,Dong2026,ready to check,dong2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20220529A:line_Hbeta,20220529A,20220529A,line_Hbeta,2.9e-17,2e-18,Dong2026,ready to check,dong2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20220529A:line_NII6583,20220529A,20220529A,line_NII6583,3.7e-17,2e-18,Dong2026,ready to check,dong2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20220529A:line_OIII5007,20220529A,20220529A,line_OIII5007,7.9e-17,3e-18,Dong2026,ready to check,dong2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20220610A:line_Halpha,20220610A,20220610A,line_Halpha,2.6e-17,0,Muller2026,ready to check,muller2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
+20220610A:line_Hbeta,20220610A,20220610A,line_Hbeta,2.17e-17,0,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
+20220610A:line_NII6583,20220610A,20220610A,line_NII6583,2e-17,0,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
+20220610A:line_OIII5007,20220610A,20220610A,line_OIII5007,2e-17,0,Muller2026,ready to check,muller2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,"Paper: < 5.3e-17, not 2.0e-17; upper limit"
+20220717A:line_Halpha,20220717A,20220717A,line_Halpha,1.708e-16,3.7e-17,Rajwade2024,ready to check,rajwade2024_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,"Paper: 17.08e-17, not corrected for Galactic extinction: correct it first"
+20220725A:line_Halpha,20220725A,20220725A,line_Halpha,6.587e-15,1.8e-17,Muller2026,ready to check,muller2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20220725A:line_Hbeta,20220725A,20220725A,line_Hbeta,2.02e-15,3.4e-17,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20220725A:line_NII6583,20220725A,20220725A,line_NII6583,4.326e-15,1.9e-17,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20220725A:line_OIII5007,20220725A,20220725A,line_OIII5007,1.079e-15,2.4e-17,Muller2026,ready to check,muller2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20220912A:line_Halpha,20220912A,20220912A,line_Halpha,1.23e-15,5e-19,Ravi2023b,PDF needed,ravi2023b_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20220918A:line_Halpha,20220918A,20220918A,line_Halpha,2.2e-17,0,Muller2026,ready to check,muller2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
+20220918A:line_Hbeta,20220918A,20220918A,line_Hbeta,1.11e-17,0,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
+20220918A:line_NII6583,20220918A,20220918A,line_NII6583,1e-17,0,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
+20220918A:line_OIII5007,20220918A,20220918A,line_OIII5007,2.63e-17,0,Muller2026,ready to check,muller2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
+20221106A:line_Halpha,20221106A,20221106A,line_Halpha,7.92e-16,1.1e-17,Muller2026,ready to check,muller2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20221106A:line_Hbeta,20221106A,20221106A,line_Hbeta,9.4e-17,2.3e-17,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20221106A:line_NII6583,20221106A,20221106A,line_NII6583,8.13e-16,1.2e-17,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20221106A:line_OIII5007,20221106A,20221106A,line_OIII5007,2.73e-16,2.2e-17,Muller2026,ready to check,muller2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20230526A:line_Halpha,20230526A,20230526A,line_Halpha,8.801e-16,7.1e-18,Muller2026,ready to check,muller2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20230526A:line_Hbeta,20230526A,20230526A,line_Hbeta,5.62e-16,2e-17,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20230526A:line_NII6583,20230526A,20230526A,line_NII6583,2.267e-16,5.2e-18,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20230526A:line_OIII5007,20230526A,20230526A,line_OIII5007,2.55e-16,1.5e-17,Muller2026,ready to check,muller2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20230708A:line_Halpha,20230708A,20230708A,line_Halpha,1.42e-16,4.9e-18,Muller2026,ready to check,muller2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,"Paper: 1.402e-16, not 1.42e-16"
+20230708A:line_Hbeta,20230708A,20230708A,line_Hbeta,1.096e-16,6e-18,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20230708A:line_NII6583,20230708A,20230708A,line_NII6583,1.37e-17,0,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
+20230708A:line_OIII5007,20230708A,20230708A,line_OIII5007,4.42e-16,1.1e-17,Muller2026,ready to check,muller2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20230902A:line_Halpha,20230902A,20230902A,line_Halpha,3.674e-16,5.8e-18,Muller2026,ready to check,muller2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20230902A:line_Hbeta,20230902A,20230902A,line_Hbeta,1.176e-16,7e-18,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20230902A:line_NII6583,20230902A,20230902A,line_NII6583,1.006e-16,4.5e-18,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20230902A:line_OIII5007,20230902A,20230902A,line_OIII5007,7.65e-17,6.5e-18,Muller2026,ready to check,muller2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20231226A:line_Halpha,20231226A,20231226A,line_Halpha,8.8e-16,1.2e-17,Muller2026,ready to check,muller2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20231226A:line_Hbeta,20231226A,20231226A,line_Hbeta,3.02e-16,2.7e-17,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20231226A:line_NII6583,20231226A,20231226A,line_NII6583,2.157e-16,9.2e-18,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20231226A:line_OIII5007,20231226A,20231226A,line_OIII5007,3e-17,0,Muller2026,ready to check,muller2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
+20231230A:line_Halpha,20231230A,20231230D,line_Halpha,5.64e-16,2.6e-17,Muller2026,ready to check,muller2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,"Belongs to 20231230D (Muller2026, Table 2)"
+20231230A:line_Hbeta,20231230A,20231230D,line_Hbeta,1.36e-16,0,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,"Belongs to 20231230D (Muller2026, Table 2); upper limit"
+20231230A:line_NII6583,20231230A,20231230D,line_NII6583,8.5e-17,1.2e-17,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,"Belongs to 20231230D (Muller2026, Table 2)"
+20231230A:line_OIII5007,20231230A,20231230D,line_OIII5007,1.087e-16,6.5e-18,Muller2026,ready to check,muller2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,"Belongs to 20231230D (Muller2026, Table 2)"
+20240117B:line_Halpha,20240117B,20240117B,line_Halpha,2.18e-16,0,Muller2026,ready to check,muller2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
+20240117B:line_Hbeta,20240117B,20240117B,line_Hbeta,1.068e-16,6.9e-18,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20240117B:line_NII6583,20240117B,20240117B,line_NII6583,1.08e-16,0,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
+20240117B:line_OIII5007,20240117B,20240117B,line_OIII5007,6.8e-17,5.6e-18,Muller2026,ready to check,muller2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20240201A:line_Halpha,20240201A,20240201A,line_Halpha,3.319e-15,3e-17,Muller2026,ready to check,muller2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20240201A:line_Hbeta,20240201A,20240201A,line_Hbeta,6.46e-16,1.3e-17,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20240201A:line_NII6583,20240201A,20240201A,line_NII6583,1.249e-15,2.3e-17,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20240201A:line_OIII5007,20240201A,20240201A,line_OIII5007,1.212e-16,9.3e-18,Muller2026,ready to check,muller2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,
+20250206A:line_Halpha,20250206A,20250206A,line_Halpha,1.219e-16,5.9e-18,Dong2026,ready to check,dong2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250206A:line_Hbeta,20250206A,20250206A,line_Hbeta,3.38e-17,1.8e-18,Dong2026,ready to check,dong2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250206A:line_NII6549,20250206A,20250206A,line_NII6549,3e-19,,Dong2026,ready to check,dong2026_nebular.csv,[NII] 6548,"erg/s/cm2, corrected for Galactic extinction",,,,,"Not found in Table 3; arXiv v1, allowed by QI5; check again when published"
+20250206A:line_NII6583,20250206A,20250206A,line_NII6583,3.6e-18,3e-19,Dong2026,ready to check,dong2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250227A:line_Halpha,20250227A,20250227A,line_Halpha,3.645e-15,1.105e-16,Dong2026,ready to check,dong2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250227A:line_Hbeta,20250227A,20250227A,line_Hbeta,1.199e-15,5.8e-17,Dong2026,ready to check,dong2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250227A:line_NII6583,20250227A,20250227A,line_NII6583,7.346e-16,2.97e-17,Dong2026,ready to check,dong2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250227A:line_OIII5007,20250227A,20250227A,line_OIII5007,1.193e-15,4.62e-17,Dong2026,ready to check,dong2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250316A:line_Halpha,20250316A,20250316A,line_Halpha,5.632e-14,1.49e-15,Dong2026,ready to check,dong2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250316A:line_Hbeta,20250316A,20250316A,line_Hbeta,1.587e-14,5.6e-16,Dong2026,ready to check,dong2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250316A:line_NII6583,20250316A,20250316A,line_NII6583,1.374e-14,3.8e-16,Dong2026,ready to check,dong2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250316A:line_OIII5007,20250316A,20250316A,line_OIII5007,1.281e-14,3.6e-16,Dong2026,ready to check,dong2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250410E:line_Halpha,20250410E,20250410E,line_Halpha,2.35e-17,5.3e-18,Dong2026,ready to check,dong2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250410E:line_Hbeta,20250410E,20250410E,line_Hbeta,6.6e-18,9e-19,Dong2026,ready to check,dong2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,"Table 3 prints a value, its note calls it a limit; arXiv v1, allowed by QI5; check again when published"
+20250410E:line_OIII5007,20250410E,20250410E,line_OIII5007,5.7e-18,1.7e-18,Dong2026,ready to check,dong2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250507A:line_Halpha,20250507A,20250507A,line_Halpha,1.15e-15,3e-17,Dong2026,ready to check,dong2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250507A:line_Hbeta,20250507A,20250507A,line_Hbeta,3.689e-16,1.22e-17,Dong2026,ready to check,dong2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250507A:line_NII6583,20250507A,20250507A,line_NII6583,1.9e-16,5e-18,Dong2026,ready to check,dong2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250507A:line_OIII5007,20250507A,20250507A,line_OIII5007,7.416e-16,2.31e-17,Dong2026,ready to check,dong2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250515A:line_Halpha,20250515A,20250515A,line_Halpha,1.12e-15,3.48e-17,Dong2026,ready to check,dong2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250515A:line_Hbeta,20250515A,20250515A,line_Hbeta,3.45e-16,1.4e-17,Dong2026,ready to check,dong2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250515A:line_NII6583,20250515A,20250515A,line_NII6583,3.04e-16,1e-18,Dong2026,ready to check,dong2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250515A:line_OIII5007,20250515A,20250515A,line_OIII5007,4.09e-16,1.4e-17,Dong2026,ready to check,dong2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250704A:line_Halpha,20250704A,20250704A,line_Halpha,2.28e-17,3.5e-18,Dong2026,ready to check,dong2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250704A:line_OIII5007,20250704A,20250704A,line_OIII5007,2e-17,1.56e-17,Dong2026,ready to check,dong2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,"arXiv v1, allowed by QI5; check again when published"
+20180301A:RM,20180301A,20180301A,RM,-3163,20,Kumar2023,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20180814A:RM,20180814A,20180814A,RM,700.1,1.3,McKinven2023,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20181030A:RM,20181030A,20181030A,RM,37,0.6,McKinven2023,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20190110C:RM,20190110C,20190110C,RM,118.5,0.2,Ng2024,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20190208A:RM,20190208A,20190208A,RM,26.3,1,Ng2024,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20190303A:RM,20190303A,20190303A,RM,287.8,0.2,Ng2024,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20190417A:RM,20190417A,20190417A,RM,4429.8,3.5,McKinven2023,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20190520B:RM,20190520B,20190520B,RM,20000,,AnnaThomas2023,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20200223B:RM,20200223B,20200223B,RM,70.4,0.4,Ng2024,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20220529A:RM,20220529A,20220529A,RM,-0.4,22.6,Dong2026,ready to check,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"arXiv v1, allowed by QI5; check again when published"
+20220912A:RM,20220912A,20220912A,RM,0.6,0.1,McKinven2022,drop,,,,,,reject,JXP,No ATels (QI11)
+20221022A:RM,20221022A,20221022A,RM,-40.39,0.03,McKinven2025,ready to check,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20221113A:RM,20221113A,20221113A,RM,-14.35,10.53,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20221116A:RM,20221116A,20221116A,RM,74.04,11.55,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20230124A:RM,20230124A,20230124A,RM,1084.47,12.93,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20230216A:RM,20230216A,20230216A,RM,-339.88,12.52,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20230307A:RM,20230307A,20230307A,RM,-476.667,0.03,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20230501A:RM,20230501A,20230501A,RM,-119.7,1.56,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20230521B:RM,20230521B,20230521B,RM,21.00,"13,67",Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20230626A:RM,20230626A,20230626A,RM,-576.71,12.42,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20230628A:RM,20230628A,20230628A,RM,-17.39,2.24,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20230712A:RM,20230712A,20230712A,RM,-77.75,17.72,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20230814B:RM,20230814B,20230814B,RM,18.26,0.38,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20231220A:RM,20231220A,20231220A,RM,37.78,1.91,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20240114A:RM,20240114A,20240114A,RM,338.1,0.1,Tian2024,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20240209A:RM,20240209A,20240209A,RM,-45.5,0.2,Zhang2026,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20240213A:RM,20240213A,20240213A,RM,-233.91,69.61,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20240215A:RM,20240215A,20240215A,RM,374.32,65.21,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20240229A:RM,20240229A,20240229A,RM,-6.15,0.06,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
+20250227A:RM,20250227A,20250227A,RM,5.08,0.07,Dong2026,ready to check,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"arXiv v1, allowed by QI5; check again when published"
+20250316A:RM,20250316A,20250316A,RM,16.79,0.85,Cook2025,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20250613A:RM,20250613A,20250613A,RM,-7162.3,0.9,Wang2025b,drop,,,,,,reject,JXP,No ATels (QI11)
+20201123A:logMstar,20201123A,20201123A,logMstar,11.2,0.30,Rajwade2022,ready to check,rajwade2022_derived.csv,Mstar,"Msun, linear",,,,,"Paper: about 11.2, no error given; the 0.30 of the sheet is not explained"
+20220610A:logMstar,20220610A,20220610A,logMstar,10,0.10,Ryder2023,ready to check,ryder2023_derived.csv,Mstar,"Msun, linear",,,,,"Paper: 9.98 (+0.14, -0.07)"
+20220725A:logMstar,20220725A,20220725A,logMstar,11.26,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20220918A:logMstar,20220918A,20220918A,logMstar,9.85,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20221022A:logMstar,20221022A,20221022A,logMstar,9.6,0.90,McKinven2025,ready to check,mckinven2025_derived.csv,Mstar,"Msun, linear",,,,,"Paper: about 9.6, no error found; the 0.90 of the sheet is not explained"
+20221106A:logMstar,20221106A,20221106A,logMstar,11.27,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20230526A:logMstar,20230526A,20230526A,logMstar,10.73,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20230708A:logMstar,20230708A,20230708A,logMstar,7.97,0.09,Muller2026,ready to check,muller2026_derived.csv,Mstar,"Msun, linear",,,,,
+20230718A:logMstar,20230718A,20230718A,logMstar,8.9,1.40,Glowacki2024,drop,,,,,,reject,JXP,"Not a stellar mass: 8.9 is log of the H I mass, 8.28e8 Msun (Table 2). The paper gives no stellar mass"
+20230902A:logMstar,20230902A,20230902A,logMstar,10.25,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20231226A:logMstar,20231226A,20231226A,logMstar,10.34,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20231230D:logMstar,20231230D,20231230D,logMstar,10.96,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20240117B:logMstar,20240117B,20240117B,logMstar,10.85,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20240201A:logMstar,20240201A,20240201A,logMstar,10.22,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20240203C:logMstar,20240203C,20240203C,logMstar,9.5,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20240210A:logMstar,20240210A,20240210A,logMstar,10.33,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20240304A:logMstar,20240304A,20240304A,logMstar,9.99,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20240310A:logMstar,20240310A,20240310A,logMstar,9.97,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20240312D:logMstar,20240312D,20240312D,logMstar,10.69,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20240318A:logMstar,20240318A,20240318A,logMstar,10.31,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20240525A:logMstar,20240525A,20240525A,logMstar,10.82,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20240615B:logMstar,20240615B,20240615B,logMstar,11.11,,Gordon2025,ready to check,gordon2025_kband_derived.csv,Mstar,"Msun, linear",,,,,
+20241027B:logMstar,20241027B,20241027B,logMstar,11.55,,Gordon2025,ready to check,gordon2025_derived.csv,Mstar,"Msun, linear",,,,,
+20250206A:logMstar,20250206A,20250206A,logMstar,8.61,0.06,Dong2026,ready to check,dong2026_derived.csv,Mstar,"Msun, linear",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250227A:logMstar,20250227A,20250227A,logMstar,8.92,0.07,Dong2026,ready to check,dong2026_derived.csv,Mstar,"Msun, linear",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250316A:logMstar,20250316A,20250316A,logMstar,9.11,0.03,Dong2026,ready to check,dong2026_derived.csv,Mstar,"Msun, linear",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250410E:logMstar,20250410E,20250410E,logMstar,9.48,0.15,Dong2026,ready to check,dong2026_derived.csv,Mstar,"Msun, linear",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250507A:logMstar,20250507A,20250507A,logMstar,9.28,0.07,Dong2026,ready to check,dong2026_derived.csv,Mstar,"Msun, linear",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250515A:logMstar,20250515A,20250515A,logMstar,9.74,0.05,Dong2026,ready to check,dong2026_derived.csv,Mstar,"Msun, linear",,,,,"Read on arXiv: 9.74 is the mass formed; M* is 9.53; arXiv v1, allowed by QI5; check again when published"
+20250704A:logMstar,20250704A,20250704A,logMstar,8.09,0.11,Dong2026,ready to check,dong2026_derived.csv,Mstar,"Msun, linear",,,,,"arXiv v1, allowed by QI5; check again when published"
+20171020A:SFR_SED,20171020A,20171020A,SFR_SED,0.09,0.01,Lee-Waddell2023,PDF needed,leewaddell2023_derived.csv,SFR_SED,Msun/yr,,,,,
+20181030A:SFR_SED,20181030A,20181030A,SFR_SED,0.35,0.10,Bhardwaj2021b,drop,,,,,,reject,JXP,"Same quantity as SFR_photom = 0.36 +- 0.08, already in the JSON"
+20190303A:SFR_SED,20190303A,20190303A,SFR_SED,6.92,0.7,Alam2015,drop,,,,,,reject,JXP,"Same number as SFR_photom (Michilli2023_SDSS), already in the JSON"
+20191106C:SFR_SED,20191106C,20191106C,SFR_SED,4.75,1.29,Ibik2024,ready to check,ibik2024a_derived.csv,SFR_SED,Msun/yr,,,,,Published by Chang2015; Ibik2024 only quotes it
+20200120E:SFR_SED,20200120E,20200120E,SFR_SED,1.06,0.20,Rao2026,PDF needed,rao2026_derived.csv,SFR_SED,Msun/yr,,,,,
+20220529A:SFR_SED,20220529A,20220529A,SFR_SED,0.87,0.60,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
+20220610A:SFR_SED,20220610A,20220610A,SFR_SED,0.42,0.80,Ryder2023,ready to check,ryder2023_derived.csv,SFR_SED,Msun/yr,,,,,"Paper: 0.42 (+0.83, -0.37)"
+20220912A:SFR_SED,20220912A,20220912A,SFR_SED,0.1,0.10,Ravi2023b,PDF needed,ravi2023b_derived.csv,SFR_SED,Msun/yr,,,,,
+20221022A:SFR_SED,20221022A,20221022A,SFR_SED,0.47,0.05,McKinven2025,ready to check,mckinven2025_derived.csv,SFR_radio,Msun/yr,,,,,"From NVSS 1.4 GHz, about 0.47: column SFR_radio. No error in the paper"
+20230708A:SFR_SED,20230708A,20230708A,SFR_SED,0.04,0.02,Muller2026,ready to check,muller2026_derived.csv,SFR_SED,Msun/yr,,,,,
+20230718A:SFR_SED,20230718A,20230718A,SFR_SED,1.69,0.5,Glowacki2024,ready to check,glowacki2024_derived.csv,SFR_radio,Msun/yr,,,,,From the radio continuum: column SFR_radio
+20240312D:SFR_SED,20240312D,20240312D,SFR_SED,2,0.06,Jahns-Schindler2026,PDF needed,jahnsschindler2026_derived.csv,SFR_SED,Msun/yr,,,,,
+20250206A:SFR_SED,20250206A,20250206A,SFR_SED,0.03,0.02,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
+20250227A:SFR_SED,20250227A,20250227A,SFR_SED,0.51,0.14,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
+20250316A:SFR_SED,20250316A,20250316A,SFR_SED,0.04,0.02,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
+20250410E:SFR_SED,20250410E,20250410E,SFR_SED,0.26,0.18,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
+20250507A:SFR_SED,20250507A,20250507A,SFR_SED,0.17,0.16,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
+20250515A:SFR_SED,20250515A,20250515A,SFR_SED,0.42,0.16,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
+20250704A:SFR_SED,20250704A,20250704A,SFR_SED,0.02,0.02,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
+20181220A:SFR_nebular,20181220A,20181220A,SFR_nebular,3.000,0.3,Bhardwaj2024a,ready to check,bhardwaj2024_derived.csv,SFR_nebular,Msun/yr,,,,,
+20181223C:SFR_nebular,20181223C,20181223C,SFR_nebular,0.054,0.002,Bhardwaj2024a,ready to check,bhardwaj2024_derived.csv,SFR_nebular,Msun/yr,,,,,The paper takes it from Panther2023 (note f of its Table 2): check
+20190418A:SFR_nebular,20190418A,20190418A,SFR_nebular,0.150,0.04,Bhardwaj2024a,ready to check,bhardwaj2024_derived.csv,SFR_nebular,Msun/yr,,,,,
+20190425A:SFR_nebular,20190425A,20190425A,SFR_nebular,0.154,0.02,Panther2023,PDF needed,panther2023_derived.csv,SFR_nebular,Msun/yr,,,,,
+20220105A:SFR_nebular,20220105A,20220105A,SFR_nebular,0.425,0.008,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
+20220529A:SFR_nebular,20220529A,20220529A,SFR_nebular,0.130,,Li2025,PDF needed,li2025_derived.csv,SFR_nebular,Msun/yr,,,,,
+20220610A:SFR_nebular,20220610A,20220610A,SFR_nebular,0.300,,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
+20220717A:SFR_nebular,20220717A,20220717A,SFR_nebular,0.65,0.14,Rajwade2024,ready to check,rajwade2024_derived.csv,SFR_nebular,Msun/yr,,,,,Lower limit in the paper (part of the line is masked): error -998
+20220725A:SFR_nebular,20220725A,20220725A,SFR_nebular,3.970,0.01,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
+20220918A:SFR_nebular,20220918A,20220918A,SFR_nebular,0.009,,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,"Paper: < 0.09, not 0.009"
+20221106A:SFR_nebular,20221106A,20221106A,SFR_nebular,0.535,0.008,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
+20230526A:SFR_nebular,20230526A,20230526A,SFR_nebular,0.359,0.003,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
+20230708A:SFR_nebular,20230708A,20230708A,SFR_nebular,0.0262,0.0009,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
+20230902A:SFR_nebular,20230902A,20230902A,SFR_nebular,0.720,0.01,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
+20231226A:SFR_nebular,20231226A,20231226A,SFR_nebular,0.359,0.005,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
+20231230D:SFR_nebular,20231230D,20231230D,SFR_nebular,2.000,0.09,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
+20240117B:SFR_nebular,20240117B,20240117B,SFR_nebular,1.200,,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
+20240201A:SFR_nebular,20240201A,20240201A,SFR_nebular,0.106,0.001,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
+20240304B:SFR_nebular,20240304B,20240304B,SFR_nebular,0.150,,Caleb2025,PDF needed,caleb2026_derived.csv,SFR_SED,Msun/yr,,,,,Read on arXiv: 0.15 is the FAST++ SFR over 100 Myr: column SFR_SED
+20240312D:SFR_nebular,20240312D,20240312D,SFR_nebular,2.622,0.003,Jahns-Schindler2026,PDF needed,jahnsschindler2026_derived.csv,SFR_nebular,Msun/yr,,,,,
+20171020A:logZ_gas,20171020A,20171020A,logZ_gas,-0.24,0.05,Lee-Waddell2023,PDF needed,leewaddell2023_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,
+20181030A:logZ_gas,20181030A,20181030A,logZ_gas,-0.25,0.07,Bhardwaj2021b,PDF needed,bhardwaj2021b_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,
+20190417A:logZ_gas,20190417A,20190417A,logZ_gas,0.22,,Ibik2024a,PDF needed,ibik2024b_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,Read on arXiv: 8.91. High for a host of 7.6e7 Msun: check
+20191228A:logZ_gas,20191228A,20191228A,logZ_gas,-0.21,,Bhandari2022,drop,,,,,,reject,JXP,Paper has 8.48 without an error; it rests on the Hbeta that is not detected
+20220529A:logZ_gas,20220529A,20220529A,logZ_gas,-0.490,0.080,Dong2026,ready to check,dong2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,"log(Zgas/Zsun) of the Prospector fit (Table 2). Table 3 has 12+log(O/H), another method; arXiv v1, allowed by QI5; check again when published"
+20230526A:logZ_gas,20230526A,20230526A,logZ_gas,-0.19,0.10,Muller2026,ready to check,muller2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,
+20230708A:logZ_gas,20230708A,20230708A,logZ_gas,-0.54,0.15,Muller2026,ready to check,muller2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,"Paper gives a range, 8.0 to 8.3; the sheet has its middle"
+20230902A:logZ_gas,20230902A,20230902A,logZ_gas,-0.19,0.10,Muller2026,ready to check,muller2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,
+20231226A:logZ_gas,20231226A,20231226A,logZ_gas,-0.19,0.10,Muller2026,ready to check,muller2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,
+20231230D:logZ_gas,20231230D,20231230D,logZ_gas,0.29,0.20,Muller2026,ready to check,muller2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,"Sign: paper has 8.4 +- 0.2, so -0.29, not +0.29"
+20240114A:logZ_gas,20240114A,20240114A,logZ_gas,-0.15,,Bruni2025,PDF needed,bruni2025_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,
+20240201A:logZ_gas,20240201A,20240201A,logZ_gas,-0.09,0.10,Muller2026,ready to check,muller2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,
+20240209A:logZ_gas,20240209A,20240209A,logZ_gas,-0.22,0.06,Eftekhari2025,PDF needed,eftekhari2025_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,
+20240304B:logZ_gas,20240304B,20240304B,logZ_gas,-0.70,,Caleb2025,PDF needed,caleb2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,Read on arXiv: 0.2 is the stellar metallicity; the gas has about 10-20% solar
+20250206A:logZ_gas,20250206A,20250206A,logZ_gas,-0.380,0.180,Dong2026,ready to check,dong2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,"log(Zgas/Zsun) of the Prospector fit (Table 2). Table 3 has 12+log(O/H), another method; arXiv v1, allowed by QI5; check again when published"
+20250227A:logZ_gas,20250227A,20250227A,logZ_gas,-0.180,0.320,Dong2026,ready to check,dong2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,"log(Zgas/Zsun) of the Prospector fit (Table 2). Table 3 has 12+log(O/H), another method; arXiv v1, allowed by QI5; check again when published"
+20250316A:logZ_gas,20250316A,20250316A,logZ_gas,-0.440,0.160,Dong2026,ready to check,dong2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,"log(Zgas/Zsun) of the Prospector fit (Table 2). Table 3 has 12+log(O/H), another method; arXiv v1, allowed by QI5; check again when published"
+20250410E:logZ_gas,20250410E,20250410E,logZ_gas,-0.76,0.26,Dong2026,ready to check,dong2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,"log(Zgas/Zsun) of the Prospector fit (Table 2). Table 3 has 12+log(O/H), another method; arXiv v1, allowed by QI5; check again when published"
+20250507A:logZ_gas,20250507A,20250507A,logZ_gas,-0.32,0.11,Dong2026,ready to check,dong2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,"log(Zgas/Zsun) of the Prospector fit (Table 2). Table 3 has 12+log(O/H), another method; arXiv v1, allowed by QI5; check again when published"
+20250515A:logZ_gas,20250515A,20250515A,logZ_gas,-1.51,0.15,Dong2026,ready to check,dong2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,"log(Zgas/Zsun) of the Prospector fit (Table 2). Table 3 has 12+log(O/H), another method; arXiv v1, allowed by QI5; check again when published"
+20250613A:logZ_gas,20250613A,20250613A,logZ_gas,-0.65,0.25,Dial2026,ready to check,dial2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,"arXiv v1, allowed by QI5; check again when published"
+20250704A:logZ_gas,20250704A,20250704A,logZ_gas,-1.01,0.72,Dong2026,ready to check,dong2026_derived.csv,Z_gas,"Z/Zsun, linear (12+log(O/H) = 8.69)",,,,,"log(Zgas/Zsun) of the Prospector fit (Table 2). Table 3 has 12+log(O/H), another method; arXiv v1, allowed by QI5; check again when published"

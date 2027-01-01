@@ -826,6 +826,8 @@ host,20190520B,path.P_Ox_ref,references: new keys,add,,"""FRB_PATH""",exact,3.1,
 host,20190520B,redshift.z_ref,references: new keys,add,,"""Niu2022""",exact,3.2,prompt 3.2: new key
 host,20190520B,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20190523A,coord_ref,references: new keys,add,,"""Heintz2020""",exact,3.3,prompt 3.3: new key
+host,20190523A,derived.SFR_nebular_err,derived quantity,add,,999.0,exact,,"QI9, prompt 7.2b: Hbeta is an upper limit"
+host,20190523A,neb_lines.Hbeta_err,line flux,change,-999.0,999.0,exact,,"QI9, prompt 7.2b: Hbeta is an upper limit"
 host,20190523A,path.P_Ox,P(O|x),add,,0.8154,exact,,decision 20190523A:P_host
 host,20190523A,path.P_Ox_ref,references: new keys,add,,"""Bhandari2022""",exact,3.1,prompt 3.1: new key
 host,20190523A,photom.Pan-STARRS_g_ref,references: codes,change,"""Bhandari2021""","""Bhandari2022""",exact,,code renamed: all_refs.csv

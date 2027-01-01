@@ -189,6 +189,30 @@ def load_path(host_input) -> dict:
     return {'P_Ox': float(P_Ox), 'P_Ox_ref': ref.strip()}
 
 
+def load_flag(host_input, column:str):
+    """ Grab a True/False column from a row of the host table
+
+    Args:
+        host_input (pandas.core.series.Series): Row of the host table
+        column (str): e.g. Spec_scaled
+
+    Raises:
+        ValueError: The cell is neither True, False nor blank
+
+    Returns:
+        bool: None if the cell is blank, or there is no such column
+    """
+    value = host_input.get(column)
+    if value is None or pandas.isna(value) or not str(value).strip():
+        return None
+    text = str(value).strip().lower()
+    if text in ['true', '1', '1.0', 'yes']:
+        return True
+    if text in ['false', '0', '0.0', 'no']:
+        return False
+    raise ValueError(f"{host_input.FRB} has a bad {column} in the host table: {value}")
+
+
 def search_for_file(projects, references, root:str,
                     prefix='ref', return_last_file=False):
     """ Search for a given data file
@@ -371,6 +395,8 @@ def run(host_input:pandas.core.series.Series,
             providing the host inputs.  If its Spec_scaled column is False
             (the spectrum was not scaled to the integrated photometry),
             SFR_nebular is written as a lower limit (SFR_nebular_err = -998).
+            If its Skip_SFR_nebular column is True (the paper calls the SFR
+            unreliable), SFR_nebular is not computed from the lines.
         build_ppxf (bool, optional): Run pPXF?. Defaults to False.
         lit_refs (str, optional): File of literature references. Defaults to None.
         build_cigale (bool, optional): Run CIGALE?. Defaults to False.
@@ -667,6 +693,8 @@ def run(host_input:pandas.core.series.Series,
     #   Unlike the photometry tables, these are NOT corrected for Galactic
     #   extinction here; the tables must already be corrected (as pPXF is).
     #   tendulkar2017 and marcote2020 were corrected when the tables were made.
+    #   A blank flux is skipped.  Errors: 999 = upper limit, -999 = no error
+    #   (also for a blank error); see galaxies/defs.py
     for kk in range(len(lit_tbls)):
         lit_entry = lit_tbls.iloc[kk]
         if 'nebular' not in lit_entry.Table:
@@ -677,13 +705,18 @@ def run(host_input:pandas.core.series.Series,
             continue
         # Fill me in 
         for key in lit_tbl.keys():
-            if 'err' in key:
-                Host.neb_lines[key] = float(lit_tbl[key].data[0])
-                newkey = key.replace('err', 'ref')
-                Host.neb_lines[newkey] = lit_entry.Reference
-                # Value
-                newkey = newkey.replace('_ref', '')
-                Host.neb_lines[newkey] = float(lit_tbl[newkey].data[0])
+            if key.endswith('_err'):
+                line = key[:-len('_err')]
+                # Skip lines not measured for this host
+                flux = lit_tbl[line].data[0]
+                if np.ma.is_masked(flux) or not np.isfinite(flux) or chk_fill(flux):
+                    continue
+                err = lit_tbl[key].data[0]
+                if np.ma.is_masked(err) or not np.isfinite(err):
+                    err = fill_value
+                Host.neb_lines[key] = float(err)
+                Host.neb_lines[line+'_ref'] = lit_entry.Reference
+                Host.neb_lines[line] = float(flux)
 
     # Remove bad lines
     if isinstance(host_input.Bad_EM_lines, str):
@@ -705,7 +738,11 @@ def run(host_input:pandas.core.series.Series,
             Host.neb_lines.pop(line+'_err', None)
 
     # AV
-    if 'Halpha' in Host.neb_lines.keys() and 'Hbeta' in Host.neb_lines.keys():
+    balmer = [line for line in ['Halpha', 'Hbeta'] if line in Host.neb_lines.keys()]
+    limits = [line for line in balmer if nebular.is_upper_limit(Host.neb_lines, line)]
+    if len(balmer) == 2 and len(limits) > 0:
+        print(f"Upper limit on {limits} for {file_root}: no AV from its lines")
+    elif len(balmer) == 2:
         # A strongly negative AV points to a bad line rather than to noise
         AV_raw = float(np.ravel(nebular.calc_dust_extinct(Host.neb_lines, 'Ha/Hb'))[0])
         if AV_raw < -0.5:
@@ -716,10 +753,13 @@ def run(host_input:pandas.core.series.Series,
     # SFR
     if Host.z is None:
         print(f"No redshift for {file_root}: no SFR from its lines")
-    elif 'Halpha' in Host.neb_lines.keys():
-        Host.calc_nebular_SFR('Ha')
-    elif 'Hbeta' in Host.neb_lines.keys():
-        Host.calc_nebular_SFR('Hb')
+    elif load_flag(host_input, 'Skip_SFR_nebular'):
+        print(f"Skip_SFR_nebular is True for {file_root}: no SFR from its lines")
+    elif len(balmer) > 0:
+        # Halpha comes first
+        Host.calc_nebular_SFR({'Halpha': 'Ha', 'Hbeta': 'Hb'}[balmer[0]])
+        if balmer[0] in limits:
+            Host.derived['SFR_nebular_err'] = 999.
 
     # Galfit
     if keep_morphology and isinstance(host_input.Galfit_filter, str):
@@ -786,12 +826,15 @@ def run(host_input:pandas.core.series.Series,
                             Host.derived[errkey] = err
 
     # Nebular SFR lower limit: the spectrum was not scaled to the photometry
-    spec_scaled = getattr(host_input, 'Spec_scaled', None)
-    if str(spec_scaled).strip().lower() in ['false', '0', 'no'] and 'SFR_nebular' in Host.derived.keys():
-        print("Spec_scaled is False: flagging SFR_nebular as a lower limit (_err = -998)")
-        for key in ['SFR_nebular_loerr', 'SFR_nebular_uperr']:
-            Host.derived.pop(key, None)
-        Host.derived['SFR_nebular_err'] = -998.
+    #   An upper limit is not turned into a lower limit
+    if load_flag(host_input, 'Spec_scaled') is False and 'SFR_nebular' in Host.derived.keys():
+        if np.isclose(Host.derived.get('SFR_nebular_err', fill_value), 999.):
+            print(f"WARNING: Spec_scaled is False for {file_root}, but SFR_nebular is an upper limit; it stays one")
+        else:
+            print("Spec_scaled is False: flagging SFR_nebular as a lower limit (_err = -998)")
+            for key in ['SFR_nebular_loerr', 'SFR_nebular_uperr']:
+                Host.derived.pop(key, None)
+            Host.derived['SFR_nebular_err'] = -998.
 
     # Add PATH
     if is_host:
@@ -861,6 +904,8 @@ def main(frbs:list, options:str=None, hosts_file:str=None, lit_refs:str=None,
         load_coord_ref(row)
         load_redshift(row)
         load_path(row)
+        load_flag(row, 'Spec_scaled')
+        load_flag(row, 'Skip_SFR_nebular')
 
     for frb in frbs:
         frb_name = utils.parse_frb_name(frb, prefix='')

@@ -334,24 +334,33 @@ def expected_host(args):
         for col in lit:
             if col.endswith('_err'):
                 line = col[:-4]
-                new[f'neb_lines.{line}'], new[f'neb_lines.{col}'] = float(lit[line]), float(lit[col])
+                flux, err = num(lit[line]), num(lit[col])
+                if flux is None or np.isclose(flux, -999.):      # not measured
+                    continue
+                new[f'neb_lines.{line}'] = flux
+                new[f'neb_lines.{col}'] = -999. if err is None else err
                 new[f'neb_lines.{line}_ref'] = ref
                 tables[f'neb_lines.{line}'] = table
     for line in (row['Bad_EM_lines'] or '').split(','):
         for suffix in ('', '_err'):
             new.pop(f'neb_lines.{line}{suffix}', None)
     lines = {k[len('neb_lines.'):]: v for k, v in new.items() if k.startswith('neb_lines.')}
-    for key in ('AV_nebular', 'SFR_nebular'):
+    for key in ('AV_nebular', 'SFR_nebular', 'SFR_nebular_err'):
         new.pop('derived.'+key, None)
+    # An error of 999 is an upper limit: no A_V, and the SFR is a limit too
+    limit = {line for line in ('Halpha', 'Hbeta') if lines.get(line+'_err') == 999.}
     main = 'Halpha' if 'Halpha' in lines else 'Hbeta'
     if main in lines:
         AV = None
         with redirect_stdout(io.StringIO()):
-            if 'Halpha' in lines and 'Hbeta' in lines:
+            if 'Halpha' in lines and 'Hbeta' in lines and not limit:
                 AV = max(float(np.ravel(nebular.calc_dust_extinct(lines, 'Ha/Hb'))[0]), 0.)
                 new['derived.AV_nebular'] = AV
             SFR = nebular.calc_SFR(lines, 'Ha' if main == 'Halpha' else 'Hb', z, frb_cosmo, AV=AV)
-        new['derived.SFR_nebular'] = float(np.ravel(SFR.to('Msun/yr').value)[0])
+        if row['Skip_SFR_nebular'].strip().lower() != 'true':
+            new['derived.SFR_nebular'] = float(np.ravel(SFR.to('Msun/yr').value)[0])
+            if main in limit:
+                new['derived.SFR_nebular_err'] = 999.
 
     # Derived quantities of the literature
     for table, ref, lit in literature_rows('derived', coord):
@@ -372,8 +381,9 @@ def expected_host(args):
                 if num(lit[error]) is not None:      # an empty error is left out (QB1)
                     new['derived.'+error] = num(lit[error])
 
-    # Lower limit on the nebular SFR
-    if row['Spec_scaled'].strip().lower() in ('false', '0', 'no') and 'derived.SFR_nebular' in new:
+    # Lower limit on the nebular SFR, unless it is an upper limit
+    if (row['Spec_scaled'].strip().lower() in ('false', '0', 'no') and 'derived.SFR_nebular' in new
+            and new.get('derived.SFR_nebular_err') != 999.):
         new.pop('derived.SFR_nebular_loerr', None)
         new.pop('derived.SFR_nebular_uperr', None)
         new['derived.SFR_nebular_err'] = -998.
@@ -467,6 +477,8 @@ def host_source(name, key, old, new, changed, tables, decisions, renamed):
         if tables.get(base) and 'SDSS' in base:
             return 'QP7: extinction of literature SDSS magnitudes', ''
         return None, ''
+    if name == '20190523A' and key in ('neb_lines.Hbeta_err', 'derived.SFR_nebular_err'):
+        return 'QI9, prompt 7.2b: Hbeta is an upper limit', ''
     if name == '20180301A':
         return 'QP50, prompt 8b', ''
     if name == '20191228A' and base == 'derived.SFR_nebular':
