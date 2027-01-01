@@ -5,7 +5,7 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 59.284255771968205
+        "value": 59.28425577196821
     },
     "DM_err": {
         "unit": "pc / cm3",
@@ -13,6 +13,15 @@
     },
     "DM_ref": "McKinven2025",
     "FRB": "FRB20221022A",
+    "RM": {
+        "unit": "rad / m2",
+        "value": -40.39
+    },
+    "RM_err": {
+        "unit": "rad / m2",
+        "value": 0.03
+    },
+    "RM_ref": "McKinven2025",
     "coord_ref": "McKinven2025",
     "cosmo": "Planck18",
     "dec": 86.871944444,
