@@ -2158,6 +2158,12 @@ host,20220529A,path.P_Ox_ref,references: new keys,add,,"""Li2025""",exact,3.1,pr
 host,20220529A,redshift.z_ref,references: new keys,add,,"""Li2025""",exact,3.2,prompt 3.2: new key
 host,20220529A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20220717A,coord_ref,references: new keys,add,,"""Rajwade2024""",exact,3.3,prompt 3.3: new key
+host,20220717A,derived.SFR_nebular,derived quantity,add,,0.65,exact,,prompt 7.4: Rajwade2024 (QI29)
+host,20220717A,derived.SFR_nebular_err,derived quantity,add,,-998.0,exact,,prompt 7.4: Rajwade2024 (QI29)
+host,20220717A,derived.SFR_nebular_ref,references: codes,add,,"""Rajwade2024""",exact,,prompt 7.4: Rajwade2024 (QI29)
+host,20220717A,neb_lines.Halpha,line flux,add,,1.907e-16,exact,,prompt 7.4: Rajwade2024 (QI28)
+host,20220717A,neb_lines.Halpha_err,line flux,add,,4.13e-17,exact,,prompt 7.4: Rajwade2024 (QI28)
+host,20220717A,neb_lines.Halpha_ref,references: codes,add,,"""Rajwade2024""",exact,,prompt 7.4: Rajwade2024 (QI28)
 host,20220717A,offsets.physical,offset,change,6.896883111126327,6.892656737973843,exact,,follows the redshift
 host,20220717A,offsets.physical_err,offset,change,4.391529278723353,4.388838172682763,exact,,follows the redshift
 host,20220717A,path.P_Ox,P(O|x),add,,0.97,exact,,public_hosts.csv: value not yet in the JSONs

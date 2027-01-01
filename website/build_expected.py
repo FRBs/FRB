@@ -72,7 +72,9 @@ INGEST = {'gordon2025_kband_derived.csv': 'prompt 7.4: Gordon2025, K band',
           'glowacki2024_derived.csv': 'prompt 7.4: Glowacki2024 (QI21)',
           'gordon2024_derived.csv': 'prompt 7.4: Gordon2024 (QI22)',
           'mckinven2025_derived.csv': 'prompt 7.4: McKinven2025 (QI24, QI25)',
-          'tendulkar2017_nebular.csv': 'prompt 7.4: Tendulkar2017 (QI26, QI27)'}
+          'tendulkar2017_nebular.csv': 'prompt 7.4: Tendulkar2017 (QI26, QI27)',
+          'rajwade2024_nebular.csv': 'prompt 7.4: Rajwade2024 (QI28)',
+          'rajwade2024_derived.csv': 'prompt 7.4: Rajwade2024 (QI29)'}
 # Redshifts of the ingest, in public_hosts.csv: host -> source
 INGEST_Z = {'20230503E': 'prompt 7.4: Pastor-Marazuela2026 (QI14)'}
 # RMs of the ingest, in FRBs_base.csv: FRB -> source

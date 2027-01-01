@@ -441,6 +441,45 @@ Expected (d): `Promoted: 1`; then only the host JSON and the report. The diff ha
 
 Do not run the audit again after the commit.
 
+**Rajwade2024** (1 host, 20220717A). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first, with the two new `rajwade2024_*.csv` tables, and commit any other build before starting this one.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build into its own staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/rajwade2024
+ls $FRB_STAGE
+frb_build Hosts --frb 20220717A --options keep_photom --out_path $FRB_STAGE
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names 20220717A
+```
+
+Expected:
+- (a) Nothing from `git status`. This host needs no CIGALE, pPXF or Galfit file.
+- (b) `ls` says that the folder does not exist; then `All done!`.
+- (c) `1 JSONs: 1 passed`. The report `website/build_reports/rajwade2024.md` has 6 expected changes, and 0 unexpected and missing: the value, error and reference of `Halpha` and of `SFR_nebular`. If anything else appears, stop and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names 20220717A --promote
+git status --short
+git diff -- frb/data
+
+# (e) Commit and push
+git add frb/data/Galaxies/20220717A/FRB20220717A_host.json website/build_reports/rajwade2024.md
+git commit -m "Halpha flux and SFR of 20220717A (Rajwade2024)"
+git push
+```
+
+Expected (d): `Promoted: 1`; then only the host JSON and the report. The diff has the 6 new keys, and perhaps the last digits of some offsets, by rounding. To undo (d) before the commit: `git restore frb/data/Galaxies/20220717A`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -1100,6 +1139,50 @@ All fluxes are in erg/s/cm².
 
 For the trial I used copies of the CIGALE and Galfit files of this host, left on the laptop by an earlier session. The build on `profx` reads the originals.
 
+#### Rajwade2024: answers to prompt 7.3 (2026-12-31, Claude Opus 5.6)
+
+**Result.** Both values of 20220717A agree with the published paper (MNRAS 532, 3881, Section 3.3). The paper calls both of them too low, which the sheet does not say. I recommend to ingest Hα, corrected for Galactic extinction (QI28), and to let the build compute the SFR from it instead of taking the published 0.65 (QI29). No data are changed.
+
+| Value | Sheet | Paper | |
+|---|---|---|---|
+| Hα flux (erg/s/cm²) | 1.708e-16 ± 3.7e-17 | (17.08 ± 3.7)e-17, "uncorrected for Galactic extinction" | Agrees. "Likely" an underestimate |
+| SFR from Hα (Msun/yr) | 0.65 ± 0.14 | 0.65 ± 0.14 | Agrees, but it is a lower limit |
+
+- **Why too low:** Hα falls on a skyline, which was masked. The flux is the integral of a Gaussian fitted to the rest of the line, and [NII] 6584 shows that the real profile is double-peaked (Fig. 6). The spectrum is from Keck/DEIMOS, through a 1.0″ slit. The paper mentions no correction for slit losses.
+- **Extinction:** IRSA gives E(B-V) = 0.0788 at the host (the sheet has 0.079). With the extinction curve of the Repo, Hα at 8947 Å goes up by a factor 1.117, to **1.907e-16 ± 4.1e-17**.
+- **How the paper gets 0.65:** I get 0.645 from the uncorrected flux, with the relation of Kennicutt et al. (1994), 7.9e-42 × L(Hα). So the published SFR has no correction for dust, and it is for a Salpeter IMF.
+- **What the build would compute:** 0.45 ± 0.10 from the corrected flux, because the Repo uses a Chabrier IMF (× 0.63).
+- **Not in the sheet:** the paper shows [NII] 6584 in Fig. 6, but gives no flux for it.
+
+#### Rajwade2024: questions
+
+- **QI28. Ingest Hα as 1.907e-16 ± 4.1e-17, corrected with E(B-V) = 0.0788?** I recommend yes, with the measured error. The Repo has no lower limits on line fluxes: 20191228A, whose SFR is a lower limit, also keeps the measured error on its Hα.
+>A. Yes, do so
+
+- **QI29. Which SFR for 20220717A?** In both cases it is marked as a lower limit (error −998).
+  - **(a) Computed by the build: > 0.45.** I recommend this one. It has the IMF and the extinction correction of the other SFRs that the build computes. The published 0.65 is higher only because of its IMF, so it is not a safe lower limit next to them. It needs `Spec_scaled` = False for this host in `public_hosts.csv`, as for 20191228A, and no `rajwade2024_derived.csv`. That flag stands for slit losses, which fits here too, but the main reason is the masked line.
+  - **(b) Published: > 0.65,** in a new `rajwade2024_derived.csv`. It would replace the computed value, and it would not match the Hα flux in the same JSON.
+>A. Let's go with the published value.  It is unfortunate the SFR is IMF dependent..
+
+#### Rajwade2024: answers to prompt 7.4 (2026-12-31, Claude Opus 5.6)
+
+**The trial is clean.** 20220717A passes the audit. It gets an Hα flux and an SFR, and no other value changes. There are no new questions.
+
+| Key | Value | Error | Table |
+|---|---|---|---|
+| `Halpha` (erg/s/cm²) | 1.907e-16 | 4.13e-17 | `rajwade2024_nebular.csv` |
+| `SFR_nebular` (Msun/yr) | 0.65 | −998 (lower limit) | `rajwade2024_derived.csv` |
+
+- **The published SFR is the one in the JSON (QI29).** The build also computes one from Hα, 0.45, and the table then replaces it. So `public_hosts.csv` does not change.
+- **The IMF is not recorded.** 0.65 is for a Salpeter IMF, and the host JSONs have no key that says so. For Chabrier, multiply by 0.63.
+- **Where:** both tables are at the end of `all_refs.csv`.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of 20220717A, without `--no-gdb` | 1 passed. 6 expected changes, 0 unexpected, 0 missing |
+| All 148 hosts, before and after the edit | Only 20220717A differs, by these 6 keys |
+| Offline tests | 78 pass. No new test: both kinds of value are already in other tables |
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -1279,3 +1362,21 @@ For the trial I used copies of the CIGALE and Galfit files of this host, left on
 - **Updated** the four rows of `reconcile_ingest_decisions.csv` to `in table` (`decision` is still blank for you to sign).
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI26 and QI27 are closed, and no question is open.
+
+### Prompt 7.3, Rajwade2024 (2026-12-31, Claude Opus 5.6)
+
+- **Compared** the Hα flux and the SFR of 20220717A with the published PDF (text and Fig. 6): both agree. The paper calls the flux an underestimate, and the SFR a lower limit.
+- **Computed** the SFR again from the flux, the correction for Galactic extinction, and the SFR that the build would give.
+- **Asked** IRSA for E(B-V) at the published position of the host: 0.0788.
+- **Filled in** the two rows of `reconcile_ingest_decisions.csv`.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI28 and QI29.
+
+### Prompt 7.4, Rajwade2024 (2026-12-31, Claude Opus 5.6)
+
+- **Wrote** `rajwade2024_nebular.csv` (Hα, corrected with E(B-V) = 0.0788) and `rajwade2024_derived.csv` (the published SFR, as a lower limit), and their entries in `all_refs.csv`.
+- **Added** 6 rows to `build_expected.csv`, and the two tables to the list in `build_expected.py`.
+- **Built** the host outside the Repo with the command of prompt 7.5: it passes the audit. Built all 148 too: no other host changes. 78 offline tests pass.
+- **Updated** the two rows of `reconcile_ingest_decisions.csv` to `in table` (`decision` is still blank for you to sign).
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI28 and QI29 are closed, and no question is open.

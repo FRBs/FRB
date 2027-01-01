@@ -65,7 +65,7 @@ id,FRB,target_FRB,quantity,sheet_value,sheet_error,sheet_ref,status,target_table
 20220610A:line_Hbeta,20220610A,20220610A,line_Hbeta,2.17e-17,0,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
 20220610A:line_NII6583,20220610A,20220610A,line_NII6583,2e-17,0,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,upper limit
 20220610A:line_OIII5007,20220610A,20220610A,line_OIII5007,2e-17,0,Muller2026,ready to check,muller2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",,,,,"Paper: < 5.3e-17, not 2.0e-17; upper limit"
-20220717A:line_Halpha,20220717A,20220717A,line_Halpha,1.708e-16,3.7e-17,Rajwade2024,ready to check,rajwade2024_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,"Paper: 17.08e-17, not corrected for Galactic extinction: correct it first"
+20220717A:line_Halpha,20220717A,20220717A,line_Halpha,1.708e-16,3.7e-17,Rajwade2024,in table,rajwade2024_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",17.08e-17 +- 3.7e-17 as observed,agrees; likely an underestimate,,,"Section 3.3. Corrected with E(B-V) = 0.0788: 1.907e-16 +- 4.1e-17 (QI28)"
 20220725A:line_Halpha,20220725A,20220725A,line_Halpha,6.587e-15,1.8e-17,Muller2026,ready to check,muller2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",,,,,
 20220725A:line_Hbeta,20220725A,20220725A,line_Hbeta,2.02e-15,3.4e-17,Muller2026,ready to check,muller2026_nebular.csv,Hbeta,"erg/s/cm2, corrected for Galactic extinction",,,,,
 20220725A:line_NII6583,20220725A,20220725A,line_NII6583,4.326e-15,1.9e-17,Muller2026,ready to check,muller2026_nebular.csv,[NII] 6584,"erg/s/cm2, corrected for Galactic extinction",,,,,
@@ -220,7 +220,7 @@ id,FRB,target_FRB,quantity,sheet_value,sheet_error,sheet_ref,status,target_table
 20220105A:SFR_nebular,20220105A,20220105A,SFR_nebular,0.425,0.008,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
 20220529A:SFR_nebular,20220529A,20220529A,SFR_nebular,0.130,,Li2025,PDF needed,li2025_derived.csv,SFR_nebular,Msun/yr,,,,,
 20220610A:SFR_nebular,20220610A,20220610A,SFR_nebular,0.300,,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
-20220717A:SFR_nebular,20220717A,20220717A,SFR_nebular,0.65,0.14,Rajwade2024,ready to check,rajwade2024_derived.csv,SFR_nebular,Msun/yr,,,,,Lower limit in the paper (part of the line is masked): error -998
+20220717A:SFR_nebular,20220717A,20220717A,SFR_nebular,0.65,0.14,Rajwade2024,in table,rajwade2024_derived.csv,SFR_nebular,Msun/yr,0.65 +- 0.14,agrees; a lower limit,,,"Section 3.3. Salpeter IMF, no extinction correction. Error -998. Published value kept (QI29)"
 20220725A:SFR_nebular,20220725A,20220725A,SFR_nebular,3.970,0.01,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
 20220918A:SFR_nebular,20220918A,20220918A,SFR_nebular,0.009,,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,"Paper: < 0.09, not 0.009"
 20221106A:SFR_nebular,20221106A,20221106A,SFR_nebular,0.535,0.008,Muller2026,ready to check,muller2026_derived.csv,SFR_nebular,Msun/yr,,,,,
