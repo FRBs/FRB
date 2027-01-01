@@ -5,10 +5,19 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 85.39031141348048
+        "value": 85.39031141348052
     },
     "DM_ref": "Dong2026",
     "FRB": "FRB20250227A",
+    "RM": {
+        "unit": "rad / m2",
+        "value": 5.08
+    },
+    "RM_err": {
+        "unit": "rad / m2",
+        "value": 0.07
+    },
+    "RM_ref": "Dong2026",
     "coord_ref": "Simha2026",
     "cosmo": "Planck18",
     "dec": 15.223269444,
