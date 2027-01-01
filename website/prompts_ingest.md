@@ -419,7 +419,7 @@ The safest come first: those that add few keys and need no code change. "New" is
 |---|---|---|---|---|---|
 | 1 | Gordon2025 | 18 M* | New: `gordon2025_kband_derived.csv` (17), `gordon2025_derived.csv` (20241027B) | After `gordon2023_photom.csv`, so that any later mass wins | Nothing |
 | 2 | Pastor-Marazuela2026 | z and its type of 20230503E | `public_hosts.csv` | – | Nothing (corrected on 2026-12-31: a photometric redshift gives no offset in kpc, QB3) |
-| 3 | Bhandari2022 | P(O\|x) of 20190614D | `public_hosts.csv` | – | Nothing |
+| 3 | Bhandari2022 | P(O\|x) of 20190614D (2026-12-31: it is for another galaxy, QI16) | `public_hosts.csv` | – | Nothing |
 | 4 | Bhardwaj2024 | 3 SFR | Extend `bhardwaj2024_derived.csv` | No change | Nothing |
 | 5 | Ryder2023, Rajwade2022, Glowacki2024 | 2, 1, 1 | New: one `_derived.csv` each | At the end | Nothing |
 | 6 | McKinven2025 | M*, SFR; RM | New: `mckinven2025_derived.csv`; `FRBs_base.csv` | At the end | Nothing |
@@ -688,6 +688,39 @@ The two agree within their errors. The paper has no spectroscopic redshift of th
 
 The 8 keys are `z`, `z_phot` and `z_FRB`, their three errors, `z_type` and `z_ref`. In `build_expected.csv` they replace two old rows, which said that `z` and `z_FRB` (then `NaN`) should go.
 
+#### Bhandari2022: answers to prompt 7.3 (2026-12-31, Claude Opus 5.6)
+
+**Result.** The number is in the paper, but it belongs to another galaxy. I recommend not to ingest it (QI16). No data are changed.
+
+| 20190614D | Sheet | Paper (AJ 163, 69), Table A2 | |
+|---|---|---|---|
+| P(O\|x) | 0.583 | 0.5825 | The number agrees, but the galaxy is not the host in the Repo or in the sheet |
+
+**Two candidate hosts.** Law et al. (2020) found two galaxies near this FRB, A and B, 1.68″ apart. The Repo and the sheet have A as the host. Table A2 has B:
+
+| | Galaxy A (Repo host) | Galaxy B | Table A2 |
+|---|---|---|---|
+| Position (deg) | 65.07380, 73.70636 | 65.07447, 73.70678 | 65.0743, 73.7068 |
+| Distance from the position of Table A2 | 1.68″ | 0.18″ | – |
+| I (observed) | 23.09 ± 0.10 | 24.00 ± 0.18 | 24.01 |
+| Distance from the FRB | 2.22″ | 1.07″ | 1.3″ |
+
+Positions and magnitudes of A and B are from `law2020_photom.ascii` in the Repo. There is no PDF of Law2020 in the papers folder.
+
+- **The paper gives no P(O|x) for A.** The probabilities of all candidates add up to at most 1, so A has at most 0.42.
+- **The papers do not agree on the host.** Heintz2020 has the position, offset and magnitude of A in its Table 1, but its Appendix A.4 says that it adopted J042017.87+734224.4, which is B. Bhandari2022 (Section 3) leaves this FRB out of its sample, because its P(O|x) is low.
+- **Correction:** `prompts_differences.md` called this value "confirmed". That check compared only the number. I have added a note there.
+- **The other 15 rows of Table A2:** 14 positions are within 0.9″ of the Repo host. The other one is 20191001A (1.6″ away), which has two candidates too. Its P(O|x) in the Repo is from Marnoch2026, so nothing follows from this. The one value that the Repo takes from this table (20190523A, 0.8154) is for the right galaxy.
+
+#### Bhandari2022: questions
+
+- **QI16. Leave P(O|x) of 20190614D blank?** I recommend yes. With 0.583 the website would give galaxy A a probability that was computed for B. Then this paper has nothing to ingest, and needs no prompts 7.4 and 7.5.
+>A. Agreed, leave it out
+
+- **QI17. Keep galaxy A as the host?** B has the higher P(O|x), and is closer to the FRB. But the redshift, the photometry and the stellar mass in the Repo are all those of A, and so is the host position in the sheet. I recommend to keep A for now, and to ask the authors: I added question 6 to `questions_to_ask.md`. To change to B, the host would have to be rebuilt as a whole. The Repo still has old values for B (`frb/data/Galaxies/190614/G190614_B.json`).
+>A.  Agreed, keep A for now.  This putative host is too uncertain to consider further.
+No need to ask the authors.
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -782,3 +815,12 @@ The 8 keys are `z`, `z_phot` and `z_FRB`, their three errors, `z_type` and `z_re
 - **Updated** the two rows of `reconcile_ingest_decisions.csv` to `in table` (`decision` is still blank for you to sign), and question 5 of `questions_to_ask.md`.
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI14 and QI15 are closed, and no question is open.
+
+### Prompt 7.3, Bhandari2022 (2026-12-31, Claude Opus 5.6)
+
+- **Compared** the P(O|x) of 20190614D with Table A2 of the published PDF: the number agrees (0.5825), but it is for galaxy B of Law2020, and the host in the Repo and in the sheet is galaxy A.
+- **Compared** the positions of all 16 rows of Table A2 with the Repo hosts: only 20190614D and 20191001A are more than 0.9″ away.
+- **Filled in** the row of `reconcile_ingest_decisions.csv`, and added question 6 to `questions_to_ask.md`.
+- **Corrected** the plan (7.2) and one line of `prompts_differences.md`, which called the value "confirmed".
+- **Changed** no data, no code and no JSON.
+- **Open:** QI16 and QI17.

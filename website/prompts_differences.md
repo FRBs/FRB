@@ -878,7 +878,7 @@ Where possible, we will adopt the literature values.
    | 20220610A | 1 | 1.0000 (Shannon2025); 100% (Muller2026) |
    | 20230526A | 0.9999741496 | 0.9970 (Shannon2025); 99.99% (Muller2026) |
 
-3. **Blank in the Repo, with a value in the sheet:** 20190614D 0.583 (confirmed: 0.5825 in Bhandari2022, Table A2), 20240312D 0.990 (Jahns-Schindler2026), 20190425A 0.790 (Bhardwaj2024a), 20181030A 1.000 (Bhardwaj2021b) and 20210603A 1.000 (no reference). Do not ingest the last three without a check: the Repo notes say that Bhardwaj2024a and Bhardwaj2021b did not run PATH.
+3. **Blank in the Repo, with a value in the sheet:** 20190614D 0.583 (0.5825 in Bhandari2022, Table A2; corrected on 2026-12-31: that row is for the other candidate galaxy, see QI16 in `prompts_ingest.md`), 20240312D 0.990 (Jahns-Schindler2026), 20190425A 0.790 (Bhardwaj2024a), 20181030A 1.000 (Bhardwaj2021b) and 20210603A 1.000 (no reference). Do not ingest the last three without a check: the Repo notes say that Bhardwaj2024a and Bhardwaj2021b did not run PATH.
 4. **Small differences that need a PDF:** 20171020A (0.9845; sheet 0.980, Lee-Waddell2023), 20190417A (1.0; sheet 0.995, Ibik2024a), 20190520B (0.9984; sheet 1.000, Niu2022), 20220529A (0.999 from Li2025; sheet 0.990 from Dong2026).
 5. **No action:**
    - All 30 Sharma2024 hosts agree with the paper exactly; the sheet has rounded values.

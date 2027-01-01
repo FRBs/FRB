@@ -9,6 +9,7 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 | 3 | A. Gordon, R. Shannon, L. Marnoch | HAWK-I Ks of 20230526A, 20230708A and 20240310A, and the stellar masses from them | The stellar mass of 20230526A, which is left out (QI12 in `prompts_ingest.md`), and the three Ks magnitudes, which stay in the JSONs for now (QI13) |
 | 4 | A. Gordon | Errors of the stellar masses in Gordon2025 | Nothing: the masses go in with an error of 0.3 dex, and are revised if needed |
 | 5 | I. Pastor-Marazuela | The photometric redshift of 20230503E | Nothing: 0.32 ± 0.15 goes in (QI14 in `prompts_ingest.md`), and is revised if needed |
+| 6 | S. Bhandari, K. Aggarwal, C. Law | Which galaxy is the host of 20190614D, and its P(O\|x) | P(O\|x) of 20190614D, which stays blank, and the choice of the host (QI16 and QI17 in `prompts_ingest.md`) |
 
 ## 1. The sign of the DSA-110 RMs
 
@@ -91,5 +92,23 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 >
 > 1. Where does 0.32 ± 0.15 come from, and which of the two values should we use?
 > 2. Is there a spectroscopic redshift by now?
+
+**Answer:**
+
+## 6. The host galaxy of FRB 20190614D
+
+**For:** Shivani Bhandari, Kshitij Aggarwal, Casey Law. **Status:** not asked.
+
+> Law et al. (2020, ApJ 899, 161) gives two candidate hosts for FRB 20190614D:
+>
+> | Galaxy | Name | I (observed) |
+> |---|---|---|
+> | A | J042017.71+734222.9 | 23.09 |
+> | B | J042017.87+734224.4 | 24.00 |
+>
+> Table A2 of Bhandari et al. (2022, AJ 163, 69) has P(O|x) = 0.5825 for this FRB. Its position (65.0743, 73.7068) and magnitude (24.01) are those of galaxy B. The FRB Repo has galaxy A as the host, as in Table 1 of Heintz et al. (2020, ApJ 903, 152). But Appendix A.4 of that paper says that it adopted galaxy B.
+>
+> 1. What was P(O|x) for galaxy A in the same PATH run?
+> 2. Which of the two should the Repo have as the host?
 
 **Answer:**
