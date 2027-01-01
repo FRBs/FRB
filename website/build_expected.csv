@@ -775,6 +775,18 @@ host,20121102A,redshift.z_ref,references: new keys,add,,"""Tendulkar2017""",exac
 host,20121102A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20171020A,coord_ref,references: new keys,add,,"""LeeWaddell2023""",exact,3.3,prompt 3.3: new key
 host,20171020A,dec,position,change,-19.586,-19.585280555555553,exact,,decision 20171020A:host_position
+host,20171020A,derived.Mstar,derived quantity,change,900000000.0,436500000.0,exact,,"prompt 7.4: Lee-Waddell2023 (QI48, QI49)"
+host,20171020A,derived.Mstar_err,derived quantity,remove,500000000.0,,exact,,"prompt 7.4: Lee-Waddell2023 (QI48, QI49)"
+host,20171020A,derived.Mstar_loerr,derived quantity,add,,127000000.0,exact,,"prompt 7.4: Lee-Waddell2023 (QI48, QI49)"
+host,20171020A,derived.Mstar_ref,references: codes,change,"""Mahony2018""","""LeeWaddell2023""",exact,,"prompt 7.4: Lee-Waddell2023 (QI48, QI49)"
+host,20171020A,derived.Mstar_uperr,derived quantity,add,,31200000.0,exact,,"prompt 7.4: Lee-Waddell2023 (QI48, QI49)"
+host,20171020A,derived.SFR_photom,derived quantity,add,,0.09,exact,,"prompt 7.4: Lee-Waddell2023 (QI48, QI49)"
+host,20171020A,derived.SFR_photom_err,derived quantity,add,,0.01,exact,,"prompt 7.4: Lee-Waddell2023 (QI48, QI49)"
+host,20171020A,derived.SFR_photom_ref,references: codes,add,,"""LeeWaddell2023""",exact,,"prompt 7.4: Lee-Waddell2023 (QI48, QI49)"
+host,20171020A,derived.Z_gas,derived quantity,add,,0.5754,exact,,"prompt 7.4: Lee-Waddell2023 (QI48, QI49)"
+host,20171020A,derived.Z_gas_loerr,derived quantity,add,,0.0626,exact,,"prompt 7.4: Lee-Waddell2023 (QI48, QI49)"
+host,20171020A,derived.Z_gas_ref,references: codes,add,,"""LeeWaddell2023""",exact,,"prompt 7.4: Lee-Waddell2023 (QI48, QI49)"
+host,20171020A,derived.Z_gas_uperr,derived quantity,add,,0.0702,exact,,"prompt 7.4: Lee-Waddell2023 (QI48, QI49)"
 host,20171020A,offsets.ang_avg,offset,change,1472.1021973421582,1474.9788132540818,exact,,follows the host position
 host,20171020A,offsets.ang_avg_err,offset,change,772.1752361305679,773.1253541971802,exact,,follows the host position
 host,20171020A,offsets.ang_best,offset,change,1108.5567261322196,1113.0336262624824,exact,,follows the host position

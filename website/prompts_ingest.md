@@ -604,6 +604,46 @@ Expected (d): `Promoted: 11`; then 9 host JSONs, 2 FRB JSONs and the report; the
 
 Do not run the audit again after the commit.
 
+**Lee-Waddell2023** (1 host, 20171020A). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first, with the new table `leewaddell2023_derived.csv`, and commit any other build (Dong2026 and Dial2026 too) before starting this one.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build into its own staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/leewaddell2023
+ls $FRB_STAGE
+frb_build Hosts --frb 20171020A --options skip_surveys --out_path $FRB_STAGE
+ls $FRB_STAGE
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names 20171020A
+```
+
+Expected:
+- (a) Nothing from `git status`. This host needs no CIGALE, pPXF or Galfit file.
+- (b) `ls` says that the folder does not exist; then `All done!`, and `FRB20171020A_host.json`.
+- (c) `1 JSONs: 1 passed`. It also says that the FRB JSON is not built: that is right, because it does not change. The report `website/build_reports/leewaddell2023.md` has 12 expected changes, and 0 unexpected and missing. **If the JSON does not pass, do not promote.** Commit and push the report only, and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names 20171020A --promote
+git status --short
+git diff -- frb/data
+
+# (e) Commit and push
+git add frb/data/Galaxies website/build_reports/leewaddell2023.md
+git commit -m "Stellar mass, SFR and Z_gas of 20171020A (Lee-Waddell2023)"
+git push
+```
+
+Expected (d): `Promoted: 1`; then only the host JSON and the report. The diff has the new mass, `SFR_photom` and `Z_gas`, and perhaps the last digits of some offsets, by rounding. To undo (d) before the commit: `git restore frb/data/Galaxies`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -1622,6 +1662,79 @@ For 20250227A and 20250515A the lines give 10 and 6 times less than the fit. Sta
 - **QI46. The nebular SFR of 20220529A from Li2025.** The sheet has 0.130, and it waits for the PDF of Li2025. The build now computes 0.354 from the lines of Dong2026, with A_V = 1.96. If I ingest the 0.130 later, it replaces the 0.354. I recommend to drop it, as for the published SFRs of Muller2026 and Ibik2024 (QI31, QI37). Then the PDF of Li2025 is not needed any more.
 >A. Yes, drop the Li2025 value. (Given in the chat, 2027-01-01)
 
+#### Lee-Waddell2023: answers to prompt 7.3 (2027-01-01, Claude Opus 5.6)
+
+**Result.** The nine line "fluxes" of 20171020A in the sheet are not fluxes, and I recommend to drop them (QI47). The SFR and the metallicity agree with the paper. The PDF is the published version (PASA 40, e029, 10.1017/pasa.2023.27). No data are changed.
+
+**1. The lines are ratios.** Table 7 gives "dereddened line fluxes (Hβ=100)", for three H II regions. The sheet has the numbers of region A, which is close to the nucleus, multiplied by 1e-17. So its Hβ is 1e-15, but the paper gives no flux in erg/s/cm² for any line.
+
+| Line | Table 7, region A (Hβ = 100) | Sheet (erg/s/cm²) |
+|---|---|---|
+| [OII] 3726 | 109.4 | 1.094e-15, as "[OII]" |
+| [OII] 3729 | 157.3 | – |
+| Hβ | 100.0 | 1e-15 |
+| [OIII] 4959 | 152.9 | 1.529e-15 |
+| [OIII] 5007 | 449.0 | 4.49e-15 |
+| [NII] 6548 | 4.7 | 4.7e-17 |
+| Hα | 285.7 | 2.857e-15 |
+| [NII] 6584 | 13.9 | 1.39e-16 |
+| [SII] 6716 | 18.3 | 1.83e-16 |
+| [SII] 6731 | 15.9 | 1.59e-16 |
+
+- **The numbers agree, but the unit is invented.** The Hα of the sheet would give an SFR of 0.0025. The JSON has 0.13, from Mahony2018.
+- **All dust is already removed,** also that of the host: Hα/Hβ was set to 2.86. The lines of the Repo are corrected for the Milky Way only. The build would compute `AV_nebular` = 0, although the paper finds dust (c(Hβ) = 0.375 in region A).
+- **They are one region, not the galaxy.** The slit is 1″ wide, on a host that is 37 Mpc away.
+- **[OII] in the sheet is only the 3726 line.** The sum of the doublet is 266.7. The plan had assumed a sum (QI7).
+
+**2. The other two values agree.**
+
+| Quantity | Sheet | Paper |
+|---|---|---|
+| SFR (M☉/yr) | 0.09 ± 0.01 | 0.09 ± 0.01, Section 3.6 |
+| log(Z/Z☉) | −0.24 ± 0.05 | 12+log(O/H) = 8.45 ± 0.05 in region A, Table 7 |
+
+- **SFR:** it is from a fit of the photometry with ProSpect. This is not the Prospector code. `SFR_SED` in the Repo is for Prospector.
+- **Metallicity:** it is from the R23 ratio, with the calibration of Kobulnicky & Kewley (2004). I get 8.40 to 8.48 again from the ratios, so the paper's calculation is right. But this calibration gives higher values than others. From the same lines I get 8.24 with O3N2 as in Dong2026, and 8.25 from the electron temperature ([OIII] 4363). Region B has 8.43 ± 0.02.
+
+**3. The stellar mass.** It is not among the values to ingest, because the Repo has one: 9e8 ± 5e8 (Mahony2018), which is 8.95 in log. Lee-Waddell2023 has 8.64 +0.03 −0.15, from the same fit as the SFR, and about 8.5 from the colour. The sheet has 8.6 ± 0.15.
+
+#### Lee-Waddell2023: questions
+
+- **QI47. Drop the nine lines?** I recommend yes. The JSONs have fluxes in erg/s/cm², and these cannot be converted.
+>A. Agreed, drop them.
+
+- **QI48. The SFR of 0.09, and the stellar mass.**
+  - **(a) Ingest the SFR as `SFR_photom`, and replace `Mstar` by 8.64 +0.03 −0.15.** I recommend this one. Both are from the same fit, which uses photometry from GALEX to WISE. You chose the newer mass for 20220529A too (QI42). It changes a value that is in the JSON now.
+  - **(b) Ingest the SFR only,** and keep the mass of Mahony2018.
+
+  In both cases `SFR_nebular` stays 0.13 (Mahony2018).
+>A. Use (a)
+
+- **QI49. `Z_gas` from 8.45 ± 0.05?** I recommend yes, as published: it is the value for the region at the nucleus, and the JSON has none. The method is 0.2 dex higher than that of Dong2026 and Muller2026, and I would say so in the comment on `Z_gas` in `defs.py`.
+>A. Ok, do so.
+
+#### Lee-Waddell2023: answers to prompt 7.4 (2027-01-01, Claude Opus 5.6)
+
+**The trial is clean.** The host JSON of 20171020A passes the audit, with 12 expected changes. There are no new questions.
+
+| Quantity | Before | After |
+|---|---|---|
+| `Mstar` (M☉) | 9e8 ± 5e8, Mahony2018 | 4.365e8 +0.31e8 −1.27e8, LeeWaddell2023 |
+| `SFR_photom` (M☉/yr) | – | 0.09 ± 0.01, LeeWaddell2023 |
+| `Z_gas` (linear, Z☉) | – | 0.575 +0.070 −0.063, LeeWaddell2023 |
+| `SFR_nebular`, `M_r` | Mahony2018 | no change |
+
+- **The table** is `leewaddell2023_derived.csv`, at the end of `all_refs.csv`. So its mass wins over the one in `mahony2018_derived.csv`, which stays as it is.
+- **The reference** is written `LeeWaddell2023`, as in the other files of the Repo.
+- **The nine lines** are dropped (QI47).
+- **`defs.py`:** the comments on `Mstar`, `SFR_photom` and `Z_gas` now name this paper and its methods.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of the host, without `--no-gdb` | 1 passed. 12 expected changes, 0 unexpected, 0 missing |
+| All 148 hosts, before and after the edit | Only this one differs |
+| Offline tests | 79 pass. No new test: the table has no new kind of value |
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -1883,3 +1996,21 @@ For 20250227A and 20250515A the lines give 10 and 6 times less than the fit. Sta
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI41 to QI45 are closed.
 - **QI46** is answered: the nebular SFR of 20220529A from Li2025 is `drop` in `reconcile_ingest_decisions.csv`. No question is open.
+
+### Prompt 7.3, Lee-Waddell2023 (2027-01-01, Claude Opus 5.6)
+
+- **Compared** the 11 sheet values with the published PDF, with Table 7 on the page image. The SFR and the metallicity agree. The nine lines are ratios to Hβ = 100 of one H II region, and not fluxes.
+- **Computed** the metallicity of region A again: the same as in the paper with its method, and 0.2 dex lower with two others.
+- **Filled in** the 11 rows of `reconcile_ingest_decisions.csv`.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI47 to QI49.
+
+### Prompt 7.4, Lee-Waddell2023 (2027-01-01, Claude Opus 5.6)
+
+- **Wrote** `leewaddell2023_derived.csv`, and its entry in `all_refs.csv`.
+- **Added** 12 rows to `build_expected.csv`, and the table to `build_expected.py`.
+- **Built** the host outside the Repo with the command of prompt 7.5: it passes the audit. Built all 148 too: no other host changes. 79 offline tests pass.
+- **Updated** three comments in `defs.py`.
+- **Updated** the 11 rows of `reconcile_ingest_decisions.csv`: 2 are `in table`, and the 9 lines are `drop`. Added a row for the stellar mass.
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI47 to QI49 are closed, and no question is open.

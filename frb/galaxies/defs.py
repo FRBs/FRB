@@ -309,6 +309,7 @@ valid_derived_photom = [
                       #   Prospector -- Gordon2023, Bhardwaj2021b, Michilli2023, Ibik2024a,
                       #     Moroianu2025, Ravi2023, Bhardwaj2025, Eftekhari2024, Caleb2026,
                       #     Sharma2024, Gordon2025, Gordon2024, Muller2026, Dong2026
+                      #   ProSpect (not Prospector) -- LeeWaddell2023
                       #   pPXF -- Rajwade2022
                       #   g-r color and r-band luminosity -- McKinven2025
                       #   A method suffix on the ref overrides this list,
@@ -327,7 +328,8 @@ valid_derived_photom = [
     'AV_old',          # Dust attenuation of old stellar light; magnitudes; Prospector
     'age_mass',        # Mass-weighted age (Gyr) from CIGALE (or Prospector if Gordon2023)
     'SFR_SED',         # 0-100 Myr integrated SFR in Msun/yr; Prospector
-    'SFR_photom',      # SFR in Msun/yr from photometry; CIGALE (or SDSS+WISE fit if Chang2015)
+    'SFR_photom',      # SFR in Msun/yr from photometry; CIGALE (or SDSS+WISE fit if Chang2015,
+                      #   or ProSpect if LeeWaddell2023)
     'SFR_radio',       # SFR in Msun/yr from radio photometry
     'lg_sSFR',          # log of 0-100 Myr integrated specific SFR in yr ^-1; Prospector
     'EBV_photom',      # E(B-V) from photometry; CIGALE
@@ -336,7 +338,9 @@ valid_derived_photom = [
     'Z_spec',          # Metallicity from spectra; pPXF
     'Z_stellar',        # Stellar metallicity; Prospector
     'Z_gas'            # Gas-phase metallicity, linear in Zsun; Prospector (or strong lines if
-                      #   Muller2026 or Dong2026, with 12+log(O/H) = 8.69 for the Sun)
+                      #   Muller2026, Dong2026 or LeeWaddell2023, with 12+log(O/H) = 8.69 for
+                      #   the Sun). LeeWaddell2023 uses R23 (Kobulnicky & Kewley 2004) in one HII
+                      #   region, which gives about 0.2 dex more than the O3N2 of Dong2026
     ]
 
 valid_derived_nebular = [
