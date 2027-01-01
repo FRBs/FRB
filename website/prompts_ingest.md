@@ -116,7 +116,7 @@ So no build in this doc needs the survey servers (NOIRLab, Pan-STARRS, SDSS). A 
 - **Git:** Xavier runs all git write commands. Claude may run read-only git and `gh` commands, and opens the PR only when asked.
 - **JSONs in the Repo:** Claude does not write them, on either machine. It writes to staging, and Xavier runs the promote step.
 - **Tables:** Claude edits `FRBs_base.csv`, `public_hosts.csv` and the literature tables only in a prompt that says so.
-- **Papers:** a value is taken only from a paper that Claude has read, in its published version. The only exceptions are Dong2026 and Dial2026, which are read on arXiv and may be revised later (QI5). The RMs of Verdi2026 wait for the answer on their sign (QI6). No ATels (QI11).
+- **Papers:** a value is taken only from a paper that Claude has read, in its published version. The only exceptions are Dong2026 and Dial2026, which are read on arXiv and may be revised later (QI5), and the RM of 20221022A, which is from the preprint of McKinven2025 (QI23). The RMs of Verdi2026 wait for the answer on their sign (QI6). No ATels (QI11).
 - **Questions for authors** are collected in `website/questions_to_ask.md`. Xavier sends them.
 
 ## Prompts
@@ -356,6 +356,47 @@ git push
 ```
 
 Expected (d): `Promoted: 3`; then only the three host JSONs and the report. The diff has the new keys in `derived`, and the last digits of some offsets and magnitudes, by rounding. To undo (d) before the commit: `git restore frb/data/Galaxies`.
+
+Do not run the audit again after the commit.
+
+**McKinven2025** (20221022A: its FRB JSON and its host JSON). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first, and commit any other build before starting this one.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build both JSONs into one staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/mckinven2025
+ls $FRB_STAGE
+frb_build FRBs --frb 20221022A --out_path $FRB_STAGE
+frb_build Hosts --frb 20221022A --options skip_surveys --out_path $FRB_STAGE
+ls $FRB_STAGE
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names 20221022A
+```
+
+Expected:
+- (a) Nothing from `git status`.
+- (b) The first `ls` says that the folder does not exist; then `All done!` twice; then `FRB20221022A.json` and `FRB20221022A_host.json`.
+- (c) `2 JSONs: 2 passed`. The report `website/build_reports/mckinven2025.md` has 12 expected changes (5 for the FRB, 7 for the host), and 0 unexpected and missing. If anything else appears, stop and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names 20221022A --promote
+git status --short
+git diff -- frb/data
+
+# (e) Commit and push
+git add frb/data/FRBs/FRB20221022A.json frb/data/Galaxies/20221022A/FRB20221022A_host.json website/build_reports/mckinven2025.md
+git commit -m "RM, stellar mass and SFR of 20221022A (McKinven2025)"
+git push
+```
+
+Expected (d): `Promoted: 2`; then only the two JSONs and the report. The diff has the RM in the FRB JSON, the new `derived` section in the host JSON, and the last digits of some offsets, by rounding. To undo (d) before the commit: `git restore frb/data`.
 
 Do not run the audit again after the commit.
 
@@ -920,6 +961,55 @@ I read Gordon2024 in its arXiv version (2311.10815), only for this comparison. T
 
 The laptop does not have the pPXF file of 20201123A. For the trial I made a stand-in from the values in its JSON; the build on `profx` reads the real one.
 
+#### McKinven2025: answers to prompt 7.3 (2026-12-31, Claude Opus 5.6)
+
+**Result.** The published paper (Nature 637, 43) has all three quantities of 20221022A, but only as approximate values without errors. The mass and the SFR of the sheet agree with it. The RM of the sheet, with its two decimals and its error, is from the preprint. No data are changed.
+
+| Quantity | Sheet | Published paper, Table 1 | |
+|---|---|---|---|
+| RM (rad/m²) | −40.39 ± 0.03 | ~−40, no error | Agrees when rounded. The preprint (arXiv 2402.09304) has −40.39 (+0.03, −0.02) |
+| log M* | 9.6 ± 0.90 | ~9.6, no error | The value agrees; the error is not in the paper or in the preprint |
+| SFR (Msun/yr) | 0.47 ± 0.05 | ~0.47, no error | The value agrees; the error is not in the paper or in the preprint. It is from the radio continuum (NVSS, 1.4 GHz), not from the SED |
+
+**RM.** The preprint has the precise value both in the text and in its Table 1. In both places the published version has "about −40". It does not say why.
+
+**Check of the other two.** I computed both again from the numbers in the Methods:
+- **SFR:** 1.5 ± 0.3 mJy at 65.2 Mpc gives 0.48 ± 0.10. The error is only that of the flux density.
+- **Mass:** the (g−r) relation of the paper gives 9.54 for its r = 15.30, and 9.62 for r = 15.1 ± 0.3, the other value in its Methods. Both include the Galactic extinction (E(B−V) = 0.21, from the sheet). The error of the magnitude alone is 0.12 dex.
+
+**Also in the paper:** g = 15.7 ± 0.2 and r = 15.1 ± 0.3, measured with the bright star masked. The JSON has no photometry for this host, and the sheet does not list these magnitudes.
+
+#### McKinven2025: questions
+
+- **QI23. Which RM?** I recommend −40 with no error, and `RM_ref` = `McKinven2025`. This follows your rule that values come from the published version. The build accepts an RM without an error, but this would be the only one: the 67 RMs in `FRBs_base.csv` all have one. The other option is −40.39 ± 0.03 from the preprint, as an exception like those of QI5. You are a coauthor, so you may know why the decimals were removed.
+>A. Let us take the value from the preprint
+
+- **QI24. Error of the stellar mass?** I recommend 9.6 ± 0.3 dex, set by us, as you chose for Gordon2025. The 0.90 of the sheet has no source. The other option is no error (−999).
+>A. Use 9.6 ± 0.3 dex
+
+- **QI25. SFR: 0.47 ± 0.10 as `SFR_radio`?** I recommend yes. The 0.10 is the error of the NVSS flux density, which the paper gives, carried over to the SFR by us. The other option is no error (−999).
+>A. Yes, use 0.47 ± 0.10 as `SFR_radio`
+
+#### McKinven2025: answers to prompt 7.4 (2026-12-31, Claude Opus 5.6)
+
+**The trial is clean.** The FRB JSON and the host JSON of 20221022A pass the audit, and no other value changes. There are no new questions.
+
+| Quantity | Value | Where | Source |
+|---|---|---|---|
+| RM | −40.39 ± 0.03 rad/m² | `FRBs_base.csv` | The preprint, arXiv 2402.09304 (QI23) |
+| `Mstar` | log M* = 9.6 ± 0.3 dex | `mckinven2025_derived.csv` (new) | The paper; the error is set by us (QI24) |
+| `SFR_radio` | 0.47 ± 0.10 Msun/yr | `mckinven2025_derived.csv` (new) | The paper; the error is from its flux density (QI25) |
+
+- **Error of the RM:** the preprint has +0.03 and −0.02. `FRBs_base.csv` has one column for the error, so I used the larger, as the sheet does.
+- **Reference of the RM:** `RM_ref` = `McKinven2025`, the same code as for the published paper. That version gives only "about −40", so a reader will not find the decimals there. I added this exception to the rule on papers in the Context.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of the 2 JSONs, without `--no-gdb` | 2 passed. 12 expected changes, 0 unexpected, 0 missing |
+| All 236 FRBs, compared with the JSONs in the Repo | Only 20221022A differs |
+| All 148 hosts, before and after the edit | Only 20221022A differs |
+| Offline tests | 78 pass. No new test: the values are of known kinds |
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -1062,3 +1152,23 @@ The laptop does not have the pPXF file of 20201123A. For the trial I made a stan
 - **Ran** `reconcile_website.py` by mistake, and put its three output files back as they were.
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI20, QI21 and QI22 are closed, and no question is open.
+
+### Prompt 7.3, McKinven2025 (2026-12-31, Claude Opus 5.6)
+
+- **Compared** the three values of 20221022A with the published PDF: the mass and the SFR agree, and the RM agrees only when rounded.
+- **Found** the RM of the sheet in the preprint. The published paper gives only "about −40". The two errors of the sheet on the mass and the SFR have no source.
+- **Computed** the mass and the SFR again from the numbers in the Methods: both are consistent with the paper.
+- **Filled in** the three rows of `reconcile_ingest_decisions.csv`.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI23, QI24 and QI25.
+
+### Prompt 7.4, McKinven2025 (2026-12-31, Claude Opus 5.6)
+
+- **Added** the RM of 20221022A to `FRBs_base.csv`, from the preprint (QI23). Only this row changes.
+- **Wrote** `mckinven2025_derived.csv` and its entry in `all_refs.csv`.
+- **Added** 12 rows to `build_expected.csv`. `build_expected.py` now has a list of the ingested RMs too, for the `source` column.
+- **Updated** the list of mass references in `defs.py` (a comment), and the rule on papers in the Context.
+- **Built** both JSONs outside the Repo with the commands of prompt 7.5: both pass the audit. Built all 236 FRBs and all 148 hosts too: nothing else changes. 78 offline tests pass.
+- **Updated** the three rows of `reconcile_ingest_decisions.csv` to `in table` (`decision` is still blank for you to sign).
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI23, QI24 and QI25 are closed, and no question is open.

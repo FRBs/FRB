@@ -143,7 +143,7 @@ id,FRB,target_FRB,quantity,sheet_value,sheet_error,sheet_ref,status,target_table
 20200223B:RM,20200223B,20200223B,RM,70.4,0.4,Ng2024,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
 20220529A:RM,20220529A,20220529A,RM,-0.4,22.6,Dong2026,ready to check,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"arXiv v1, allowed by QI5; check again when published"
 20220912A:RM,20220912A,20220912A,RM,0.6,0.1,McKinven2022,drop,,,,,,reject,JXP,No ATels (QI11)
-20221022A:RM,20221022A,20221022A,RM,-40.39,0.03,McKinven2025,ready to check,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20221022A:RM,20221022A,20221022A,RM,-40.39,0.03,McKinven2025,in table,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,about -40,"agrees when rounded; decimals and error are not in the published paper",,,"Table 1. -40.39 (+0.03, -0.02) is in the preprint, arXiv 2402.09304. That value is used (QI23)"
 20221113A:RM,20221113A,20221113A,RM,-14.35,10.53,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
 20221116A:RM,20221116A,20221116A,RM,74.04,11.55,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
 20230124A:RM,20230124A,20230124A,RM,1084.47,12.93,Verdi2026,wait: RM sign,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,"Do not ingest yet (QI6): the sign is question 1 of questions_to_ask.md. The sheet has the sign as printed, opposite to Sherman2024"
@@ -168,7 +168,7 @@ id,FRB,target_FRB,quantity,sheet_value,sheet_error,sheet_ref,status,target_table
 20220610A:logMstar,20220610A,20220610A,logMstar,10,0.10,Ryder2023,drop,ryder2023_derived.csv,Mstar,"Msun, linear",9.98 +0.14 -0.07,"number agrees, but it is for three galaxies",reject,JXP,"Table 1. The host in the Repo is G1 only. The table has 9.69 +- 0.11 from Gordon2024 instead (QI22)"
 20220725A:logMstar,20220725A,20220725A,logMstar,11.26,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",11.26,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
 20220918A:logMstar,20220918A,20220918A,logMstar,9.85,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",9.85,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
-20221022A:logMstar,20221022A,20221022A,logMstar,9.6,0.90,McKinven2025,ready to check,mckinven2025_derived.csv,Mstar,"Msun, linear",,,,,"Paper: about 9.6, no error found; the 0.90 of the sheet is not explained"
+20221022A:logMstar,20221022A,20221022A,logMstar,9.6,0.90,McKinven2025,in table,mckinven2025_derived.csv,Mstar,"Msun, linear","about 9.6, no error",value agrees; error not in the paper,,,"Table 1 and Methods. The 0.90 of the sheet has no source. Error of 0.3 dex set by JXP (QI24)"
 20221106A:logMstar,20221106A,20221106A,logMstar,11.27,,Gordon2025,in table,gordon2025_kband_derived.csv,Mstar,"Msun, linear",11.27,agrees,,,Error of 0.3 dex set by JXP; the paper gives none
 20230526A:logMstar,20230526A,20230526A,logMstar,10.73,,Gordon2025,wait: HAWK-I Ks,gordon2025_kband_derived.csv,Mstar,"Msun, linear",10.73,"agrees, but the value is doubtful",,,"From Ks = 17.14 of Shannon2025; VISTA has Ks = 19.08, which gives 9.96 (QI12)"
 20230708A:logMstar,20230708A,20230708A,logMstar,7.97,0.09,Muller2026,ready to check,muller2026_derived.csv,Mstar,"Msun, linear",,,,,
@@ -202,7 +202,7 @@ id,FRB,target_FRB,quantity,sheet_value,sheet_error,sheet_ref,status,target_table
 20220529A:SFR_SED,20220529A,20220529A,SFR_SED,0.87,0.60,Dong2026,ready to check,dong2026_derived.csv,SFR_SED,Msun/yr,,,,,"arXiv v1, allowed by QI5; check again when published"
 20220610A:SFR_SED,20220610A,20220610A,SFR_SED,0.42,0.80,Ryder2023,drop,ryder2023_derived.csv,SFR_SED,Msun/yr,0.42 +0.83 -0.37,"number agrees, but it is for three galaxies",reject,JXP,"Table 1. The host in the Repo is G1 only. The table has 1.67 (+2.41, -0.95) from Gordon2024 instead (QI22)"
 20220912A:SFR_SED,20220912A,20220912A,SFR_SED,0.1,0.10,Ravi2023b,PDF needed,ravi2023b_derived.csv,SFR_SED,Msun/yr,,,,,
-20221022A:SFR_SED,20221022A,20221022A,SFR_SED,0.47,0.05,McKinven2025,ready to check,mckinven2025_derived.csv,SFR_radio,Msun/yr,,,,,"From NVSS 1.4 GHz, about 0.47: column SFR_radio. No error in the paper"
+20221022A:SFR_SED,20221022A,20221022A,SFR_SED,0.47,0.05,McKinven2025,in table,mckinven2025_derived.csv,SFR_radio,Msun/yr,"about 0.47, no error",value agrees; error not in the paper,,,"Table 1 and Methods. From NVSS 1.4 GHz: column SFR_radio. The flux density, 1.5 +- 0.3 mJy, gives +- 0.10 (QI25)"
 20230708A:SFR_SED,20230708A,20230708A,SFR_SED,0.04,0.02,Muller2026,ready to check,muller2026_derived.csv,SFR_SED,Msun/yr,,,,,
 20230718A:SFR_SED,20230718A,20230718A,SFR_SED,1.69,0.5,Glowacki2024,in table,glowacki2024_derived.csv,SFR_radio,Msun/yr,1.69 +0.49 -0.50,agrees,,,"Sect. 3.1. From the radio continuum: column SFR_radio (QI21)"
 20240312D:SFR_SED,20240312D,20240312D,SFR_SED,2,0.06,Jahns-Schindler2026,PDF needed,jahnsschindler2026_derived.csv,SFR_SED,Msun/yr,,,,,

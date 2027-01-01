@@ -70,9 +70,12 @@ INGEST = {'gordon2025_kband_derived.csv': 'prompt 7.4: Gordon2025, K band',
           'bhardwaj2024_derived.csv': 'prompt 7.4: Bhardwaj2024 (QI18, QI19)',
           'rajwade2022_derived.csv': 'prompt 7.4: Rajwade2022 (QI20)',
           'glowacki2024_derived.csv': 'prompt 7.4: Glowacki2024 (QI21)',
-          'gordon2024_derived.csv': 'prompt 7.4: Gordon2024 (QI22)'}
+          'gordon2024_derived.csv': 'prompt 7.4: Gordon2024 (QI22)',
+          'mckinven2025_derived.csv': 'prompt 7.4: McKinven2025 (QI24, QI25)'}
 # Redshifts of the ingest, in public_hosts.csv: host -> source
 INGEST_Z = {'20230503E': 'prompt 7.4: Pastor-Marazuela2026 (QI14)'}
+# RMs of the ingest, in FRBs_base.csv: FRB -> source
+INGEST_RM = {'20221022A': 'prompt 7.4: McKinven2025 (QI23)'}
 
 RTOL = 1e-6      # relative, for all numbers but the coordinates
 DEG_TOL = 1e-8   # degrees, for the coordinates
@@ -419,6 +422,8 @@ def quantity_of(key):
 def frb_source(name, key, old, new, decisions, renamed):
     """(source, needs_code)"""
     head = key.split('.')[0]
+    if head in ('RM', 'RM_err', 'RM_ref') and name in INGEST_RM:
+        return INGEST_RM[name], ''
     if key in ('coord_ref', 'DM_ref', 'RM_ref'):
         return 'prompt 2.1: new key', '2.1'
     if key == 'refs':

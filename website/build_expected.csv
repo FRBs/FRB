@@ -655,6 +655,11 @@ frb,20190418A,coord_ref,references: new keys,add,,"""Bhardwaj2024""",exact,2.1,p
 frb,20190425A,DM_ref,references: new keys,add,,"""Bhardwaj2024""",exact,2.1,prompt 2.1: new key
 frb,20190425A,coord_ref,references: new keys,add,,"""Bhardwaj2024""",exact,2.1,prompt 2.1: new key
 frb,20221022A,DM_ref,references: new keys,add,,"""McKinven2025""",exact,2.1,prompt 2.1: new key
+frb,20221022A,RM.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: McKinven2025 (QI23)
+frb,20221022A,RM.value,RM,add,,-40.39,exact,,prompt 7.4: McKinven2025 (QI23)
+frb,20221022A,RM_err.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: McKinven2025 (QI23)
+frb,20221022A,RM_err.value,RM,add,,0.03,exact,,prompt 7.4: McKinven2025 (QI23)
+frb,20221022A,RM_ref,references: new keys,add,,"""McKinven2025""",exact,,prompt 7.4: McKinven2025 (QI23)
 frb,20221022A,coord_ref,references: new keys,add,,"""McKinven2025""",exact,2.1,prompt 2.1: new key
 frb,20221022A,eellipse.a,ellipse,change,18.0,22.0,exact,,decision 20221022A:FRB_ellipse
 frb,20220529A,DM.value,DM,change,249.4,245.6,exact,,decision 20220529A:DM
@@ -2116,6 +2121,13 @@ host,20190425A,redshift.z_ref,references: new keys,add,,"""Abdurrouf2022""",exac
 host,20190425A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20221022A,coord_ref,references: new keys,add,,"""FRB_IMG""",exact,3.3,prompt 3.3: new key
 host,20221022A,dec,position,change,86.86748999999999,86.86627777777777,exact,,decision 20221022A:host_position
+host,20221022A,derived.Mstar,derived quantity,add,,3981070000.0,exact,,"prompt 7.4: McKinven2025 (QI24, QI25)"
+host,20221022A,derived.Mstar_loerr,derived quantity,add,,1985810000.0,exact,,"prompt 7.4: McKinven2025 (QI24, QI25)"
+host,20221022A,derived.Mstar_ref,references: codes,add,,"""McKinven2025""",exact,,"prompt 7.4: McKinven2025 (QI24, QI25)"
+host,20221022A,derived.Mstar_uperr,derived quantity,add,,3962210000.0,exact,,"prompt 7.4: McKinven2025 (QI24, QI25)"
+host,20221022A,derived.SFR_radio,derived quantity,add,,0.47,exact,,"prompt 7.4: McKinven2025 (QI24, QI25)"
+host,20221022A,derived.SFR_radio_err,derived quantity,add,,0.1,exact,,"prompt 7.4: McKinven2025 (QI24, QI25)"
+host,20221022A,derived.SFR_radio_ref,references: codes,add,,"""McKinven2025""",exact,,"prompt 7.4: McKinven2025 (QI24, QI25)"
 host,20221022A,offsets.ang_avg,offset,change,27.101074830095218,30.887847186421325,exact,,"follows the host position, FRB ellipse"
 host,20221022A,offsets.ang_avg_err,offset,change,12.897033868540333,13.990499386759408,exact,,"follows the host position, FRB ellipse"
 host,20221022A,offsets.ang_best,offset,change,19.514337755493433,21.67494326838721,exact,,"follows the host position, FRB ellipse"
