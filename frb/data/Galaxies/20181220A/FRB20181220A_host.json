@@ -11,7 +11,10 @@
         "Mstar_uperr": 2755600000.0,
         "SFR_SED": 2.9,
         "SFR_SED_err": 1.25,
-        "SFR_SED_ref": "Bhardwaj2024"
+        "SFR_SED_ref": "Bhardwaj2024",
+        "SFR_nebular": 3.0,
+        "SFR_nebular_err": 0.3,
+        "SFR_nebular_ref": "Bhardwaj2024"
     },
     "offsets": {
         "ang_avg": 51.0060384083231,
