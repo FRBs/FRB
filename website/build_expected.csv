@@ -674,6 +674,7 @@ frb,20240312D,DM_err.value,DM,add,,3.8,exact,,decision 20240312D:DM
 frb,20240312D,DM_ref,references: new keys,add,,"""Jahns-Schindler2026""",exact,2.1,prompt 2.1: new key
 frb,20240312D,coord_ref,references: new keys,add,,"""Gordon2025""",exact,2.1,prompt 2.1: new key
 frb,20240312D,refs,references: codes,change,"[""Gordon2025""]","[""Gordon2025"", ""Jahns-Schindler2026""]",exact,,FRBs_base.csv: added: Jahns-Schindler2026
+frb,20240312D,z,redshift,change,0.0495,0.04986,exact,,prompt 7.4: Jahns-Schindler2026 (QI64)
 frb,20240525A,DM_err.unit,DM,add,,"""pc / cm3""",exact,,decision 20240525A:DM
 frb,20240525A,DM_err.value,DM,add,,1.0,exact,,decision 20240525A:DM
 frb,20240525A,DM_ref,references: new keys,add,,"""Dial2026b""",exact,2.1,prompt 2.1: new key
@@ -2404,14 +2405,29 @@ host,20240312D,derived.Mstar,derived quantity,add,,48977900000.0,exact,,"prompt 
 host,20240312D,derived.Mstar_loerr,derived quantity,add,,24430800000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240312D,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20240312D,derived.Mstar_uperr,derived quantity,add,,48745900000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240312D,derived.SFR_nebular,derived quantity,add,,1.652256503535782,exact,,prompt 7.4: Jahns-Schindler2026 (QI63)
+host,20240312D,derived.SFR_photom,derived quantity,add,,2.0,exact,,prompt 7.4: Jahns-Schindler2026 (QI62)
+host,20240312D,derived.SFR_photom_err,derived quantity,add,,0.06,exact,,prompt 7.4: Jahns-Schindler2026 (QI62)
+host,20240312D,derived.SFR_photom_ref,references: codes,add,,"""Jahns-Schindler2026""",exact,,prompt 7.4: Jahns-Schindler2026 (QI62)
+host,20240312D,neb_lines.Halpha,line flux,add,,5.281e-14,exact,,prompt 7.4: Jahns-Schindler2026 (QI63)
+host,20240312D,neb_lines.Halpha_err,line flux,add,,6e-17,exact,,prompt 7.4: Jahns-Schindler2026 (QI63)
+host,20240312D,neb_lines.Halpha_ref,references: codes,add,,"""Jahns-Schindler2026""",exact,,prompt 7.4: Jahns-Schindler2026 (QI63)
 host,20240312D,offsets.ang_avg,offset,change,6.978822905306377,6.5925960382410445,exact,,follows the host position
 host,20240312D,offsets.ang_avg_err,offset,change,1.3550827044810754,1.357390355676308,exact,,follows the host position
 host,20240312D,offsets.ang_best,offset,change,6.880135561485554,6.4885189501087215,exact,,follows the host position
 host,20240312D,offsets.ang_best_err,offset,change,1.3586715305084431,1.3613745325799058,exact,,follows the host position
-host,20240312D,offsets.physical,offset,change,6.889534700573998,6.497383091163074,exact,,follows the host position
-host,20240312D,offsets.physical_err,offset,change,1.360527648396911,1.3632343431125373,exact,,follows the host position
+host,20240312D,offsets.physical,offset,change,6.497383091160879,6.541826462840501,exact,,follows the redshift
+host,20240312D,offsets.physical_err,offset,change,1.3632343431126714,1.3725591327615865,exact,,follows the redshift
+host,20240312D,path.P_Ox,P(O|x),add,,0.99,exact,,public_hosts.csv: value not yet in the JSONs
+host,20240312D,path.P_Ox_ref,references: new keys,add,,"""Jahns-Schindler2026""",exact,3.1,prompt 3.1: new key
 host,20240312D,ra,position,change,51.622625,51.62280833333333,exact,,decision 20240312D:host_position
-host,20240312D,redshift.z_ref,references: new keys,add,,"""Gordon2025""",exact,3.2,prompt 3.2: new key
+host,20240312D,redshift.z,redshift,change,0.0495,0.04986,exact,,prompt 7.4: Jahns-Schindler2026 (QI64)
+host,20240312D,redshift.z_FRB,redshift,change,0.0495,0.04986,exact,,prompt 7.4: Jahns-Schindler2026 (QI64)
+host,20240312D,redshift.z_FRB_err,redshift,add,,2e-05,exact,,prompt 7.4: Jahns-Schindler2026 (QI64)
+host,20240312D,redshift.z_err,redshift,add,,2e-05,exact,,prompt 7.4: Jahns-Schindler2026 (QI64)
+host,20240312D,redshift.z_ref,references: new keys,change,"""Gordon2025""","""Jahns-Schindler2026""",exact,,prompt 7.4: Jahns-Schindler2026 (QI64)
+host,20240312D,redshift.z_spec,redshift,change,0.0495,0.04986,exact,,prompt 7.4: Jahns-Schindler2026 (QI64)
+host,20240312D,redshift.z_spec_err,redshift,add,,2e-05,exact,,prompt 7.4: Jahns-Schindler2026 (QI64)
 host,20240312D,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240525A,coord_ref,references: new keys,add,,"""Gordon2025""",exact,3.3,prompt 3.3: new key
 host,20240525A,derived.Mstar,derived quantity,add,,66069300000.0,exact,,"prompt 7.4: Gordon2025, K band"

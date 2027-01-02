@@ -125,7 +125,7 @@ FRB,Coord,Coord_ref,P_Ox,P_Ox_ref,z,z_err,z_type,z_ref,Projects,References,CIGAL
 20231025C,04h47m53.830s +33d14m15.100s,Leung+2025,0.948,Leung+2025,,,,,CHIME,leung2025,,,,,,,,,,,
 20231202A,04h20m07.350s +38d37m58.320s,Leung+2025,0.988,Leung+2025,,,,,CHIME,leung2025,,,,,,,,,,,
 20240203C,00h35m35.430s +15d50m26.600s,Gordon2025,0.991,Marnoch2026,0.2426,,spec,Gordon2025,CRAFT,gordon2025,,,,,,,,,,,
-20240312D,03h26m29.474s -54d35m57.12s,FRB_IMG,,,0.0495,,spec,Gordon2025,CRAFT,gordon2025,,,,,,,Coord: nucleus; confirmed on the Legacy Survey r image to 0.2 arcsec. Gordon2025 prints a position 0.5 arcsec away,,,,
+20240312D,03h26m29.474s -54d35m57.12s,FRB_IMG,0.99,Jahns-Schindler2026,0.04986,0.00002,spec,Jahns-Schindler2026,CRAFT,gordon2025,,,,,,,Coord: nucleus; confirmed on the Legacy Survey r image to 0.2 arcsec. Gordon2025 prints a position 0.5 arcsec away,,,,
 20240525A,00h27m07.890s -06d53m21.500s,Gordon2025,0.998,Marnoch2026,0.3266,,spec,Gordon2025,CRAFT,gordon2025,,,,,,,,,,,
 20240615B,02h15m51.210s -14d37m28.600s,Gordon2025,0.999,Marnoch2026,0.073,,spec,Gordon2025,CRAFT,gordon2025,,,,,,,,,,,
 20241027B,02h24m07.290s -20d42m13.400s,Gordon2025,,,0.336,,spec,Gordon2025,CRAFT,gordon2025,,,,,,,,,,,

@@ -1,0 +1,2 @@
+Name,ra,dec,Halpha,Halpha_err,Note
+HG20240312D,51.62280833,-54.59920000,5.281e-14,6e-17,Equation 14: sum over the galaxy (MUSE spaxels with S/N > 3). As printed. The paper does not say if it is corrected for the Milky Way (a 7% effect)

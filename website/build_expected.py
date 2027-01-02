@@ -86,9 +86,12 @@ INGEST = {'gordon2025_kband_derived.csv': 'prompt 7.4: Gordon2025, K band',
           'dial2026_derived.csv': 'prompt 7.4: Dial2026 (QI43)',
           'leewaddell2023_derived.csv': 'prompt 7.4: Lee-Waddell2023 (QI48, QI49)',
           'bhardwaj2021b_nebular.csv': 'prompt 7.4: Bhardwaj2021b (QI53, QI54)',
-          'bhardwaj2021b_derived.csv': 'prompt 7.4: Bhardwaj2021b'}
-# Redshifts of the ingest, in public_hosts.csv: host -> source
-INGEST_Z = {'20230503E': 'prompt 7.4: Pastor-Marazuela2026 (QI14)'}
+          'bhardwaj2021b_derived.csv': 'prompt 7.4: Bhardwaj2021b',
+          'jahnsschindler2026_nebular.csv': 'prompt 7.4: Jahns-Schindler2026 (QI63)',
+          'jahnsschindler2026_derived.csv': 'prompt 7.4: Jahns-Schindler2026 (QI62)'}
+# Redshifts of the ingest, in public_hosts.csv (and FRBs_base.csv): host -> source
+INGEST_Z = {'20230503E': 'prompt 7.4: Pastor-Marazuela2026 (QI14)',
+            '20240312D': 'prompt 7.4: Jahns-Schindler2026 (QI64)'}
 # RMs of the ingest, in FRBs_base.csv: FRB -> source
 INGEST_RM = {'20221022A': 'prompt 7.4: McKinven2025 (QI23)',
              '20220529A': 'prompt 7.4: Dong2026 (QI44)',
@@ -453,6 +456,8 @@ def frb_source(name, key, old, new, decisions, renamed):
     head = key.split('.')[0]
     if head in ('RM', 'RM_err', 'RM_ref') and name in INGEST_RM:
         return INGEST_RM[name], ''
+    if head == 'z' and name in INGEST_Z:
+        return INGEST_Z[name], ''
     if key in ('coord_ref', 'DM_ref', 'RM_ref'):
         return 'prompt 2.1: new key', '2.1'
     if key == 'refs':

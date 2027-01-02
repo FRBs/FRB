@@ -725,6 +725,47 @@ Expected (d): `Promoted: 12`; then 12 FRB JSONs and the report; then `12 files c
 
 Do not run the audit again after the commit.
 
+**Jahns-Schindler2026** (20240312D: its FRB JSON and its host JSON). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first, with the two new `jahnsschindler2026_*.csv` tables. The FRB is built too, because its redshift changes.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build both JSONs into one staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/jahnsschindler2026
+ls $FRB_STAGE
+frb_build FRBs --frb 20240312D --out_path $FRB_STAGE
+frb_build Hosts --frb 20240312D --options skip_surveys --out_path $FRB_STAGE
+ls $FRB_STAGE
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names 20240312D
+```
+
+Expected:
+- (a) Nothing from `git status`. This host has no photometry, and needs no CIGALE, pPXF or Galfit file.
+- (b) The first `ls` says that the folder does not exist; then `All done!` twice; then `FRB20240312D.json` and `FRB20240312D_host.json`.
+- (c) `2 JSONs: 2 passed`. The report `website/build_reports/jahnsschindler2026.md` has 19 expected changes (1 for the FRB, 18 for the host), and 0 unexpected and missing. **If a JSON does not pass, do not promote.** Commit and push the report only, and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names 20240312D --promote
+git status --short
+git diff -- frb/data
+
+# (e) Commit and push
+git add frb/data/FRBs/FRB20240312D.json frb/data/Galaxies/20240312D/FRB20240312D_host.json website/build_reports/jahnsschindler2026.md
+git commit -m "Redshift, P(O|x), SFRs and Halpha flux of 20240312D (Jahns-Schindler2026)"
+git push
+```
+
+Expected (d): `Promoted: 2`; then only the two JSONs and the report. To undo (d) before the commit: `git restore frb/data`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -2091,6 +2132,30 @@ Table 2 has two RMs for each burst: `RM_FDF`, from the peak of the Faraday dispe
 - **QI65. Is the Hα flux corrected for the Milky Way, and is there an Hβ flux for the whole galaxy?** You are a coauthor, so you may know. If not, I recommend to add this to `questions_to_ask.md`, for J. Jahns-Schindler and N. Tejos. Nothing has to wait for it: I would take the flux as printed, with a `Note` in the table.
 >A. Add it to the questions
 
+#### Jahns-Schindler2026: answers to prompt 7.4 (2027-01-01, Claude Opus 5.6)
+
+**The trial is clean.** Both JSONs of 20240312D pass the audit, with 19 expected changes. There are no new questions.
+
+| Quantity | Before | After |
+|---|---|---|
+| Redshift | 0.0495, Gordon2025 | 0.04986 ± 0.00002, Jahns-Schindler2026 |
+| Physical offset (kpc) | 6.50 ± 1.36 | 6.54 ± 1.37 |
+| P(O\|x) | – | 0.99 |
+| Hα (erg/s/cm²) | – | 5.281e-14 ± 6e-17 |
+| `SFR_nebular` (M☉/yr) | – | 1.65, computed from Hα, with no dust correction |
+| `SFR_photom` (M☉/yr) | – | 2.0 ± 0.06 |
+
+- **The redshift** is in `public_hosts.csv` and `FRBs_base.csv`. It is the first spectroscopic one in `public_hosts.csv` with an error, so the JSON has three new error keys. The sheet still has 0.0495, so the comparison will show a small difference (0.0004).
+- **The Hα flux** is in `jahnsschindler2026_nebular.csv`, as printed, with a `Note` on the correction for the Milky Way.
+- **The stellar mass** does not change (Gordon2025).
+- **The question for J. Jahns-Schindler and N. Tejos (QI65)** is number 11 in `questions_to_ask.md`, ready to send.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of both JSONs, without `--no-gdb` | 2 passed. 19 expected changes, 0 unexpected, 0 missing |
+| All 236 FRBs and 148 hosts, before and after the edit | Only these two JSONs differ |
+| Offline tests | 80 pass. No new test: redshift errors, `Note` columns and lines without Hβ are tested already |
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -2442,3 +2507,14 @@ Table 2 has two RMs for each burst: `RM_FDF`, from the peak of the Faraday dispe
 - **Filled in** the three rows of `reconcile_ingest_decisions.csv`.
 - **Changed** no data, no code and no JSON.
 - **Open:** QI62 to QI65.
+
+### Prompt 7.4, Jahns-Schindler2026 (2027-01-01, Claude Opus 5.6)
+
+- **Wrote** `jahnsschindler2026_nebular.csv` and `jahnsschindler2026_derived.csv`, and their entries in `all_refs.csv`.
+- **Changed** the redshift of 20240312D in `public_hosts.csv` and `FRBs_base.csv`, and added its P(O|x) to `public_hosts.csv`.
+- **Updated** `build_expected.csv`: 19 new rows, which replace older ones with the same keys. Added the sources to `build_expected.py`, which now also takes the redshifts of the FRB JSONs from this list.
+- **Built** both JSONs outside the Repo with the commands of prompt 7.5: they pass the audit. Built all 236 FRBs and 148 hosts too: nothing else changes. 80 offline tests pass.
+- **Added** question 11 to `questions_to_ask.md`, and updated one comment in `defs.py`.
+- **Updated** the three rows of `reconcile_ingest_decisions.csv`: two are `in table`, and the published nebular SFR is `drop`, by QI63. Added two rows, for the Hα flux and the redshift.
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI62 to QI65 are closed, and no question is open.

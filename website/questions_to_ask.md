@@ -14,6 +14,7 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 | 8 | Y. Dong | The gas metallicities, line fluxes and one RM in Dong2026 | Nothing: the values of arXiv v1 go in, with `Z_gas` from the lines (QI43 in `prompts_ingest.md`), and are revised when the paper is published |
 | 9 | X.-L. Chen, C.-W. Tsai | Which dust correction the line fluxes of Chen2025 have (20190520B) | The nine line fluxes of 20190520B, and Hγ, which are left out (QI50 in `prompts_ingest.md`). `SFR_nebular` stays at the value of Niu2022 until then (QI51) |
 | 10 | M. Bhardwaj | The measured line fluxes of NGC 3252 in Bhardwaj2021b (20181030A) | Nothing: the fluxes go in with the dust correction of the host undone (QI53 in `prompts_ingest.md`), and are revised if needed |
+| 11 | J. Jahns-Schindler, N. Tejos | The Hα flux of the host of 20240312D in Jahns-Schindler2026 | Nothing: the flux goes in as printed (QI63 and QI65 in `prompts_ingest.md`), and is revised if needed |
 
 ## 1. The sign of the DSA-110 RMs
 
@@ -181,5 +182,17 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 > | [O II] 3727 | Hβ | [O III] 5007 | Hα | [N II] 6583 | [S II] 6717 | [S II] 6731 |
 > |---|---|---|---|---|---|---|
 > | 33.3 | 10.8 | 8.69 | 42.6 | 12.0 | 9.20 | 6.84 |
+
+**Answer:**
+
+## 11. The Hα flux of the host of FRB 20240312D in Jahns-Schindler et al. (2026)
+
+**For:** Joscha Jahns-Schindler, Nicolas Tejos. **Status:** not asked.
+
+> These questions are on the host of FRB 20240312D in Jahns-Schindler et al. (2026, MNRAS 554, stag2241). We are adding its Hα flux from MUSE, (5281 ± 6)e-17 erg/s/cm² (Section 4.1.4), to the public FRB repository. We compute an SFR of 1.65 Msun/yr from it, for a Chabrier IMF.
+>
+> 1. **Is this flux corrected for the extinction of the Milky Way?** With E(B−V) = 0.029 the correction would be about 7%.
+> 2. **Could you send us the Hβ flux of the whole galaxy,** summed over the same spaxels? With it we could correct the SFR for the dust in the host. The fluxes of [N II], [O III] and [S II] would be welcome too.
+> 3. **The SFR of 2 ± 0.06 Msun/yr from the GALEX near-UV flux:** is it corrected for dust, in the Milky Way or in the host?
 
 **Answer:**

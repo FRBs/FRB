@@ -329,7 +329,8 @@ valid_derived_photom = [
     'age_mass',        # Mass-weighted age (Gyr) from CIGALE (or Prospector if Gordon2023)
     'SFR_SED',         # 0-100 Myr integrated SFR in Msun/yr; Prospector
     'SFR_photom',      # SFR in Msun/yr from photometry; CIGALE (or SDSS+WISE fit if Chang2015,
-                      #   or ProSpect if LeeWaddell2023)
+                      #   or ProSpect if LeeWaddell2023, or the GALEX NUV flux alone
+                      #   if Jahns-Schindler2026)
     'SFR_radio',       # SFR in Msun/yr from radio photometry
     'lg_sSFR',          # log of 0-100 Myr integrated specific SFR in yr ^-1; Prospector
     'EBV_photom',      # E(B-V) from photometry; CIGALE
