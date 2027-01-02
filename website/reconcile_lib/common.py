@@ -143,7 +143,7 @@ REPO_OLD = {
     'Muller26': 'Muller2026', 'Muller25': 'Muller2026', 'Eftekhari2024': 'Eftekhari2025',
     'Moroianu2025': 'Moroianu2026', 'Ibik2024a': 'Ibik2024',
     'Kirsten2021': 'Kirsten2022', 'Shah2024': 'Shah2025',
-    'PastorMarazuela2025b': 'Tian2025b',
+    'PastorMarazuela2025b': 'Tian2025b', 'Ng2024': 'Ng2025',
 }
 # Old codes whose meaning depends on where they are found in a host JSON
 REPO_OLD_HOSTJSON = {'Ravi2023': 'Ravi2023b', 'Hewitt2024': 'Hewitt2024b'}
@@ -154,7 +154,7 @@ REPO_TO_SHEET = {
     'LeeWaddell2023': 'Lee-Waddell2023',
     'PastorMarazuela2025': 'Pastor-Marazuela2026', 'Caleb2026': 'Caleb2025',
     'Leung+2025': 'CHIME2025', 'Leung2025': 'CHIME2025',
-    'CHIME2023': 'Chime2023',
+    'CHIME2023': 'Chime2023', 'Ng2025': 'Ng2024',
 }
 SHEET_FIX = {'RAGALADE': 'REGALADE'}
 

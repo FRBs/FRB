@@ -133,14 +133,16 @@ id,FRB,target_FRB,quantity,sheet_value,sheet_error,sheet_ref,status,target_table
 20250704A:line_Halpha,20250704A,20250704A,line_Halpha,2.28e-17,3.5e-18,Dong2026,in table,dong2026_nebular.csv,Halpha,"erg/s/cm2, corrected for Galactic extinction",0.228 +0.034 -0.035 e-16,agrees,,,"Table 3. (QI41) arXiv v1, allowed by QI5; check again when published"
 20250704A:line_OIII5007,20250704A,20250704A,line_OIII5007,2e-17,1.56e-17,Dong2026,in table,dong2026_nebular.csv,[OIII] 5007,"erg/s/cm2, corrected for Galactic extinction",0.200 +0.156 -0.079 e-16,agrees,,,"Table 3. (QI41) arXiv v1, allowed by QI5; check again when published"
 20180301A:RM,20180301A,20180301A,RM,-3163,20,Kumar2023,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
-20180814A:RM,20180814A,20180814A,RM,700.1,1.3,McKinven2023,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
-20181030A:RM,20181030A,20181030A,RM,37,0.6,McKinven2023,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
-20190110C:RM,20190110C,20190110C,RM,118.5,0.2,Ng2024,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
-20190208A:RM,20190208A,20190208A,RM,26.3,1,Ng2024,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
-20190303A:RM,20190303A,20190303A,RM,287.8,0.2,Ng2024,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
-20190417A:RM,20190417A,20190417A,RM,4429.8,3.5,McKinven2023,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20180814A:RM,20180814A,20180814A,RM,700.1,1.3,McKinven2023,in table,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,+699.8 +/- 1.0 (FDF); +700.1 +/- 1.3 (QU),agrees with RM_QU,,,"Table 2, burst 4 of 2019-10-29: the only RM. RM_FDF in the table (QI61)"
+20181030A:RM,20181030A,20181030A,RM,37,0.6,McKinven2023,in table,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,+37.08 +/- 0.51 (FDF); +36.60 +/- 0.58 (QU),agrees within the error: rounded in the sheet,,,"Table 2, burst 5 of 2020-01-22: the latest of three RMs. RM_FDF in the table (QI61)"
+20181119A:RM,20181119A,20181119A,RM,,,McKinven2023,in table,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,+480.95 +/- 0.59 (FDF); +479.20 +/- 0.81 (QU),not in the sheet,,,"Table 2, burst 4 of 2021-06-24: later than the one of Ng2024 (+355.2). Added by QI59"
+20190110C:RM,20190110C,20190110C,RM,118.5,0.2,Ng2024,in table,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,+118.5 +/- 0.2,agrees,,,"Table 2, burst of 2019-01-10: the only RM. Code Ng2025 in the Repo (QI60)"
+20190208A:RM,20190208A,20190208A,RM,26.3,1,Ng2024,in table,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,+26.3 +/- 1.0,agrees,,,"Table 3, burst of 2023-03-06: the latest RM. Code Ng2025 in the Repo (QI60)"
+20190303A:RM,20190303A,20190303A,RM,287.8,0.2,Ng2024,in table,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,+287.8 +/- 0.2,agrees,,,"Table 3, burst of 2023-12-04: the latest RM. Code Ng2025 in the Repo (QI60)"
+20191106C:RM,20191106C,20191106C,RM,,,Ng2025,in table,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,-1044.43 +/- 0.17,not in the sheet,,,"Table 2, burst of 2022-01-18: the latest RM. Added by QI58"
+20190417A:RM,20190417A,20190417A,RM,4429.8,3.5,McKinven2023,in table,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,+4429.8 +/- 3.5 (FDF); +4429.3 +/- 4.1 (QU),agrees with RM_FDF,,,"Table 2, burst 1 of 2020-07-26: the only RM"
 20190520B:RM,20190520B,20190520B,RM,20000,,AnnaThomas2023,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
-20200223B:RM,20200223B,20200223B,RM,70.4,0.4,Ng2024,PDF needed,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,,,,,
+20200223B:RM,20200223B,20200223B,RM,70.4,0.4,Ng2024,in table,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,+70.4 +/- 0.4,agrees,,,"Table 2, burst of 2020-07-02: the only RM. Code Ng2025 in the Repo (QI60)"
 20220529A:RM,20220529A,20220529A,RM,-0.4,22.6,Dong2026,in table,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,-0.4 +/- 22.6,agrees,,,"Table 4. Median of many bursts, with the standard deviation. (QI44) arXiv v1, allowed by QI5; check again when published"
 20220912A:RM,20220912A,20220912A,RM,0.6,0.1,McKinven2022,drop,,,,,,reject,JXP,No ATels (QI11)
 20221022A:RM,20221022A,20221022A,RM,-40.39,0.03,McKinven2025,in table,FRBs_base.csv,"RM, RM_err, RM_ref",rad/m2,about -40,"agrees when rounded; decimals and error are not in the published paper",,,"Table 1. -40.39 (+0.03, -0.02) is in the preprint, arXiv 2402.09304. That value is used (QI23)"

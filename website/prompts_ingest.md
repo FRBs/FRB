@@ -65,7 +65,7 @@ The 256 values to ingest from papers:
 
 - **20231230A:** its four line fluxes in the sheet belong to 20231230**D** (Muller2026, Table 2). They are listed under the wrong FRB in `reconcile_ingest.csv`.
 - **Hβ of 20200906A** must not be ingested. The build leaves it out on purpose, through `Bad_EM_lines` (QP3).
-- **RMs of repeaters:** take the latest burst in Ng2024, with a note on the website that the RM varies (QP44). Four of the RMs to ingest come from that paper: 20190110C, 20190208A, 20190303A and 20200223B.
+- **RMs of repeaters:** take the latest burst in Ng2024 (code `Ng2025` in the Repo since prompt 7.4, QI60), with a note on the website that the RM varies (QP44). Four of the RMs to ingest come from that paper: 20190110C, 20190208A, 20190303A and 20200223B.
 - **`Mstar` of 20220207C, 20220319D and 20221012A** does not agree with the sheet. The JSONs have the values of `sharma2024_derived.csv` until prompt 7.1 settles it.
 - **20231229A** gets no survey photometry (QB7). Its paper gives r = 14.27 for the whole galaxy, which could be added as literature photometry.
 
@@ -681,6 +681,47 @@ git push
 ```
 
 Expected (d): `Promoted: 1`; then only the host JSON and the report. The diff has the new `neb_lines` and `Z_gas`, and perhaps the last digits of some offsets, by rounding. To undo (d) before the commit: `git restore frb/data/Galaxies`.
+
+Do not run the audit again after the commit.
+
+**Ng2025 and McKinven2023** (12 FRB JSONs: nine new RMs, and the new code `Ng2025` in three others). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build into one staging folder (which must not exist yet). No host is built
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/ng2025_mckinven2023
+export FRBS=20190110C,20190208A,20190303A,20200223B,20191106C,20180814A,20181030A,20190417A,20181119A,20180916B,20200120E,20201124A
+ls $FRB_STAGE
+frb_build FRBs --frb $FRBS --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (c) Audit. Copies nothing
+python website/build_audit.py $FRB_STAGE --kind frb --names $FRBS
+```
+
+Expected:
+- (a) Nothing from `git status`.
+- (b) `ls` says that the folder does not exist; then `All done!`, and `12`.
+- (c) `12 JSONs: 12 passed`. The report `website/build_reports/ng2025_mckinven2023.md` has 60 expected changes, and 0 unexpected and missing. **If a JSON does not pass, do not promote.** Commit and push the report only, and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --kind frb --names $FRBS --promote
+git status --short
+git diff --stat -- frb/data | tail -1
+
+# (e) Commit and push
+git add frb/data/FRBs website/build_reports/ng2025_mckinven2023.md
+git commit -m "RMs of nine repeaters (Ng2025, McKinven2023), and the code Ng2025"
+git push
+```
+
+Expected (d): `Promoted: 12`; then 12 FRB JSONs and the report; then `12 files changed`. To undo (d) before the commit: `git restore frb/data/FRBs`.
 
 Do not run the audit again after the commit.
 
@@ -1916,6 +1957,97 @@ Three checks say that Table 1 is already corrected for the host, or that the pap
 | All 148 hosts, before and after the edit | Only this one differs |
 | Offline tests | 80 pass. One is new: a `Note` column does not reach the JSON |
 
+#### Ng2024: answers to prompt 7.3 (2027-01-01, Claude Opus 5.6)
+
+**Result.** All four RMs of the sheet agree with the published paper (ApJ 982, 154, 2025, 10.3847/1538-4357/adb0bc), with their errors and signs. They can go in. No data are changed.
+
+| FRB | RM of the sheet (rad/m²) | In the paper | Burst | RMs of this source in the paper |
+|---|---|---|---|---|
+| 20190110C | 118.5 ± 0.2 | +118.5 ± 0.2, Table 2 | 2019-01-10 | This one only |
+| 20190208A | 26.3 ± 1 | +26.3 ± 1.0, Table 3 | 2023-03-06 | This one only. Seven older ones in McKinven2023: +11 to +36 |
+| 20190303A | 287.8 ± 0.2 | +287.8 ± 0.2, Table 3 | 2023-12-04 | Also +371.7 ± 0.3 on 2023-09-13. It was about −700 in 2019 (McKinven2023) |
+| 20200223B | 70.4 ± 0.4 | +70.4 ± 0.4, Table 2 | 2020-07-02 | This one only. A later burst (2021-01-15) has no RM |
+
+- **The rule of QP44 holds:** each value is the latest RM of its source in this paper.
+- **They are observed RMs,** not corrected for the Milky Way or the ionosphere, like the three that the Repo already has from this paper. The ionosphere adds a few rad/m² at most. The errors are 1σ and do not include it.
+- **The three in the Repo also agree** with the published version: 20180916B −56.14 ± 0.06, 20200120E −24.45 ± 0.13 and 20201124A −602.01 ± 0.05.
+- **The reference stays `Ng2024`,** as in those three JSONs, although the paper came out in 2025. Your PDF is `Ng2025.pdf`, and that is fine.
+
+**Two more FRBs of the Repo have no RM, but are in this paper.** The sheet does not have them:
+
+| FRB | Latest RM in Ng2024 | Remark |
+|---|---|---|
+| 20191106C | **−1044.43 ± 0.17**, 2022-01-18 (Table 2) | It went from −263 to −1044 in 13 months. A later burst has no RM |
+| 20181119A | +355.2 ± 1.1, 2021-06-08 (Table 3) | McKinven2023 has a **later** one: +480.95 ± 0.59, 2021-06-24. Ng2024 also says that the signs of this source are somewhat uncertain |
+
+#### Ng2024: questions
+
+- **QI57. Shall I ingest the four RMs as in the sheet?** I recommend yes: they agree with the paper.
+>A. Yes
+
+- **QI58. Shall I also add the RM of 20191106C, −1044.43 ± 0.17?** I recommend yes. It is not in the sheet, but it is the same table and the same rule, and the host of this FRB is in the Repo.
+>A. Yes
+
+- **QI59. And the RM of 20181119A?** I recommend yes, with the later value, +480.95 ± 0.59 of McKinven2023. I would check it in prompt 7.3 for that paper, which is the next one. This FRB has no host in the Repo.
+>A. Yes
+
+- **QI60. One build for the RMs of Ng2024 and McKinven2023 together?** I recommend yes. All of them go into `FRBs_base.csv`, so after prompt 7.3 for McKinven2023, one prompt 7.4 and one prompt 7.5 can do both.
+>A. Yes.  And, I would like to modify the reference code to be Ng2025.  Please do so
+
+#### McKinven2023: answers to prompt 7.3 (2027-01-01, Claude Opus 5.6)
+
+**Result.** The three RMs of the sheet are right within their errors, but they do not all come from the same column of the published paper (ApJ 951, 82, 10.3847/1538-4357/acd188). I recommend one column for all, which changes two of them slightly (QI61). No data are changed.
+
+Table 2 has two RMs for each burst: `RM_FDF`, from the peak of the Faraday dispersion function, and `RM_QU`, from a fit to Stokes Q and U. In rad/m², for the latest burst with an RM:
+
+| FRB | Burst | `RM_FDF` | `RM_QU` | Sheet | The sheet value is |
+|---|---|---|---|---|---|
+| 20180814A | 4, 2019-10-29 | **+699.8 ± 1.0** | +700.1 ± 1.3 | 700.1 ± 1.3 | `RM_QU` |
+| 20181030A | 5, 2020-01-22 | **+37.08 ± 0.51** | +36.60 ± 0.58 | 37 ± 0.6 | Not in the paper as such. `RM_QU`, rounded |
+| 20190417A | 1, 2020-07-26 | **+4429.8 ± 3.5** | +4429.3 ± 4.1 | 4429.8 ± 3.5 | `RM_FDF` |
+| 20181119A (QI59) | 4, 2021-06-24 | **+480.95 ± 0.59** | +479.20 ± 0.81 | not in the sheet | – |
+
+- **20181030A** has three bursts with an RM, all from the same day: +36.39, +37.67 and +37.08 (`RM_FDF`). The text gives an average of +36.6 ± 0.2.
+- **20181119A** changes a lot: +606, +1344 and +481 within one year. For the same month, Ng2024 has +355.
+- **20190417A** may have a later RM in the papers on its EVN position, which I have not read. The value here is the one of the sheet.
+- **The errors are statistical only,** at 1σ. The paper estimates a further systematic error of 0.85, which is not in its table. I would leave it out, as for the RMs of Ng2024, which do not have it either.
+- **They are observed RMs,** not corrected for the Milky Way or the ionosphere (0.2 to 1.0 here), like the others in the Repo.
+
+**The new code `Ng2025` (QI60).** I will do this in prompt 7.4, in the same build, because it changes data: the three rows of `FRBs_base.csv` that have `Ng2024` now, and the JSONs of 20180916B, 20200120E and 20201124A (`RM_ref` and `refs`). The five new RMs of this paper get `Ng2025` at once. The sheet keeps its code `Ng2024`, so I will also tell the comparison script that the two are the same paper. The older docs and decisions stay as they are.
+
+#### McKinven2023: questions
+
+- **QI61. `RM_FDF` for all four?** I recommend yes. Ng2024 gives only this kind, because the fit to Q and U can give the wrong sign for weak or narrow bursts. So all RMs of the two papers would be of the same kind. Two values would differ from the sheet, within the errors: 699.8 ± 1.0 for 20180814A, and 37.08 ± 0.51 for 20181030A. The other option is to take the sheet values as they are.
+>A. Yes, keep the RM_FDF values for all
+>A. yes, that is fine
+
+#### Ng2025 and McKinven2023: answers to prompt 7.4 (2027-01-01, Claude Opus 5.6)
+
+**The trial is clean.** The 12 FRB JSONs pass the audit, with 60 expected changes. All four RMs of McKinven2023 are `RM_FDF`, as you confirmed (QI61). There are no new questions.
+
+| FRB | New RM (rad/m²) | `RM_ref` |
+|---|---|---|
+| 20190110C | 118.5 ± 0.2 | Ng2025 |
+| 20190208A | 26.3 ± 1.0 | Ng2025 |
+| 20190303A | 287.8 ± 0.2 | Ng2025 |
+| 20200223B | 70.4 ± 0.4 | Ng2025 |
+| 20191106C | −1044.43 ± 0.17 | Ng2025 |
+| 20180814A | 699.8 ± 1.0 (QI61) | McKinven2023 |
+| 20181030A | 37.08 ± 0.51 (QI61) | McKinven2023 |
+| 20190417A | 4429.8 ± 3.5 | McKinven2023 |
+| 20181119A | 480.95 ± 0.59 | McKinven2023 |
+
+- **The code `Ng2024` is now `Ng2025`** in `FRBs_base.csv`, for 20180916B, 20200120E and 20201124A too. Their RMs do not change.
+- **The comparison script** knows that `Ng2025` of the Repo is `Ng2024` of the sheet (`reconcile_lib/common.py`).
+- **`refs`** of each FRB has the new paper too.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of the 12 FRBs | 12 passed. 60 expected changes, 0 unexpected, 0 missing |
+| All 236 FRBs, before and after the edit | Only these 12 differ |
+| All 148 hosts, before and after the edit | None differs |
+| Offline tests | 80 pass. No new test: there is no new kind of value |
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -2230,3 +2362,31 @@ Three checks say that Table 1 is already corrected for the host, or that the pap
 - **Updated** the eight rows of `reconcile_ingest_decisions.csv` to `in table`.
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI53 to QI56 are closed, and no question is open.
+
+### Prompt 7.3, Ng2024 (2027-01-01, Claude Opus 5.6)
+
+- **Compared** the four RMs of the sheet with the published PDF (`Ng2025.pdf`), with Tables 2 and 3 on the page images: all agree. The three RMs of this paper that the Repo has agree too.
+- **Found** RMs for two more FRBs of the Repo, which the sheet does not have: 20191106C and 20181119A.
+- **Filled in** the four rows of `reconcile_ingest_decisions.csv`.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI57 to QI60.
+
+### Prompt 7.3, McKinven2023 (2027-01-01, Claude Opus 5.6)
+
+- **Compared** the three RMs of the sheet with the published PDF (`Mckinven2023.pdf`), with Table 2 on the page images. They agree within the errors, but come from two different columns.
+- **Checked** the RM of 20181119A too (QI59): +480.95 ± 0.59.
+- **Listed** what the new code `Ng2025` changes (QI60). It is for prompt 7.4.
+- **Filled in** the three rows of `reconcile_ingest_decisions.csv`.
+- **Changed** no data, no code and no JSON. QI57 to QI60 are answered.
+- **Open:** QI61.
+
+### Prompt 7.4, Ng2025 and McKinven2023 (2027-01-01, Claude Opus 5.6)
+
+- **Added** nine RMs to `FRBs_base.csv`, and changed the code `Ng2024` to `Ng2025` in three other rows (QI60).
+- **Used `RM_FDF`** for McKinven2023. You confirmed it afterwards (QI61).
+- **Updated** `build_expected.csv`: 60 new rows, which replace 10 older ones with the same keys. Added the sources to `build_expected.py`.
+- **Added** `Ng2025` to the reference codes of `reconcile_lib/common.py`.
+- **Built** the 12 JSONs outside the Repo with the command of prompt 7.5: all pass the audit. Built all 236 FRBs and 148 hosts too: nothing else changes. 80 offline tests pass.
+- **Updated** the seven rows of `reconcile_ingest_decisions.csv` to `in table`. Added two, for 20191106C and 20181119A, which the sheet does not have.
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI57 to QI61 are closed, and no question is open.

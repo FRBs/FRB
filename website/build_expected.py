@@ -92,7 +92,19 @@ INGEST_Z = {'20230503E': 'prompt 7.4: Pastor-Marazuela2026 (QI14)'}
 # RMs of the ingest, in FRBs_base.csv: FRB -> source
 INGEST_RM = {'20221022A': 'prompt 7.4: McKinven2025 (QI23)',
              '20220529A': 'prompt 7.4: Dong2026 (QI44)',
-             '20250227A': 'prompt 7.4: Dong2026 (QI44)'}
+             '20250227A': 'prompt 7.4: Dong2026 (QI44)',
+             '20190110C': 'prompt 7.4: Ng2025 (QI57)',
+             '20190208A': 'prompt 7.4: Ng2025 (QI57)',
+             '20190303A': 'prompt 7.4: Ng2025 (QI57)',
+             '20200223B': 'prompt 7.4: Ng2025 (QI57)',
+             '20191106C': 'prompt 7.4: Ng2025 (QI58)',
+             '20180814A': 'prompt 7.4: McKinven2023 (QI61)',
+             '20181030A': 'prompt 7.4: McKinven2023 (QI61)',
+             '20190417A': 'prompt 7.4: McKinven2023 (QI61)',
+             '20181119A': 'prompt 7.4: McKinven2023 (QI59)',
+             '20180916B': 'prompt 7.4: Ng2024 renamed Ng2025 (QI60)',
+             '20200120E': 'prompt 7.4: Ng2024 renamed Ng2025 (QI60)',
+             '20201124A': 'prompt 7.4: Ng2024 renamed Ng2025 (QI60)'}
 
 RTOL = 1e-6      # relative, for all numbers but the coordinates
 DEG_TOL = 1e-8   # degrees, for the coordinates
