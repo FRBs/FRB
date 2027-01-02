@@ -1,0 +1,2 @@
+Name,ra,dec,Halpha,Halpha_err,[NII] 6584,[NII] 6584_err,Note
+HG20190425A,255.66250000,21.57670000,1.395e-14,5e-17,4.58e-15,2e-17,Sum of the four regions of Table 3 (WiFeS) and not the whole galaxy. [NII] is from the ratios to Halpha. Corrected for the Milky Way

@@ -1036,6 +1036,10 @@ host,20191228A,photom.VLT_FORS2_g_ref,references: codes,change,"""Shannon2024"""
 host,20191228A,redshift.z_ref,references: new keys,add,,"""Bhandari2022""",exact,3.2,prompt 3.2: new key
 host,20191228A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20200120E,coord_ref,references: new keys,add,,"""NED""",exact,3.3,prompt 3.3: new key
+host,20200120E,derived.SFR_photom,derived quantity,add,,0.8,exact,,prompt 7.4: Rao2027 (QI75)
+host,20200120E,derived.SFR_photom_loerr,derived quantity,add,,0.15,exact,,prompt 7.4: Rao2027 (QI75)
+host,20200120E,derived.SFR_photom_ref,references: codes,add,,"""Rao2027""",exact,,prompt 7.4: Rao2027 (QI75)
+host,20200120E,derived.SFR_photom_uperr,derived quantity,add,,0.13,exact,,prompt 7.4: Rao2027 (QI75)
 host,20200120E,path.P_Ox,P(O|x),add,,0.99999,exact,,public_hosts.csv: value not yet in the JSONs
 host,20200120E,path.P_Ox_ref,references: new keys,add,,"""Kirsten2022""",exact,3.1,prompt 3.1: new key
 host,20200120E,redshift.z_ref,references: new keys,add,,"""Bhandari2022""",exact,3.2,prompt 3.2: new key
@@ -1094,6 +1098,10 @@ host,20210320C,photom.VLT_FORS2_g_ref,references: codes,change,"""Shannon2024"""
 host,20210320C,redshift.z_ref,references: new keys,add,,"""Gordon2023""",exact,3.2,prompt 3.2: new key
 host,20210320C,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20210410D,coord_ref,references: new keys,add,,"""Caleb2023""",exact,3.3,prompt 3.3: new key
+host,20210410D,derived.SFR_nebular,derived quantity,add,,0.061221507965467416,exact,,prompt 7.4: Caleb2023 (QI73)
+host,20210410D,neb_lines.Halpha,line flux,add,,2.15e-16,exact,,prompt 7.4: Caleb2023 (QI73)
+host,20210410D,neb_lines.Halpha_err,line flux,add,,-999.0,exact,,prompt 7.4: Caleb2023 (QI73)
+host,20210410D,neb_lines.Halpha_ref,references: codes,add,,"""Caleb2023""",exact,,prompt 7.4: Caleb2023 (QI73)
 host,20210410D,path.P_Ox,P(O|x),add,,0.9956501685,exact,,public_hosts.csv: value not yet in the JSONs
 host,20210410D,path.P_Ox_ref,references: new keys,add,,"""FRB_PATH""",exact,3.1,prompt 3.1: new key
 host,20210410D,redshift.z_ref,references: new keys,add,,"""Caleb2023""",exact,3.2,prompt 3.2: new key
@@ -2101,18 +2109,57 @@ host,20190417A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.
 host,20220912A,coord_ref,references: new keys,add,,"""Ravi2023b""",exact,3.3,prompt 3.3: new key
 host,20220912A,derived.Mstar_ref,references: codes,change,"""Ravi2023""","""Ravi2023b""",exact,,code renamed: all_refs.csv
 host,20220912A,derived.SFR_nebular_ref,references: codes,change,"""Ravi2023""","""Ravi2023b""",exact,,code renamed: all_refs.csv
+host,20220912A,neb_lines.Halpha,line flux,add,,1.23e-15,exact,,prompt 7.4: Ravi2023b (QI72)
+host,20220912A,neb_lines.Halpha_err,line flux,add,,5e-17,exact,,prompt 7.4: Ravi2023b (QI72)
+host,20220912A,neb_lines.Halpha_ref,references: codes,add,,"""Ravi2023b""",exact,,prompt 7.4: Ravi2023b (QI72)
 host,20220912A,path.P_Ox,P(O|x),add,,0.95,exact,,public_hosts.csv: value not yet in the JSONs
 host,20220912A,path.P_Ox_ref,references: new keys,add,,"""Ravi2023b""",exact,3.1,prompt 3.1: new key
 host,20220912A,redshift.z_ref,references: new keys,add,,"""Ravi2023b""",exact,3.2,prompt 3.2: new key
 host,20220912A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240114A,coord_ref,references: new keys,add,,"""Bhardwaj2025""",exact,3.3,prompt 3.3: new key
+host,20240114A,derived.AV_nebular,derived quantity,add,,2.88923074217764,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,derived.Z_gas,derived quantity,add,,0.646,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,derived.Z_gas_err,derived quantity,add,,-999.0,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,derived.Z_gas_ref,references: codes,add,,"""Bruni2025""",exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.Halpha,line flux,add,,1.98e-16,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.Halpha_err,line flux,add,,3e-18,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.Halpha_ref,references: codes,add,,"""Bruni2025""",exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.Hbeta,line flux,add,,2.5e-17,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.Hbeta_err,line flux,add,,4e-18,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.Hbeta_ref,references: codes,add,,"""Bruni2025""",exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[NII] 6548,line flux,add,,6e-18,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[NII] 6548_err,line flux,add,,1e-18,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[NII] 6548_ref,references: codes,add,,"""Bruni2025""",exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[NII] 6584,line flux,add,,2.2e-17,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[NII] 6584_err,line flux,add,,3e-18,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Bruni2025""",exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[OIII] 4959,line flux,add,,3.8e-17,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[OIII] 4959_err,line flux,add,,4e-18,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[OIII] 4959_ref,references: codes,add,,"""Bruni2025""",exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[OIII] 5007,line flux,add,,1.12e-16,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[OIII] 5007_err,line flux,add,,6e-18,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Bruni2025""",exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[OII] 3726,line flux,add,,4.8e-17,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[OII] 3726_err,line flux,add,,4e-18,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[OII] 3726_ref,references: codes,add,,"""Bruni2025""",exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[OII] 3729,line flux,add,,6.4e-17,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[OII] 3729_err,line flux,add,,4e-18,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[OII] 3729_ref,references: codes,add,,"""Bruni2025""",exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[SII] 6716,line flux,add,,2.9e-17,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[SII] 6716_err,line flux,add,,3e-18,exact,,prompt 7.4: Bruni2025 (QI76)
+host,20240114A,neb_lines.[SII] 6716_ref,references: codes,add,,"""Bruni2025""",exact,,prompt 7.4: Bruni2025 (QI76)
 host,20240114A,path.P_Ox,P(O|x),add,,0.997,exact,,public_hosts.csv: value not yet in the JSONs
 host,20240114A,path.P_Ox_ref,references: new keys,add,,"""Tian2024""",exact,3.1,prompt 3.1: new key
 host,20240114A,redshift.z_ref,references: new keys,add,,"""Chen2025""",exact,3.2,prompt 3.2: new key
 host,20240114A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240209A,coord_ref,references: new keys,add,,"""Eftekhari2025""",exact,3.3,prompt 3.3: new key
 host,20240209A,derived.Mstar_ref,references: codes,change,"""Eftekhari2024""","""Eftekhari2025""",exact,,code renamed: all_refs.csv
+host,20240209A,derived.SFR_SED,derived quantity,change,0.36,0.31,exact,,prompt 7.4: Eftekhari2025 (QI77)
 host,20240209A,derived.SFR_SED_ref,references: codes,change,"""Eftekhari2024""","""Eftekhari2025""",exact,,code renamed: all_refs.csv
+host,20240209A,derived.Z_gas,derived quantity,add,,0.603,exact,,prompt 7.4: Eftekhari2025 (QI77)
+host,20240209A,derived.Z_gas_loerr,derived quantity,add,,0.078,exact,,prompt 7.4: Eftekhari2025 (QI77)
+host,20240209A,derived.Z_gas_ref,references: codes,add,,"""Eftekhari2025""",exact,,prompt 7.4: Eftekhari2025 (QI77)
+host,20240209A,derived.Z_gas_uperr,derived quantity,add,,0.089,exact,,prompt 7.4: Eftekhari2025 (QI77)
 host,20240209A,path.P_Ox,P(O|x),add,,0.99,exact,,public_hosts.csv: value not yet in the JSONs
 host,20240209A,path.P_Ox_ref,references: new keys,add,,"""Shah2025""",exact,3.1,prompt 3.1: new key
 host,20240209A,photom.GMOS_N_r_ref,references: codes,change,"""Eftekhari2024""","""Eftekhari2025""",exact,,code renamed: all_refs.csv
@@ -2614,6 +2661,12 @@ host,20190425A,coord_ref,references: new keys,add,,"""Bhardwaj2024""",exact,3.3,
 host,20190425A,derived.SFR_nebular,derived quantity,add,,1.5,exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
 host,20190425A,derived.SFR_nebular_err,derived quantity,add,,0.5,exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
 host,20190425A,derived.SFR_nebular_ref,references: codes,add,,"""Bhardwaj2024""",exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
+host,20190425A,neb_lines.Halpha,line flux,add,,1.395e-14,exact,,prompt 7.4: Panther2023 (QI71)
+host,20190425A,neb_lines.Halpha_err,line flux,add,,5e-17,exact,,prompt 7.4: Panther2023 (QI71)
+host,20190425A,neb_lines.Halpha_ref,references: codes,add,,"""Panther2023""",exact,,prompt 7.4: Panther2023 (QI71)
+host,20190425A,neb_lines.[NII] 6584,line flux,add,,4.58e-15,exact,,prompt 7.4: Panther2023 (QI71)
+host,20190425A,neb_lines.[NII] 6584_err,line flux,add,,2e-17,exact,,prompt 7.4: Panther2023 (QI71)
+host,20190425A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Panther2023""",exact,,prompt 7.4: Panther2023 (QI71)
 host,20190425A,redshift.z_ref,references: new keys,add,,"""Abdurrouf2022""",exact,3.2,prompt 3.2: new key
 host,20190425A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20221022A,coord_ref,references: new keys,add,,"""FRB_IMG""",exact,3.3,prompt 3.3: new key
@@ -2728,6 +2781,14 @@ host,20250613A,ra,position,change,69.13774999999998,69.13756666666664,exact,,dec
 host,20250613A,redshift.z_ref,references: new keys,add,,"""Dial2026""",exact,3.2,prompt 3.2: new key
 host,20250613A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20240304B,coord_ref,references: new keys,add,,"""Caleb2026""",exact,3.3,prompt 3.3: new key
+host,20240304B,derived.SFR_photom,derived quantity,add,,0.09081,exact,,prompt 7.4: Caleb2026 (QI74)
+host,20240304B,derived.SFR_photom_loerr,derived quantity,add,,0.0031,exact,,prompt 7.4: Caleb2026 (QI74)
+host,20240304B,derived.SFR_photom_ref,references: codes,add,,"""Caleb2026""",exact,,prompt 7.4: Caleb2026 (QI74)
+host,20240304B,derived.SFR_photom_uperr,derived quantity,add,,0.0041,exact,,prompt 7.4: Caleb2026 (QI74)
+host,20240304B,derived.Z_stellar,derived quantity,add,,0.1091,exact,,prompt 7.4: Caleb2026 (QI74)
+host,20240304B,derived.Z_stellar_loerr,derived quantity,add,,0.0032,exact,,prompt 7.4: Caleb2026 (QI74)
+host,20240304B,derived.Z_stellar_ref,references: codes,add,,"""Caleb2026""",exact,,prompt 7.4: Caleb2026 (QI74)
+host,20240304B,derived.Z_stellar_uperr,derived quantity,add,,0.0036,exact,,prompt 7.4: Caleb2026 (QI74)
 host,20240304B,path.P_Ox,P(O|x),add,,0.975,exact,,public_hosts.csv: value not yet in the JSONs
 host,20240304B,path.P_Ox_ref,references: new keys,add,,"""Caleb2026""",exact,3.1,prompt 3.1: new key
 host,20240304B,redshift.z_ref,references: new keys,add,,"""Caleb2026""",exact,3.2,prompt 3.2: new key

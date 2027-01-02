@@ -1,0 +1,2 @@
+Name,ra,dec,Halpha,Halpha_err,Note
+HG20210410D,326.08620000,-79.31800000,2.15e-16,-999.0,The paper has 1.5e-16 with no error and not corrected for the Milky Way. Here it is corrected by 0.39 mag as in its Section 4.6.1

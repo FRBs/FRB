@@ -330,20 +330,22 @@ valid_derived_photom = [
     'SFR_SED',         # 0-100 Myr integrated SFR in Msun/yr; Prospector
     'SFR_photom',      # SFR in Msun/yr from photometry; CIGALE (or SDSS+WISE fit if Chang2015,
                       #   or ProSpect if LeeWaddell2023, or the GALEX NUV flux alone
-                      #   if Jahns-Schindler2026)
+                      #   if Jahns-Schindler2026, or FAST++ (100 Myr average) if Caleb2026,
+                      #   or resolved stars (90 Myr average) if Rao2027)
     'SFR_radio',       # SFR in Msun/yr from radio photometry
     'lg_sSFR',          # log of 0-100 Myr integrated specific SFR in yr ^-1; Prospector
     'EBV_photom',      # E(B-V) from photometry; CIGALE
     'EBV_spec',        # E(B-V) from spectral SED; pPXF
     'Z_photom',        # Metallicity from photometry; CIGALE
     'Z_spec',          # Metallicity from spectra; pPXF
-    'Z_stellar',        # Stellar metallicity; Prospector
+    'Z_stellar',        # Stellar metallicity, linear in Zsun; Prospector (or FAST++ if Caleb2026)
     'Z_gas'            # Gas-phase metallicity, linear in Zsun; Prospector (or strong lines if
                       #   Muller2026, Dong2026, LeeWaddell2023 or Bhardwaj2021b, with
                       #   12+log(O/H) = 8.69 for the Sun). LeeWaddell2023 uses R23
                       #   (Kobulnicky & Kewley 2004) in one HII region, which gives about
                       #   0.2 dex more than the O3N2 of Dong2026. Bhardwaj2021b uses Pilyugin
-                      #   & Grebel (2016), about 0.15 dex less than O3N2 for that galaxy
+                      #   & Grebel (2016), about 0.15 dex less than O3N2 for that galaxy.
+                      #   Bruni2025 uses Curti et al. (2017), with no error
     ]
 
 valid_derived_nebular = [

@@ -88,7 +88,15 @@ INGEST = {'gordon2025_kband_derived.csv': 'prompt 7.4: Gordon2025, K band',
           'bhardwaj2021b_nebular.csv': 'prompt 7.4: Bhardwaj2021b (QI53, QI54)',
           'bhardwaj2021b_derived.csv': 'prompt 7.4: Bhardwaj2021b',
           'jahnsschindler2026_nebular.csv': 'prompt 7.4: Jahns-Schindler2026 (QI63)',
-          'jahnsschindler2026_derived.csv': 'prompt 7.4: Jahns-Schindler2026 (QI62)'}
+          'jahnsschindler2026_derived.csv': 'prompt 7.4: Jahns-Schindler2026 (QI62)',
+          'panther2023_nebular.csv': 'prompt 7.4: Panther2023 (QI71)',
+          'ravi2023b_nebular.csv': 'prompt 7.4: Ravi2023b (QI72)',
+          'caleb2023_nebular.csv': 'prompt 7.4: Caleb2023 (QI73)',
+          'caleb2026_derived.csv': 'prompt 7.4: Caleb2026 (QI74)',
+          'rao2027_derived.csv': 'prompt 7.4: Rao2027 (QI75)',
+          'bruni2025_nebular.csv': 'prompt 7.4: Bruni2025 (QI76)',
+          'bruni2025_derived.csv': 'prompt 7.4: Bruni2025 (QI76)',
+          'eftekhari2025_derived.csv': 'prompt 7.4: Eftekhari2025 (QI77)'}
 # Redshifts of the ingest, in public_hosts.csv (and FRBs_base.csv): host -> source
 INGEST_Z = {'20230503E': 'prompt 7.4: Pastor-Marazuela2026 (QI14)',
             '20240312D': 'prompt 7.4: Jahns-Schindler2026 (QI64)'}

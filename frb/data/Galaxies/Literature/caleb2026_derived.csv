@@ -1,2 +1,2 @@
-Name,ra,dec,Mstar,Mstar_loerr,Mstar_uperr
-HG20240304B,182.99704167,11.81295278,8.5507e+06,4.0362e+05,5.4847e+05
+Name,ra,dec,Mstar,Mstar_loerr,Mstar_uperr,SFR_photom,SFR_photom_loerr,SFR_photom_uperr,Z_stellar,Z_stellar_loerr,Z_stellar_uperr
+HG20240304B,182.99704167,11.81295278,8.5507e+06,4.0362e+05,5.4847e+05,0.09081,0.0031,0.0041,0.1091,0.0032,0.0036
