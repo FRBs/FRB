@@ -30,7 +30,8 @@ Claude checks and recommends. A human makes each final decision.
 | `reconcile_website.py`, `reconcile_lib/` | The script that writes the four files above, and its modules |
 | `prompts_build.md` | The prompts for the rebuild of the JSONs (added by prompt 8c) |
 | `prompts_ingest.md` | The prompts for the missing data (split off from `prompts_build.md`) |
-| `link_sheet_and_repo.md`, `link_sheet_and_repo.csv`, `link_sheet_refs.csv` | The mapping. The `.md` still describes the October state |
+| `link_sheet_and_repo.md`, `link_sheet_and_repo.csv`, `link_sheet_refs.csv` | The mapping. The `.md` has the state of 2027-01-01 (Wrap-up) |
+| `reconcile_summary.md` | What changed in the Repo, what is open, and the sheet cells that look wrong (Wrap-up) |
 
 The script and its modules were moved from `prompts/` to `website/` after they were written. Setup, prompt 1 corrected their paths.
 
@@ -319,6 +320,12 @@ Run this after `website/prompts_build.md` and `website/prompts_ingest.md` are do
 
 1. Update `website/link_sheet_and_repo.md` to the current state, and write a short summary of what changed in the Repo, what remains open, and the list of sheet-side errors for Tarraneh and Matteo.
 Use Fable. Log your work.
+
+2. Now is a good time to make sure all of the References are properly provided
+in the Repo.  I suppose we should keep using `all_refs.csv`.
+Please make a pass and be sure that it is up to date, including all
+of the new references that came from the sheet.
+Use Opus. Log your work.
 
 ## Q&A
 
@@ -1828,7 +1835,51 @@ If an audit shows anything unexpected, the work stops until you answer.
 
 ### Wrap-up
 
+#### Answers to prompt 1 (2027-01-01, Claude Fable 5.2)
+
+**Both documents are written.** No data, no JSON and no build code changed, and there is no new question.
+
+| File | Content |
+|---|---|
+| `website/link_sheet_and_repo.md` | Rewritten for the state of today: the agreed mapping, the conventions, the new reference keys, the crosswalk of 13 code pairs, and the 25 FRBs that only the sheet has |
+| `website/reconcile_summary.md` (new) | Part 1: what changed in the Repo. Part 2: what is open. Part 3: the sheet cells that look wrong, for Tarraneh and Matteo |
+
+**What changed in the Repo, in short**
+- **Decisions:** 148 differences were checked against the papers. The sheet value was taken for 67, the Repo value kept for 53, and a third value went in for 28.
+- **Tables:** 5 FRB positions, 16 ellipses, 16 DMs, 21 RMs (17 new), 8 redshifts, 14 host positions and 39 P(O|x).
+- **Host JSONs:** stellar masses for 118 hosts (60 before), line fluxes for 50 (17), Galfit sizes for 42 (19), and E(B-V) for all 148.
+- **References:** each position, redshift, P(O|x), DM and RM has its own.
+
+**What remains open**
+- **Authors:** the 12 questions of `questions_to_ask.md` are not sent. Three hold back 25 values: 15 RMs (Verdi2026), nine lines of 20190520B, and the stellar mass of 20230526A.
+- **Preprints:** the values of Dong2026 and Dial2026, and the RM of 20221022A, need a check when the papers are published.
+- **Website:** `build_hosts_web.py` does not use the new reference keys yet, and takes nothing from the sheet (`GalID`, `RM_MW`).
+- **New FRBs:** the 25 that only the sheet has.
+- **Git:** no pull request is open for `web_page_reconcile`.
+
+**The list for Tarraneh and Matteo** has about 75 entries in Part A (errors) and about 20 in Part B (the Repo differs on purpose). The ones that matter most:
+- **20231230A** has the P_host and the four line fluxes of 20231230D.
+- **Decimal degrees that contradict the sexagesimal columns,** for six hosts and three FRBs. The worst is 20220208A, by 31″.
+- **20190102C:** two digits of the DM are exchanged.
+- **20171020A:** its nine "fluxes" are line ratios.
+- **20180301A and 20190520B:** the RMs are not those of the papers that the sheet cites.
+
+**Two things that I did beyond the prompt**
+- **Ran `reconcile_website.py`** after the build of the 36 hosts. No value is open now: 1733 agree, 263 differ (all settled or with nothing to do), and 137 are only in the sheet (112 settled, 25 waiting for authors).
+- **Changed two notes of that script.** I took out "possible copy between rows" for 20230526A and 20231226A: Muller2026 has the same SFR and metallicity for both, so the sheet is right. The report now points to the new summary.
+
+**One correction of an earlier count.** The sheet codes `Sharma2025` and `Sharma2026` are still in the December export (20221029A and 20221101B).
+
 ## Logs
+
+### Wrap-up, prompt 1 (2027-01-01, Claude Fable 5.2)
+
+- **Read** the three prompt docs, the report, the two decisions files and `questions_to_ask.md`.
+- **Rewrote** `website/link_sheet_and_repo.md` for the state of today.
+- **Wrote** `website/reconcile_summary.md`: the changes in the Repo, what is open, and the sheet cells that look wrong.
+- **Checked** the counts against the tables and JSONs of today and of commit `e95f4379` (2026-12-28), and the sheet entries against the December export.
+- **Ran** `reconcile_website.py`, after changing two of its notes and one line that printed an empty list.
+- **Changed no data, no JSON and no build code.** No question is open.
 
 ### Even more Priority 2, prompt 8c (2026-12-30, Claude Fable 5.2)
 

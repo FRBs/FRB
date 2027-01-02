@@ -5,9 +5,9 @@ Written by `website/reconcile_website.py` on 2027-01-01. Do not edit by hand: ru
 ## Summary
 
 - **Compared:** 147 FRBs that are in both the sheet (172 FRBs) and `public_hosts.csv` (148 hosts), in 18 quantities.
-- **Result:** 1699 values agree, 261 differ, 173 are only in the sheet and 95 only in the repo.
-- **Of the 261 differences:** 73 need a change of the repo or a check against a paper (priorities 1 and 2), and 73 of these are settled; 23 are sheet-side errors where the repo stands, and 165 need nothing.
-- **Of the 173 values that only the sheet has:** 112 are settled, 25 wait for the authors of a paper, and 36 are open.
+- **Result:** 1733 values agree, 263 differ, 137 are only in the sheet and 95 only in the repo.
+- **Of the 263 differences:** 73 need a change of the repo or a check against a paper (priorities 1 and 2), and 73 of these are settled; 23 are sheet-side errors where the repo stands, and 167 need nothing.
+- **Of the 137 values that only the sheet has:** 112 are settled, 25 wait for the authors of a paper, and 0 are open.
 - **The causes and recommendations were made without opening a paper.** They come from the two data sets, the sheet notes and the repo history. The checks against the papers, and the decisions, are recorded in `reconcile_decisions.csv` and `reconcile_ingest_decisions.csv` (see "Checks and decisions").
 - **This script changes nothing** in the repo data or in the sheet.
 
@@ -15,8 +15,8 @@ Written by `website/reconcile_website.py` on 2027-01-01. Do not edit by hand: ru
 
 | File | Content | Rows |
 |---|---|---|
-| `reconcile_differences.csv` | One row per difference, sorted by `priority`. Rewritten by every run | 261 |
-| `reconcile_ingest.csv` | Values that only one side has. Rewritten by every run | 268 |
+| `reconcile_differences.csv` | One row per difference, sorted by `priority`. Rewritten by every run | 263 |
+| `reconcile_ingest.csv` | Values that only one side has. Rewritten by every run | 232 |
 | `reconcile_papers.csv` | Papers of the rows that are not settled. Rewritten by every run | 3 |
 | `reconcile_report.md` | This report. Rewritten by every run |  |
 | `reconcile_ingest_decisions.csv` | Checks and decisions for the values to ingest, filled in by hand. The script only reads it | 381 |
@@ -29,7 +29,7 @@ The script is `website/reconcile_website.py`, with its modules in `website/recon
 | Quantity | Agree | Differ | Sheet only | Repo only |
 |---|---|---|---|---|
 | host_position | 99 | 48 | 0 | 0 |
-| E(B-V) | 104 | 7 | 36 | 0 |
+| E(B-V) | 138 | 9 | 0 | 0 |
 | z | 131 | 10 | 1 | 0 |
 | is_zphot | 139 | 2 | 0 | 0 |
 | P_host | 131 | 5 | 4 | 2 |
@@ -46,7 +46,7 @@ The script is `website/reconcile_website.py`, with its modules in `website/recon
 | SFR_SED | 73 | 4 | 12 | 1 |
 | SFR_nebular | 16 | 24 | 3 | 13 |
 | logZ_gas | 31 | 11 | 2 | 0 |
-| **Total** | **1699** | **261** | **173** | **95** |
+| **Total** | **1733** | **263** | **137** | **95** |
 
 `lines` is the sum over nine emission lines. A position is one row (the separation), and an ellipse is one row (a, b and PA).
 
@@ -61,20 +61,20 @@ Tolerances: positions 0.1 arcsec; E(B-V) 0.01; z 0.0001; P_host 0.01; DM 0.5 pc/
 | 1 | repo | The repo should change (`keep sheet` or `fix repo`) | 0 |
 | 2 | open | To check against a paper (`check paper`) | 73 |
 | 3 | sheet | The sheet is the side that is off; the repo stands. Information for the sheet maintainers | 23 |
-| 4 | none | Nothing to do: rounding, a known convention, a row that follows another, or two valid measurements | 165 |
+| 4 | none | Nothing to do: rounding, a known convention, a row that follows another, or two valid measurements | 167 |
 
 The script sets the priority from the two data sets alone. `status` says whether a row is settled by now. Because the repo will be the source for the website, only the open rows of priorities 1 and 2 are work. `confidence` says how firm the recommendation is; `reason` gives the evidence.
 
 | Likely cause | keep sheet | fix repo | check paper | keep repo | no action | Total |
 |---|---|---|---|---|---|---|
-| unknown |  |  | 25 | 45 |  | 70 |
+| unknown |  |  | 25 | 47 |  | 72 |
 | different paper |  |  | 39 | 16 |  | 55 |
 | different measurement |  |  | 7 | 30 |  | 37 |
 | follows |  |  |  |  | 30 | 30 |
 | precision |  |  |  | 6 | 22 | 28 |
 | convention |  |  |  | 22 | 5 | 27 |
 | possible typo |  |  | 2 | 12 |  | 14 |
-| **Total** | **0** | **0** | **73** | **131** | **57** | **261** |
+| **Total** | **0** | **0** | **73** | **133** | **57** | **263** |
 
 ### Priorities 1 and 2: open rows (0)
 
@@ -186,13 +186,13 @@ None.
 | 20220726A:FRB_ellipse | 0.8 0.6 0.0 | 0.8 0.6 90 | convention | a, b agree; PA differs by 90 deg (sheet 0.8 0.6 0.0; repo 0.8 0.6 90). Sheet PA = 0 with a != b may mean "not filled". Same ellipse under another convention. |
 | 20190102C:DM | 346.5 | 364.545 | possible typo | Two digits look swapped in the sheet (346.5 vs 364.5): sheet 346.5 +/- 0.3 (Bhandari2020a); repo 364.545 +/- 0.004. |
 
-### Priority 4: nothing to do (165)
+### Priority 4: nothing to do (167)
 
 | Quantity | Cause | Rows |
 |---|---|---|
 | host_position | different measurement | 26 |
 | host_position | precision | 11 |
-| E(B-V) | unknown | 3 |
+| E(B-V) | unknown | 5 |
 | z | precision | 3 |
 | P_host | convention | 2 |
 | offset_ang | follows | 30 |
@@ -230,25 +230,23 @@ None.
 
 ## Values that only one side has
 
-`reconcile_ingest.csv` has 173 values that only the sheet has and 95 that only the repo has.
+`reconcile_ingest.csv` has 137 values that only the sheet has and 95 that only the repo has.
 
-| Quantity (sheet only) | build the host: it takes E(B-V) from IRSA | none: dropped | none: in the repo | wait for the authors | Total |
-|---|---|---|---|---|---|
-| E(B-V) | 36 |  |  |  | 36 |
-| z |  | 1 |  |  | 1 |
-| P_host |  | 4 |  |  | 4 |
-| Reff |  | 24 |  |  | 24 |
-| Reff_kpc |  | 42 |  |  | 42 |
-| lines |  | 17 | 4 | 9 | 30 |
-| RM |  | 2 |  | 15 | 17 |
-| logMstar |  | 1 |  | 1 | 2 |
-| SFR_SED |  | 5 | 7 |  | 12 |
-| SFR_nebular |  | 2 | 1 |  | 3 |
-| logZ_gas |  | 2 |  |  | 2 |
+| Quantity (sheet only) | none: dropped | none: in the repo | wait for the authors | Total |
+|---|---|---|---|---|
+| z | 1 |  |  | 1 |
+| P_host | 4 |  |  | 4 |
+| Reff | 24 |  |  | 24 |
+| Reff_kpc | 42 |  |  | 42 |
+| lines | 17 | 4 | 9 | 30 |
+| RM | 2 |  | 15 | 17 |
+| logMstar | 1 |  | 1 | 2 |
+| SFR_SED | 5 | 7 |  | 12 |
+| SFR_nebular | 2 | 1 |  | 3 |
+| logZ_gas | 2 |  |  | 2 |
 
 | Status | Quantity | Values | FRBs |
 |---|---|---|---|
-| open | E(B-V) | 36 | 20171020A 20181220A 20181223C 20190418A 20190425A 20210603A 20220529A 20220717A 20220831A 20221022A 20230521B 20230814B 20231007B 20231025C 20231202A 20231220A 20231229A 20240119A 20240123A 20240203C 20240213A 20240215A 20240229A 20240312D 20240318A 20240525A 20240615B 20241027B 20250206A 20250227A 20250316A 20250410E 20250507A 20250515A 20250613A 20250704A |
 | settled: dropped | z | 1 | 20231007B |
 | settled: dropped | P_host | 4 | 20181030A 20190425A 20190614D 20210603A |
 | settled: dropped | Reff | 24 | 20181030A 20190417A 20200223B 20220207C 20220222C 20220224C 20220307B 20220310F 20220319D 20220418A 20220506D 20220509G 20220529A 20220825A 20220914A 20220920A 20221012A 20230125D 20230503E 20230613A 20230814F 20230907D 20231020B 20240114A |
@@ -316,7 +314,7 @@ The repo-only values need no action; they go to the website as they are.
 - **Files:** every host in `public_hosts.csv` has a row in `FRBs_base.csv`, an FRB JSON and a host JSON. Extra folder without a host row: `Galaxies/190614`.
 - **Redshift** (`public_hosts.csv`, `FRBs_base.csv`, the two JSONs): no disagreement in value. Missing in some files: 20190614D, 20230503E.
 - **P(O|x):** blank in `FRBs_base.csv` for 75 hosts that have `P_Ox` in `public_hosts.csv`; blank in both for 9 (20190614D, 20181030A, 20241027B, 20210603A, 20181220A, 20181223C, 20190418A, 20190425A, 20240318A). Where both are filled they agree.
-- **Host position, `public_hosts.csv` against the host JSON:** . These JSONs were built from an older `Coord`; a rebuild fixes them.
+- **Host position, `public_hosts.csv` against the host JSON:** all agree.
 - **FRB JSONs against `FRBs_base.csv`:** DM, RM and repeater flags: all agree. Positions: all agree.
 - **FRB position in the host JSONs, against `FRBs_base.csv`:** all agree.
 - **Old reference codes in the JSONs:** cassanelli2023 (1 in public_hosts References). The CSVs have none.
@@ -358,10 +356,11 @@ Most of the points of the first run are settled (see `prompts_differences.md` an
 - **`FRB_PA` = 0 with a different from b** (20220726A, 20221027A, 20221029A): 0 seems to mean "not filled" there, not a circle.
 - **`Reff` and `Reff_kpc` disagree with each other** in many rows (up to a factor 2.6), so the two columns come from different sources.
 - **`err_DM`** is 7 for 20200223B and 4 for 20210603A where the repo has 0.007 and 0.004: the notation 202.268(7) seems to have been copied without scaling.
-- **Possible copy between rows:** 20230526A and 20231226A have the same nebular SFR, Z_gas and E(B-V).
 - **Negative `SFR_Nebular`** for 20190303B and 20190502A (Sun2026): these look like log values.
 - **`20261031A`:** the title of the sheet's own source (Uttarkar2026) says FRB 20261031B, so the name in the FRB tab may be the right one.
 - **Reference codes:** `Sharma2025` and `Sharma2026` are probably drag-fill errors for `Sharma2024`; `RAGALADE` and `2MASS-XS` are misspelt; the `References` tab has three duplicate rows (Gordon2023, Bannister2019, Levan2018).
+
+- **The full list** of sheet cells that look wrong is in `reconcile_summary.md`.
 
 ### Limits of this comparison
 

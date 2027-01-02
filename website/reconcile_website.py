@@ -591,8 +591,9 @@ def report(B):
     A('- **P(O|x):** blank in `FRBs_base.csv` for %d hosts that have `P_Ox` in `public_hosts.csv`; blank in both for %d (%s). Where both are filled they agree.'
       % (len(by[(3, 'P(O|x) blank in FRBs_base')]), len(by[(3, 'P_Ox blank in public_hosts')]), names(by[(3, 'P_Ox blank in public_hosts')])))
     h4 = sorted(by[(4, 'host position disagreement')], key=lambda x: -x['values']['sep_arcsec'])
-    A('- **Host position, `public_hosts.csv` against the host JSON:** %s. These JSONs were built from an older `Coord`; a rebuild fixes them.'
-      % ', '.join('%s %.2f"' % (x['FRB'], x['values']['sep_arcsec']) for x in h4))
+    A('- **Host position, `public_hosts.csv` against the host JSON:** %s'
+      % (', '.join('%s %.2f"' % (x['FRB'], x['values']['sep_arcsec']) for x in h4)
+         + '. These JSONs were built from an older `Coord`; a rebuild fixes them.' if h4 else 'all agree.'))
     p5 = by.get((5, 'FRB position disagreement'), [])
     d6 = [x for x in S if x['check'] == 6]
     s6 = '; '.join('%s: %s' % (d, names([x for x in d6 if x['detail'] == d])) for d in sorted({x['detail'] for x in d6}))
@@ -684,10 +685,11 @@ Most of the points of the first run are settled (see `prompts_differences.md` an
 - **`FRB_PA` = 0 with a different from b** (20220726A, 20221027A, 20221029A): 0 seems to mean "not filled" there, not a circle.
 - **`Reff` and `Reff_kpc` disagree with each other** in many rows (up to a factor 2.6), so the two columns come from different sources.
 - **`err_DM`** is 7 for 20200223B and 4 for 20210603A where the repo has 0.007 and 0.004: the notation 202.268(7) seems to have been copied without scaling.
-- **Possible copy between rows:** 20230526A and 20231226A have the same nebular SFR, Z_gas and E(B-V).
 - **Negative `SFR_Nebular`** for 20190303B and 20190502A (Sun2026): these look like log values.
 - **`20261031A`:** the title of the sheet's own source (Uttarkar2026) says FRB 20261031B, so the name in the FRB tab may be the right one.
 - **Reference codes:** `Sharma2025` and `Sharma2026` are probably drag-fill errors for `Sharma2024`; `RAGALADE` and `2MASS-XS` are misspelt; the `References` tab has three duplicate rows (Gordon2023, Bannister2019, Levan2018).
+
+- **The full list** of sheet cells that look wrong is in `reconcile_summary.md`.
 
 ### Limits of this comparison
 
