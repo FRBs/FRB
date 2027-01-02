@@ -2048,6 +2048,49 @@ Table 2 has two RMs for each burst: `RM_FDF`, from the peak of the Faraday dispe
 | All 148 hosts, before and after the edit | None differs |
 | Offline tests | 80 pass. No new test: there is no new kind of value |
 
+#### Jahns-Schindler2026: answers to prompt 7.3 (2027-01-01, Claude Opus 5.6)
+
+**Result.** All three sheet values of 20240312D agree with the published paper (MNRAS 554, stag2241, 10.1093/mnras/stag2241). P(O|x) can go in as it is. One SFR needs another column, and the other uses another IMF than the Repo (QI63). No data are changed.
+
+| Quantity | Sheet | Paper | Where |
+|---|---|---|---|
+| P(O\|x) | 0.99 | 0.99 | Table 1, "PATH probability" |
+| SFR, "SED" in the sheet | 2 ± 0.06 | 2 ± 0.06 | Table 1 and Section 4.1.4 |
+| SFR, nebular | 2.622 ± 0.003 | 2.622 ± 0.003 | Equation 14 |
+
+**1. The SFR of 2 ± 0.06 is not from an SED fit.** It is from the GALEX near-UV flux alone, with the relation of Kennicutt & Evans (2012). So its column is `SFR_photom`, and not `SFR_SED`, which is for Prospector. The paper does not mention a correction for dust.
+
+**2. The nebular SFR** is 7.9e-42 × L(Hα) of Kennicutt (1998), which is for a Salpeter IMF. The nebular SFRs that the build computes are for a Chabrier IMF, 0.63 times lower.
+- **The paper also gives the flux:** Hα = 5281 ± 6 in 1e-17, so 5.281e-14 ± 6e-17 erg/s/cm², summed over the whole galaxy (MUSE). The sheet does not have it. I get 2.63 from it with the relation of the paper, which agrees.
+- **From this flux the build would get 1.65,** and no `AV_nebular`, because the paper gives no Hβ flux.
+- **The paper does not say** if the flux is corrected for the Milky Way. This is a small effect: 7%, with the E(B−V) of the sheet (0.0286).
+- **The error of 0.003** is only that of the flux.
+
+**3. A better redshift.** The paper has z = 0.04986 ± 0.00002 from MUSE. The Repo has 0.0495 from Gordon2025, with an error of about 0.001. The new paper quotes 0.0495 too, as the value from SOAR, so the two agree.
+
+**4. Already in the Repo, and right:** the DM of 333.8 ± 3.8, which I took from arXiv before, is the same in the published version. The FRB position agrees within 0.05″.
+
+**5. For your information:**
+- **The stellar mass** in this paper is (2 ± 1)e10, which is 10.30 in log, from the GLADE+ catalogue. The Repo has 10.69 ± 0.3 from Gordon2025. That one is already in question 3 of `questions_to_ask.md`, because that paper lists no *K* image for this host. I would keep it until the answer comes.
+- **The other FRB of the paper, 20240210D,** is neither in the Repo nor in the sheet: z = 0.3247 ± 0.0003, P(O|x) = 0.89, DM = 385.7 ± 1.3. Adding it is a job of its own, outside this project.
+- **The code stays `Jahns-Schindler2026`:** the paper came out online on 2026-11-23, and its DOI is of 2026, although the volume is of 2027.
+
+#### Jahns-Schindler2026: questions
+
+- **QI62. P(O|x) = 0.99, and 2 ± 0.06 as `SFR_photom`?** I recommend yes.
+>A. Yes
+
+- **QI63. Which nebular SFR?**
+  - **(a) Ingest the Hα flux, and let the build compute 1.65.** I recommend this one, as in QI31 and QI37: the same IMF as the other computed SFRs, and we gain the flux. It is not corrected for dust in the host, so it may be too low.
+  - **(b) The published 2.622 ± 0.003.** It is right, but for a Salpeter IMF.
+>A. Agreed with (a)
+
+- **QI64. Change the redshift to 0.04986 ± 0.00002, with `z_ref` = `Jahns-Schindler2026`?** I recommend yes. It changes `z` in `public_hosts.csv` and `FRBs_base.csv`, so both JSONs of 20240312D, and the physical offset by 0.7%. If you prefer to keep 0.0495, the SFR of QI63 (a) is 1.63.
+>A. Yes, change the redshift
+
+- **QI65. Is the Hα flux corrected for the Milky Way, and is there an Hβ flux for the whole galaxy?** You are a coauthor, so you may know. If not, I recommend to add this to `questions_to_ask.md`, for J. Jahns-Schindler and N. Tejos. Nothing has to wait for it: I would take the flux as printed, with a `Note` in the table.
+>A. Add it to the questions
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -2390,3 +2433,12 @@ Table 2 has two RMs for each burst: `RM_FDF`, from the peak of the Faraday dispe
 - **Updated** the seven rows of `reconcile_ingest_decisions.csv` to `in table`. Added two, for 20191106C and 20181119A, which the sheet does not have.
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI57 to QI61 are closed, and no question is open.
+
+### Prompt 7.3, Jahns-Schindler2026 (2027-01-01, Claude Opus 5.6)
+
+- **Compared** the three sheet values of 20240312D with the published PDF, with Table 1 and Equation 14 on the page images: all agree.
+- **Found** that the SFR of 2 ± 0.06 is from the near-UV flux, and not from an SED fit. Computed the nebular SFR again from the Hα flux: 2.63 for the relation of the paper, 1.65 for that of the Repo.
+- **Found** two values that the sheet does not have: the Hα flux, and a better redshift.
+- **Filled in** the three rows of `reconcile_ingest_decisions.csv`.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI62 to QI65.
