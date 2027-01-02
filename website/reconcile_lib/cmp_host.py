@@ -320,6 +320,8 @@ def records():
         # 8. lines -------------------------------------------------------------------
         nl = j.get('neb_lines', {})
         ebv = num(j.get('photom', {}).get('EBV'))
+        if ebv is None:         # a host without photometry: take that of the sheet
+            ebv = num(h['E_B-V'])
         L = []
         for s, k, lam in LINES:
             x, e = num(h[s + '_flux']), num(h['err_' + s + '_flux'])
@@ -336,6 +338,8 @@ def records():
             def why():
                 f = r * 1e17 / x
                 t = 'repo/sheet %.3f' % f
+                if ebv is None:
+                    return 'unknown', t + '; no E(B-V) on either side'
                 obs = lam * (1 + rz)
                 e_rest = 10**(0.4 * 3.1 * ebv * ccm(lam))
                 e_obs = 10**(0.4 * 3.1 * ebv * ccm(obs))

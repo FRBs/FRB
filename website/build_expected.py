@@ -56,7 +56,8 @@ PHOTZ_PHYSICAL = False
 
 # Moved hosts that get a new survey query (Part 5). The other four moved
 # hosts have no photometry and are built without a query (QP54).
-REQUERY = ('20211203C', '20220610A', '20231229A')
+# These three are done (20211203C, 20220610A, 20231229A).
+REQUERY = ()
 
 # Old codes in the JSONs that are not in REPO_OLD of reconcile_lib/common.py,
 # because there they depend on the place
@@ -369,6 +370,10 @@ def expected_host(args):
     if num(row['P_Ox']) is not None:
         new['path.P_Ox'], new['path.P_Ox_ref'] = num(row['P_Ox']), row['P_Ox_ref']
 
+    # E(B-V) of a host that has none yet: the build takes it from IRSA
+    if old.get('photom.EBV') is None:
+        new['photom.EBV'] = float(nebular.get_ebv(coord)['meanValue'])
+
     # Literature photometry, corrected for extinction with the E(B-V) of the JSON
     bad = [b for b in (row['Bad_photom'] or '').split(',') if b]
     #   or, for SDSS, with the extinction in the literature table, if it has one
@@ -578,6 +583,8 @@ def host_source(name, key, old, new, changed, tables, decisions, renamed):
         return INGEST[tables['neb_lines.Halpha']], ''
     if key.endswith('_ref') and key in old and key in new and renamed.get(old[key]) == new[key]:
         return 'code renamed: all_refs.csv', ''
+    if key == 'photom.EBV' and key not in old:
+        return 'prompt 7.7: E(B-V) from IRSA (QI87)', ''
     if head == 'photom':
         if old.get(base, 0) is None and key not in new:
             return 'empty magnitude of the paper', ''

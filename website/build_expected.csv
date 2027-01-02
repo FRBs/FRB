@@ -1163,7 +1163,6 @@ host,20211203C,offsets.physical,offset,change,3.751050442297025,3.01945104806087
 host,20211203C,offsets.physical_err,offset,change,2.0873111482817057,2.0695126878018604,exact,,follows the host position
 host,20211203C,path.P_Ox,P(O|x),add,,0.998,exact,,decision 20211203C:P_host
 host,20211203C,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
-host,20211203C,photom.*,photometry,requery,,,review,,prompt 5.1: new survey query at the new position
 host,20211203C,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
 host,20211203C,photom.VLT_FORS2_g_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
 host,20211203C,ra,position,change,204.56247999999997,204.56262499999997,exact,,decision 20211203C:host_position
@@ -1254,7 +1253,6 @@ host,20220610A,offsets.physical,offset,change,6.208751735101793,1.51453953285114
 host,20220610A,offsets.physical_err,offset,change,3.3809090800763477,4.04625714528406,exact,,follows the host position
 host,20220610A,path.P_Ox,P(O|x),add,,1.0,exact,,public_hosts.csv: value not yet in the JSONs
 host,20220610A,path.P_Ox_ref,references: new keys,add,,"""FRB_PATH""",exact,3.1,prompt 3.1: new key
-host,20220610A,photom.*,photometry,requery,,,review,,prompt 5.1: new survey query at the new position
 host,20220610A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
 host,20220610A,photom.VLT_FORS2_g_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
 host,20220610A,photom.VLT_HAWKI_J_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -2092,7 +2090,6 @@ host,20231229A,path.P_Ox_ref,references: new keys,add,,"""Leung+2025""",exact,3.
 host,20231229A,ra,position,change,26.46775,26.465874999999997,exact,,decision 20231229A:host_position
 host,20231229A,redshift.z_ref,references: new keys,add,,"""Yu2022""",exact,3.2,prompt 3.2: new key
 host,20231229A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
-host,20231229A,photom.*,photometry,requery,,,review,,prompt 5.1: new survey query at the new position
 host,20231230A,coord_ref,references: new keys,add,,"""Leung+2025""",exact,3.3,prompt 3.3: new key
 host,20231230A,path.P_Ox,P(O|x),add,,0.917597,exact,,public_hosts.csv: value not yet in the JSONs
 host,20231230A,path.P_Ox_ref,references: new keys,add,,"""Leung+2025""",exact,3.1,prompt 3.1: new key
@@ -3247,3 +3244,39 @@ host,20250515A,path.P_Ox,P(O|x),add,,0.98,exact,,public_hosts.csv: value not yet
 host,20250515A,path.P_Ox_ref,references: new keys,add,,"""Dong2026""",exact,3.1,prompt 3.1: new key
 host,20250515A,redshift.z_ref,references: new keys,add,,"""Dong2026""",exact,3.2,prompt 3.2: new key
 host,20250515A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
+host,20171020A,photom.EBV,photometry,add,,0.0226,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20231229A,photom.EBV,photometry,add,,0.0428,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20220831A,photom.EBV,photometry,add,,0.5199,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20230521B,photom.EBV,photometry,add,,0.7929,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20230814B,photom.EBV,photometry,add,,0.5497,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20231220A,photom.EBV,photometry,add,,0.0258,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20240119A,photom.EBV,photometry,add,,0.0202,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20240123A,photom.EBV,photometry,add,,0.161,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20240213A,photom.EBV,photometry,add,,0.0626,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20240215A,photom.EBV,photometry,add,,0.032,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20240229A,photom.EBV,photometry,add,,0.0152,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20231007B,photom.EBV,photometry,add,,0.4552,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20231025C,photom.EBV,photometry,add,,0.7291,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20231202A,photom.EBV,photometry,add,,1.0464,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20240203C,photom.EBV,photometry,add,,0.0495,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20240312D,photom.EBV,photometry,add,,0.0269,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20240525A,photom.EBV,photometry,add,,0.0376,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20240615B,photom.EBV,photometry,add,,0.0193,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20241027B,photom.EBV,photometry,add,,0.0255,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20250227A,photom.EBV,photometry,add,,0.0504,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20250316A,photom.EBV,photometry,add,,0.0162,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20210603A,photom.EBV,photometry,add,,0.0266,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20181220A,photom.EBV,photometry,add,,0.1666,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20181223C,photom.EBV,photometry,add,,0.0172,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20190418A,photom.EBV,photometry,add,,0.4815,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20190425A,photom.EBV,photometry,add,,0.0637,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20221022A,photom.EBV,photometry,add,,0.2118,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20220529A,photom.EBV,photometry,add,,0.0706,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20220717A,photom.EBV,photometry,add,,0.0788,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20240318A,photom.EBV,photometry,add,,0.0124,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20250613A,photom.EBV,photometry,add,,0.0114,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20250704A,photom.EBV,photometry,add,,0.0644,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20250206A,photom.EBV,photometry,add,,0.0406,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20250410E,photom.EBV,photometry,add,,0.0404,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20250507A,photom.EBV,photometry,add,,0.0794,exact,,prompt 7.7: E(B-V) from IRSA (QI87)
+host,20250515A,photom.EBV,photometry,add,,0.1871,exact,,prompt 7.7: E(B-V) from IRSA (QI87)

@@ -141,12 +141,16 @@ def test_keep_photom(monkeypatch, tmp_path):
             if not key.endswith('_ref'):
                 assert np.isclose(old[key], new[key], rtol=1e-6), (name, key)
 
+    # A host without photometry has the EBV only
+    ebv = host_json('20240318A').get('photom', {}).get('EBV', 0.0124)
+    monkeypatch.setattr(build_hosts.nebular, 'get_ebv', lambda coord: {'meanValue': ebv})
     # P_Ox is written only when there is one, with its reference
     build_hosts.main(['20240318A'], options='keep_photom', out_path=str(tmp_path))
     row = hosts.load_host_tbl().set_index('FRB').loc['20230718A']
     assert host_json('20230718A', tmp_path)['path'] == {
         'P_Ox': row.P_Ox, 'P_Ox_ref': row.P_Ox_ref}
     assert 'P_Ox' not in host_json('20240318A', tmp_path).get('path', {})
+    assert host_json('20240318A', tmp_path)['photom'] == {'EBV': ebv}
 
 
 def test_keep_morphology(monkeypatch, tmp_path):
@@ -171,6 +175,7 @@ def test_keep_morphology(monkeypatch, tmp_path):
 def test_lit_morphology(monkeypatch, tmp_path):
     """ A published Galfit fit, for a host without a fit of our own """
     monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))
+    monkeypatch.setattr(build_hosts.nebular, 'get_ebv', lambda coord: {'meanValue': 0.05})
     build_hosts.main(['20240209A', '20210117A', '20250613A'], options='keep_photom',
                      out_path=str(tmp_path))
     # The paper gives the radius in kpc only
@@ -224,6 +229,7 @@ def test_host_missing_ref(monkeypatch, tmp_path, column, message):
 def test_host_refs(monkeypatch, tmp_path):
     """ The position and redshift go to the JSON with their references """
     monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))  # No CIGALE, pPXF
+    monkeypatch.setattr(build_hosts.nebular, 'get_ebv', lambda coord: {'meanValue': 0.05})
     tbl = hosts.load_host_tbl().set_index('FRB', drop=False)
     tbl[['Galfit_filter', 'Bad_EM_lines']] = np.nan  # Need a file
     # Spectroscopic; effective; photometric, with and without an error; none

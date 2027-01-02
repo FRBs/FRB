@@ -285,7 +285,7 @@ def load_survey_photom(frbname, coord, max_sep=0.5*units.arcsec):
     Returns:
         tuple: dict, float
             Photometry items (magnitudes, errors and fluxes) of the surveys;
-            E(B-V) of the JSON file (None if it has no photometry)
+            E(B-V) of the JSON file (None if it has none)
     """
     json_file = files('frb').joinpath('data', 'Galaxies', frbname[3:],
                                       f'{frbname}_host.json')
@@ -456,7 +456,8 @@ def run(host_input:pandas.core.series.Series,
         keep_photom (bool, optional):
             Do not query the surveys, but keep the survey photometry (and the
             EBV) of the existing JSON file.  The literature photometry is read
-            again from the tables.  Survey_match has no effect.
+            again from the tables.  Survey_match has no effect.  Without an
+            EBV in the JSON file, IRSA is queried for it.
             Only for hosts. Defaults to False.
         keep_morphology (bool, optional):
             Do not read a Galfit file, but keep the morphology of the existing
@@ -666,8 +667,10 @@ def run(host_input:pandas.core.series.Series,
             raise ValueError("Bad extinction correction!")
         # Parse
         Host.parse_photom(merge_tbl, EBV=EBV)
-    elif len(Host.photom) == 0:
+    elif 'EBV' not in Host.photom:
+        # No photometry to correct, but the JSON still has the Galactic E(B-V)
         print(f"No photometry for {file_root}")
+        Host.photom['EBV'] = nebular.get_ebv(gal_coord)['meanValue']
 
     # CIGALE
     found_cigale, cigale_file = search_for_file(

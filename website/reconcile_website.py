@@ -11,6 +11,8 @@ checks against the papers and the decisions are recorded by hand. Its
 verdict, decision, decided_by and note are copied into the CSVs above.
 Also reads, and never writes, website/reconcile_ingest_decisions.csv: the same
 for the sheet-only values to ingest (made in prompt 7.2 of prompts_ingest.md).
+It wins where a row is in both files, because it is the later one. The column
+`status` of the CSVs says what these two files give: settled, waiting or open.
 
 Read-only on the sheet export and on the repo data. Standard library only.
 
@@ -55,10 +57,10 @@ OVERRIDE = {
                      ''),
     '20220717A:z': ('check paper', 'medium', 'open',
                     'Same paper on both sides; the sheet has one more digit, so the repo may hold a wrong last digit.'),
-    '20121102A:SFR_nebular': ('fix repo', 'medium', 'repo',
-                              'The repo value uses a negative A_V (-0.16) from the Balmer ratio; build_hosts.py calls calc_nebular_AV without min_AV=0.'),
-    '20200906A:SFR_nebular': ('fix repo', 'medium', 'repo',
-                              'The repo value uses a negative A_V (-1.80) from the Balmer ratio (uncorrected value 1.60); build_hosts.py calls calc_nebular_AV without min_AV=0.'),
+    '20121102A:SFR_nebular': ('keep repo', 'high', 'none',
+                              'The repo value has no dust correction: the Balmer ratio gives a negative A_V, which the build sets to 0.'),
+    '20200906A:SFR_nebular': ('keep repo', 'high', 'none',
+                              'The repo value has no dust correction: the Balmer ratio gives a negative A_V, which the build sets to 0.'),
     '20221027A:SFR_SED': ('check paper', 'low', 'open',
                           'Both cite Sharma2024 but the numbers differ by a factor 4.6; check the paper against the repo table.'),
     '20221029A:SFR_SED': ('check paper', 'low', 'open',
@@ -164,7 +166,7 @@ PRIORITY = {'repo': 1, 'open': 2, 'sheet': 3, 'none': 4}
 DIFF_COLS = ['priority', 'id', 'FRB', 'quantity', 'group', 'sheet_value', 'sheet_ref',
              'repo_value', 'repo_ref', 'repo_source', 'difference', 'tolerance',
              'likely_cause', 'recommendation', 'confidence', 'fix_where', 'reason',
-             'verdict', 'decision', 'decided_by', 'note']
+             'status', 'verdict', 'decision', 'decided_by', 'note']
 # reconcile_decisions.csv. The first ten columns describe the row as it was
 # when the file was made; the others are filled in by hand.
 DEC_COLS = ['id', 'priority', 'prompt', 'FRB', 'quantity', 'sheet_value', 'sheet_ref',
@@ -172,25 +174,9 @@ DEC_COLS = ['id', 'priority', 'prompt', 'FRB', 'quantity', 'sheet_value', 'sheet
             'paper_value', 'verdict', 'proposed_change', 'decision', 'decided_by', 'note']
 DEC_HAND = ['paper_checked', 'where_in_paper', 'paper_value', 'verdict',
             'proposed_change', 'decision', 'decided_by', 'note']
-# Prompts of website/prompts_differences.md, in order
-PROMPTS = [('P1.1', 'Priority 1, prompt 1: values that rest on a paper'),
-           ('P1.2', 'Priority 1, prompt 2: nebular SFR and negative A_V'),
-           ('P2.1', 'Priority 2, prompt 1: P_host, Marnoch2026'),
-           ('P2.2', 'Priority 2, prompt 2: P_host, origin of the repo values'),
-           ('P2.3', 'Priority 2, prompt 3: redshifts'),
-           ('P2.4', 'Priority 2, prompt 4: host positions'),
-           ('P2.5', 'Priority 2, prompt 5: FRB positions and ellipses, ASKAP'),
-           ('P2.6', 'Priority 2, prompt 6: FRB positions and ellipses, other telescopes'),
-           ('P2.7', 'Priority 2, prompt 7: DM and RM'),
-           ('P2.8', 'Priority 2, prompt 8: line fluxes, SFR and E(B-V)'),
-           ('M1', 'Missing data, prompt 1: stellar masses of the DSA hosts'),
-           ('M2-M3', 'Missing data, prompts 2 and 3: values to ingest from papers'),
-           ('M4', 'Missing data, prompt 4: values with no usable source')]
-# PDFs that a prompt needs beyond (or, for P2.1, in place of) those of its rows
-PROMPT_ONLY = {'P2.1': ['Marnoch2026.pdf']}
-PROMPT_EXTRA = {'P2.6': ['Dong2026.pdf'], 'M1': ['Sharma2024.pdf']}
 ING_COLS = ['id', 'FRB', 'quantity', 'group', 'only_in', 'value', 'error', 'ref',
-            'paper_in_repo', 'suggested_action', 'note', 'decision', 'decided_by']
+            'paper_in_repo', 'suggested_action', 'note', 'status', 'verdict', 'decision',
+            'decided_by', 'decision_note']
 PAP_COLS = ['sheet_code', 'repo_code', 'kind', 'doi', 'ads_link', 'title',
             'n_check_sheet_side', 'n_check_repo_side', 'n_differences', 'n_ingest',
             'FRBs', 'pdf', 'have_pdf', 'note']
@@ -262,11 +248,21 @@ def new_decisions(B):
     print('wrote %s (%d rows)' % (DECISIONS, len(rows)))
 
 
+def status_of(rid, dec, ing):
+    """What the two decisions files say about a row: '' if nothing"""
+    st = ing.get(rid, {}).get('status', '')
+    if st.startswith('wait'):
+        return 'waiting' + st[len('wait'):]
+    if st in ('in table', 'drop'):
+        return 'settled: ' + ('dropped' if st == 'drop' else 'in the repo')
+    return 'settled' if dec.get(rid, {}).get('decision') else ''
+
+
 def build():
     H, F, D = C.load_sheet()
     base = C.load_repo()[1]
-    dec = read_decisions()
-    ing_dec = {**dec, **read_decisions(INGEST_DECISIONS)}   # for the one-sided values
+    dec, ing = read_decisions(), read_decisions(INGEST_DECISIONS)
+    both = {**dec, **ing}
     recs = cmp_host.records() + cmp_frb.records() + cmp_derived.records()
     cat = {p['key']: p for p in PP.catalogue()}
     real = {k for k, p in cat.items() if p['kind'] in ('paper', 'ATel')}
@@ -283,7 +279,9 @@ def build():
         diffs.append(dict(r, priority=PRIORITY[where], likely_cause=r['cause'],
                           recommendation=rec, confidence=conf, fix_where=where,
                           reason=reason,
-                          **{c: dec.get(r['id'], {}).get(c, '') for c in ('verdict', 'decision', 'decided_by', 'note')}))
+                          status=(status_of(r['id'], dec, ing)
+                                  or ('open' if PRIORITY[where] in (1, 2) else '')),
+                          **{c: both.get(r['id'], {}).get(c, '') for c in ('verdict', 'decision', 'decided_by', 'note')}))
     diffs.sort(key=lambda d: (d['priority'], ORDER.index(qname(d['quantity'])), d['FRB'], d['quantity']))
 
     # ---------------- one-sided values
@@ -306,8 +304,7 @@ def build():
         if sheet:
             in_repo = 'yes' if any(cat[k]['repo_code'] for k in keys) else 'no'
             if q == 'E(B-V)':
-                action = 'none: the build fills it (IRSA query)'
-                notes.append('The host JSON has no photometry section yet.')
+                action = 'build the host: it takes E(B-V) from IRSA'
             elif q in ('z', 'is_zphot') and keys:
                 action = 'ingest from paper'
             elif r.get('sharma2024_logMstar') not in (None, ''):
@@ -340,11 +337,21 @@ def build():
             ev = (r.get('evidence') or '').strip()
             if ev:
                 notes.append(ev)
+        status, x = status_of(r['id'], dec, ing), both.get(r['id'], {})
+        if sheet and status:            # the decision replaces the suggestion
+            if status == 'settled: in the repo':
+                where = ' of '.join(v for v in (x['column_name'], x['target_FRB'] if x['target_FRB'] != n else '') if v)
+                action = 'none: in the repo as ' + where
+            elif status.startswith('waiting'):
+                action = 'wait for the authors'
+            else:
+                action = 'none: dropped'
         ingest.append(dict(id=r['id'], FRB=n, quantity=q, group=r['group'],
                            only_in='sheet' if sheet else 'repo', value=val, error=err,
                            ref=ref, paper_in_repo=in_repo, suggested_action=action,
-                           note=' '.join(notes), decision=ing_dec.get(r['id'], {}).get('decision', ''),
-                           decided_by=ing_dec.get(r['id'], {}).get('decided_by', ''),
+                           note=' '.join(notes), status=status or ('open' if sheet else ''),
+                           verdict=x.get('verdict', ''), decision=x.get('decision', ''),
+                           decided_by=x.get('decided_by', ''), decision_note=x.get('note', ''),
                            _keys=keys))
     ingest.sort(key=lambda d: (d['only_in'] != 'sheet', ORDER.index(qname(d['quantity'])), d['FRB'], d['quantity']))
 
@@ -357,7 +364,7 @@ def build():
         kr = paper_keys(d['repo_ref'], 'repo', real, hj=d['repo_source'].startswith(('host JSON', 'derived')))
         for k in set(ks + kr):
             cnt[k]['nd'] += 1
-        if d['recommendation'] == 'check paper':
+        if d['recommendation'] == 'check paper' and d['status'] == 'open':
             for k in ks:
                 cnt[k]['cs'] += 1
                 cnt[k]['frbs'].add(d['FRB'])
@@ -366,7 +373,7 @@ def build():
                     cnt[k]['cr'] += 1
                     cnt[k]['frbs'].add(d['FRB'])
     for i in ingest:
-        if i['only_in'] == 'sheet' and i['suggested_action'].startswith(('ingest from paper', 'find')):
+        if i['only_in'] == 'sheet' and i['suggested_action'].startswith(('ingest from paper', 'find', 'wait')):
             for k in i['_keys']:
                 cnt[k]['ni'] += 1
                 cnt[k]['frbs'].add(i['FRB'])
@@ -395,20 +402,8 @@ def build():
             paper_keys(d['sheet_ref'], 'sheet', real)
             + paper_keys(d['repo_ref'], 'repo', real, hj=d['repo_source'].startswith(('host JSON', 'derived'))))
         d['pdfs'] = ' '.join(dict.fromkeys(pdf_of(k) for k in ks))
-    need = defaultdict(set)                               # prompt -> PDFs
-    for d in diffs:
-        for p in d.get('prompt', '').split():
-            need[p].update(PROMPT_ONLY.get(p) or d['pdfs'].split())
-    for i in ingest:
-        if i['only_in'] == 'sheet':
-            a = i['suggested_action']
-            p = 'M2-M3' if a.startswith('ingest from paper') else 'M4' if a.startswith('find') else ''
-            if p:
-                need[p].update(pdf_of(k) for k in i['_keys'])
-    for p, x in PROMPT_EXTRA.items():
-        need[p].update(x)
     return dict(recs=recs, diffs=diffs, ingest=ingest, papers=paps, cat=cat,
-                dec=dec, need=need,
+                dec=dec, ing=ing,
                 H=H, F=F, D=D, self=SC.selfcheck(), one=OS.main(),
                 galid=cmp_host.passthrough(), rm_mw=cmp_frb.passthrough())
 
@@ -450,22 +445,28 @@ def report(B):
       % (len(shared), len(B['H']), len(hosts), len(ORDER)))
     A('- **Result:** %d values agree, %d differ, %d are only in the sheet and %d only in the repo.'
       % (cst['agree'], cst['differ'], cst['sheet_only'], cst['repo_only']))
-    A('- **Of the %d differences:** %d mean the repo should change, %d are open (a paper or a check is needed), '
+    work = [d for d in diffs if d['priority'] in (1, 2)]
+    still = [d for d in work if d['status'] == 'open']
+    A('- **Of the %d differences:** %d need a change of the repo or a check against a paper (priorities 1 and 2), and %d of these are settled; '
       '%d are sheet-side errors where the repo stands, and %d need nothing.'
-      % (len(diffs), cpri[1], cpri[2], cpri[3], cpri[4]))
+      % (len(diffs), len(work), len(work) - len(still), cpri[3], cpri[4]))
+    cs = Counter(i['status'].split(':')[0] for i in ingest if i['only_in'] == 'sheet')
+    A('- **Of the %d values that only the sheet has:** %d are settled, %d wait for the authors of a paper, and %d are open.'
+      % (cst['sheet_only'], cs['settled'], cs['waiting'], cs['open']))
     A('- **The causes and recommendations were made without opening a paper.** They come from the two data sets, the sheet notes and the repo history. '
-      'The checks against the papers, and the decisions, are recorded in `reconcile_decisions.csv` (see "Checks and decisions").')
+      'The checks against the papers, and the decisions, are recorded in `reconcile_decisions.csv` and `reconcile_ingest_decisions.csv` (see "Checks and decisions").')
     A('- **This script changes nothing** in the repo data or in the sheet.\n')
     A('## Files\n')
     A(table(['File', 'Content', 'Rows'], [
         ['`reconcile_differences.csv`', 'One row per difference, sorted by `priority`. Rewritten by every run', len(diffs)],
         ['`reconcile_ingest.csv`', 'Values that only one side has. Rewritten by every run', len(ingest)],
-        ['`reconcile_papers.csv`', 'Papers needed for the open rows and for the sheet-only values. Rewritten by every run', len(paps)],
+        ['`reconcile_papers.csv`', 'Papers of the rows that are not settled. Rewritten by every run', len(paps)],
         ['`reconcile_report.md`', 'This report. Rewritten by every run', ''],
+        ['`reconcile_ingest_decisions.csv`', 'Checks and decisions for the values to ingest, filled in by hand. The script only reads it', len(B['ing']) or 'no file'],
         ['`reconcile_decisions.csv`', 'Checks against the papers and decisions, filled in by hand. The script only reads it', len(B['dec']) if B['dec'] else 'no file'],
     ]))
     A('\nThe script is `website/reconcile_website.py`, with its modules in `website/reconcile_lib/`. '
-      'Do not type into the three rewritten CSVs: their `verdict`, `decision`, `decided_by` and `note` columns are copied from `reconcile_decisions.csv`.\n')
+      'Do not type into the three rewritten CSVs: their `status` and the columns after it come from the two decisions files.\n')
 
     # --- counts
     A('## Counts per quantity\n')
@@ -485,11 +486,12 @@ def report(B):
     A('### How to read `reconcile_differences.csv`\n')
     A(table(['`priority`', '`fix_where`', 'Meaning', 'Rows'], [
         [1, 'repo', 'The repo should change (`keep sheet` or `fix repo`)', cpri[1]],
-        [2, 'open', 'Undecided: `check paper`', cpri[2]],
+        [2, 'open', 'To check against a paper (`check paper`)', cpri[2]],
         [3, 'sheet', 'The sheet is the side that is off; the repo stands. Information for the sheet maintainers', cpri[3]],
         [4, 'none', 'Nothing to do: rounding, a known convention, a row that follows another, or two valid measurements', cpri[4]],
     ]))
-    A('\nBecause the repo will be the source for the website, only priorities 1 and 2 are work. '
+    A('\nThe script sets the priority from the two data sets alone. `status` says whether a row is settled by now. '
+      'Because the repo will be the source for the website, only the open rows of priorities 1 and 2 are work. '
       '`confidence` says how firm the recommendation is; `reason` gives the evidence.\n')
     cc = defaultdict(Counter)
     for d in diffs:
@@ -499,19 +501,20 @@ def report(B):
             [[c] + [cc[c][x] or '' for x in recs_] + [sum(cc[c].values())] for c in sorted(cc, key=lambda c: -sum(cc[c].values()))]
             + [['**Total**'] + ['**%d**' % crec[x] for x in recs_] + ['**%d**' % len(diffs)]]))
     A('')
-    A('### Priority 1: the repo should change (%d)\n' % cpri[1])
-    A(table(['Row', 'Sheet', 'Repo', 'Recommendation', 'Why'],
-            [[d['id'], short(d['sheet_value'], 30), short(d['repo_value'], 30), d['recommendation'], short(d['reason'], 220)]
-             for d in diffs if d['priority'] == 1]))
+    A('### Priorities 1 and 2: open rows (%d)\n' % len(still))
+    if still:
+        A(table(['Row', 'Priority', 'Sheet (ref)', 'Repo (ref)', 'Cause', 'Evidence'],
+                [[d['id'], d['priority'], '%s (%s)' % (short(d['sheet_value'], 28), short(d['sheet_ref'], 22) or '-'),
+                  '%s (%s)' % (short(d['repo_value'], 28), short(d['repo_ref'], 34) or '-'),
+                  d['likely_cause'], short(d['reason'], 170)] for d in still]))
+    else:
+        A('None.')
     A('')
-    A('### Priority 2: open rows (%d)\n' % cpri[2])
-    oq = Counter(qname(d['quantity']) for d in diffs if d['priority'] == 2)
-    A('By quantity: ' + ', '.join('%s %d' % (q, oq[q]) for q in ORDER if oq[q]) + '.\n')
-    A(table(['Row', 'Sheet (ref)', 'Repo (ref)', 'Cause', 'Evidence'],
+    A('### Priorities 1 and 2: settled rows (%d)\n' % (len(work) - len(still)))
+    A(table(['Row', 'Sheet (ref)', 'Repo', 'Verdict', 'Note'],
             [[d['id'], '%s (%s)' % (short(d['sheet_value'], 28), short(d['sheet_ref'], 22) or '-'),
-              '%s (%s)' % (short(d['repo_value'], 28), short(d['repo_ref'], 34) or '-'),
-              d['likely_cause'], short(d['reason'], 170)]
-             for d in diffs if d['priority'] == 2]))
+              short(d['repo_value'], 28), short(d['verdict'], 90), short(d['note'], 170)]
+             for d in work if d['status'] != 'open']))
     A('')
     A('### Priority 3: sheet-side errors, for the sheet maintainers (%d)\n' % cpri[3])
     A(table(['Row', 'Sheet', 'Repo', 'Cause', 'Evidence'],
@@ -533,15 +536,18 @@ def report(B):
     A('`reconcile_ingest.csv` has %d values that only the sheet has and %d that only the repo has.\n' % (len(so), len(ro)))
     ca = defaultdict(Counter)
     for i in so:
-        ca[qname(i['quantity'])][i['suggested_action'].split(':')[0]] += 1
+        ca[qname(i['quantity'])][i['suggested_action'].split(' as ')[0]] += 1
     acts = sorted({a for c in ca.values() for a in c})
     A(table(['Quantity (sheet only)'] + acts + ['Total'],
             [[q] + [ca[q][a] or '' for a in acts] + [sum(ca[q].values())] for q in ORDER if q in ca]))
     A('')
-    A('- **`ingest from repo table`:** stellar masses of DSA hosts. `Literature/sharma2024_derived.csv` has them in the column `Mstar` (QP51); '
-      'a rebuild of the host JSONs fills these without the sheet.')
-    A('- **`find the source first`:** the sheet gives no usable reference (`?`, blank, a probable typo such as `Sharma2025`), or it is a size, for which the sheet has no reference column.')
-    A('- **`none`:** E(B-V) for hosts whose JSON has no photometry section; the build fills it.\n')
+    what = defaultdict(lambda: defaultdict(list))
+    for i in so:
+        what[i['status']][qname(i['quantity'])].append(i['FRB'])
+    A(table(['Status', 'Quantity', 'Values', 'FRBs'],
+            [[st, q, len(what[st][q]), ' '.join(dict.fromkeys(what[st][q]))]
+             for st in sorted(what) for q in ORDER if q in what[st]]))
+    A('\nThe reason for each value is in the columns `verdict` and `decision_note` of `reconcile_ingest.csv`.\n')
     A('The repo-only values need no action; they go to the website as they are.\n')
 
     # --- FRBs on one side
@@ -606,16 +612,12 @@ def report(B):
 
     # --- papers
     A('## Papers\n')
-    need = [p for p in paps if p['n_check_sheet_side'] + p['n_check_repo_side']]
-    A('`reconcile_papers.csv` lists %d papers: %d are needed for open rows, and the others only for sheet-only values. '
-      '%d have a DOI, %d only a link, %d neither.\n' % (
-          len(paps), len(need), sum(1 for p in paps if p['doi']),
-          sum(1 for p in paps if not p['doi'] and p['ads_link']), sum(1 for p in paps if not p['doi'] and not p['ads_link'])))
+    A('`reconcile_papers.csv` lists the papers of the open rows and of the sheet-only values that are not settled: %d.\n' % len(paps))
     A('- `n_check_sheet_side`: open rows where the sheet cites this paper for the value.')
     A('- `n_check_repo_side`: open rows where the paper is in the repo\'s list for that FRB or host. The repo does not say which paper holds which number, so this count is an upper limit.')
     A('- `n_ingest`: sheet-only values that cite the paper.')
     A('- `pdf`: the file name to use in `~/Astronomy/FRB/website/papers/`; `have_pdf` says whether it is there.\n')
-    A('The ten papers that settle the most open rows:\n')
+    A('The first ten:\n')
     A(table(['Sheet code', 'Repo code', 'DOI or link', 'Open rows (sheet side)', 'Open rows (repo side)', 'Sheet-only values'],
             [[p['sheet_code'] or '-', p['repo_code'] or '-', p['doi'] or p['ads_link'] or '-',
               p['n_check_sheet_side'], p['n_check_repo_side'], p['n_ingest']] for p in paps[:10]]))
@@ -625,8 +627,8 @@ def report(B):
 
 
 def decisions_section(B, A):
-    """Status of reconcile_decisions.csv, and the PDFs that each prompt needs."""
-    dec, diffs, need = B['dec'], B['diffs'], B['need']
+    """Status of the two decisions files."""
+    dec, ing, diffs = B['dec'], B['ing'], B['diffs']
     work = {d['id']: d for d in diffs if d['priority'] in (1, 2)}
     A('## Checks and decisions\n')
     if not dec:
@@ -641,9 +643,9 @@ def decisions_section(B, A):
             A('- **Verdicts:** ' + ', '.join('%s %d' % x for x in cv.most_common()) + '.')
         if cd:
             A('- **Decisions:** ' + ', '.join('%s %d' % x for x in cd.most_common()) + '.')
-        miss = [i for i in work if i not in dec]
+        miss = [i for i in work if i not in dec and i not in ing]
         if miss:
-            A('- **Priority 1 or 2 rows that are not in the file (%d):** %s. Add them by hand.' % (len(miss), ', '.join(miss)))
+            A('- **Priority 1 or 2 rows that are in neither file (%d):** %s. Add them by hand.' % (len(miss), ', '.join(miss)))
         stat = {r['id']: r['status'] for r in B['recs']}
         pri = {d['id']: d['priority'] for d in diffs}
         gone = [(i, 'priority %d' % pri[i] if i in pri else {'agree': 'the two sides agree now'}.get(stat.get(i), stat.get(i) or 'not compared'))
@@ -651,50 +653,28 @@ def decisions_section(B, A):
         if gone:
             A('- **Rows of the file that are no longer a Priority 1 or 2 difference (%d):** %s.'
               % (len(gone), '; '.join('%s (%s)' % x for x in gone)))
-        moved = [i for i, r in dec.items() if i in work and any(
+        moved = [i for i, r in dec.items() if i in work and i not in ing and any(
             c in r and r[c] != str(work[i][c]).strip() for c in ('sheet_value', 'repo_value'))]
         if moved:
             A('- **Rows whose sheet or repo value changed after the file was made (%d):** %s. Their checks may be out of date.'
               % (len(moved), ', '.join(moved)))
         if cv or cd or miss or gone or moved:
             A('')
-    A('### PDFs per prompt\n')
-    A('The prompts are those of `website/prompts_differences.md`. A row counts for every prompt that handles it. '
-      'The PDFs are those of the papers cited by either side for the rows of the prompt, in `%s`. '
-      'The repo lists references per FRB or per host, so not every one of them holds the number.\n'
-      % PDF_DIR.replace(os.path.expanduser('~'), '~'))
-    have = lambda f: os.path.exists(os.path.join(PDF_DIR, f))
-    nrow = Counter(p for d in work.values() for p in d['prompt'].split())
-    nver = Counter(p for d in work.values() for p in d['prompt'].split() if d['verdict'])
-    ning = Counter('M1' if i['suggested_action'].startswith('ingest from repo') else
-                   'M2-M3' if i['suggested_action'].startswith('ingest from paper') else
-                   'M4' if i['suggested_action'].startswith('find') else ''
-                   for i in B['ingest'] if i['only_in'] == 'sheet')
-    rows = []
-    for p, title in PROMPTS:
-        fs = sorted(need.get(p, ()))
-        rows.append([title, nrow[p] or ning[p], nver[p] if p in nrow else '',
-                     ', '.join(f[:-4] for f in fs if have(f)) or '-',
-                     ', '.join(f[:-4] for f in fs if not have(f)) or '-'])
-    A(table(['Prompt', 'Rows', 'With a verdict', 'PDFs there', 'PDFs missing'], rows))
-    allf = sorted({f for fs in need.values() for f in fs})
-    A('\n%d PDFs are needed in all; %d are there and %d are missing.\n'
-      % (len(allf), sum(map(have, allf)), sum(not have(f) for f in allf)))
+    if ing:
+        A('`reconcile_ingest_decisions.csv` has %d rows: %s.\n' % (len(ing), ', '.join(
+            '%s %d' % x for x in Counter(r['status'] for r in ing.values()).most_common())))
 
 
-NOTES = """## Notes from the run of 2026-12-28
+NOTES = """## Notes from the runs of 2026-12-28 and 2027-01-01
 
 These points come from reading the results; the script does not derive them.
 
-### Repo problems found on the way
+### Repo
 
-- **Negative dust correction in the nebular SFR.** `build_hosts.py` calls `calc_nebular_AV('Ha/Hb')` without `min_AV=0`, so a low Balmer ratio lowers the SFR. Two hosts are affected: 20121102A (A_V = -0.16) and 20200906A (A_V = -1.80).
-- **20230718A has `P_Ox` = 0** in `public_hosts.csv`, which looks like a placeholder.
-- **Line fluxes of 20121102A.** The repo values are the published ones corrected with A_V = 2.42, a number hard-coded in `old_build_hosts.py`. The current E(B-V) of 0.68 would give a correction about 15% smaller in A_V.
-- **Dong2026 FRBs** (20250206A, 20250410E, 20250507A, 20250515A, 20250704A): the repo positions are rounded to whole seconds of RA, the statistical ellipses are far smaller than that rounding, and the systematic terms are 3.7 to 5.1 arcsec. The positions and the meaning of the systematic term should be checked in the paper.
-- **Two redshifts changed on 2026-12-23** (commit a7773e2e): 20220610A from 1.016 to 1.017 and 20231230D from 0.506 to 0.505. The sheet still has the earlier values.
-- **`Niu2021` and `Niu2022`** are probably one paper under two codes in the repo (20190520B). `Ibik2024b` in the repo may be the sheet's `Ibik2024a`.
-- **`FRBs_base.csv` `refs` holds two alias notes** that are not references: `burst:FRB20231204A` and `burst:FRB20231128A`.
+Most of the points of the first run are settled (see `prompts_differences.md` and `prompts_ingest.md`). Two notes remain:
+
+- **Line fluxes of 20121102A.** The repo values are the published ones corrected with A_V = 2.42, a number hard-coded in `old_build_hosts.py`. The current E(B-V) of 0.68 would give a correction about 15% smaller in A_V. We kept 2.42 for all its lines (QI26).
+- **`Niu2021` and `Niu2022`** are probably one paper under two codes in the repo (20190520B).
 
 ### Sheet problems, for its maintainers
 

@@ -896,6 +896,48 @@ Expected (d): `Promoted: 26` and `Promoted: 1`; then only these 27 JSONs and the
 
 Do not run the audit again after the commit.
 
+**E(B-V) of the hosts without photometry** (QI87; 36 host JSONs, no FRB JSON). On `profx`, in one terminal. Commit and push the edits on the laptop first.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+echo $FRB_GDB
+
+# (b) Build into a staging folder (which must not exist yet). No survey query, but IRSA is asked for each host
+export STAGE=/mnt/tank/Astronomy/FRBs/staging/ebv
+export HOSTS=20171020A,20181220A,20181223C,20190418A,20190425A,20210603A,20220529A,20220717A,20220831A,20221022A,20230521B,20230814B,20231007B,20231025C,20231202A,20231220A,20231229A,20240119A,20240123A,20240203C,20240213A,20240215A,20240229A,20240312D,20240318A,20240525A,20240615B,20241027B,20250206A,20250227A,20250316A,20250410E,20250507A,20250515A,20250613A,20250704A
+ls $STAGE
+frb_build Hosts --frb $HOSTS --options keep_photom --out_path $STAGE
+ls $STAGE | wc -l
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $STAGE --kind host --names $HOSTS
+```
+
+Expected:
+- (a) Nothing from `git status`; then the path of the data folder.
+- (b) `ls` says that the folder does not exist; then `All done!`, and `36`. If IRSA does not answer, the build stops with an error: run the `frb_build` line again.
+- (c) `36 JSONs: 36 passed`, with 36 expected changes (`photom.EBV`, one for each host), and 0 unexpected and missing. The report is `website/build_reports/ebv.md`. **If a JSON does not pass, do not promote.** Commit and push the report only, and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $STAGE --kind host --names $HOSTS --promote
+git status --short
+git diff --stat -- frb/data | tail -1
+
+# (e) Commit and push
+git add frb/data/Galaxies website/build_reports/ebv.md
+git commit -m "Galactic E(B-V) of the 36 hosts without photometry"
+git push
+```
+
+Expected (d): `Promoted: 36`; then only the 36 host JSONs and the report. To undo (d) before the commit: `git restore frb/data/Galaxies`.
+
+Do not run the audit again after the commit. Then, on the laptop: `git pull`, and `python website/reconcile_website.py`, so that the report has the new values.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -2577,6 +2619,110 @@ If there are additional ones in the literature, I will consider them.
 - **QI86. 20240210A and 20240312D.** For these two, Gordon2025 fits a disk and a bulge, with a size for each, and gives no size of the whole galaxy. I left them out, so 20 of the 22 hosts are in. The other choice is the disk size (7.64″ and 6.78″), with a note; Jahns-Schindler2026 quotes the disk of 20240312D as its half-light radius. I recommend to leave them out. Do you agree?
 >A. Yes, leave out the sizes of 20240210A and 20240312D. (Given in the chat, 2027-01-01)
 
+#### Answers to prompt 7.7 (2027-01-01, Claude Opus 5.6)
+
+**Result.** 173 values are still only in the sheet; there were 364 before the ingest. Each has a known reason. 100 are dropped by your decisions, 25 wait for authors, 12 are in the Repo under another name, and 36 are E(B-V) values that the build does not fill (QI87).
+
+| | Before the ingest | Now |
+|---|---|---|
+| Only in the sheet | 364 | 173 |
+| Only in the Repo | 31 | 95 |
+| Differ | 217 | 261 |
+
+**Why the 173 are still only in the sheet**
+
+| Reason | Values | Which |
+|---|---|---|
+| Dropped: size not from Galfit, or not a half-light radius | 66 | 24 `Reff`, 42 `Reff_kpc` (QI78, QI79, QI83) |
+| Dropped: other | 34 | See the next table |
+| E(B-V), for hosts with no photometry in the JSON | 36 | See QI87 |
+| Waits for the authors of Verdi2026: sign of the RM | 15 | 20221113A 20221116A 20230124A 20230216A 20230307A 20230501A 20230521B 20230626A 20230628A 20230712A 20230814B 20231220A 20240213A 20240215A 20240229A |
+| Waits for the authors: dust correction | 9 | The nine lines of 20190520B |
+| Waits for the authors: HAWK-I Ks | 1 | Stellar mass of 20230526A |
+| In the Repo under another name | 12 | See below |
+
+**The 34 other drops**
+
+| Quantity | Values | Reason |
+|---|---|---|
+| Lines | 9 of 20171020A | Ratios to Hβ = 100, not fluxes (QI47) |
+| Lines | Hα 20181112A; Hβ 20191228A, 20200906A | Left out on purpose (`Bad_EM_lines`) |
+| Lines | Hβ and [OIII] 5007 of 20220920A and 20221012A | Law2024, superseded by Sharma2024 (QI80) |
+| Lines | [NII] 6549 of 20250206A | Not in Dong2026 |
+| SFR (SED) | 20181030A, 20190303A | Already in the JSON as `SFR_photom` |
+| SFR (SED) | 20220912A | Not from an SED; already in the JSON as `SFR_nebular` |
+| SFR (SED) | 20190523A, 20191228A | No source found |
+| SFR (nebular) | 20220725A, 20221106A | AGN (QI32) |
+| P(O given x) | 20181030A, 20190425A, 20190614D, 20210603A | No PATH run, an older localization, another galaxy, not from a paper |
+| RM | 20220912A, 20250613A | Only in ATels (QI11) |
+| Z_gas | 20191228A, 20240304B | Rests on an undetected Hβ; only stellar in the paper |
+| Stellar mass | 20230718A | It is the H I mass |
+| Redshift | 20231007B | From a catalogue, not an FRB paper |
+
+**The 12 that the Repo has under another name**
+
+- **`SFR_photom`:** the SFR (SED) of 20171020A, 20191106C, 20200120E and 20240312D, and the SFR (nebular) of 20240304B. Two have another number: 0.80 for 20200120E (QI75; sheet 1.06), and 0.091 for 20240304B (published version; sheet 0.15).
+- **`SFR_radio`:** 20221022A and 20230718A.
+- **`SFR_nebular`:** 20210603A.
+- **Wrong FRB in the sheet:** the four lines of 20231230A belong to 20231230D, where the Repo has them.
+
+**The differences.** 47 are new and 3 are gone. The new ones are values that only the sheet had, or that the ingest replaced. We looked at all 47 in prompts 7.1 to 7.6, and none needs a new check.
+
+| New differences | Number | Reason |
+|---|---|---|
+| Lines of 20181030A | 7 | The sheet is corrected for the dust of the host too (QI53) |
+| Lines of 20121102A (4), 20210410D, 20220717A | 6 | The sheet is not corrected for the Milky Way |
+| [OIII] 5007 of 20220610A | 1 | Wrong in the sheet; an upper limit |
+| SFR (nebular), Muller2026 | 10 | The paper is too low by (1+z)²; the build computes it (QI31) |
+| SFR (nebular) of 20190110C, 20191106C, 20220529A, 20240312D | 4 | The build computes it from the lines (QI37, QI46, QI63) |
+| SFR (nebular) of 20190425A | 1 | Bhardwaj2024 instead of four regions (QI19) |
+| Z_gas, Dong2026 | 8 | The sheet has the Prospector value; ours is from the lines (QI43) |
+| Z_gas of 20190417A, 20230708A, 20231230D | 3 | A coding error in Ibik2024b; an upper limit; a wrong sign in the sheet |
+| Stellar mass and SFR (SED) of 20220610A | 2 | The sheet's are for three galaxies (QI22) |
+| Stellar mass of 20250515A | 1 | The sheet has the mass formed (QI42) |
+| RM of 20180301A and 20190520B | 2 | We take the latest burst (QI66, QI67) |
+| `Reff_kpc` of 20210117A | 1 | Not a size (QI83) |
+| Redshift of 20240312D | 1 | Better value in Jahns-Schindler2026 (QI64) |
+
+**Only in the Repo.** The 64 new ones are 41 Galfit sizes, 12 lines, 10 nebular SFRs and one RM. They need no action.
+
+**How to read the report.** Its labels do not know the decisions of this doc, so it looks more open than it is:
+
+- **Priority 1 (2 rows)** says "the repo should change". These are the nebular SFRs of 20121102A and 20200906A. You decided them, and the Repo has the new values.
+- **Priority 2 (73 rows)** says "open". 60 have a decision in `reconcile_decisions.csv`, 11 are settled in this doc, and the photometric redshifts of 20240119A and 20240229A are settled by QP25 and QP26.
+- **`reconcile_ingest.csv`** still suggests "ingest from paper" for values that we dropped.
+
+**Not covered here:** the 25 FRBs of the sheet that are not in `public_hosts.csv`. The report lists them; this doc handles only FRBs that both sides have.
+
+#### Prompt 7.7: questions
+
+- **QI87. Shall I make the build write E(B-V) for the 36 hosts with no photometry?** The report says "the build fills it", and so did this doc. That is wrong: `build_hosts.py` asks IRSA for E(B-V) only when there is photometry to correct. I recommend yes: a small change of the build, which then asks IRSA for these hosts too. It needs a trial of all hosts, and a build of these 36 on `profx`. The alternative is to leave them empty.
+>A. Yes, let's add in all the E(B-V).  
+- **QI88. Shall I make the report use the decisions of this doc, before the Wrap-up?** I recommend yes. `reconcile_website.py` would show the status from `reconcile_ingest_decisions.csv` next to each row, and I would correct the E(B-V) text and the notes that are out of date. No data would change.
+>A. Yes
+
+#### After your answers to QI87 and QI88 (2027-01-01, Claude Opus 5.6)
+
+**E(B-V) (QI87).** The build now asks IRSA for E(B-V) when a host has no photometry and no E(B-V) yet. The commands for `profx` are at the end of prompt 7.5.
+
+- **Trial:** I built all 148 hosts outside the Repo. Only these 36 change, each by one new value, `photom.EBV`, and all 36 pass the audit.
+- **Against the sheet:** IRSA agrees to 0.01 for 34 hosts. The other two lie behind much dust: 20230521B (0.793; sheet 0.835) and 20231025C (0.729; sheet 0.717). The build takes the mean of the region around the host, as for all our hosts, and the sheet has the value at the position. They need nothing.
+
+**The report (QI88).** `reconcile_website.py` now reads the decisions of this doc.
+
+- **New column `status`** in `reconcile_differences.csv` and `reconcile_ingest.csv`: settled, waiting or open. `reconcile_ingest.csv` also has the verdict and the note of each decision.
+- **The report** lists open and settled rows apart. This replaces "How to read the report" above.
+- **Taken out:** the notes of the first run that are settled, and the list of PDFs for each prompt. `reconcile_papers.csv` now has only the papers of values that are not settled.
+
+| | Now | After the build of the 36 hosts |
+|---|---|---|
+| Differences that need a change or a check | 73, all settled | 73, all settled |
+| Only in the sheet: settled | 112 | 112 |
+| Only in the sheet: waiting for authors | 25 | 25 |
+| Only in the sheet: open | 36 (E(B-V)) | 0 |
+
+No question is open.
+
 ## Logs
 
 ### Creation of this doc (2026-12-30, Claude Opus 5.6)
@@ -3006,3 +3152,22 @@ If there are additional ones in the literature, I will consider them.
 - **Wrote** the commands for `profx` at the end of prompt 7.5.
 - **Changed no JSON** in the Repo.
 - **QI86** is answered: the sizes of 20240210A and 20240312D stay out. No question is open.
+
+### Prompt 7.7 (2027-01-01, Claude Opus 5.6)
+
+- **Ran** `reconcile_website.py`. It rewrote `reconcile_report.md`, `reconcile_differences.csv`, `reconcile_ingest.csv` and `reconcile_papers.csv`.
+- **Fixed** a crash in `reconcile_lib/cmp_host.py`: a host with new lines but no E(B-V) in its JSON stopped the script. It now uses the E(B-V) of the sheet to explain the difference.
+- **Matched** the 173 values that only the sheet has, and the 47 new differences, with `reconcile_ingest_decisions.csv` and this doc. All have a reason.
+- **Found** that the build does not fill E(B-V) for hosts without photometry.
+- **Changed** no data, no build code and no JSON.
+- **Open:** QI87 and QI88.
+
+### After the answers to QI87 and QI88 (2027-01-01, Claude Opus 5.6)
+
+- **Changed** `build_hosts.py`: E(B-V) from IRSA for a host without photometry. Extended one test, and two others no longer need the network.
+- **Changed** `build_expected.py`: it predicts these values, and no longer expects new survey queries for three hosts that are done. `build_expected.csv` has 36 new rows, and three old ones are gone.
+- **Changed** `reconcile_website.py` (status of each row, shorter report), and ran it.
+- **Added** two rows to `reconcile_decisions.csv`: the photometric redshifts of 20240119A and 20240229A, which you settled in QP25 and QP26.
+- **Tested:** 77 offline tests pass. `test_host_build` fails on the laptop, because it needs the NEDLVS catalogue.
+- **Wrote** the commands for `profx` at the end of prompt 7.5.
+- **Changed no JSON** in the Repo. No question is open.
