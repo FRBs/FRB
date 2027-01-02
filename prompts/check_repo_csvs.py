@@ -87,7 +87,7 @@ for _, row in hosts.iterrows():
 good_hosts = hosts.dropna(subset=['Coord']).reset_index()
 hcoord = SkyCoord(list(good_hosts.Coord), frame='icrs')
 refs = pd.read_csv(LIT_PATH + 'all_refs.csv', comment='#')
-for _, entry in refs.iterrows():
+for _, entry in refs[refs.Table != 'no_table'].iterrows():
     if not os.path.isfile(LIT_PATH + entry.Table):
         print('Missing literature table:', entry.Table)
         continue

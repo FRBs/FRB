@@ -1870,7 +1870,134 @@ If an audit shows anything unexpected, the work stops until you answer.
 
 **One correction of an earlier count.** The sheet codes `Sharma2025` and `Sharma2026` are still in the December export (20221029A and 20221101B).
 
+#### Answers to prompt 2 (2027-01-01, Claude Opus 5.6)
+
+**`all_refs.csv` is complete: each of the 111 reference codes of papers in the Repo now has a DOI,** or an arXiv number if I found no published version. It had 52 codes, those with a literature table. I added 59: papers that only give a position, redshift, P(O|x), DM or RM, or that are only listed in the `refs` of an FRB or in the `References` of a host. No data and no JSON changed.
+
+**How the new rows look.** They are at the end of the file, with `no_table` in the `Table` column, so the order of the tables is as before:
+
+```
+no_table,,Yu2022,10.3847/1538-4365/ac626b
+```
+
+**Checks**
+- **DOIs:** I looked up every DOI in CrossRef, or the arXiv number on arXiv, and compared author, year and title. The 52 old codes were all right.
+- **Build:** a trial build of all 148 hosts gives the same JSONs with the old and the new file.
+- **From now on:** the new test `test_references_have_doi` fails if a code is used without a row, or if a row has no DOI.
+
+**Still preprints (7 codes):** Deller2026, Dial2026, Dial2026b, Dong2026, Marnoch2026, Ocker2026 and Verdi2026. Their rows need the DOI when they are published.
+
+**Simha2026 is now published** ([ApJL 1014, L19](https://doi.org/10.3847/2041-8213/aec554)). We took the positions of 20250227A and 20250316A from the arXiv version, so they should be checked against the journal. I need the PDF for that, as `Simha2026.pdf`.
+
+**Codes that are not papers** have no row, but a comment in the file lists them: `FRB_IMG`, `FRB_PATH`, `Michilli_priv`, `NED`, `TNS` and `burst:<FRB>`.
+
+**Left as they are**
+- **Three tables on disk that are not in `all_refs.csv`,** so the build does not use them: `rajwade2021_photom.ascii`, `bhandari2022_photom_180301.ascii` and `sharma2024_orig.csv` (the raw source of the two Sharma2024 tables).
+- **Two folder names in the `References` column of `public_hosts.csv`:** `simha2021a` (20180924B) and `mannings2022` (20201124A). They only say where the files are in `$FRB_GDB`; no value cites them.
+
+#### Questions
+
+- **QP55. Papers of the sheet that the Repo does not use.** The `References` tab of the sheet has 31 more papers and ATels, for example Xu2022, Piro2021, Koss2022, and the ATels of the FRBs that we do not have yet. No value in the Repo cites them. Shall I add them too? I recommend no: the file then lists exactly what the Repo uses, and the new test keeps it so when we add an FRB.
+>A. No, do not add them.
+- **QP56. Six codes that do not match their paper.** You prefer the year of publication, and two names are misspelled. Shall I rename them? I recommend yes. It changes seven JSONs (five FRBs, two hosts), only in the reference keys, so it needs a small build on staging and a promote step.
+
+| Now | Would be | Paper | JSONs |
+|---|---|---|---|
+| `Niu2021` | `Niu2022` | The same paper as `Niu2022`, which the host already cites | FRB 20190520B |
+| `Kumar2021` | `Kumar2022` | MNRAS 512, 3400 (2022) | FRB 20201124A |
+| `Ravi2023` | `Ravi2025` | AJ 169, 330 (2025) | FRB 20220319D |
+| `Li2025` | `Li2026` | Science 391, 280 (2026) | Host 20220529A |
+| `MacQuart2020` | `Macquart2020` | Spelling | FRBs 20190611B, 20190711A |
+| `Springbob2005` | `Springob2005` | Spelling; the sheet has it too | Host 20250316A |
+
+>A. Yes, make all of these changes.
+
+#### Answers to prompt 2b (2027-01-02, Claude Opus 5.6)
+
+**QP55:** the 31 papers are not added.
+
+**QP56: the six codes are renamed in the tables** (`FRBs_base.csv`, `public_hosts.csv` and `all_refs.csv`). The JSONs still have the old codes, and need the small build below. `all_refs.csv` now has 110 codes, because `Niu2021` is gone.
+
+**One correction of my table in QP56: eight JSONs change, not seven.** The FRB 20220529A cites `Li2025` too, as well as its host.
+
+**What keeps its old name**
+- **The folder names `Niu2021` and `li2025`** in the `References` column of `public_hosts.csv`, because they point to folders in `$FRB_GDB`.
+- **The file name `li2025_derived.csv`.**
+- **The sheet:** it still has `Li2025`, `Ravi2023a` and `Springbob2005`. The crosswalk in `link_sheet_and_repo.md` has these pairs.
+
+**The test `test_references_have_doi` fails until the JSONs are promoted,** because they still have the old codes. In a copy of the Repo with the eight new JSONs it passes.
+
+**The build.** On `profx`, in one terminal. Commit and push the edits on the laptop first.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+echo $FRB_GDB
+
+# (b) Build into two staging folders (which must not exist yet)
+export STAGE_F=/mnt/tank/Astronomy/FRBs/staging/codes_frb
+export STAGE_H=/mnt/tank/Astronomy/FRBs/staging/codes_host
+export FRBS=20190520B,20190611B,20190711A,20201124A,20220319D,20220529A
+export HOSTS=20220529A,20250316A
+ls $STAGE_F $STAGE_H
+frb_build FRBs --frb $FRBS --out_path $STAGE_F
+frb_build Hosts --frb $HOSTS --options keep_photom --out_path $STAGE_H
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $STAGE_F --kind frb --names $FRBS
+python website/build_audit.py $STAGE_H --kind host --names $HOSTS
+```
+
+Expected:
+- (a) Nothing from `git status`; then the path of the data folder.
+- (b) `ls` says that the folders do not exist; then `All done!` twice.
+- (c) `6 JSONs: 6 passed` with 9 expected changes, and `2 JSONs: 2 passed` with 4. All are reference keys; 0 unexpected and missing. **If a JSON does not pass, do not promote.** Commit and push the reports only, and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $STAGE_F --kind frb --names $FRBS --promote
+python website/build_audit.py $STAGE_H --kind host --names $HOSTS --promote
+git status --short
+pytest frb/tests/test_build.py -k references_have_doi
+
+# (e) Commit and push
+git add frb/data/FRBs frb/data/Galaxies website/build_reports/codes_frb.md website/build_reports/codes_host.md
+git commit -m "Six reference codes renamed"
+git push
+```
+
+Expected (d): `Promoted: 6` and `Promoted: 2`; then only these eight JSONs and the two reports; then `1 passed`. To undo (d) before the commit: `git restore frb/data/FRBs frb/data/Galaxies`.
+
+Do not run the audit again after the commit. Then, on the laptop: `git pull`, and `python website/reconcile_website.py`.
+
+**Still waiting for the PDF `Simha2026.pdf`** (see the answers to prompt 2). It is not in the papers folder yet.
+
 ## Logs
+
+### Wrap-up, prompt 2b (2027-01-02, Claude Opus 5.6)
+
+- **Read** the answers to QP55 (no) and QP56 (yes).
+- **Renamed** six codes in `FRBs_base.csv`, `public_hosts.csv` and `all_refs.csv`: Niu2022, Kumar2022, Ravi2025, Li2026, Macquart2020, Springob2005. No value changed.
+- **Updated** the crosswalk in `reconcile_lib/common.py` and `link_sheet_and_repo.md`, the notes on Niu2021, and a comment in `frb/galaxies/defs.py` that had old codes. `selfcheck.py` no longer takes `Macquart2020` for an old code.
+- **Ran** `build_expected.py`: 13 changes in eight JSONs (six FRBs, two hosts), all in reference keys.
+- **Built** these eight on trial, outside the Repo: all pass the audit. In a trial build of all 148 hosts, only the two hosts differ from the build before the renames.
+- **Tested** a copy of the Repo with the eight new JSONs: `test_build` (without `test_host_build`), `test_frb` and `test_frbhosts` pass. In the Repo itself, `test_references_have_doi` fails until the promote step.
+- **Ran** `reconcile_website.py`: 263 differences, as before.
+- **Wrote** the build commands. No JSON in the Repo changed, and no question is open.
+
+### Wrap-up, prompt 2 (2027-01-01, Claude Opus 5.6)
+
+- **Collected** every reference code in `FRBs_base.csv`, `FRB_pulses.csv`, `public_hosts.csv`, the literature tables and the JSONs: 111 papers, of which 59 had no row in `all_refs.csv`.
+- **Added** the 59 rows, with `no_table` as the table, and checked all DOIs of the file in CrossRef and arXiv.
+- **Changed** `build_expected.py`, `reconcile_lib/papers.py` and `prompts/check_repo_csvs.py` to skip the `no_table` rows. `build_hosts.py` needs no change.
+- **Added** the test `test_references_have_doi`, and a section on references in `docs/adding_host.rst`.
+- **Updated** `link_sheet_and_repo.md` (the file, the codes that are not papers, 85 tables instead of 78), and the note on Niu2021 and Niu2022 in `reconcile_summary.md` and `reconcile_website.py`.
+- **Tested:** `test_build` passes without `test_host_build`, and so do `test_frb`, `test_frbobs`, `test_photom`, `test_galaxies`, `test_galfit`, `test_offset` and `test_frbhosts`. In the other files that I ran, `test_associate` fails as before (it needs a FITS file that is not on the laptop), and `test_frb_pzdm_mag` fails because I had blocked the network.
+- **Ran** `reconcile_website.py`: the same 263 differences. Only the DOIs and the "reference in the Repo" flag of Chen2025 and Alam2015 changed.
+- **Changed no data and no JSON.** Two questions (QP55, QP56) are open.
 
 ### Wrap-up, prompt 1 (2027-01-01, Claude Fable 5.2)
 

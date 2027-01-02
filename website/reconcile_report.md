@@ -1,6 +1,6 @@
 # Reconciliation of the FRB Hosts sheet and the FRB repo
 
-Written by `website/reconcile_website.py` on 2027-01-01. Do not edit by hand: run the script again.
+Written by `website/reconcile_website.py` on 2027-01-02. Do not edit by hand: run the script again.
 
 ## Summary
 
@@ -317,7 +317,7 @@ The repo-only values need no action; they go to the website as they are.
 - **Host position, `public_hosts.csv` against the host JSON:** all agree.
 - **FRB JSONs against `FRBs_base.csv`:** DM, RM and repeater flags: all agree. Positions: all agree.
 - **FRB position in the host JSONs, against `FRBs_base.csv`:** all agree.
-- **Old reference codes in the JSONs:** cassanelli2023 (1 in public_hosts References). The CSVs have none.
+- **Old reference codes in the JSONs:** Kumar2021 (1 in FRB JSON refs); Li2025 (1 in FRB JSON refs, 3 in host JSON *_ref); MacQuart2020 (2 in FRB JSON refs); Niu2021 (1 in FRB JSON refs, 1 in public_hosts References); Ravi2023 (1 in FRB JSON refs); Springbob2005 (1 in host JSON *_ref); cassanelli2023 (1 in public_hosts References); li2025 (1 in public_hosts References). The CSVs have none.
 - **Empty sections in host JSONs:** 37 hosts have no photometry and 27 have no `derived` section.
 
 ## Papers
@@ -333,8 +333,8 @@ The first ten:
 
 | Sheet code | Repo code | DOI or link | Open rows (sheet side) | Open rows (repo side) | Sheet-only values |
 |---|---|---|---|---|---|
-| Verdi2026 | Verdi2026 | https://ui.adsabs.harvard.edu/abs/2026arXiv260930616V/abstract | 0 | 0 | 15 |
-| Chen2025 | - | https://ui.adsabs.harvard.edu/abs/2025ApJ...982..203C/abstract | 0 | 0 | 9 |
+| Verdi2026 | Verdi2026 | arXiv:2609.30616 | 0 | 0 | 15 |
+| Chen2025 | Chen2025 | 10.3847/1538-4357/adb84d | 0 | 0 | 9 |
 | Gordon2025 | Gordon2025 | 10.3847/1538-4357/ae0298 | 0 | 0 | 1 |
 
 ## Notes from the runs of 2026-12-28 and 2027-01-01
@@ -346,7 +346,6 @@ These points come from reading the results; the script does not derive them.
 Most of the points of the first run are settled (see `prompts_differences.md` and `prompts_ingest.md`). Two notes remain:
 
 - **Line fluxes of 20121102A.** The repo values are the published ones corrected with A_V = 2.42, a number hard-coded in `old_build_hosts.py`. The current E(B-V) of 0.68 would give a correction about 15% smaller in A_V. We kept 2.42 for all its lines (QI26).
-- **`Niu2021` and `Niu2022`** are probably one paper under two codes in the repo (20190520B).
 
 ### Sheet problems, for its maintainers
 

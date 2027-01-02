@@ -61,7 +61,7 @@ REQUERY = ()
 
 # Old codes in the JSONs that are not in REPO_OLD of reconcile_lib/common.py,
 # because there they depend on the place
-RENAMED_EXTRA = {'Ravi2023': 'Ravi2023b', 'Hewitt2024': 'Hewitt2024b',
+RENAMED_EXTRA = {'Hewitt2024': 'Hewitt2024b',
                  'Hewitt2023': 'Hewitt2024', 'Shannon2023': 'Shannon2025',
                  'Bhandari+2020': 'Bhandari2020b'}
 
@@ -267,6 +267,8 @@ def literature():
     with open(os.path.join(LIT_DIR, 'all_refs.csv'), encoding='utf-8') as f:
         entries = list(csv.DictReader(l for l in f if not l.startswith('#')))
     for entry in entries:
+        if entry['Table'] == 'no_table':      # a reference only
+            continue
         path = os.path.join(LIT_DIR, entry['Table'])
         if entry['Format'] == 'csv':
             rows = read_csv(path)

@@ -81,7 +81,6 @@ The other nine concern values that are in the repo as published, and may be revi
 **FRBs that are not in the repo yet.** The sheet has 25 FRBs without a host in the repo (section 10 of `link_sheet_and_repo.md`). `FRBs_base.csv` has three FRBs with a redshift and no host: 20240807A, 20250106B and 20260608D.
 
 **Small points in the repo:**
-- `Niu2021` and `Niu2022` are probably one paper under two codes (20190520B).
 - `FRBs_base.csv` has no P(O|x) for 75 hosts that have one in `public_hosts.csv`. The JSONs take it from `public_hosts.csv`.
 - Nine hosts have no P(O|x), and seven have no redshift.
 - The folder `frb/data/Galaxies/190614` has no row in `public_hosts.csv`.

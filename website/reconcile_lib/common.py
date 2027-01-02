@@ -144,20 +144,23 @@ REPO_OLD = {
     'Moroianu2025': 'Moroianu2026', 'Ibik2024a': 'Ibik2024',
     'Kirsten2021': 'Kirsten2022', 'Shah2024': 'Shah2025',
     'PastorMarazuela2025b': 'Tian2025b', 'Ng2024': 'Ng2025',
-    'Cassanelli2023': 'Cassanelli2024',
+    'Cassanelli2023': 'Cassanelli2024', 'Niu2021': 'Niu2022',
+    'Kumar2021': 'Kumar2022', 'Ravi2023': 'Ravi2025', 'Li2025': 'Li2026',
+    'MacQuart2020': 'Macquart2020', 'Springbob2005': 'Springob2005',
 }
 # Old codes whose meaning depends on where they are found in a host JSON
 REPO_OLD_HOSTJSON = {'Ravi2023': 'Ravi2023b', 'Hewitt2024': 'Hewitt2024b'}
 # Current repo code -> sheet code, for the pairs that were not renamed (QL18)
 REPO_TO_SHEET = {
     'Bhandari2020': 'Bhandari2020a', 'Bhardwaj2021': 'Bhardwaj2021a',
-    'Bhardwaj2024': 'Bhardwaj2024a', 'Ravi2023': 'Ravi2023a',
+    'Bhardwaj2024': 'Bhardwaj2024a', 'Ravi2025': 'Ravi2023a',
     'LeeWaddell2023': 'Lee-Waddell2023',
     'PastorMarazuela2025': 'Pastor-Marazuela2026', 'Caleb2026': 'Caleb2025',
     'Leung+2025': 'CHIME2025', 'Leung2025': 'CHIME2025',
     'CHIME2023': 'Chime2023', 'Ng2025': 'Ng2024',
     'Abbott2025': 'Cook2025', 'Rao2027': 'Rao2026',
-    'Cassanelli2024': 'Cassanelli2023',
+    'Cassanelli2024': 'Cassanelli2023', 'Li2026': 'Li2025',
+    'Springob2005': 'Springbob2005',
 }
 SHEET_FIX = {'RAGALADE': 'REGALADE'}
 

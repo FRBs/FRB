@@ -107,7 +107,7 @@ def selfcheck():
             if isinstance(v, dict): yield from walk(v, n)
             elif isinstance(v, str) and k.lower().endswith('_ref'):
                 for c in split(v): yield k, c
-    old = lambda c: next((k for k in C.REPO_OLD if k.lower() == c.lower()), None)
+    old = lambda c: None if c in C.REPO_OLD.values() else next((k for k in C.REPO_OLD if k.lower() == c.lower()), None)
     for n in base:
         for c in split(base[n]['refs']):
             if old(c): cnt[c]['FRBs_base refs'] += 1

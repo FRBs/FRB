@@ -29,7 +29,17 @@ by adding tables to the frb/data/Galaxies/Literature folder.  See that
 folder for examples.  
 
 You must then add each table you generate as a row in 
-the *all_refs.csv* file (in that same folder).
+the *all_refs.csv* file (in that same folder).  The order matters:
+the last measurement of a quantity replaces the earlier ones.
+
+References
+----------
+
+Every reference code in the repository must have a row in *all_refs.csv*
+with its DOI (or ``arXiv:<number>`` for a paper that is not yet published).
+For a paper without a table (e.g. it only gives the redshift, the position or
+the DM), add a row at the end of the file with ``no_table`` as the *Table*
+and an empty *Format*.
 
 ppxf
 ----

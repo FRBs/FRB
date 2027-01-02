@@ -33,7 +33,8 @@ The two CSV files of the review are kept as its record: `link_sheet_and_repo.csv
 | FRB JSON | `frb/data/FRBs/FRB<name>.json` | Built from `FRBs_base.csv`. Adds `DMISM` (NE2001) |
 | `public_hosts.csv` | `frb/data/Galaxies/` | One row per host (148): position, P(O\|x) and redshift with their references (`Coord_ref`, `P_Ox_ref`, `z_ref`, `z_type`, `z_err`), and the build options |
 | Host JSON | `frb/data/Galaxies/<name>/FRB<name>_host.json` | Built from `public_hosts.csv`: `photom`, `redshift`, `path`, `offsets`, `morphology`, `neb_lines`, `derived` |
-| Literature tables | `frb/data/Galaxies/Literature/` | Published photometry, line fluxes, derived values and Galfit sizes, 78 tables, each listed with a DOI in `all_refs.csv` |
+| Literature tables | `frb/data/Galaxies/Literature/` | Published photometry, line fluxes, derived values and Galfit sizes, 85 tables |
+| `all_refs.csv` | `frb/data/Galaxies/Literature/` | The DOI of every reference code in the repo (110 codes), and the order in which the tables are merged |
 | Template | `frb/data/Galaxies/frb_host_template.json` | The fields of the website JSON, written by `frb/builds/build_hosts_web.py` |
 
 **How a host JSON is built.** Survey photometry (Pan-STARRS, DECaL, DES, DELVE, SDSS, 2MASS, WISE, VISTA, ...) comes first. The literature tables are merged in, and they win over the surveys. Every magnitude is then corrected for Galactic extinction. Line fluxes, derived values and sizes come from the repo's own pPXF, CIGALE and Galfit runs, and from the literature tables, which win where both exist.
@@ -188,14 +189,14 @@ Our own fits come first. Where a paper prints only one of the two units, the bui
 
 ## 8. Reference codes
 
-**The repo uses the sheet's codes, with four-digit years** (for example `Shannon2025`, `Sharma2024`, `Muller2026`, `Connor2025`). Thirteen pairs differ and are kept as a crosswalk, in `reconcile_lib/common.py`:
+**The repo uses the sheet's codes, with four-digit years** (for example `Shannon2025`, `Sharma2024`, `Muller2026`, `Connor2025`). Fifteen pairs differ and are kept as a crosswalk, in `reconcile_lib/common.py`:
 
 | Repo code | Sheet code | Why |
 |---|---|---|
 | `Bhandari2020` | `Bhandari2020a` | |
 | `Bhardwaj2021` | `Bhardwaj2021a` | |
 | `Bhardwaj2024` | `Bhardwaj2024a` | |
-| `Ravi2023` | `Ravi2023a` | |
+| `Ravi2025` | `Ravi2023a` | The repo has the year of publication |
 | `LeeWaddell2023` | `Lee-Waddell2023` | |
 | `PastorMarazuela2025` | `Pastor-Marazuela2026` | |
 | `Leung+2025`, `Leung2025` | `CHIME2025` | |
@@ -204,11 +205,14 @@ Our own fits come first. Where a paper prints only one of the two units, the bui
 | `Ng2025` | `Ng2024` | The same |
 | `Rao2027` | `Rao2026` | The same |
 | `Cassanelli2024` | `Cassanelli2023` | The same |
+| `Li2026` | `Li2025` | The same |
+| `Springob2005` | `Springbob2005` | Spelling; the sheet has a typo |
 | `Abbott2025` | `Cook2025` | The repo has the first author of the published paper |
 
 Other points:
-- **Folder names.** The `References` column of `public_hosts.csv` also names the folder in `$FRB_GDB` that holds the pPXF, CIGALE and Galfit files of a host. So it can keep an older code (for example `cassanelli2023`) when the citation has a newer one.
-- **Repo-only codes:** `Ibik2024b` (20190417A), `FRB_PATH` and `Michilli_priv` (P(O|x) that is not from a paper).
+- **DOIs.** Every code has a row in `all_refs.csv` with its DOI, or its arXiv number if it is a preprint. A paper that gives no table has `no_table` in the `Table` column. The test `test_references_have_doi` fails if a code has no row.
+- **Folder names.** The `References` column of `public_hosts.csv` also names the folder in `$FRB_GDB` that holds the pPXF, CIGALE and Galfit files of a host. So it can keep an older code (for example `cassanelli2023`, `li2025` or `Niu2021`) when the citation has a newer one.
+- **Repo-only codes:** `Ibik2024b` (20190417A) is the sheet's `Ibik2024a`. Not papers: `FRB_PATH` and `Michilli_priv` (P(O|x)), `FRB_IMG` (host centre measured on survey images), `NED`, `TNS`, and `burst:<FRB>` (another burst of the same source).
 - **Survey names** in the sheet (`PanSTARRS`, `Legacy Survey`, `DES-DR2`, `2MASS-XSC`, `SkyMapper`) map to repo survey names. The repo has no SkyMapper photometry.
 - **Not references:** `?`, `TODO`, `TBD`, `_computed_`, `this_work`, `Photo-z`, `CIGALE`, `NED`, `TNS`.
 
@@ -260,8 +264,9 @@ These FRBs have a row in the sheet but no host in the repo. They wait until the 
 1. **`FRBs_base.csv`:** a row with the FRB position, error ellipse, DM, z, `repeater`, `telescope`, `refs` and P(O|x), and the references `Coord_ref`, `DM_ref` and, with an RM, `RM_ref`. The FRB JSON is then built with `frb_build FRBs`.
 2. **`public_hosts.csv`:** a row with the host `Coord`, `P_Ox`, `z`, `Projects` and `References`, and the references `Coord_ref`, `P_Ox_ref`, `z_ref` and `z_type`. The build stops if one is missing. If we have the data, also `Spectrum` (pPXF), `Galfit_filter` and `CIGALE_photom`.
 3. **Literature tables** in `frb/data/Galaxies/Literature/`, one per paper and kind (`<paper>_photom.csv`, `<paper>_nebular.csv`, `<paper>_derived.csv`, `<paper>_morphology.csv`), each listed with its DOI in `all_refs.csv`. Photometry goes in **as observed**, line fluxes **corrected for the Milky Way only**, derived values as published, and sizes only from Galfit.
-4. **Survey photometry** does not need entering: the build queries the surveys.
-5. `frb_build Hosts` then writes the host JSON. Build into a staging folder, and check the result with `build_audit.py` (see `prompts_build.md`).
+4. **`all_refs.csv`:** a row for every new reference code, also when the paper has no table (`no_table`).
+5. **Survey photometry** does not need entering: the build queries the surveys.
+6. `frb_build Hosts` then writes the host JSON. Build into a staging folder, and check the result with `build_audit.py` (see `prompts_build.md`).
 
 **Every value is read from the published paper before it goes in.** The sheet says where to look.
 

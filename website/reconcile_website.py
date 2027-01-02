@@ -675,7 +675,6 @@ These points come from reading the results; the script does not derive them.
 Most of the points of the first run are settled (see `prompts_differences.md` and `prompts_ingest.md`). Two notes remain:
 
 - **Line fluxes of 20121102A.** The repo values are the published ones corrected with A_V = 2.42, a number hard-coded in `old_build_hosts.py`. The current E(B-V) of 0.68 would give a correction about 15% smaller in A_V. We kept 2.42 for all its lines (QI26).
-- **`Niu2021` and `Niu2022`** are probably one paper under two codes in the repo (20190520B).
 
 ### Sheet problems, for its maintainers
 

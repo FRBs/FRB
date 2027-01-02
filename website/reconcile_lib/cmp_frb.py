@@ -8,9 +8,8 @@ from common import (TOL, load_sheet, load_repo, shared_frbs, num, ndec, rec,
 
 SRC = 'FRBs_base.csv:'
 # Same paper under two codes, not covered by common.ref_key in this tab:
-# ref_key maps repo Connor2025 -> connor2024, but this tab writes Connor2025;
-# sheet Niu2022 / repo Niu2021 are both cited for 20190520B (assumed same paper).
-ALIAS = {'connor2024': 'connor2025', 'niu2021': 'niu2022'}
+# ref_key maps repo Connor2025 -> connor2024, but this tab writes Connor2025.
+ALIAS = {'connor2024': 'connor2025'}
 
 
 def key(c, side):

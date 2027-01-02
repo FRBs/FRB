@@ -307,8 +307,8 @@ valid_derived_photom = [
     'z_SED',           # Redshift; Prospector-derived
     'Mtotal',          # Total mass; linear in Msun; Prospector
     'Mstar',           # Stellar mass; linear in Msun. The method is set by Mstar_ref:
-                      #   Prospector -- Gordon2023, Bhardwaj2021b, Michilli2023, Ibik2024a,
-                      #     Moroianu2025, Ravi2023, Bhardwaj2025, Eftekhari2024, Caleb2026,
+                      #   Prospector -- Gordon2023, Bhardwaj2021b, Michilli2023, Ibik2024,
+                      #     Moroianu2026, Ravi2023b, Bhardwaj2025, Eftekhari2025, Caleb2026,
                       #     Sharma2024, Gordon2025, Gordon2024, Muller2026, Dong2026
                       #   ProSpect (not Prospector) -- LeeWaddell2023
                       #   pPXF -- Rajwade2022

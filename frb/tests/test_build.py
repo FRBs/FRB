@@ -7,6 +7,7 @@ import os
 from importlib.resources import files
 
 import numpy as np
+import pandas
 import pytest
 
 from astropy import units
@@ -467,3 +468,48 @@ def test_nebular_error_flags():
     for flag in (999., -999.):
         Lum2, Lum_err = nebular.calc_lum({**lines, 'Halpha_err': flag}, 'Halpha', 0.1, frb_cosmo)
         assert Lum2 == Lum and Lum_err.value == flag
+
+
+def test_references_have_doi():
+    """ Every reference code in the CSV and JSON files has a DOI in all_refs.csv """
+    data = files('frb.data')
+    lit_path = data/'Galaxies'/'Literature'
+    refs = pandas.read_csv(lit_path/'all_refs.csv', comment='#')
+    assert refs.DOI.str.match(r'(10\.\d{4,}/\S+|arXiv:\d{4}\.\d{5})$').all()
+    # One DOI per code, and one row per code without a table
+    assert (refs.groupby('Reference').DOI.nunique() == 1).all()
+    no_table = refs.Table == 'no_table'
+    assert not refs.Reference[no_table].duplicated().any()
+    assert not set(refs.Reference[no_table]) & set(refs.Reference[~no_table])
+    for table in refs.Table[~no_table]:
+        assert (lit_path/table).is_file(), table
+
+    # Codes in use.  References in public_hosts.csv has folder names, not codes
+    used = {}
+    def add(codes, where):
+        for code in str(codes).split(','):
+            used.setdefault(code.strip(), where)
+    for path, columns in [(data/'FRBs'/'FRBs_base.csv', ['Coord_ref', 'DM_ref', 'RM_ref', 'refs']),
+                          (data/'FRBs'/'FRB_pulses.csv', ['refs']),
+                          (data/'Galaxies'/'public_hosts.csv', ['Coord_ref', 'P_Ox_ref', 'z_ref'])]:
+        tbl = pandas.read_csv(path)
+        for column in columns:
+            for codes in tbl[column].dropna():
+                add(codes, path.name)
+    def walk(item, where):
+        for key, value in item.items():
+            if isinstance(value, dict):
+                walk(value, where)
+            elif key == 'refs':
+                for code in value or []:
+                    add(code, where)
+            elif key.endswith('_ref') and isinstance(value, str):
+                add(value, where)
+    json_files = list((data/'FRBs').glob('FRB*.json')) + list((data/'Galaxies').glob('*/*_host.json'))
+    assert len(json_files) > 200
+    for path in json_files:
+        walk(json.loads(path.read_text()), path.name)
+    not_papers = {'', 'FRB_IMG', 'FRB_PATH', 'Michilli_priv', 'NED', 'TNS'}
+    missing = {code: where for code, where in used.items() if code not in not_papers
+               and not code.startswith('burst:') and code not in set(refs.Reference)}
+    assert not missing

@@ -20,8 +20,6 @@ NOT_REF = {'?', 'tbd', 'todo', 'thiswork', 'computed', 'cigale', 'cigalefit',
 ATEL = {'ravi2023c', 'mckinven2022', 'wang2025b', 'tian2025', 'gordon2026',
         'zhou2026', 'kahinga2026', 'nicastro2026', 'uttarkar2026'}
 NOTES = {
-    'niu2021': 'Probably the same paper as Niu2022 (preprint vs Nature year; both only on 20190520B in the repo); not merged, not reviewed',
-    'niu2022': 'See Niu2021',
     'ibik2024b': 'arXiv:2409.11533 according to prompts/add_frbs.md; possibly the sheet\'s Ibik2024a (reviewers: no repo match); not merged',
     'ibik2024a': 'Reviewers: no repo match; possibly the repo\'s Ibik2024b; not merged',
     'leung2025b': 'ApJL 991, L25; repo codes are Leung2025b_CIGALE and Leung2025b_NEDLVS (one paper, two methods)',
@@ -89,7 +87,8 @@ def catalogue():
     for r in csv.DictReader(lines):
         p = P[key(r['Reference'], 'repo')]
         p['rcodes'][r['Reference']] += 1000
-        p['ru']['all_refs.csv'] += 1
+        if r['Table'] != 'no_table':        # a reference only
+            p['ru']['all_refs.csv'] += 1
         p['doi'] = p['doi'] or r['DOI'].strip()
     for n, r in hosts.items():
         for c in split_refs(r['References']):

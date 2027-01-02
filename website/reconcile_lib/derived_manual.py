@@ -20,6 +20,6 @@ MANUAL = {
  '20190523A:logMstar': ('different paper', "Sheet 11.07+/-0.06 (Bhandari2020a) vs a repo CIGALE run, 11.67+/-0.33 (no paper); 1.8 sigma."),
  '20191106C:logMstar': ('unknown', "Sheet 10.6+/-0.10 has ref '?'; repo 10.43+/-0.13 is Leung2025b (CIGALE); 1 sigma."),
  '20200120E:logMstar': ('different paper', "Sheet 10.65 (Maarten2020, no error) vs repo 10.86+/-0.10 (Bhardwaj2021, 7.2e10)."),
- '20220529A:logMstar': ('different paper', "Sheet 9.12+/-0.12 (Dong2026) vs repo 9.43 (Li2025, 2.7e9)."),
+ '20220529A:logMstar': ('different paper', "Sheet 9.12+/-0.12 (Dong2026) vs repo 9.43 (Li2026, 2.7e9)."),
  '20240114A:logMstar': ('different paper', "Sheet 8.1+/-0.2 (Bruni2025) vs repo 8.55 (Bhardwaj2025); 1.8 sigma."),
 }
