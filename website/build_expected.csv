@@ -727,9 +727,10 @@ frb,20250316A,RM_ref,references: new keys,add,,"""Abbott2025""",exact,,prompt 7.
 frb,20250316A,coord_ref,references: new keys,add,,"""Simha2026""",exact,2.1,prompt 2.1: new key
 frb,20250316A,refs,references: codes,change,"[""Dong2026"", ""Simha2026""]","[""Dong2026"", ""Simha2026"", ""Abbott2025""]",exact,,FRBs_base.csv: added: Abbott2025
 frb,20250316A,z,redshift,change,0.0069,0.00635,exact,,decision 20250316A:z
-frb,20210603A,DM_ref,references: new keys,add,,"""Cassanelli2023""",exact,2.1,prompt 2.1: new key
-frb,20210603A,RM_ref,references: new keys,add,,"""Cassanelli2023""",exact,2.1,prompt 2.1: new key
-frb,20210603A,coord_ref,references: new keys,add,,"""Cassanelli2023""",exact,2.1,prompt 2.1: new key
+frb,20210603A,DM_ref,references: new keys,change,"""Cassanelli2023""","""Cassanelli2024""",exact,,code renamed
+frb,20210603A,RM_ref,references: new keys,change,"""Cassanelli2023""","""Cassanelli2024""",exact,,code renamed
+frb,20210603A,coord_ref,references: new keys,change,"""Cassanelli2023""","""Cassanelli2024""",exact,,code renamed
+frb,20210603A,refs,references: codes,change,"[""Cassanelli2023""]","[""Cassanelli2024""]",exact,,FRBs_base.csv: codes renamed
 frb,20181220A,DM_ref,references: new keys,add,,"""Bhardwaj2024""",exact,2.1,prompt 2.1: new key
 frb,20181220A,coord_ref,references: new keys,add,,"""Bhardwaj2024""",exact,2.1,prompt 2.1: new key
 frb,20181223C,DM_ref,references: new keys,add,,"""Bhardwaj2024""",exact,2.1,prompt 2.1: new key
@@ -880,6 +881,11 @@ host,20171020A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.
 host,20180301A,coord_ref,references: new keys,add,,"""Bhandari2022""",exact,3.3,prompt 3.3: new key
 host,20180301A,derived.AV_nebular,derived quantity,add,,0.585315457198507,exact,,"QP50, prompt 8b"
 host,20180301A,derived.SFR_nebular,derived quantity,change,3.2441040252556714,1.0277705659185798,exact,,"QP50, prompt 8b"
+host,20180301A,morphology.reff_ang,morphology,add,,1.1817787111526152,exact,,prompt 7.6: Bhandari2022 (QI78)
+host,20180301A,morphology.reff_ang_err,morphology,add,,0.040750990039745354,exact,,prompt 7.6: Bhandari2022 (QI78)
+host,20180301A,morphology.reff_kpc,morphology,add,,5.8,exact,,prompt 7.6: Bhandari2022 (QI78)
+host,20180301A,morphology.reff_kpc_err,morphology,add,,0.2,exact,,prompt 7.6: Bhandari2022 (QI78)
+host,20180301A,morphology.reff_ref,references: new keys,add,,"""Bhandari2022""",exact,,prompt 7.6: Bhandari2022 (QI78)
 host,20180301A,neb_lines.Halpha,line flux,change,1.6966844254164578e-15,3.49e-16,exact,,"QP50, prompt 8b"
 host,20180301A,neb_lines.Halpha_err,line flux,change,1.7532910003576657e-17,1.05e-17,exact,,"QP50, prompt 8b"
 host,20180301A,neb_lines.Halpha_ref,references: codes,add,,"""Eftekhari2023""",exact,,"QP50, prompt 8b"
@@ -1081,6 +1087,15 @@ host,20201124A,ra_FRB,position of the FRB,change,77.01461542,77.01461417,exact,,
 host,20201124A,redshift.z_ref,references: new keys,add,,"""Fong2021""",exact,3.2,prompt 3.2: new key
 host,20201124A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20210117A,coord_ref,references: new keys,add,,"""Bhandari2023""",exact,3.3,prompt 3.3: new key
+host,20210117A,derived.SFR_nebular,derived quantity,add,,0.012131600662541226,exact,,prompt 7.6: Bhandari2023 (QI82)
+host,20210117A,morphology.reff_ang,morphology,add,,0.3,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20210117A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20210117A,morphology.reff_kpc,morphology,add,,1.079434707600275,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20210117A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20210117A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
+host,20210117A,neb_lines.Halpha,line flux,add,,1.7e-17,exact,,prompt 7.6: Bhandari2023 (QI82)
+host,20210117A,neb_lines.Halpha_err,line flux,add,,-999.0,exact,,prompt 7.6: Bhandari2023 (QI82)
+host,20210117A,neb_lines.Halpha_ref,references: codes,add,,"""Bhandari2023""",exact,,prompt 7.6: Bhandari2023 (QI82)
 host,20210117A,path.P_Ox,P(O|x),add,,0.993,exact,,decision 20210117A:P_host
 host,20210117A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20210117A,photom.VLT_FORS2_I_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1091,6 +1106,13 @@ host,20210117A,photom.VLT_HAWKI_Ks_ref,references: codes,change,"""Shannon2024""
 host,20210117A,redshift.z_ref,references: new keys,add,,"""Bhandari2023""",exact,3.2,prompt 3.2: new key
 host,20210117A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20210320C,coord_ref,references: new keys,add,,"""Shannon2025""",exact,3.3,prompt 3.3: new key
+host,20210320C,morphology.n,morphology,add,,1.33,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20210320C,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20210320C,morphology.reff_ang,morphology,add,,0.89,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20210320C,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20210320C,morphology.reff_kpc,morphology,add,,3.896007557559732,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20210320C,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20210320C,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20210320C,path.P_Ox,P(O|x),add,,0.999,exact,,decision 20210320C:P_host
 host,20210320C,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20210320C,photom.VLT_FORS2_I_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1126,6 +1148,13 @@ host,20211127I,redshift.z_ref,references: new keys,add,,"""Gordon2023""",exact,3
 host,20211127I,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20211203C,coord_ref,references: new keys,add,,"""Shannon2025""",exact,3.3,prompt 3.3: new key
 host,20211203C,dec,position,change,-31.380060555555556,-31.38013888888889,exact,,decision 20211203C:host_position
+host,20211203C,morphology.n,morphology,add,,0.6,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20211203C,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20211203C,morphology.reff_ang,morphology,add,,0.46,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20211203C,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20211203C,morphology.reff_kpc,morphology,add,,2.3175066659774646,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20211203C,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20211203C,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20211203C,offsets.ang_avg,offset,change,0.8892912185853965,0.7815802849487818,exact,,follows the host position
 host,20211203C,offsets.ang_avg_err,offset,change,0.38820048361180004,0.3681318515367239,exact,,follows the host position
 host,20211203C,offsets.ang_best,offset,change,0.7445429300324655,0.5993283654794492,exact,,follows the host position
@@ -1134,12 +1163,12 @@ host,20211203C,offsets.physical,offset,change,3.751050442297025,3.01945104806087
 host,20211203C,offsets.physical_err,offset,change,2.0873111482817057,2.0695126878018604,exact,,follows the host position
 host,20211203C,path.P_Ox,P(O|x),add,,0.998,exact,,decision 20211203C:P_host
 host,20211203C,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
+host,20211203C,photom.*,photometry,requery,,,review,,prompt 5.1: new survey query at the new position
 host,20211203C,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
 host,20211203C,photom.VLT_FORS2_g_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
 host,20211203C,ra,position,change,204.56247999999997,204.56262499999997,exact,,decision 20211203C:host_position
 host,20211203C,redshift.z_ref,references: new keys,add,,"""Gordon2023""",exact,3.2,prompt 3.2: new key
 host,20211203C,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
-host,20211203C,photom.*,photometry,requery,,,review,,prompt 5.1: new survey query at the new position
 host,20211212A,coord_ref,references: new keys,add,,"""Gordon2023""",exact,3.3,prompt 3.3: new key
 host,20211212A,path.P_Ox,P(O|x),add,,0.997,exact,,decision 20211212A:P_host
 host,20211212A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
@@ -1153,6 +1182,13 @@ host,20211212A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.
 host,20220105A,coord_ref,references: new keys,add,,"""Gordon2023""",exact,3.3,prompt 3.3: new key
 host,20220105A,derived.AV_nebular,derived quantity,add,,0.5166093250642404,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20220105A,derived.SFR_nebular,derived quantity,add,,0.6625405110705243,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220105A,morphology.n,morphology,add,,0.75,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220105A,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220105A,morphology.reff_ang,morphology,add,,0.79,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220105A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220105A,morphology.reff_kpc,morphology,add,,3.4477400807705925,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220105A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220105A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20220105A,neb_lines.Halpha,line flux,add,,3.51e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20220105A,neb_lines.Halpha_err,line flux,add,,6.6e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20220105A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
@@ -1232,6 +1268,13 @@ host,20220725A,derived.Mstar,derived quantity,add,,181970000000.0,exact,,"prompt
 host,20220725A,derived.Mstar_loerr,derived quantity,add,,90769000000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20220725A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20220725A,derived.Mstar_uperr,derived quantity,add,,181108000000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20220725A,morphology.n,morphology,add,,1.16,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220725A,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220725A,morphology.reff_ang,morphology,add,,1.47,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220725A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220725A,morphology.reff_kpc,morphology,add,,4.863790181537049,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220725A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220725A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20220725A,neb_lines.Halpha,line flux,add,,6.587e-15,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20220725A,neb_lines.Halpha_err,line flux,add,,1.8e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20220725A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
@@ -1259,6 +1302,13 @@ host,20220918A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",e
 host,20220918A,derived.Mstar_uperr,derived quantity,add,,7045920000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20220918A,derived.SFR_nebular,derived quantity,add,,0.10692784965710267,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20220918A,derived.SFR_nebular_err,derived quantity,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20220918A,morphology.n,morphology,add,,0.1,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220918A,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220918A,morphology.reff_ang,morphology,add,,0.28,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220918A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220918A,morphology.reff_kpc,morphology,add,,1.7445056880255574,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220918A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20220918A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20220918A,neb_lines.Halpha,line flux,add,,2.2e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20220918A,neb_lines.Halpha_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20220918A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
@@ -1283,6 +1333,13 @@ host,20221106A,derived.Mstar,derived quantity,add,,186209000000.0,exact,,"prompt
 host,20221106A,derived.Mstar_loerr,derived quantity,add,,92883400000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20221106A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20221106A,derived.Mstar_uperr,derived quantity,add,,185327000000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20221106A,morphology.n,morphology,add,,2.22,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20221106A,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20221106A,morphology.reff_ang,morphology,add,,1.69,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20221106A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20221106A,morphology.reff_kpc,morphology,add,,5.858342602971972,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20221106A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20221106A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20221106A,neb_lines.Halpha,line flux,add,,7.92e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20221106A,neb_lines.Halpha_err,line flux,add,,1.1e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20221106A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
@@ -1308,6 +1365,13 @@ host,20230526A,derived.Z_gas,derived quantity,add,,0.6457,exact,,prompt 7.4: Mul
 host,20230526A,derived.Z_gas_loerr,derived quantity,add,,0.133,exact,,prompt 7.4: Muller2026 (QI34)
 host,20230526A,derived.Z_gas_ref,references: codes,add,,"""Muller2026""",exact,,prompt 7.4: Muller2026 (QI34)
 host,20230526A,derived.Z_gas_uperr,derived quantity,add,,0.167,exact,,prompt 7.4: Muller2026 (QI34)
+host,20230526A,morphology.n,morphology,add,,0.32,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230526A,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230526A,morphology.reff_ang,morphology,add,,0.75,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230526A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230526A,morphology.reff_kpc,morphology,add,,2.1040933597967615,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230526A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230526A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20230526A,neb_lines.Halpha,line flux,add,,8.801e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20230526A,neb_lines.Halpha_err,line flux,add,,7.1e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20230526A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
@@ -1348,6 +1412,11 @@ host,20230708A,derived.lg_sSFR,derived quantity,add,,-9.62,exact,,"prompt 7.4: M
 host,20230708A,derived.lg_sSFR_loerr,derived quantity,add,,0.24,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
 host,20230708A,derived.lg_sSFR_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
 host,20230708A,derived.lg_sSFR_uperr,derived quantity,add,,0.27,exact,,"prompt 7.4: Muller2026 (QI34, QI35)"
+host,20230708A,morphology.reff_ang,morphology,add,,0.31,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230708A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230708A,morphology.reff_kpc,morphology,add,,0.6169914613065532,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230708A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230708A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20230708A,neb_lines.Halpha,line flux,add,,1.402e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20230708A,neb_lines.Halpha_err,line flux,add,,4.9e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20230708A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
@@ -1385,6 +1454,13 @@ host,20230902A,derived.Z_gas,derived quantity,add,,0.6457,exact,,prompt 7.4: Mul
 host,20230902A,derived.Z_gas_loerr,derived quantity,add,,0.133,exact,,prompt 7.4: Muller2026 (QI34)
 host,20230902A,derived.Z_gas_ref,references: codes,add,,"""Muller2026""",exact,,prompt 7.4: Muller2026 (QI34)
 host,20230902A,derived.Z_gas_uperr,derived quantity,add,,0.167,exact,,prompt 7.4: Muller2026 (QI34)
+host,20230902A,morphology.n,morphology,add,,0.99,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230902A,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230902A,morphology.reff_ang,morphology,add,,0.46,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230902A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230902A,morphology.reff_kpc,morphology,add,,2.3951586393075233,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230902A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20230902A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20230902A,neb_lines.Halpha,line flux,add,,3.674e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20230902A,neb_lines.Halpha_err,line flux,add,,5.8e-18,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20230902A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
@@ -1414,6 +1490,13 @@ host,20231226A,derived.Z_gas,derived quantity,add,,0.6457,exact,,prompt 7.4: Mul
 host,20231226A,derived.Z_gas_loerr,derived quantity,add,,0.133,exact,,prompt 7.4: Muller2026 (QI34)
 host,20231226A,derived.Z_gas_ref,references: codes,add,,"""Muller2026""",exact,,prompt 7.4: Muller2026 (QI34)
 host,20231226A,derived.Z_gas_uperr,derived quantity,add,,0.167,exact,,prompt 7.4: Muller2026 (QI34)
+host,20231226A,morphology.n,morphology,add,,0.79,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20231226A,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20231226A,morphology.reff_ang,morphology,add,,1.83,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20231226A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20231226A,morphology.reff_kpc,morphology,add,,5.131291120057051,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20231226A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20231226A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20231226A,neb_lines.Halpha,line flux,add,,8.8e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20231226A,neb_lines.Halpha_err,line flux,add,,1.2e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20231226A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
@@ -1444,6 +1527,13 @@ host,20240201A,derived.Z_gas,derived quantity,add,,0.8128,exact,,prompt 7.4: Mul
 host,20240201A,derived.Z_gas_loerr,derived quantity,add,,0.167,exact,,prompt 7.4: Muller2026 (QI34)
 host,20240201A,derived.Z_gas_ref,references: codes,add,,"""Muller2026""",exact,,prompt 7.4: Muller2026 (QI34)
 host,20240201A,derived.Z_gas_uperr,derived quantity,add,,0.21,exact,,prompt 7.4: Muller2026 (QI34)
+host,20240201A,morphology.n,morphology,add,,0.68,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240201A,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240201A,morphology.reff_ang,morphology,add,,4.38,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240201A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240201A,morphology.reff_kpc,morphology,add,,3.8168140222893867,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240201A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240201A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20240201A,neb_lines.Halpha,line flux,add,,3.319e-15,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20240201A,neb_lines.Halpha_err,line flux,add,,3e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20240201A,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
@@ -1485,6 +1575,13 @@ host,20240304A,derived.Mstar,derived quantity,add,,9772370000.0,exact,,"prompt 7
 host,20240304A,derived.Mstar_loerr,derived quantity,add,,4874580000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240304A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20240304A,derived.Mstar_uperr,derived quantity,add,,9726070000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240304A,morphology.n,morphology,add,,1.16,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240304A,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240304A,morphology.reff_ang,morphology,add,,0.95,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240304A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240304A,morphology.reff_kpc,morphology,add,,3.747647508621002,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240304A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240304A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20240304A,path.P_Ox,P(O|x),add,,0.994,exact,,decision 20240304A:P_host
 host,20240304A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20240304A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -1496,6 +1593,13 @@ host,20240310A,derived.Mstar,derived quantity,add,,9332540000.0,exact,,"prompt 7
 host,20240310A,derived.Mstar_loerr,derived quantity,add,,4655190000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240310A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20240310A,derived.Mstar_uperr,derived quantity,add,,9288330000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240310A,morphology.n,morphology,add,,0.93,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240310A,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240310A,morphology.reff_ang,morphology,add,,0.92,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240310A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240310A,morphology.reff_kpc,morphology,add,,2.159645101246217,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240310A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240310A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20240310A,path.P_Ox,P(O|x),add,,0.998,exact,,decision 20240310A:P_host
 host,20240310A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20240310A,photom.VLT_FORS2_R_ref,references: codes,change,"""Shannon2024""","""Shannon2025""",exact,,code renamed: all_refs.csv
@@ -2004,6 +2108,11 @@ host,20231230D,derived.Z_gas,derived quantity,add,,0.5129,exact,,prompt 7.4: Mul
 host,20231230D,derived.Z_gas_loerr,derived quantity,add,,0.189,exact,,prompt 7.4: Muller2026 (QI34)
 host,20231230D,derived.Z_gas_ref,references: codes,add,,"""Muller2026""",exact,,prompt 7.4: Muller2026 (QI34)
 host,20231230D,derived.Z_gas_uperr,derived quantity,add,,0.3,exact,,prompt 7.4: Muller2026 (QI34)
+host,20231230D,morphology.reff_ang,morphology,add,,1.92,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20231230D,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20231230D,morphology.reff_kpc,morphology,add,,12.14233130728262,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20231230D,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20231230D,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20231230D,neb_lines.Halpha,line flux,add,,5.64e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20231230D,neb_lines.Halpha_err,line flux,add,,2.6e-17,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20231230D,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
@@ -2029,6 +2138,13 @@ host,20240117B,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",e
 host,20240117B,derived.Mstar_uperr,derived quantity,add,,70459200000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240117B,derived.SFR_nebular,derived quantity,add,,2.0296866757895895,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20240117B,derived.SFR_nebular_err,derived quantity,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
+host,20240117B,morphology.n,morphology,add,,0.28,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240117B,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240117B,morphology.reff_ang,morphology,add,,0.81,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240117B,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240117B,morphology.reff_kpc,morphology,add,,5.752170027272854,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240117B,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240117B,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20240117B,neb_lines.Halpha,line flux,add,,2.18e-16,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20240117B,neb_lines.Halpha_err,line flux,add,,999.0,exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
 host,20240117B,neb_lines.Halpha_ref,references: codes,add,,"""Muller2026""",exact,,"prompt 7.4: Muller2026 (QI30, QI31)"
@@ -2098,6 +2214,21 @@ host,20200223B,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.
 host,20190417A,coord_ref,references: new keys,add,,"""Ibik2024b""",exact,3.3,prompt 3.3: new key
 host,20190417A,derived.Mstar_ref,references: codes,change,"""Moroianu2025""","""Moroianu2026""",exact,,code renamed: all_refs.csv
 host,20190417A,derived.SFR_nebular_ref,references: codes,change,"""Moroianu2025""","""Moroianu2026""",exact,,code renamed: all_refs.csv
+host,20190417A,derived.Z_gas,derived quantity,add,,0.182,exact,,prompt 7.6: Moroianu2026 (QI40)
+host,20190417A,derived.Z_gas_err,derived quantity,add,,0.004,exact,,prompt 7.6: Moroianu2026 (QI40)
+host,20190417A,derived.Z_gas_ref,references: codes,add,,"""Moroianu2026""",exact,,prompt 7.6: Moroianu2026 (QI40)
+host,20190417A,neb_lines.Halpha,line flux,add,,8.15e-16,exact,,prompt 7.6: Moroianu2026 (QI82)
+host,20190417A,neb_lines.Halpha_err,line flux,add,,2e-18,exact,,prompt 7.6: Moroianu2026 (QI82)
+host,20190417A,neb_lines.Halpha_ref,references: codes,add,,"""Moroianu2026""",exact,,prompt 7.6: Moroianu2026 (QI82)
+host,20190417A,neb_lines.[NII] 6584,line flux,add,,1.78e-17,exact,,prompt 7.6: Moroianu2026 (QI82)
+host,20190417A,neb_lines.[NII] 6584_err,line flux,add,,1e-19,exact,,prompt 7.6: Moroianu2026 (QI82)
+host,20190417A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Moroianu2026""",exact,,prompt 7.6: Moroianu2026 (QI82)
+host,20190417A,neb_lines.[SII] 6716,line flux,add,,3.88e-17,exact,,prompt 7.6: Moroianu2026 (QI82)
+host,20190417A,neb_lines.[SII] 6716_err,line flux,add,,1e-19,exact,,prompt 7.6: Moroianu2026 (QI82)
+host,20190417A,neb_lines.[SII] 6716_ref,references: codes,add,,"""Moroianu2026""",exact,,prompt 7.6: Moroianu2026 (QI82)
+host,20190417A,neb_lines.[SII] 6731,line flux,add,,3.77e-17,exact,,prompt 7.6: Moroianu2026 (QI82)
+host,20190417A,neb_lines.[SII] 6731_err,line flux,add,,1e-19,exact,,prompt 7.6: Moroianu2026 (QI82)
+host,20190417A,neb_lines.[SII] 6731_ref,references: codes,add,,"""Moroianu2026""",exact,,prompt 7.6: Moroianu2026 (QI82)
 host,20190417A,path.P_Ox,P(O|x),add,,1.0,exact,,public_hosts.csv: value not yet in the JSONs
 host,20190417A,path.P_Ox_ref,references: new keys,add,,"""Moroianu2026""",exact,3.1,prompt 3.1: new key
 host,20190417A,photom.GMOS_N_g_ref,references: codes,change,"""Moroianu2025""","""Moroianu2026""",exact,,code renamed: all_refs.csv
@@ -2160,6 +2291,13 @@ host,20240209A,derived.Z_gas,derived quantity,add,,0.603,exact,,prompt 7.4: Efte
 host,20240209A,derived.Z_gas_loerr,derived quantity,add,,0.078,exact,,prompt 7.4: Eftekhari2025 (QI77)
 host,20240209A,derived.Z_gas_ref,references: codes,add,,"""Eftekhari2025""",exact,,prompt 7.4: Eftekhari2025 (QI77)
 host,20240209A,derived.Z_gas_uperr,derived quantity,add,,0.089,exact,,prompt 7.4: Eftekhari2025 (QI77)
+host,20240209A,morphology.n,morphology,add,,4.0,exact,,prompt 7.6: Eftekhari2025 (QI78)
+host,20240209A,morphology.n_err,morphology,add,,0.2,exact,,prompt 7.6: Eftekhari2025 (QI78)
+host,20240209A,morphology.reff_ang,morphology,add,,3.080803710593028,exact,,prompt 7.6: Eftekhari2025 (QI78)
+host,20240209A,morphology.reff_ang_err,morphology,add,,0.011879705824908847,exact,,prompt 7.6: Eftekhari2025 (QI78)
+host,20240209A,morphology.reff_kpc,morphology,add,,7.78,exact,,prompt 7.6: Eftekhari2025 (QI78)
+host,20240209A,morphology.reff_kpc_err,morphology,add,,0.03,exact,,prompt 7.6: Eftekhari2025 (QI78)
+host,20240209A,morphology.reff_ref,references: new keys,add,,"""Eftekhari2025""",exact,,prompt 7.6: Eftekhari2025 (QI78)
 host,20240209A,path.P_Ox,P(O|x),add,,0.99,exact,,public_hosts.csv: value not yet in the JSONs
 host,20240209A,path.P_Ox_ref,references: new keys,add,,"""Shah2025""",exact,3.1,prompt 3.1: new key
 host,20240209A,photom.GMOS_N_r_ref,references: codes,change,"""Eftekhari2024""","""Eftekhari2025""",exact,,code renamed: all_refs.csv
@@ -2470,6 +2608,13 @@ host,20240203C,derived.Mstar,derived quantity,add,,3162280000.0,exact,,"prompt 7
 host,20240203C,derived.Mstar_loerr,derived quantity,add,,1577390000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240203C,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20240203C,derived.Mstar_uperr,derived quantity,add,,3147300000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240203C,morphology.n,morphology,add,,0.94,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240203C,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240203C,morphology.reff_ang,morphology,add,,1.69,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240203C,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240203C,morphology.reff_kpc,morphology,add,,6.67298805510154,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240203C,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240203C,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20240203C,path.P_Ox,P(O|x),add,,0.991,exact,,decision 20240203C:P_host
 host,20240203C,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20240203C,redshift.z_ref,references: new keys,add,,"""Gordon2025""",exact,3.2,prompt 3.2: new key
@@ -2509,6 +2654,13 @@ host,20240525A,derived.Mstar,derived quantity,add,,66069300000.0,exact,,"prompt 
 host,20240525A,derived.Mstar_loerr,derived quantity,add,,32956200000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240525A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20240525A,derived.Mstar_uperr,derived quantity,add,,65756300000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240525A,morphology.n,morphology,add,,0.4,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240525A,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240525A,morphology.reff_ang,morphology,add,,1.64,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240525A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240525A,morphology.reff_kpc,morphology,add,,7.986560850703882,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240525A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240525A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20240525A,path.P_Ox,P(O|x),add,,0.998,exact,,decision 20240525A:P_host
 host,20240525A,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20240525A,redshift.z_ref,references: new keys,add,,"""Gordon2025""",exact,3.2,prompt 3.2: new key
@@ -2518,6 +2670,13 @@ host,20240615B,derived.Mstar,derived quantity,add,,128825000000.0,exact,,"prompt
 host,20240615B,derived.Mstar_loerr,derived quantity,add,,64259600000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240615B,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20240615B,derived.Mstar_uperr,derived quantity,add,,128215000000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240615B,morphology.n,morphology,add,,0.9,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240615B,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240615B,morphology.reff_ang,morphology,add,,3.69,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240615B,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240615B,morphology.reff_kpc,morphology,add,,5.299693033724061,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240615B,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240615B,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20240615B,path.P_Ox,P(O|x),add,,0.999,exact,,decision 20240615B:P_host
 host,20240615B,path.P_Ox_ref,references: new keys,add,,"""Marnoch2026""",exact,3.1,prompt 3.1: new key
 host,20240615B,redshift.z_ref,references: new keys,add,,"""Gordon2025""",exact,3.2,prompt 3.2: new key
@@ -2636,13 +2795,20 @@ host,20250316A,redshift.z_FRB,redshift,change,0.0069,0.00635,exact,,decision 202
 host,20250316A,redshift.z_ref,references: new keys,add,,"""Springbob2005""",exact,3.2,prompt 3.2: new key
 host,20250316A,redshift.z_spec,redshift,change,0.0069,0.00635,exact,,decision 20250316A:z
 host,20250316A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
-host,20210603A,coord_ref,references: new keys,add,,"""Cassanelli2023""",exact,3.3,prompt 3.3: new key
-host,20210603A,redshift.z_ref,references: new keys,add,,"""Cassanelli2023""",exact,3.2,prompt 3.2: new key
+host,20210603A,coord_ref,references: new keys,change,"""Cassanelli2023""","""Cassanelli2024""",exact,,code renamed
+host,20210603A,derived.Mstar_ref,references: codes,change,"""Cassanelli2023""","""Cassanelli2024""",exact,,code renamed
+host,20210603A,derived.SFR_nebular,derived quantity,add,,0.24,exact,,prompt 7.6: Cassanelli2024 (QI82)
+host,20210603A,derived.SFR_nebular_err,derived quantity,add,,0.06,exact,,prompt 7.6: Cassanelli2024 (QI82)
+host,20210603A,derived.SFR_nebular_ref,references: codes,add,,"""Cassanelli2024""",exact,,prompt 7.6: Cassanelli2024 (QI82)
+host,20210603A,redshift.z_ref,references: new keys,change,"""Cassanelli2023""","""Cassanelli2024""",exact,,code renamed
 host,20210603A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20181220A,coord_ref,references: new keys,add,,"""Bhardwaj2024""",exact,3.3,prompt 3.3: new key
 host,20181220A,derived.SFR_nebular,derived quantity,add,,3.0,exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
 host,20181220A,derived.SFR_nebular_err,derived quantity,add,,0.3,exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
 host,20181220A,derived.SFR_nebular_ref,references: codes,add,,"""Bhardwaj2024""",exact,,"prompt 7.4: Bhardwaj2024 (QI18, QI19)"
+host,20181220A,neb_lines.Halpha,line flux,add,,2.16e-13,exact,,prompt 7.6: Bhardwaj2024 (QI81)
+host,20181220A,neb_lines.Halpha_err,line flux,add,,1.8e-14,exact,,prompt 7.6: Bhardwaj2024 (QI81)
+host,20181220A,neb_lines.Halpha_ref,references: codes,add,,"""Bhardwaj2024""",exact,,prompt 7.6: Bhardwaj2024 (QI81)
 host,20181220A,redshift.z_ref,references: new keys,add,,"""Bhardwaj2024""",exact,3.2,prompt 3.2: new key
 host,20181220A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20181223C,coord_ref,references: new keys,add,,"""Bhardwaj2024""",exact,3.3,prompt 3.3: new key
@@ -2761,6 +2927,13 @@ host,20240318A,derived.Mstar,derived quantity,add,,20417400000.0,exact,,"prompt 
 host,20240318A,derived.Mstar_loerr,derived quantity,add,,10184500000.0,exact,,"prompt 7.4: Gordon2025, K band"
 host,20240318A,derived.Mstar_ref,references: codes,add,,"""Gordon2025_Kband""",exact,,"prompt 7.4: Gordon2025, K band"
 host,20240318A,derived.Mstar_uperr,derived quantity,add,,20320700000.0,exact,,"prompt 7.4: Gordon2025, K band"
+host,20240318A,morphology.n,morphology,add,,0.85,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240318A,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240318A,morphology.reff_ang,morphology,add,,2.4,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240318A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240318A,morphology.reff_kpc,morphology,add,,5.054307417856292,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240318A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Gordon2025 (QI84)
+host,20240318A,morphology.reff_ref,references: new keys,add,,"""Gordon2025""",exact,,prompt 7.6: Gordon2025 (QI84)
 host,20240318A,redshift.z_ref,references: new keys,add,,"""Gordon2025""",exact,3.2,prompt 3.2: new key
 host,20240318A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20250613A,coord_ref,references: new keys,add,,"""FRB_IMG""",exact,3.3,prompt 3.3: new key
@@ -2769,6 +2942,15 @@ host,20250613A,derived.Z_gas,derived quantity,add,,0.2239,exact,,prompt 7.4: Dia
 host,20250613A,derived.Z_gas_loerr,derived quantity,add,,0.098,exact,,prompt 7.4: Dial2026 (QI43)
 host,20250613A,derived.Z_gas_ref,references: codes,add,,"""Dial2026""",exact,,prompt 7.4: Dial2026 (QI43)
 host,20250613A,derived.Z_gas_uperr,derived quantity,add,,0.156,exact,,prompt 7.4: Dial2026 (QI43)
+host,20250613A,morphology.b/a,morphology,add,,0.66,exact,,prompt 7.6: Dial2026 (QI78)
+host,20250613A,morphology.b/a_err,morphology,add,,-999.0,exact,,prompt 7.6: Dial2026 (QI78)
+host,20250613A,morphology.n,morphology,add,,0.75,exact,,prompt 7.6: Dial2026 (QI78)
+host,20250613A,morphology.n_err,morphology,add,,-999.0,exact,,prompt 7.6: Dial2026 (QI78)
+host,20250613A,morphology.reff_ang,morphology,add,,1.4,exact,,prompt 7.6: Dial2026 (QI78)
+host,20250613A,morphology.reff_ang_err,morphology,add,,-999.0,exact,,prompt 7.6: Dial2026 (QI78)
+host,20250613A,morphology.reff_kpc,morphology,add,,2.6383492633193564,exact,,prompt 7.6: Dial2026 (QI78)
+host,20250613A,morphology.reff_kpc_err,morphology,add,,-999.0,exact,,prompt 7.6: Dial2026 (QI78)
+host,20250613A,morphology.reff_ref,references: new keys,add,,"""Dial2026""",exact,,prompt 7.6: Dial2026 (QI78)
 host,20250613A,offsets.ang_avg,offset,change,0.7289480602673761,0.6663751637882112,exact,,follows the host position
 host,20250613A,offsets.ang_avg_err,offset,change,0.36463804731173655,0.3525530892135101,exact,,follows the host position
 host,20250613A,offsets.ang_best,offset,change,0.41016273297466443,0.26880630021283697,exact,,follows the host position

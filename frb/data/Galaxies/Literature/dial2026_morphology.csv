@@ -1,0 +1,2 @@
+Name,ra,dec,reff_ang,reff_ang_err,n,n_err,b/a,b/a_err,Note
+HG20250613A,69.13756667,-44.53291389,1.40,-999.0,0.75,-999.0,0.66,-999.0,Section 2.2.4; SOAR r band. The 2.58 kpc of the paper is for the WMAP9 cosmology

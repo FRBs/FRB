@@ -336,6 +336,50 @@ def load_morphology(frbname, z):
     return old['morphology']
 
 
+def load_lit_morphology(lit_tbls, Host):
+    """ Load a published Galfit fit from the literature (*_morphology.csv)
+
+    Only for hosts without a fit of our own. The effective radius in the unit
+    that the paper does not give is calculated from the other one.
+    A blank value is skipped. Errors: -999 = no error (also for a blank error)
+
+    Args:
+        lit_tbls (pandas.DataFrame): Overview of the literature tables
+        Host (frb.galaxies.frbgalaxy.FRBGalaxy): Its coordinates and redshift are used
+
+    Returns:
+        dict: The morphology; empty if no table has this host
+    """
+    morph = {}
+    for kk in range(len(lit_tbls)):
+        lit_entry = lit_tbls.iloc[kk]
+        if 'morphology' not in lit_entry.Table:
+            continue
+        lit_tbl = read_lit_table(lit_entry, coord=Host.coord)
+        if lit_tbl is None:
+            continue
+        if morph:
+            raise ValueError(f"{lit_entry.Table}: this host has a second morphology in the literature")
+        for errkey in [key for key in lit_tbl.keys() if key.endswith('_err')]:
+            key = errkey[:-len('_err')]
+            value, err = lit_tbl[key].data[0], lit_tbl[errkey].data[0]
+            if np.ma.is_masked(value) or not np.isfinite(value) or chk_fill(value):
+                continue
+            if np.ma.is_masked(err) or not np.isfinite(err):
+                err = fill_value
+            morph[key], morph[errkey] = float(value), float(err)
+        morph['reff_ref'] = lit_entry.Reference
+        # The other unit
+        if Host.z is not None:
+            scale = Host.cosmo.kpc_proper_per_arcmin(Host.z).to('kpc/arcsec').value
+            for have, need, factor in (('reff_ang', 'reff_kpc', scale), ('reff_kpc', 'reff_ang', 1/scale)):
+                if have in morph and need not in morph:
+                    err = morph[have+'_err']
+                    morph[need] = morph[have]*factor
+                    morph[need+'_err'] = err if chk_fill(err) else err*factor
+    return morph
+
+
 def read_lit_table(lit_entry, coord=None):
     """ Reade a literature table
 
@@ -783,6 +827,8 @@ def run(host_input:pandas.core.series.Series,
         Host.parse_galfit(galfit_file)
     else:
         print("Galfit analysis not enabled")
+        # A published fit?
+        Host.morphology.update(load_lit_morphology(lit_tbls, Host))
 
     # Derived from literature
     for kk in range(len(lit_tbls)):

@@ -255,6 +255,7 @@ valid_neb_ref = [entry+'_ref' for entry in valid_neb_lines]
 valid_morphology = [
     'reff_ang',   # Effective radius in arcsec; Galfit
     'reff_kpc',   # Effective radius in kpc; Galfit
+    'reff_ref',   # Paper of the Galfit fit (reff, n, b/a); absent if the fit is ours
     'n',          # Sersic index; Galfit
     'PA',         # Position angle (deg); Galfit
     'b/a',        # Ellipticity; Galfit

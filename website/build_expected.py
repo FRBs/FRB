@@ -96,7 +96,16 @@ INGEST = {'gordon2025_kband_derived.csv': 'prompt 7.4: Gordon2025, K band',
           'rao2027_derived.csv': 'prompt 7.4: Rao2027 (QI75)',
           'bruni2025_nebular.csv': 'prompt 7.4: Bruni2025 (QI76)',
           'bruni2025_derived.csv': 'prompt 7.4: Bruni2025 (QI76)',
-          'eftekhari2025_derived.csv': 'prompt 7.4: Eftekhari2025 (QI77)'}
+          'eftekhari2025_derived.csv': 'prompt 7.4: Eftekhari2025 (QI77)',
+          'gordon2025_morphology.csv': 'prompt 7.6: Gordon2025 (QI84)',
+          'bhandari2022_morphology.csv': 'prompt 7.6: Bhandari2022 (QI78)',
+          'eftekhari2025_morphology.csv': 'prompt 7.6: Eftekhari2025 (QI78)',
+          'dial2026_morphology.csv': 'prompt 7.6: Dial2026 (QI78)',
+          'moroianu2026_nebular.csv': 'prompt 7.6: Moroianu2026 (QI82)',
+          'moroianu2026_derived.csv': 'prompt 7.6: Moroianu2026 (QI40)',
+          'bhandari2023_nebular.csv': 'prompt 7.6: Bhandari2023 (QI82)',
+          'bhardwaj2024_nebular.csv': 'prompt 7.6: Bhardwaj2024 (QI81)',
+          'cassanelli2024_derived.csv': 'prompt 7.6: Cassanelli2024 (QI82)'}
 # Redshifts of the ingest, in public_hosts.csv (and FRBs_base.csv): host -> source
 INGEST_Z = {'20230503E': 'prompt 7.4: Pastor-Marazuela2026 (QI14)',
             '20240312D': 'prompt 7.4: Jahns-Schindler2026 (QI64)'}
@@ -264,7 +273,7 @@ def literature():
             tbl = Table.read(path, format=entry['Format'])
             rows = [{c: '' if np.ma.is_masked(r[c]) else str(r[c]) for c in tbl.colnames}
                     for r in tbl]
-        kind = next(k for k in ('photom', 'nebular', 'derived') if k in entry['Table'])
+        kind = next(k for k in ('photom', 'nebular', 'derived', 'morphology') if k in entry['Table'])
         out.append((kind, entry['Table'], entry['Reference'], rows))
     return out
 
@@ -387,6 +396,26 @@ def expected_host(args):
                 shift = 0. if value == -99 or same(key, mag, old[key]) else mag-old[key]
                 new[key+flux] = value*10**(-0.4*shift)
 
+    # Published Galfit fits, for the hosts without a fit of our own
+    own = any(k.startswith('morphology.') for k in old) and 'morphology.reff_ref' not in old
+    if not own:
+        for key in [k for k in new if k.startswith('morphology.')]:
+            new.pop(key)
+        for table, ref, lit in literature_rows('morphology', coord):
+            fit = {c[:-4]: (num(lit[c[:-4]]), num(lit[c])) for c in lit if c.endswith('_err')}
+            fit = {k: v for k, v in fit.items() if v[0] is not None}
+            if z is not None:
+                arcsec = frb_cosmo.kpc_proper_per_arcmin(z).to('kpc/arcsec').value
+                if 'reff_kpc' not in fit:
+                    fit['reff_kpc'] = [x if x in (None, -999.) else x*arcsec for x in fit['reff_ang']]
+                elif 'reff_ang' not in fit:
+                    fit['reff_ang'] = [x if x in (None, -999.) else x/arcsec for x in fit['reff_kpc']]
+            new['morphology.reff_ref'], tables['morphology.reff'] = ref, table
+            for key, (value, err) in fit.items():
+                new[f'morphology.{key}'] = value
+                new[f'morphology.{key}_err'] = -999. if err is None else err
+                tables[f'morphology.{key}'] = table
+
     # Nebular lines, A_V and SFR
     lit_lines = False
     for table, ref, lit in literature_rows('nebular', coord):
@@ -475,6 +504,8 @@ def frb_source(name, key, old, new, decisions, renamed):
         return INGEST_DM[name], ''
     if head == 'z' and name in INGEST_Z:
         return INGEST_Z[name], ''
+    if key.endswith('_ref') and isinstance(old, str) and renamed.get(old) == new:
+        return 'code renamed', ''
     if key in ('coord_ref', 'DM_ref', 'RM_ref'):
         return 'prompt 2.1: new key', '2.1'
     if key == 'refs':
@@ -502,6 +533,8 @@ def host_source(name, key, old, new, changed, tables, decisions, renamed):
     """(source, needs_code)"""
     head, _, tail = key.partition('.')
     base = re.sub(r'(_flux)?(_err|_loerr|_uperr|_ref)?$', '', key)
+    if key.endswith('_ref') and key in old and key in new and renamed.get(old[key]) == new[key]:
+        return 'code renamed', ''
     if key == 'coord_ref':
         return 'prompt 3.3: new key', '3.3'
     if key == 'path.P_Ox_ref':

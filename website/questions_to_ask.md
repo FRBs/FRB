@@ -10,7 +10,7 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 | 4 | A. Gordon | Errors of the stellar masses in Gordon2025 | Nothing: the masses go in with an error of 0.3 dex, and are revised if needed |
 | 5 | I. Pastor-Marazuela | The photometric redshift of 20230503E | Nothing: 0.32 ± 0.15 goes in (QI14 in `prompts_ingest.md`), and is revised if needed |
 | 6 | A. Muller | The nebular SFRs of the 12 FURBY hosts, and the metallicity limits of 20230708A | Nothing: the Repo computes its own SFRs from the Hα fluxes (QI31 in `prompts_ingest.md`), and has an upper limit for the metallicity (QI34) |
-| 7 | A. Ibik | Dust, metallicities and one flux error in Ibik2024, and the metallicity of 20190417A in Ibik2024b | The metallicity of 20190417A, which is left out (QI40 in `prompts_ingest.md`). The Repo computes its own nebular SFRs from the fluxes (QI37) |
+| 7 | A. Ibik | Dust, metallicities and one flux error in Ibik2024, and the metallicity of 20190417A in Ibik2024b | The metallicity of 20190417A is settled by Moroianu2026, so its part 3 need not be asked. The Repo computes its own nebular SFRs from the fluxes (QI37) |
 | 8 | Y. Dong | The gas metallicities, line fluxes and one RM in Dong2026 | Nothing: the values of arXiv v1 go in, with `Z_gas` from the lines (QI43 in `prompts_ingest.md`), and are revised when the paper is published |
 | 9 | X.-L. Chen, C.-W. Tsai | Which dust correction the line fluxes of Chen2025 have (20190520B) | The nine line fluxes of 20190520B, and Hγ, which are left out (QI50 in `prompts_ingest.md`). `SFR_nebular` stays at the value of Niu2022 until then (QI51) |
 | 10 | M. Bhardwaj | The measured line fluxes of NGC 3252 in Bhardwaj2021b (20181030A) | Nothing: the fluxes go in with the dust correction of the host undone (QI53 in `prompts_ingest.md`), and are revised if needed |
@@ -140,6 +140,7 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 >
 > 2. **Metallicity.** The paper uses 12 + log(O/H) = 8.90 + 0.57 × N2, with N2 = [N II]/Hα. In Pettini & Pagel (2004), N2 is the logarithm of this ratio. With the logarithm we get 8.64 for both 20190110C and 20191106C, and not 9.102 and 9.10. Do you agree?
 > 3. **FRB 20190417A.** The arXiv version of the later paper gives 12 + log(O/H) = 8.91 with the same formula. With the logarithm we would get about 7.9, which also fits the low stellar mass better. Is that right, and what are the [N II] and Hα fluxes?
+>    *(Answered by Moroianu2026, published 2025-12-30: 7.95 ± 0.01; the value in Ibik2024b was a coding error. No need to ask.)*
 > 4. **The error of Hα in 20190110C.** Table 3 has 4.8042(8)e-16, an error of 0.02%, but the luminosity and the SFR have errors of about 0.4%. Is it a misprint?
 
 **Answer:**

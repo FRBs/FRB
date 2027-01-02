@@ -1,0 +1,21 @@
+Name,ra,dec,reff_ang,reff_ang_err,n,n_err,Note
+HG20210117A,339.97945833,-16.15149167,0.30,-999.0,,,Table 3; I band; single Sersic profile; n fixed to 1
+HG20210320C,204.45885900,-16.12255630,0.89,-999.0,1.33,-999.0,Table 3; I band; single Sersic profile
+HG20211203C,204.56262500,-31.38013889,0.46,-999.0,0.60,-999.0,Table 3; R band; single Sersic profile
+HG20220105A,208.80389875,22.46651167,0.79,-999.0,0.75,-999.0,Table 3; R band; single Sersic profile
+HG20220725A,353.31537500,-35.99026689,1.47,-999.0,1.16,-999.0,Table 3; R band; single Sersic profile
+HG20220918A,17.59172833,-70.81139694,0.28,-999.0,0.10,-999.0,Table 3; R band; single Sersic profile
+HG20221106A,56.70445125,-25.56962772,1.69,-999.0,2.22,-999.0,Table 3; R band; single Sersic profile
+HG20230526A,22.23261042,-52.71747178,0.75,-999.0,0.32,-999.0,Table 3; R band; single Sersic profile
+HG20230708A,303.11554125,-55.35631000,0.31,-999.0,,,Table 3; R band; single Sersic profile; n fixed to 1
+HG20230902A,52.13998292,-47.33345417,0.46,-999.0,0.99,-999.0,Table 3; R band; single Sersic profile
+HG20231226A,155.36387208,6.10972447,1.83,-999.0,0.79,-999.0,Table 3; R band; single Sersic profile
+HG20231230D,118.76070833,8.51404722,1.92,-999.0,,,Table 3; R band; single Sersic profile; n fixed to 1
+HG20240117B,53.87750417,-15.85232222,0.81,-999.0,0.28,-999.0,Table 3; R band; single Sersic profile
+HG20240201A,149.90616667,14.08872222,4.38,-999.0,0.68,-999.0,Table 3; R band; single Sersic profile
+HG20240203C,8.89762500,15.84072222,1.69,-999.0,0.94,-999.0,Table 3; R band; single Sersic profile
+HG20240304A,136.33049958,-16.16622528,0.95,-999.0,1.16,-999.0,Table 3; R band; single Sersic profile
+HG20240310A,17.62186333,-44.43931525,0.92,-999.0,0.93,-999.0,Table 3; R band; single Sersic profile
+HG20240318A,150.39354167,37.61630556,2.40,-999.0,0.85,-999.0,Table 3; R band; single Sersic profile
+HG20240525A,6.78287500,-6.88930556,1.64,-999.0,0.40,-999.0,Table 3; R band; single Sersic profile
+HG20240615B,33.96337500,-14.62461111,3.69,-999.0,0.90,-999.0,Table 3; R band; single Sersic profile

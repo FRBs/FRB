@@ -52,7 +52,7 @@ bhardwaj2021b_photom.csv,csv,Bhardwaj2021b,10.3847/2041-8213/ac223b
 bhardwaj2021b_derived.csv,csv,Bhardwaj2021b,10.3847/2041-8213/ac223b
 pastormarazuela2025_photom.csv,csv,PastorMarazuela2025,10.1093/mnras/staf2144
 pastormarazuela2025_derived.csv,csv,PastorMarazuela2025,10.1093/mnras/staf2144
-cassanelli2023_derived.csv,csv,Cassanelli2023,10.1038/s41550-024-02357-x
+cassanelli2024_derived.csv,csv,Cassanelli2024,10.1038/s41550-024-02357-x
 deller2026_photom.csv,csv,Deller2026,arXiv:2612.26082
 deller2026_derived.csv,csv,Deller2026,arXiv:2612.26082
 bhardwaj2024_derived.csv,csv,Bhardwaj2024,10.3847/2041-8213/ad64d1
@@ -79,3 +79,10 @@ caleb2023_nebular.csv,csv,Caleb2023,10.1093/mnras/stad1839
 bruni2025_nebular.csv,csv,Bruni2025,10.1051/0004-6361/202453233
 bruni2025_derived.csv,csv,Bruni2025,10.1051/0004-6361/202453233
 rao2027_derived.csv,csv,Rao2027,10.3847/1538-4357/aec4cd
+gordon2025_morphology.csv,csv,Gordon2025,10.3847/1538-4357/ae0298
+bhandari2022_morphology.csv,csv,Bhandari2022,10.3847/1538-3881/ac3aec
+eftekhari2025_morphology.csv,csv,Eftekhari2025,10.3847/2041-8213/ad9de2
+dial2026_morphology.csv,csv,Dial2026,arXiv:2607.00505
+moroianu2026_nebular.csv,csv,Moroianu2026,10.3847/2041-8213/ae28c7
+bhandari2023_nebular.csv,csv,Bhandari2023,10.3847/1538-4357/acc178
+bhardwaj2024_nebular.csv,csv,Bhardwaj2024,10.3847/2041-8213/ad64d1

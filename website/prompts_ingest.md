@@ -849,6 +849,53 @@ Expected (d): `Promoted: 7`; then only the 7 host JSONs and the report. To undo 
 
 Do not run the audit again after the commit.
 
+**Galfit sizes, the last lines, and Cassanelli2024** (26 host JSONs, and the FRB JSON of 20210603A). On `profx`, in one terminal. Commit and push the edits on the laptop first: seven new tables in `frb/data/Galaxies/Literature/`, and `cassanelli2023_derived.csv` renamed to `cassanelli2024_derived.csv` (`git add -A frb docs website` takes both).
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+echo $FRB_GDB
+
+# (b) Build into two staging folders (which must not exist yet). No survey query.
+#     20180301A needs its pPXF and CIGALE files in $FRB_GDB
+export STAGE_H=/mnt/tank/Astronomy/FRBs/staging/sizes_lines
+export STAGE_F=/mnt/tank/Astronomy/FRBs/staging/cassanelli2024
+export HOSTS=20180301A,20181220A,20190417A,20210117A,20210320C,20210603A,20211203C,20220105A,20220725A,20220918A,20221106A,20230526A,20230708A,20230902A,20231226A,20231230D,20240117B,20240201A,20240203C,20240209A,20240304A,20240310A,20240318A,20240525A,20240615B,20250613A
+ls $STAGE_H $STAGE_F
+frb_build Hosts --frb $HOSTS --options keep_photom --out_path $STAGE_H
+frb_build FRBs --frb 20210603A --out_path $STAGE_F
+ls $STAGE_H | wc -l
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $STAGE_H --kind host --names $HOSTS
+python website/build_audit.py $STAGE_F --kind frb --names 20210603A
+```
+
+Expected:
+- (a) Nothing from `git status`; then the path of the data folder.
+- (b) `ls` says that the folders do not exist; then `All done!` twice, and `26`. If an IPython prompt opens, type `exit`, and stop.
+- (c) `26 JSONs: 26 passed`, with 183 expected changes, and `1 JSONs: 1 passed`, with 4. Both have 0 unexpected and missing. The reports are `sizes_lines.md` and `cassanelli2024.md` in `website/build_reports/`. **If a JSON does not pass, do not promote.** Commit and push the reports only, and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $STAGE_H --kind host --names $HOSTS --promote
+python website/build_audit.py $STAGE_F --kind frb --names 20210603A --promote
+git status --short
+git diff --stat -- frb/data | tail -1
+
+# (e) Commit and push
+git add frb/data/Galaxies frb/data/FRBs website/build_reports/sizes_lines.md website/build_reports/cassanelli2024.md
+git commit -m "Published Galfit sizes of 23 hosts, lines of three hosts, and Cassanelli2024"
+git push
+```
+
+Expected (d): `Promoted: 26` and `Promoted: 1`; then only these 27 JSONs and the two reports. To undo (d) before the commit: `git restore frb/data/Galaxies frb/data/FRBs`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -2397,6 +2444,139 @@ Line fluxes are in erg/s/cm², SFRs in Msun/yr, metallicities in solar units.
 
 ### Values with no usable source, and close (7.6, 7.7)
 
+#### Answers to prompt 7.6 (2027-01-01, Claude Opus 5.6)
+
+**Result.** Of the 91 values, 87 can be traced and 4 cannot. Tracing them also shows that some are wrong, or are not what the column says. My recommendation:
+
+| | Values | Sizes | Lines | Other |
+|---|---|---|---|---|
+| Ingest: in a PDF of the folder | 54 | 49 | 5 | |
+| Wait for a published PDF: I found them only in arXiv versions | 9 | 6 | 2 | 1 SFR |
+| Drop | 20 | 16 | | 2 SFRs, 1 redshift, 1 P(O given x) |
+| Already in the Repo (Bruni2025, last prompt 7.4) | 8 | | 8 | |
+
+Each value is in `reconcile_ingest_decisions.csv`, with what the paper prints. No data, code or JSON changed.
+
+**Sizes to ingest (49)**
+
+| Paper | Hosts | Unit | What it is |
+|---|---|---|---|
+| Sharma2024, Suppl. Table 6 | 29 | kpc | Half-light radius, no errors |
+| Pastor-Marazuela2026, Table D1 | 8 | arcsec | Half-light radius |
+| Bhardwaj2024a, Table 2 | 4: 20181220A, 20181223C, 20190418A, 20190425A | kpc | Half-light radius, no errors |
+| Ibik2024, Table 3 and text | 3: 20190110C, 20191106C, 20200223B (also in arcsec) | kpc | Half-light radius from DESI |
+| Bhandari2022, Ravi2023b, Eftekhari2025 | 1 each: 20180301A, 20220912A, 20240209A | kpc | Effective radius |
+| Dial2026 | 1: 20250613A | arcsec | Galfit |
+
+**Errors in the sheet** (to tell the Italian team)
+
+- **20220920A, Hβ and [OIII] 5007:** these are the fluxes of 20220914A, the row above in Table 5 of Law2024. The right ones are 3.41e-16 and 1.5(3)e-16, not 9.0e-17 and 7.5e-17.
+- **20221012A:** Hβ is 1.00(4)e-16; the sheet has 1e-18. For [OIII] 5007 the value is right, but the error is ten times too small.
+- **20210117A, `Reff_kpc` 3.6:** this is the label of the 1″ scale bar in the image of Bhandari2023. The paper says that the host is not resolved.
+- **20240114A, `Reff` 1.6″ and 3.85 kpc:** half of the visible extent of the galaxy in Bruni2025 (3.2″ × 2.8″), not a half-light radius. Bhardwaj2025 (arXiv) has 0.4″ and 0.9 kpc.
+- **20210603A, SFR 0.24 ± 0.06:** it is from Hα (Cassanelli2023), not from an SED fit.
+- **20221012A, error of `Reff` (1.2″):** Law2024 gives no error, and I found no other source.
+
+**The DSA hosts have two sizes that disagree.** For 11 hosts the sheet has `Reff` from Law2024 and `Reff_kpc` from another paper: Sharma2024 for ten, Ravi2023 for 20220319D. The two are not one size in two units. With the scale at the redshift, the radius of Law2024 is from 0.8 to 2.6 times that of Sharma2024 for the ten. Law2024 takes its radii from the catalogues (the Kron radius for Pan-STARRS); Sharma2024 measured half-light radii.
+
+**To drop (20)**
+
+- **11 radii of Law2024**, if you take Sharma2024 (QI79). Also the 2.7 kpc of 20220319D (Ravi2023): Sharma2024 has 2.09.
+- **3 that are not sizes:** 20210117A and the two of 20240114A (above).
+- **20180301A, 1.18″:** computed in the sheet from the 5.80 kpc of Bhandari2022, which is kept.
+- **SFR of 20190523A (0.89) and 20191228A (0.03):** in none of the PDFs in the folder. The Repo has its own SFRs for both.
+- **Redshift of 20231007B (0.04):** from the REGALADE catalogue, not an FRB paper. CHIME2025 did not observe this host and gives no redshift.
+- **P(O given x) of 20210603A (1.0):** marked `this_work` in the sheet. Cassanelli2023 has a chance probability of 1e-3, which is another quantity.
+
+**To wait for a PDF (9)**
+
+| PDF | Values |
+|---|---|
+| Michilli2023 | Sizes of 20180814A and 20190303A |
+| Ibik2024b | Sizes of 20181030A and 20190417A |
+| Li2025 | Size of 20220529A (arcsec and kpc) |
+| Moroianu2026 | Hα of 20190417A |
+| Bhandari2023 | Hα of 20210117A |
+| Cassanelli2023 | SFR of 20210603A |
+
+I used arXiv versions only to find these sources. They are in my scratch folder, not in `papers/`.
+
+#### Prompt 7.6: questions
+
+- **QI78. Should the Repo hold sizes from papers?** Today `morphology` has only our Galfit fits, for 19 hosts. I recommend yes: a new table of sizes in `Literature/`, and a small change of the build so that it writes `reff_ang`, `reff_kpc` and a new `reff_ref` for hosts without a Galfit fit. The build would compute the unit that the paper does not print, with our redshift and cosmology. The caveat is that the methods differ (Galfit, DESI, Petrosian), so `reff_ref` must go with each value. Shall I?
+>A.  For now, I wish to only include sizes from Galfit analyses.  
+If there are additional ones in the literature, I will consider them.
+
+- **QI79. Sharma2024 for the sizes of all 30 DSA hosts?** I recommend yes, and to drop the radii of Law2024 and the 2.7 kpc of Ravi2023. It is one method for all of them, and the Repo already takes their stellar masses from there. Shall I?
+>A. Only if they were measured with Galfit.
+
+- **QI80. The line fluxes of Law2024.** Table 5 has lines for ten hosts; the sheet has two of them, both with errors, and the Repo has none. I recommend to ingest nine, corrected for the Milky Way, and to leave out 20220319D, whose lines are of the nucleus only. Where the paper prints no error I would enter none (−999). The build would then also compute a nebular SFR, so I would show you those before anything is promoted. Shall I?
+>A.  Yes, let us include these if they were not superseded by Sharma2024
+
+- **QI81. Hα of 20181220A (Bhardwaj2024a)?** I recommend yes, as printed. It is corrected for the Milky Way, as ours are: with the paper's dust it gives back its SFR of 3.0. The paper prints erg/s, which must be erg/s/cm². Shall I?
+>A.  Yes.  Let me know if you need the PDF
+
+- **QI82. Can you download the six PDFs of the table above?** For 20190417A I would take Hα, [NII] and [SII] only: the authors warn that Hβ and [OIII] may be wrong. Any value whose PDF you do not want to get, I would drop.
+>A.  Given my point about Galfit, revise the list and I will then download them.
+
+- **QI83. Do you agree with the other drops?** They are the eight that QI79 does not cover: three that are not sizes, one computed size, two SFRs, one redshift and one P(O given x).
+>A.  I agree
+
+#### After your answers to QI78 to QI83: the PDFs (2027-01-01, Claude Opus 5.6)
+
+**Three PDFs to download, not six:**
+
+| PDF | DOI | For |
+|---|---|---|
+| Moroianu2026 | 10.3847/2041-8213/ae28c7 | 20190417A: Hα, [NII], [SII], and the metallicity (below) |
+| Bhandari2023 | 10.3847/1538-4357/acc178 | 20210117A: Hα |
+| Cassanelli2023 | 10.1038/s41550-024-02357-x | 20210603A: SFR from Hα |
+
+**No longer needed:** Michilli2023, Ibik2024b and Li2025. They were for sizes only, and none of these is from Galfit (Li2025 takes its size from DESI; for the other two I find no Galfit in the text).
+
+**The metallicity of 20190417A (QI40) may be settled.** Moroianu2026 (arXiv version) has 12 + log(O/H) = 7.95 ± 0.01, and says that the higher value of Ibik2024b came from a coding error. If the published PDF says the same, we need not wait for the author.
+
+**Sizes from Galfit (QI78, QI79)**
+
+- **In the sheet:** three hosts, all with a PDF in the folder: 20180301A (Bhandari2022), 20240209A (Eftekhari2025) and 20250613A (Dial2026).
+- **Left out:** all the others, with those of Sharma2024 (isophotes, `photutils`). Ravi2023b fits a Sérsic profile to 20220912A, but does not name the software.
+
+**Law2024 lines (QI80): superseded, so I would not ingest them.** Sharma2024 measured the lines of all 30 hosts again. The fluxes are not in the paper, but in its CSV file, of which we have a copy (`sharma2024_orig.csv`). They differ a lot from Law2024: for 20220920A, Hβ is 5.96e-16 against 3.41e-16.
+
+- **QI84. The Galfit sizes of Gordon2025?** Its table has sizes for 23 Repo hosts that have no `morphology`; one is 20240209A, which also has the size of Eftekhari2025. The PDF is in the folder. I recommend yes, with one band per host, and Eftekhari2025 for 20240209A. Shall I?
+>A. Yes, do so.
+
+- **QI85. The line fluxes of Sharma2024?** I recommend no. They are in no PDF, and for hosts without spectral coverage the paper uses the lines predicted by the SED fit; the file does not say which ones. Do you agree to leave them out?
+>A. I agree; leave those out
+
+#### After your answers to QI84 and QI85: the tables (2027-01-01, Claude Opus 5.6)
+
+**Result.** The three published PDFs agree with the arXiv values. The tables are ready, and the trial passes. The commands for `profx` are at the end of prompt 7.5. No JSON in the Repo changed.
+
+| What | Hosts | Table |
+|---|---|---|
+| Galfit sizes, Gordon2025 (Table 3) | 20 | `gordon2025_morphology.csv` |
+| Galfit sizes, one host each | 20180301A, 20240209A, 20250613A | `bhandari2022_`, `eftekhari2025_`, `dial2026_morphology.csv` |
+| Hα, [NII], [SII]; metallicity | 20190417A | `moroianu2026_nebular.csv`, `moroianu2026_derived.csv` |
+| Hα | 20210117A, 20181220A | `bhandari2023_nebular.csv`, `bhardwaj2024_nebular.csv` |
+| SFR from Hα, 0.24 ± 0.06 | 20210603A | `cassanelli2024_derived.csv` |
+
+**Choices that I made**
+
+- **Sizes of Gordon2025:** the optical band (R, or I for two hosts), because every host has one. I took arcsec only. The paper's kpc are for the WMAP9 cosmology, about 2% smaller than ours, so the build computes them with our cosmology.
+- **Errors:** Gordon2025 and Dial2026 give none for the sizes, so they are −999.
+- **Sérsic index:** it goes in with the size, except where the paper held it fixed (20210117A, 20230708A, 20231230D).
+- **New key `reff_ref`** in `morphology`: the paper of the fit. It is absent when the fit is ours. Our own fits come first, and none of them changes.
+- **20210117A:** the build now also computes an SFR from Hα, 0.012, without a dust correction. Gordon2023 has 0.02 ± 0.01 from the SED.
+- **20190417A, metallicity:** 12 + log(O/H) = 7.95 ± 0.01, so `Z_gas` = 0.182 ± 0.004. The published paper says that the higher value of Ibik2024b was a coding error. This closes QI40, and part 3 of question 7 in `questions_to_ask.md`.
+- **20210603A, SFR:** the text has 0.24 ± 0.06, and Table 2 has the same with a ≳ sign. I took the text, with the error.
+- **Cassanelli2024:** the code is renamed in the tables, and in the FRB and host JSONs of 20210603A when they are built. The `References` column of `public_hosts.csv` keeps `cassanelli2023`, because it names a folder in `$FRB_GDB`.
+
+**Trial.** I built all 236 FRBs and 148 hosts outside the Repo. Only these 26 hosts and one FRB change, and the 81 offline tests pass. On the laptop, 25 of the 26 hosts pass the audit. 20180301A cannot pass here: its pPXF file is only on `profx`, and the stand-in file changes three values. Its size is right.
+
+- **QI86. 20240210A and 20240312D.** For these two, Gordon2025 fits a disk and a bulge, with a size for each, and gives no size of the whole galaxy. I left them out, so 20 of the 22 hosts are in. The other choice is the disk size (7.64″ and 6.78″), with a note; Jahns-Schindler2026 quotes the disk of 20240312D as its half-light radius. I recommend to leave them out. Do you agree?
+>A.
+
 ## Logs
 
 ### Creation of this doc (2026-12-30, Claude Opus 5.6)
@@ -2798,3 +2978,30 @@ Line fluxes are in erg/s/cm², SFRs in Msun/yr, metallicities in solar units.
 - **Added** question 12 to `questions_to_ask.md`.
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI71 to QI77 are closed, and no question is open.
+
+### Prompt 7.6 (2027-01-01, Claude Opus 5.6)
+
+- **Searched** the 91 values in the text of the PDFs in the folder, and read Table 5 of Law2024 and a page of Supplementary Table 6 of Sharma2024 on the page images.
+- **Compared** by script all 29 sizes of Sharma2024 with the sheet, and the sizes in arcsec with those in kpc at the redshift of each host.
+- **Downloaded** eight arXiv versions into a scratch folder, only to find the source of values that are in no PDF of the folder.
+- **Added** 84 rows to `reconcile_ingest_decisions.csv`, with the new status values `source found` and `drop recommended`. The other seven of the 91 were there already (Bruni2025).
+- **Changed** no data, no code and no JSON.
+- **Open:** QI78 to QI83.
+
+### After the answers to QI78 to QI83: the PDFs (2027-01-01, Claude Opus 5.6)
+
+- **Revised** the list of PDFs: three are needed, not six.
+- **Searched** the PDFs for Galfit, and compared the lines of Law2024 with `sharma2024_orig.csv`.
+- **Changed** no data, no code and no JSON. The answers are not yet in `reconcile_ingest_decisions.csv`.
+- **Open:** QI84 and QI85.
+
+### After the answers to QI84 and QI85: the tables (2027-01-01, Claude Opus 5.6)
+
+- **Read** the published Moroianu2026, Bhandari2023 and Cassanelli2024, and Table 3 of Gordon2025 on the page image.
+- **Wrote** seven tables (four `_morphology`, three `_nebular`), extended `moroianu2026_derived.csv`, and renamed `cassanelli2023_derived.csv` to `cassanelli2024_derived.csv` with an SFR added. Their entries are in `all_refs.csv`.
+- **Renamed** the code `Cassanelli2023` to `Cassanelli2024` in `public_hosts.csv`, `FRBs_base.csv` and `reconcile_lib/common.py`.
+- **Changed** `build_hosts.py` (new function `load_lit_morphology`), `defs.py` (`reff_ref`), the docs, and added a test.
+- **Updated** `build_expected.py` and `build_expected.csv`: 188 rows for the 27 JSONs, of which six replace older rows.
+- **Updated** `reconcile_ingest_decisions.csv` with your answers, and added 23 rows for values that the sheet does not have.
+- **Wrote** the commands for `profx` at the end of prompt 7.5.
+- **Changed no JSON** in the Repo. **Open:** QI86.

@@ -168,6 +168,29 @@ def test_keep_morphology(monkeypatch, tmp_path):
         build_hosts.load_morphology('FRB20240119A', None)
 
 
+def test_lit_morphology(monkeypatch, tmp_path):
+    """ A published Galfit fit, for a host without a fit of our own """
+    monkeypatch.setattr(build_hosts, 'db_path', str(tmp_path))
+    build_hosts.main(['20240209A', '20210117A', '20250613A'], options='keep_photom',
+                     out_path=str(tmp_path))
+    # The paper gives the radius in kpc only
+    jdict = host_json('20240209A', tmp_path)
+    morph, scale = jdict['morphology'], jdict['offsets']['physical']/jdict['offsets']['ang_best']
+    assert morph['reff_ref'] == 'Eftekhari2025'
+    assert (morph['reff_kpc'], morph['reff_kpc_err']) == (7.78, 0.03)
+    assert np.isclose(morph['reff_ang'], 7.78/scale)
+    assert np.isclose(morph['reff_ang_err'], 0.03/scale)
+    # In arcsec only, without an error
+    jdict = host_json('20250613A', tmp_path)
+    morph, scale = jdict['morphology'], jdict['offsets']['physical']/jdict['offsets']['ang_best']
+    assert np.isclose(morph['reff_kpc'], 1.40*scale)
+    assert morph['reff_kpc_err'] == -999.
+    # A Sersic index that was held fixed is left out
+    morph = host_json('20210117A', tmp_path)['morphology']
+    assert morph['reff_ang'] == 0.30
+    assert 'n' not in morph
+
+
 def test_host_table_refs():
     """ Every position, z and P_Ox of the host table has its reference """
     host_tbl = hosts.load_host_tbl()
