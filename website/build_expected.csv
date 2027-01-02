@@ -6,8 +6,13 @@ frb,20121102A,refs,references: codes,change,"[""Tendulkar2017"", ""Marcote2017""
 frb,20171020A,DM_ref,references: new keys,add,,"""Shannon2018""",exact,2.1,prompt 2.1: new key
 frb,20171020A,coord_ref,references: new keys,add,,"""LeeWaddell2023""",exact,2.1,prompt 2.1: new key
 frb,20180301A,DM_ref,references: new keys,add,,"""Bhandari2022""",exact,2.1,prompt 2.1: new key
+frb,20180301A,RM.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: Kumar2023 (QI66)
+frb,20180301A,RM.value,RM,add,,-98.0,exact,,prompt 7.4: Kumar2023 (QI66)
+frb,20180301A,RM_err.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: Kumar2023 (QI66)
+frb,20180301A,RM_err.value,RM,add,,7.0,exact,,prompt 7.4: Kumar2023 (QI66)
+frb,20180301A,RM_ref,references: new keys,add,,"""Kumar2023""",exact,,prompt 7.4: Kumar2023 (QI66)
 frb,20180301A,coord_ref,references: new keys,add,,"""Bhandari2022""",exact,2.1,prompt 2.1: new key
-frb,20180301A,refs,references: codes,change,"[""Bhandari2021""]","[""Bhandari2022""]",exact,,FRBs_base.csv: codes renamed
+frb,20180301A,refs,references: codes,change,"[""Bhandari2022""]","[""Bhandari2022"", ""Kumar2023""]",exact,,FRBs_base.csv: added: Kumar2023
 frb,20180916B,DM_ref,references: new keys,add,,"""Marcote2020""",exact,2.1,prompt 2.1: new key
 frb,20180916B,RM.value,RM,change,-114.6,-56.14,exact,,decision 20180916B:RM
 frb,20180916B,RM_err.value,RM,change,0.6,0.06,exact,,decision 20180916B:RM
@@ -33,7 +38,13 @@ frb,20190102C,DM_ref,references: new keys,add,,"""Day2020""",exact,2.1,prompt 2.
 frb,20190102C,RM_ref,references: new keys,add,,"""Scott2025""",exact,2.1,prompt 2.1: new key
 frb,20190102C,coord_ref,references: new keys,add,,"""Day2021""",exact,2.1,prompt 2.1: new key
 frb,20190520B,DM_ref,references: new keys,add,,"""Niu2021""",exact,2.1,prompt 2.1: new key
+frb,20190520B,RM.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: AnnaThomas2023 (QI67)
+frb,20190520B,RM.value,RM,add,,-16358.0,exact,,prompt 7.4: AnnaThomas2023 (QI67)
+frb,20190520B,RM_err.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: AnnaThomas2023 (QI67)
+frb,20190520B,RM_err.value,RM,add,,298.0,exact,,prompt 7.4: AnnaThomas2023 (QI67)
+frb,20190520B,RM_ref,references: new keys,add,,"""AnnaThomas2023""",exact,,prompt 7.4: AnnaThomas2023 (QI67)
 frb,20190520B,coord_ref,references: new keys,add,,"""Niu2021""",exact,2.1,prompt 2.1: new key
+frb,20190520B,refs,references: codes,change,"[""Niu2021""]","[""Niu2021"", ""AnnaThomas2023""]",exact,,FRBs_base.csv: added: AnnaThomas2023
 frb,20190523A,DM_ref,references: new keys,add,,"""Ravi2019""",exact,2.1,prompt 2.1: new key
 frb,20190523A,coord_ref,references: new keys,add,,"""Ravi2019""",exact,2.1,prompt 2.1: new key
 frb,20190608B,DM_ref,references: new keys,add,,"""Shannon2025""",exact,2.1,prompt 2.1: new key
@@ -599,10 +610,20 @@ frb,20220912A,DM_ref,references: new keys,add,,"""Hewitt2024""",exact,2.1,prompt
 frb,20220912A,coord_ref,references: new keys,add,,"""Hewitt2024""",exact,2.1,prompt 2.1: new key
 frb,20220912A,refs,references: codes,change,"[""Ravi2023"", ""Hewitt2023""]","[""Ravi2023b"", ""Hewitt2024""]",exact,,FRBs_base.csv: codes renamed
 frb,20240114A,DM_ref,references: new keys,add,,"""Bhardwaj2025""",exact,2.1,prompt 2.1: new key
+frb,20240114A,RM.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: Tian2024 (QI68)
+frb,20240114A,RM.value,RM,add,,338.1,exact,,prompt 7.4: Tian2024 (QI68)
+frb,20240114A,RM_err.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: Tian2024 (QI68)
+frb,20240114A,RM_err.value,RM,add,,0.1,exact,,prompt 7.4: Tian2024 (QI68)
+frb,20240114A,RM_ref,references: new keys,add,,"""Tian2024""",exact,,prompt 7.4: Tian2024 (QI68)
 frb,20240114A,coord_ref,references: new keys,add,,"""Bhardwaj2025""",exact,2.1,prompt 2.1: new key
 frb,20240209A,DM_ref,references: new keys,add,,"""Shah2025""",exact,2.1,prompt 2.1: new key
+frb,20240209A,RM.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: Zhang2026
+frb,20240209A,RM.value,RM,add,,-45.5,exact,,prompt 7.4: Zhang2026
+frb,20240209A,RM_err.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: Zhang2026
+frb,20240209A,RM_err.value,RM,add,,0.2,exact,,prompt 7.4: Zhang2026
+frb,20240209A,RM_ref,references: new keys,add,,"""Zhang2026""",exact,,prompt 7.4: Zhang2026
 frb,20240209A,coord_ref,references: new keys,add,,"""Shah2025""",exact,2.1,prompt 2.1: new key
-frb,20240209A,refs,references: codes,change,"[""Shah2024"", ""Eftekhari2024""]","[""Shah2025"", ""Eftekhari2025""]",exact,,FRBs_base.csv: codes renamed
+frb,20240209A,refs,references: codes,change,"[""Shah2025"", ""Eftekhari2025""]","[""Shah2025"", ""Eftekhari2025"", ""Zhang2026""]",exact,,FRBs_base.csv: added: Zhang2026
 frb,20190208A,DM_ref,references: new keys,add,,"""Hewitt2024b""",exact,2.1,prompt 2.1: new key
 frb,20190208A,RM.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: Ng2025 (QI57)
 frb,20190208A,RM.value,RM,add,,26.3,exact,,prompt 7.4: Ng2025 (QI57)
@@ -695,9 +716,16 @@ frb,20250227A,RM_err.value,RM,add,,0.07,exact,,prompt 7.4: Dong2026 (QI44)
 frb,20250227A,RM_ref,references: new keys,add,,"""Dong2026""",exact,,prompt 7.4: Dong2026 (QI44)
 frb,20250227A,coord_ref,references: new keys,add,,"""Simha2026""",exact,2.1,prompt 2.1: new key
 frb,20250227A,refs,references: codes,change,"[""Dong2026""]","[""Dong2026"", ""Simha2026""]",exact,,FRBs_base.csv: added: Simha2026
-frb,20250316A,DM_ref,references: new keys,add,,"""Dong2026""",exact,2.1,prompt 2.1: new key
+frb,20250316A,DM_err.unit,DM,add,,"""pc / cm3""",exact,,prompt 7.4: Abbott2025 (QI70)
+frb,20250316A,DM_err.value,DM,add,,0.02,exact,,prompt 7.4: Abbott2025 (QI70)
+frb,20250316A,DM_ref,references: new keys,change,"""Dong2026""","""Abbott2025""",exact,,prompt 7.4: Abbott2025 (QI70)
+frb,20250316A,RM.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: Abbott2025 (QI69)
+frb,20250316A,RM.value,RM,add,,16.79,exact,,prompt 7.4: Abbott2025 (QI69)
+frb,20250316A,RM_err.unit,RM,add,,"""rad / m2""",exact,,prompt 7.4: Abbott2025 (QI69)
+frb,20250316A,RM_err.value,RM,add,,0.85,exact,,prompt 7.4: Abbott2025 (QI69)
+frb,20250316A,RM_ref,references: new keys,add,,"""Abbott2025""",exact,,prompt 7.4: Abbott2025 (QI69)
 frb,20250316A,coord_ref,references: new keys,add,,"""Simha2026""",exact,2.1,prompt 2.1: new key
-frb,20250316A,refs,references: codes,change,"[""Dong2026""]","[""Dong2026"", ""Simha2026""]",exact,,FRBs_base.csv: added: Simha2026
+frb,20250316A,refs,references: codes,change,"[""Dong2026"", ""Simha2026""]","[""Dong2026"", ""Simha2026"", ""Abbott2025""]",exact,,FRBs_base.csv: added: Abbott2025
 frb,20250316A,z,redshift,change,0.0069,0.00635,exact,,decision 20250316A:z
 frb,20210603A,DM_ref,references: new keys,add,,"""Cassanelli2023""",exact,2.1,prompt 2.1: new key
 frb,20210603A,RM_ref,references: new keys,add,,"""Cassanelli2023""",exact,2.1,prompt 2.1: new key

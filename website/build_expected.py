@@ -107,7 +107,14 @@ INGEST_RM = {'20221022A': 'prompt 7.4: McKinven2025 (QI23)',
              '20181119A': 'prompt 7.4: McKinven2023 (QI59)',
              '20180916B': 'prompt 7.4: Ng2024 renamed Ng2025 (QI60)',
              '20200120E': 'prompt 7.4: Ng2024 renamed Ng2025 (QI60)',
-             '20201124A': 'prompt 7.4: Ng2024 renamed Ng2025 (QI60)'}
+             '20201124A': 'prompt 7.4: Ng2024 renamed Ng2025 (QI60)',
+             '20180301A': 'prompt 7.4: Kumar2023 (QI66)',
+             '20190520B': 'prompt 7.4: AnnaThomas2023 (QI67)',
+             '20240114A': 'prompt 7.4: Tian2024 (QI68)',
+             '20240209A': 'prompt 7.4: Zhang2026',
+             '20250316A': 'prompt 7.4: Abbott2025 (QI69)'}
+# DMs of the ingest (value, error or reference), in FRBs_base.csv: FRB -> source
+INGEST_DM = {'20250316A': 'prompt 7.4: Abbott2025 (QI70)'}
 
 RTOL = 1e-6      # relative, for all numbers but the coordinates
 DEG_TOL = 1e-8   # degrees, for the coordinates
@@ -456,6 +463,8 @@ def frb_source(name, key, old, new, decisions, renamed):
     head = key.split('.')[0]
     if head in ('RM', 'RM_err', 'RM_ref') and name in INGEST_RM:
         return INGEST_RM[name], ''
+    if head in ('DM', 'DM_err', 'DM_ref') and name in INGEST_DM:
+        return INGEST_DM[name], ''
     if head == 'z' and name in INGEST_Z:
         return INGEST_Z[name], ''
     if key in ('coord_ref', 'DM_ref', 'RM_ref'):

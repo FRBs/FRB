@@ -766,6 +766,47 @@ Expected (d): `Promoted: 2`; then only the two JSONs and the report. To undo (d)
 
 Do not run the audit again after the commit.
 
+**The five RM papers** (Kumar2023, AnnaThomas2023, Tian2024, Zhang2026, Abbott2025: 5 FRB JSONs, no host). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first. The build of Jahns-Schindler2026 above is independent: it can run before or after.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build into one staging folder (which must not exist yet). No host is built
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/five_rms
+export FRBS=20180301A,20190520B,20240114A,20240209A,20250316A
+ls $FRB_STAGE
+frb_build FRBs --frb $FRBS --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (c) Audit. Copies nothing
+python website/build_audit.py $FRB_STAGE --kind frb --names $FRBS
+```
+
+Expected:
+- (a) Nothing from `git status`.
+- (b) `ls` says that the folder does not exist; then `All done!`, and `5`.
+- (c) `5 JSONs: 5 passed`. The report `website/build_reports/five_rms.md` has 32 expected changes, and 0 unexpected and missing. **If a JSON does not pass, do not promote.** Commit and push the report only, and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --kind frb --names $FRBS --promote
+git status --short
+git diff -- frb/data
+
+# (e) Commit and push
+git add frb/data/FRBs website/build_reports/five_rms.md
+git commit -m "RMs of 20180301A, 20190520B, 20240114A, 20240209A and 20250316A"
+git push
+```
+
+Expected (d): `Promoted: 5`; then only the 5 FRB JSONs and the report. To undo (d) before the commit: `git restore frb/data/FRBs`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -2156,6 +2197,74 @@ Table 2 has two RMs for each burst: `RM_FDF`, from the peak of the Faraday dispe
 | All 236 FRBs and 148 hosts, before and after the edit | Only these two JSONs differ |
 | Offline tests | 80 pass. No new test: redshift errors, `Note` columns and lines without Hβ are tested already |
 
+#### The five RM papers: answers to prompt 7.3 (2027-01-01, Claude Opus 5.6)
+
+**Result.** Three of the five RMs agree with the published papers: 20240114A, 20240209A and 20250316A. Two should not go in as the sheet has them: 20180301A (the value of an older burst, from another paper) and 20190520B (not an observed RM). No data are changed.
+
+RMs in rad/m², as observed:
+
+| FRB | Paper | Sheet | In the paper | Verdict | I recommend |
+|---|---|---|---|---|---|
+| 20180301A | Kumar2023, Table 3 | −3163 ± 20 | Quoted from Price et al. (2019), for the burst of 2018 | not measured in this paper | **−98 ± 7** (QI66) |
+| 20190520B | AnnaThomas2023, p. 2 | 20000, no error | +2.0 × 10⁴ is the highest RM in the **source frame**; observed, it is +1.3 × 10⁴ | differs | **wait** for the supplement (QI67) |
+| 20240114A | Tian2024, Sect. 3.6 | 338.1 ± 0.1 | +338.1 ± 0.1 | agrees | **338.1 ± 0.1** (QI68) |
+| 20240209A | Zhang2026, Table 1 | −45.5 ± 0.2 | −45.5 ± 0.2 | agrees | **−45.5 ± 0.2** |
+| 20250316A | CHIME/FRB Collaboration 2025, Table 1 | 16.79 ± 0.85 | +16.79 ± 0.85 | agrees | **16.79 ± 0.85** (QI69) |
+
+**20180301A.** Kumar2023 measures 13 later bursts with Parkes, from 2021-05-05 to 2022-06-27. Their RMs are all negative, from about −3 to −237. By the rule of QP44 (the latest burst), the value is the one of burst B39 (2022-06-27). The paper has two RMs for it: −98 ± 7 from RM synthesis, and −107 ± 9 from a fit to Q and U. RM synthesis is the method you chose in QI61. The two other bursts of that day agree: −94 ± 1 and −87 ± 2.
+
+**20190520B.** The RM changes sign twice within 16 months:
+- The observed RMs go from −2.4 × 10⁴ to +1.3 × 10⁴. In the source frame they are larger by (1+z)² = 1.54, which gives the 20000 of the sheet. All other RMs in the Repo are observed ones.
+- The latest burst with an RM is P8 (2022-01-09), and its RM is **negative**: about −1.5 × 10⁴, read from Figures 1 and 2. So the rule of QP44 gives the opposite sign to the sheet.
+- The RMs with their errors are in Table S2, which is in the supplement and not in the PDF.
+
+**20240114A.** The paper measures two bursts of 2024-02-09: +338.1 ± 0.1 (U29, the brightest) and +340.5 ± 0.5 (L3, two hours later). It adopts the first for the source. It takes the errors from the full width of the peak at half maximum, so they are not strictly 1σ.
+
+**20240209A.** There are three bursts, all of 2024-08-18. The value is the one of burst 3, which is both the latest and the brightest. The others agree: −40 ± 8 and −60 (+15, −18).
+
+**20250316A.**
+- **A correction: `Cook2025` of the sheet is this same paper.** The link in the sheet goes to ApJL 989, L48, and A. M. Cook is its contact author. In the 7.3 of Dong2026 I wrote that the source was another paper than Cook2025. That was wrong.
+- **The error is the systematic one.** The statistical error is 0.0003. For Ng2025 and McKinven2023 we left the same 0.85 out, because their tables do not include it. Here the paper itself quotes ± 0.85 as its result.
+- **The DM has an error here:** 161.82 ± 0.02. The Repo has the same DM, without an error (QI70).
+- **The position** differs by 0.07″ from the one in the Repo, which is about the 1σ error. You chose to keep `Simha2026` (QP38), so I leave it.
+
+#### The five RM papers: questions
+
+- **QI66. 20180301A: −98 ± 7, and not −3163 ± 20?** I recommend yes, by the rule of QP44. The value of the sheet would also need the PDF of Price et al. (2019), which is its real source.
+>A. Use your recommendation
+- **QI67. 20190520B: can you download the supplement?** It is at https://www.science.org/doi/10.1126/science.abo6526, under "Supplementary Materials". Please name it `AnnaThomas2023_supplement.pdf`. I would then take the RM of P8 from Table S2. Until then I recommend no RM for this FRB, and not the 20000.
+>A. Downloaded as "AnnaThomas2023_supp.pdf"
+- **QI68. 20240114A: 338.1 ± 0.1, although L3 is two hours later?** I recommend yes. The paper adopts this value for the source, and the sheet has it too. Strictly, the rule of QP44 would give 340.5 ± 0.5.
+>A. Ok, use your recommendation
+- **QI69. 20250316A: the code `Abbott2025`, and the error ± 0.85?** I recommend yes to both. The code follows the name of your PDF and the first author. I would tell the comparison script that it is the `Cook2025` of the sheet.
+>A. Yes and yes
+- **QI70. 20250316A: shall I add the error of the DM, ± 0.02, with `Abbott2025` as the source of the DM?** I recommend yes. The DM itself does not change.
+>A. Yes
+
+#### The five RM papers: answers to prompt 7.4 (2027-01-01, Claude Opus 5.6)
+
+**The trial is clean.** The five FRB JSONs pass the audit, with 32 expected changes. No question is open.
+
+| FRB | New RM (rad/m²) | `RM_ref` | Burst |
+|---|---|---|---|
+| 20180301A | −98 ± 7 | Kumar2023 | B39, 2022-06-27 (QI66) |
+| 20190520B | **−16358 ± 298** | AnnaThomas2023 | P8, 2022-01-09 (QI67) |
+| 20240114A | 338.1 ± 0.1 | Tian2024 | U29, 2024-02-09 (QI68) |
+| 20240209A | −45.5 ± 0.2 | Zhang2026 | 3, 2024-08-18 |
+| 20250316A | 16.79 ± 0.85 | Abbott2025 | The only one (QI69) |
+
+- **20190520B** is from Table S2 of the supplement, read on the page image. It is the RM from RM synthesis, as observed: −16358 (+298, −108). The Repo has one error for an RM, so I took the larger one, as you chose for Dong2026 (QI41). The fit to Q and U gives −16289 (+17, −18), which agrees. The highest RM in the table is +12956, for burst P1; in the source frame that is the 20000 of the sheet.
+- **DM of 20250316A:** 161.82 ± 0.02, with `Abbott2025` as `DM_ref` (QI70). The value is the same as before.
+- **`refs`** of four FRBs has the new paper. Tian2024 was there already.
+- **The comparison script** knows that `Abbott2025` is `Cook2025` of the sheet (`reconcile_lib/common.py`).
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of the 5 FRBs | 5 passed. 32 expected changes, 0 unexpected, 0 missing |
+| All 236 FRBs, before and after the edit | Only these 5 differ |
+| All 148 hosts, before and after the edit | None differs |
+| Offline tests | 80 pass. No new test: there is no new kind of value |
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -2518,3 +2627,24 @@ Table 2 has two RMs for each burst: `RM_FDF`, from the peak of the Faraday dispe
 - **Updated** the three rows of `reconcile_ingest_decisions.csv`: two are `in table`, and the published nebular SFR is `drop`, by QI63. Added two rows, for the Hα flux and the redshift.
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI62 to QI65 are closed, and no question is open.
+
+### Prompt 7.3, the five RM papers (2027-01-01, Claude Opus 5.6)
+
+- **Compared** the RMs of 20180301A, 20190520B, 20240114A, 20240209A and 20250316A with the published PDFs, on the page images. Three agree.
+- **Found** that the value of 20180301A is from Price et al. (2019), for a burst of 2018, and that the one of 20190520B is in the source frame. By the rule of QP44 both would change, and 20190520B would change its sign.
+- **Found** that the RMs of 20190520B are in a supplement that is not in the folder.
+- **Corrected** an error of mine: `Cook2025` of the sheet is the paper of the CHIME/FRB Collaboration in `Abbott2025.pdf`.
+- **Filled in** the five rows of `reconcile_ingest_decisions.csv`. 20190520B stays at `PDF needed`.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI66 to QI70.
+
+### Prompt 7.4, the five RM papers (2027-01-01, Claude Opus 5.6)
+
+- **Read** the RM of 20190520B in the supplement (`AnnaThomas2023_supp.pdf`, Table S2): −16358 (+298, −108) for the latest burst.
+- **Added** five RMs to `FRBs_base.csv`, and the error and source of the DM of 20250316A (QI70).
+- **Updated** `build_expected.csv`: 32 new rows, which replace 4 older ones with the same keys. Added the sources to `build_expected.py`, with a new list for DMs.
+- **Added** `Abbott2025` to the reference codes of `reconcile_lib/common.py`.
+- **Built** the five JSONs outside the Repo with the command of prompt 7.5: all pass the audit. Built all 236 FRBs and 148 hosts too: nothing else changes. 80 offline tests pass.
+- **Updated** the five rows of `reconcile_ingest_decisions.csv` to `in table`, and added one for the error of the DM.
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI66 to QI70 are closed, and no question is open.

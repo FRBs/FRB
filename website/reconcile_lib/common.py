@@ -155,6 +155,7 @@ REPO_TO_SHEET = {
     'PastorMarazuela2025': 'Pastor-Marazuela2026', 'Caleb2026': 'Caleb2025',
     'Leung+2025': 'CHIME2025', 'Leung2025': 'CHIME2025',
     'CHIME2023': 'Chime2023', 'Ng2025': 'Ng2024',
+    'Abbott2025': 'Cook2025',
 }
 SHEET_FIX = {'RAGALADE': 'REGALADE'}
 
