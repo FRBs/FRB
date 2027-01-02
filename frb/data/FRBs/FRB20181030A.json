@@ -13,6 +13,15 @@
     },
     "DM_ref": "Bhardwaj2021b",
     "FRB": "FRB20181030A",
+    "RM": {
+        "unit": "rad / m2",
+        "value": 37.08
+    },
+    "RM_err": {
+        "unit": "rad / m2",
+        "value": 0.51
+    },
+    "RM_ref": "McKinven2023",
     "coord_ref": "Bhardwaj2021b",
     "cosmo": "Planck18",
     "dec": 73.751389,
@@ -24,7 +33,8 @@
     },
     "ra": 158.58375,
     "refs": [
-        "Bhardwaj2021b"
+        "Bhardwaj2021b",
+        "McKinven2023"
     ],
     "repeater": true,
     "z": 0.0039

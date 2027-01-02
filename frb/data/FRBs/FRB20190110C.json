@@ -13,6 +13,15 @@
     },
     "DM_ref": "CHIME2023",
     "FRB": "FRB20190110C",
+    "RM": {
+        "unit": "rad / m2",
+        "value": 118.5
+    },
+    "RM_err": {
+        "unit": "rad / m2",
+        "value": 0.2
+    },
+    "RM_ref": "Ng2025",
     "coord_ref": "CHIME2023",
     "cosmo": "Planck18",
     "dec": 41.445,
@@ -25,7 +34,8 @@
     "ra": 249.33,
     "refs": [
         "CHIME2023",
-        "Ibik2024"
+        "Ibik2024",
+        "Ng2025"
     ],
     "repeater": true,
     "z": 0.12244
