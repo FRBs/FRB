@@ -2575,7 +2575,7 @@ If there are additional ones in the literature, I will consider them.
 **Trial.** I built all 236 FRBs and 148 hosts outside the Repo. Only these 26 hosts and one FRB change, and the 81 offline tests pass. On the laptop, 25 of the 26 hosts pass the audit. 20180301A cannot pass here: its pPXF file is only on `profx`, and the stand-in file changes three values. Its size is right.
 
 - **QI86. 20240210A and 20240312D.** For these two, Gordon2025 fits a disk and a bulge, with a size for each, and gives no size of the whole galaxy. I left them out, so 20 of the 22 hosts are in. The other choice is the disk size (7.64″ and 6.78″), with a note; Jahns-Schindler2026 quotes the disk of 20240312D as its half-light radius. I recommend to leave them out. Do you agree?
->A.
+>A. Yes, leave out the sizes of 20240210A and 20240312D. (Given in the chat, 2027-01-01)
 
 ## Logs
 
@@ -3004,4 +3004,5 @@ If there are additional ones in the literature, I will consider them.
 - **Updated** `build_expected.py` and `build_expected.csv`: 188 rows for the 27 JSONs, of which six replace older rows.
 - **Updated** `reconcile_ingest_decisions.csv` with your answers, and added 23 rows for values that the sheet does not have.
 - **Wrote** the commands for `profx` at the end of prompt 7.5.
-- **Changed no JSON** in the Repo. **Open:** QI86.
+- **Changed no JSON** in the Repo.
+- **QI86** is answered: the sizes of 20240210A and 20240312D stay out. No question is open.
