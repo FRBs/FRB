@@ -35,6 +35,9 @@
         "P_Ox": 0.9845,
         "P_Ox_ref": "LeeWaddell2023"
     },
+    "photom": {
+        "EBV": 0.0226
+    },
     "ra": 333.853125,
     "ra_FRB": 333.633333333,
     "redshift": {

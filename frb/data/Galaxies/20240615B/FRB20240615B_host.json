@@ -31,6 +31,9 @@
         "P_Ox": 0.999,
         "P_Ox_ref": "Marnoch2026"
     },
+    "photom": {
+        "EBV": 0.0193
+    },
     "ra": 33.963375,
     "ra_FRB": 33.963625,
     "redshift": {

@@ -64,6 +64,9 @@
         "P_Ox": 0.9,
         "P_Ox_ref": "Dong2026"
     },
+    "photom": {
+        "EBV": 0.0644
+    },
     "ra": 108.449625,
     "ra_FRB": 108.45,
     "redshift": {

@@ -16,6 +16,9 @@
         "P_Ox": 0.99,
         "P_Ox_ref": "Connor2025"
     },
+    "photom": {
+        "EBV": 0.5199
+    },
     "ra": 338.696375,
     "ra_FRB": 338.695542,
     "redshift": {
