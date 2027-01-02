@@ -16,6 +16,15 @@
         "Z_gas_ref": "Muller2026",
         "Z_gas_uperr": 0.167
     },
+    "morphology": {
+        "n": 0.99,
+        "n_err": -999.0,
+        "reff_ang": 0.46,
+        "reff_ang_err": -999.0,
+        "reff_kpc": 2.3951586393075233,
+        "reff_kpc_err": -999.0,
+        "reff_ref": "Gordon2025"
+    },
     "neb_lines": {
         "Halpha": 3.674e-16,
         "Halpha_err": 5.8e-18,

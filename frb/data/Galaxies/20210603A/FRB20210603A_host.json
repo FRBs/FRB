@@ -1,14 +1,17 @@
 {
     "FRB": "FRB20210603A",
-    "coord_ref": "Cassanelli2023",
+    "coord_ref": "Cassanelli2024",
     "cosmo": "Planck18",
     "dec": 21.225527777777778,
     "dec_FRB": 21.22627,
     "derived": {
         "Mstar": 85114000000.0,
         "Mstar_loerr": 7489000000.0,
-        "Mstar_ref": "Cassanelli2023",
-        "Mstar_uperr": 8212000000.0
+        "Mstar_ref": "Cassanelli2024",
+        "Mstar_uperr": 8212000000.0,
+        "SFR_nebular": 0.24,
+        "SFR_nebular_err": 0.06,
+        "SFR_nebular_ref": "Cassanelli2024"
     },
     "offsets": {
         "ang_avg": 2.7854738458029664,
@@ -23,7 +26,7 @@
     "redshift": {
         "z": 0.1772,
         "z_FRB": 0.1772,
-        "z_ref": "Cassanelli2023",
+        "z_ref": "Cassanelli2024",
         "z_spec": 0.1772,
         "z_type": "spec"
     }

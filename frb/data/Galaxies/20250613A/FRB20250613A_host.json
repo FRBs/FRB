@@ -17,6 +17,17 @@
         "Z_gas_ref": "Dial2026",
         "Z_gas_uperr": 0.156
     },
+    "morphology": {
+        "b/a": 0.66,
+        "b/a_err": -999.0,
+        "n": 0.75,
+        "n_err": -999.0,
+        "reff_ang": 1.4,
+        "reff_ang_err": -999.0,
+        "reff_kpc": 2.6383492633193564,
+        "reff_kpc_err": -999.0,
+        "reff_ref": "Dial2026"
+    },
     "offsets": {
         "ang_avg": 0.666375163787627,
         "ang_avg_err": 0.35255308921367595,

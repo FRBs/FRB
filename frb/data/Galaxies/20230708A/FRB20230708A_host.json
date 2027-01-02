@@ -27,6 +27,13 @@
         "lg_sSFR_ref": "Muller2026",
         "lg_sSFR_uperr": 0.27
     },
+    "morphology": {
+        "reff_ang": 0.31,
+        "reff_ang_err": -999.0,
+        "reff_kpc": 0.6169914613065532,
+        "reff_kpc_err": -999.0,
+        "reff_ref": "Gordon2025"
+    },
     "neb_lines": {
         "Halpha": 1.402e-16,
         "Halpha_err": 4.9e-18,

@@ -12,6 +12,15 @@
         "SFR_nebular": 0.10692784965710267,
         "SFR_nebular_err": 999.0
     },
+    "morphology": {
+        "n": 0.1,
+        "n_err": -999.0,
+        "reff_ang": 0.28,
+        "reff_ang_err": -999.0,
+        "reff_kpc": 1.7445056880255574,
+        "reff_kpc_err": -999.0,
+        "reff_ref": "Gordon2025"
+    },
     "neb_lines": {
         "Halpha": 2.2e-17,
         "Halpha_err": 999.0,
