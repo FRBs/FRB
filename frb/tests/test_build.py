@@ -361,6 +361,14 @@ def test_lines_blank(monkeypatch, tmp_path):
     assert np.isclose(new['derived']['SFR_nebular'], nebular_SFR(new, 'Ha'))
 
 
+def test_lines_note(monkeypatch, tmp_path):
+    """ A Note column explains the fluxes, and does not reach the JSON """
+    new = build_with_lines(monkeypatch, tmp_path, {**LINES, 'Note': 'Computed from Table 9'})
+    assert set(new['neb_lines']) == {line+suffix for line in ('Halpha', 'Hbeta')
+                                     for suffix in ('', '_err', '_ref')}
+    assert 'Table 9' not in str(new)
+
+
 def test_lines_no_error(monkeypatch, tmp_path):
     """ A flux without an error is a detection """
     new = build_with_lines(monkeypatch, tmp_path, {**LINES, 'Halpha_err': '', 'Hbeta_err': -999.})

@@ -12,6 +12,8 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 | 6 | A. Muller | The nebular SFRs of the 12 FURBY hosts, and the metallicity limits of 20230708A | Nothing: the Repo computes its own SFRs from the Hα fluxes (QI31 in `prompts_ingest.md`), and has an upper limit for the metallicity (QI34) |
 | 7 | A. Ibik | Dust, metallicities and one flux error in Ibik2024, and the metallicity of 20190417A in Ibik2024b | The metallicity of 20190417A, which is left out (QI40 in `prompts_ingest.md`). The Repo computes its own nebular SFRs from the fluxes (QI37) |
 | 8 | Y. Dong | The gas metallicities, line fluxes and one RM in Dong2026 | Nothing: the values of arXiv v1 go in, with `Z_gas` from the lines (QI43 in `prompts_ingest.md`), and are revised when the paper is published |
+| 9 | X.-L. Chen, C.-W. Tsai | Which dust correction the line fluxes of Chen2025 have (20190520B) | The nine line fluxes of 20190520B, and Hγ, which are left out (QI50 in `prompts_ingest.md`). `SFR_nebular` stays at the value of Niu2022 until then (QI51) |
+| 10 | M. Bhardwaj | The measured line fluxes of NGC 3252 in Bhardwaj2021b (20181030A) | Nothing: the fluxes go in with the dust correction of the host undone (QI53 in `prompts_ingest.md`), and are revised if needed |
 
 ## 1. The sign of the DSA-110 RMs
 
@@ -151,5 +153,33 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 > 3. **The scaling of the line fluxes.** Are the fluxes of Table 3 scaled to the photometry, or are they those in the slit? From Hα, with the Balmer decrement and a Chabrier IMF, we get SFRs of 0.050 for FRB 20250227A and 0.073 for FRB 20250515A. Table 2 has 0.51 and 0.42.
 > 4. **The errors of 12 + log(O/H)** in Table 3 are 0.001 to 0.012. With the flux errors of the same table we get 0.006 to 0.017 from a Monte Carlo. Are they perhaps too small?
 > 5. **The RM of FRB 20220529A** in Table 4 is −0.4 ± 22.6. Note a says that it is the median of the absolute values, but that cannot be negative. Is it the median of the values with their sign?
+
+**Answer:**
+
+## 9. Line fluxes of FRB 20190520B in Chen et al. (2025)
+
+**For:** Xiang-Lei Chen, Chao-Wei Tsai. **Status:** not asked.
+
+> These questions are on the host of FRB 20190520B in Chen et al. (2025, ApJ 982, 203). We would like to add the line fluxes of Table 1 to the public FRB repository, which holds fluxes corrected for the extinction of the Milky Way only.
+>
+> 1. **Which correction do the fluxes of Table 1 have?** Section 4.1 says that they are corrected for Galactic extinction, and that the host has A_V = 1.24 ± 0.31 from Hα/Hβ. But Table 1 gives Hα/Hβ = 7.0/2.5 = 2.8, which means no dust. An A_V of 1.24 needs a ratio of about 4.2. Also, the Hα flux of Table 1, with no further correction, gives the luminosity (1.305e41 erg/s), the SFR (0.70 Msun/yr) and the Hα surface brightness (2.61e-15 erg/s/cm²/arcsec²) that the paper calls corrected for extinction. Are the fluxes of Table 1 already corrected for the dust of the host?
+> 2. **If they are,** could you send us the fluxes and errors, and the limit on Hγ, corrected for the Milky Way only? And which extinction law and R_V did you use for the host? **If they are not,** where does A_V = 1.24 come from?
+> 3. **The [N II] lines.** Table 1 has [N II] 6548 = 0.3 ± 0.1 and [N II] 6584 = 0.2 ± 0.1. The second should be about three times the first. Are the two values swapped, or is this only the noise?
+> 4. **The stellar mass.** The paper gives (6.2 ± 0.8)e8 Msun, which is 8.79 in log, and also log M* = 8.9 ± 0.1. Which one should we use?
+
+**Answer:**
+
+## 10. Line fluxes of NGC 3252 in Bhardwaj et al. (2021)
+
+**For:** Mohit Bhardwaj. **Status:** not asked.
+
+> These questions are on the host of FRB 20181030A, NGC 3252, in Bhardwaj et al. (2021, ApJL 919, L24). We are adding the line fluxes of Table 9 to the public FRB repository, which holds fluxes corrected for the extinction of the Milky Way only. Table 9 has them corrected with A_V = 1.3 ± 0.2, from Hα/Hβ.
+>
+> 1. **Was the spectrum corrected for the Milky Way before A_V was measured?** The paper says so for the photometry, but not for the spectrum. In other words, does A_V = 1.3 include the Milky Way (about 0.3), or is it only the dust in NGC 3252?
+> 2. **Could you send us the measured fluxes and errors** of the integrated spectrum, before any dust correction? For now we undo the correction with A_V = 1.3, the law of Cardelli et al. (1989) and R_V = 3.1. If A_V includes the Milky Way, this gives the following fluxes, corrected for the Milky Way only (1e-15 erg/s/cm²). Do they look right?
+>
+> | [O II] 3727 | Hβ | [O III] 5007 | Hα | [N II] 6583 | [S II] 6717 | [S II] 6731 |
+> |---|---|---|---|---|---|---|
+> | 33.3 | 10.8 | 8.69 | 42.6 | 12.0 | 9.20 | 6.84 |
 
 **Answer:**

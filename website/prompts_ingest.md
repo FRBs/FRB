@@ -644,6 +644,46 @@ Expected (d): `Promoted: 1`; then only the host JSON and the report. The diff ha
 
 Do not run the audit again after the commit.
 
+**Bhardwaj2021b** (1 host, 20181030A). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first, with the new table `bhardwaj2021b_nebular.csv`. This build uses `keep_photom`, and not `skip_surveys`, because this host has photometry from the literature, which must stay as it is.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build into its own staging folder (which must not exist yet). No survey query
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/bhardwaj2021b
+ls $FRB_STAGE
+frb_build Hosts --frb 20181030A --options keep_photom --out_path $FRB_STAGE
+ls $FRB_STAGE
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --names 20181030A
+```
+
+Expected:
+- (a) Nothing from `git status`. This host needs no CIGALE, pPXF or Galfit file.
+- (b) `ls` says that the folder does not exist; then `All done!`, and `FRB20181030A_host.json`.
+- (c) `1 JSONs: 1 passed`. The report `website/build_reports/bhardwaj2021b.md` has 25 expected changes, and 0 unexpected and missing. **If the JSON does not pass, do not promote.** Commit and push the report only, and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --names 20181030A --promote
+git status --short
+git diff -- frb/data
+
+# (e) Commit and push
+git add frb/data/Galaxies website/build_reports/bhardwaj2021b.md
+git commit -m "Line fluxes and Z_gas of 20181030A (Bhardwaj2021b)"
+git push
+```
+
+Expected (d): `Promoted: 1`; then only the host JSON and the report. The diff has the new `neb_lines` and `Z_gas`, and perhaps the last digits of some offsets, by rounding. To undo (d) before the commit: `git restore frb/data/Galaxies`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -1735,6 +1775,147 @@ For 20250227A and 20250515A the lines give 10 and 6 times less than the fit. Sta
 | All 148 hosts, before and after the edit | Only this one differs |
 | Offline tests | 79 pass. No new test: the table has no new kind of value |
 
+#### Chen2025: answers to prompt 7.3 (2027-01-01, Claude Opus 5.6)
+
+**Result.** All nine sheet values of 20190520B agree with Table 1 of the published paper (ApJ 982, 203, 10.3847/1538-4357/adb84d). But the fluxes of Table 1 seem to be corrected for the dust of the host too, and those of the Repo must not be. I recommend to wait for the authors (QI50). No data are changed.
+
+| Line (1e-16 erg/s/cm²) | Table 1 | Sheet |
+|---|---|---|
+| [OII] 3728, the blended doublet | 17.0 ± 2 | 17 ± 2 |
+| Hβ | 2.5 ± 0.3 | 2.5 ± 0.3 |
+| [OIII] 4959 | 4.8 ± 0.3 | 4.8 ± 0.3 |
+| [OIII] 5007 | 16.2 ± 0.4 | 16.2 ± 0.4 |
+| [NII] 6548 | 0.3 ± 0.1 | 0.3 ± 0.1 |
+| Hα | 7.0 ± 0.1 | 7 ± 0.1 |
+| [NII] 6584 | 0.2 ± 0.1 | 0.2 ± 0.1 |
+| [SII] 6716 | 0.3 ± 0.1 | 0.3 ± 0.1 |
+| [SII] 6731 | 0.2 ± 0.1 | 0.19 ± 0.1 |
+
+- **[OII] is the sum** of the doublet here, as the plan assumed, so it is `[OII] total` (QI7).
+- **Not in the sheet:** an upper limit, Hγ < 2.1e-16 (3σ). He I 5875 and [OIII] 4363 have no key in the Repo.
+- **The weak lines are only 2 to 3σ.** [NII] 6548 is brighter than [NII] 6584, but it must be three times fainter.
+
+**1. The fluxes do not fit the text on the dust.** Section 4.1 says that Table 1 is corrected for the Milky Way, and that Hα/Hβ then gives A_V = 1.24 ± 0.31 in the host. But Hα/Hβ in Table 1 is 2.8, which means no dust. An A_V of 1.24 needs a ratio of about 4.2.
+
+Three checks say that Table 1 is already corrected for the host, or that the paper never made this correction:
+
+| Check | From Table 1, with no further correction | In the paper, "extinction-corrected" |
+|---|---|---|
+| Hα luminosity (erg/s) | 1.305e41 | 1.305e41 (Table A1) |
+| SFR of the paper's relation (M☉/yr) | 0.70 | 0.70 |
+| Hα surface brightness (erg/s/cm²/arcsec²) | 2.61e-15 | 2.61e-15 |
+
+- **The first case is the more likely one.** The flux divided by the equivalent width gives the continuum. At [OIII] 5007 it is 2 to 2.6 times that of the whole galaxy in the r band, after the correction for the Milky Way. An A_V of 1.24 would explain a factor of 3.6, and with no correction it should be 1 or less. At Hα it is 1.4 to 1.8 times that of the i band.
+- **What the build would do with these fluxes:** `AV_nebular` = 0, in a JSON for a host whose paper says 1.24.
+
+**2. The SFR.** The JSON has `SFR_nebular` = 0.4 ± 0.2 (Niu2022), and this stays, because the derived tables win. Chen2025 has 0.70 ± 0.01. Its error is only that of the flux, and leaves out the one of A_V. From the lines of Table 1 the build would get 0.65, for a Chabrier IMF and with no dust.
+
+**3. The stellar mass in the paper has two values:** 6.2e8 ± 0.8e8, which is 8.79 in log, and "8.9 ± 0.1". The sheet has 8.8. The Repo keeps the one of Gordon2023 (9.08).
+
+#### Chen2025: questions
+
+- **QI50. The line fluxes.**
+  - **(a) Wait for the answer of the authors.** I recommend this one. We need the fluxes corrected for the Milky Way only, and the paper does not print enough to get them back safely.
+  - **(b) Ingest Table 1 as printed,** with Hγ as an upper limit. All ratios of lines that are close in wavelength are right, so the BPT diagram is fine. But `AV_nebular` = 0 would be wrong, and the fluxes too high by about 2.5 (Hα) to 5.8 ([OII]).
+>A. Agree, let us contact the authors.
+
+- **QI51. `SFR_nebular`: keep 0.4 ± 0.2 of Niu2022 for now?** I recommend yes. When we have the right fluxes, the build can compute it, as for the other hosts (QI31, QI37).
+>A. Ok, keep it for now
+
+- **QI52. Shall I add this to `questions_to_ask.md`, for X.-L. Chen and C.-W. Tsai?** I recommend yes: which correction Table 1 has, the fluxes without the one for the host, the [NII] lines, and the two stellar masses.
+>A. Yes
+
+#### Chen2025: answers to prompt 7.4 (2027-01-01, Claude Opus 5.6)
+
+**Result.** By your answers, nothing of Chen2025 is ingested now. So there is no table, no build, and **no prompt 7.5 to run** for this paper.
+
+- **The nine line fluxes of 20190520B wait** for the authors (QI50). In `reconcile_ingest_decisions.csv` they are `wait: dust correction`.
+- **`SFR_nebular` stays** at 0.4 ± 0.2 of Niu2022 (QI51).
+- **Questions for X.-L. Chen and C.-W. Tsai (QI52):** number 9 in `questions_to_ask.md`, ready to send.
+- **When they answer:** repeat prompt 7.4 with the right fluxes, in `chen2025_nebular.csv`. [OII] is `[OII] total`, and Hγ is an upper limit. The SFR of Niu2022 must then be removed, or it hides the computed one.
+
+#### Bhardwaj2021b: answers to prompt 7.3 (2027-01-01, Claude Opus 5.6)
+
+**Result.** All eight sheet values of 20181030A (NGC 3252) follow from the published paper (ApJL 919, L24, 10.3847/2041-8213/ac223b). The metallicity is ready. But the seven line fluxes are corrected for **all** the dust, also that of the host, and those of the Repo must not be. Here, unlike in Chen2025, the paper prints enough to undo this (QI53). No data are changed.
+
+**1. The lines.** Table 9 gives ratios to Hβ = 100, and log F(Hβ) = −13.50 ± 0.11, "extinction-corrected". The sheet multiplies the two. In 1e-15 erg/s/cm², for the integrated spectrum:
+
+| Line | Ratio in Table 9 | Flux from Table 9 | Sheet | My error | Sheet error |
+|---|---|---|---|---|---|
+| [OII] 3727, the sum of the doublet | 437.0 ± 4.5 | 138.2 | 138.3 | 35.0 | **4.12** |
+| Hβ | 100 | 31.6 | 31.62 | 8.0 | 9.0 |
+| [OIII] 5007 | 77.4 ± 1.0 | 24.5 | 24.48 | 6.2 | 7.37 |
+| Hα | 287.0 ± 32.2 | 90.8 | 90.76 | 25.1 | **3.89** |
+| [NII] 6584 | 80.6 ± 7.0 | 25.5 | 25.49 | 6.8 | 10.1 |
+| [SII] 6716 | 60.6 ± 3.7 | 19.2 | 19.16 | 5.0 | 6.96 |
+| [SII] 6731 | 45.0 ± 0.3 | 14.2 | 14.23 | 3.6 | 4.17 |
+
+- **The sheet errors of Hα and [OII] are ten times too small.** The sheet takes the upper end of both errors together, and this rule gives its error for all seven lines. But for these two it gives 38.9 and 41.2, so the exponent is a typo. My errors add the two in quadrature.
+- **Hα/Hβ = 2.87 by construction:** the paper corrects with its own A_V = 1.3 ± 0.2. As printed, the fluxes would give `AV_nebular` ≈ 0.
+
+**2. The dust can be undone.** The paper prints A_V, the law (Cardelli et al. 1989) and R_V = 3.1. Two checks:
+
+- **With Figure 7:** its continuum at Hβ (about 0.97e-15, read by eye) times the equivalent width (5.8 Å, plus the 2 Å for stellar absorption) gives 7.6e-15. Undoing the correction gives 7.85e-15.
+- **What remains open:** the paper does not say if the spectrum was corrected for the Milky Way first. It says so for the photometry, but not for the spectrum. So I assume that A_V = 1.3 includes the Milky Way, which is 0.30 with the E(B−V) of the JSON (0.0955). If this is wrong, the right fluxes are those of the middle column.
+
+| Line (1e-15) | As printed | All dust put back | Corrected for the Milky Way only |
+|---|---|---|---|
+| [OII] total | 138.2 | 21.9 | **33.3** |
+| Hβ | 31.6 | 7.85 | **10.8** |
+| [OIII] 5007 | 24.5 | 6.40 | **8.69** |
+| Hα | 90.8 | 34.1 | **42.6** |
+| [NII] 6584 | 25.5 | 9.61 | **12.0** |
+| [SII] 6716 | 19.2 | 7.41 | **9.20** |
+| [SII] 6731 | 14.2 | 5.52 | **6.84** |
+
+**3. The metallicity agrees:** log(Z/Z☉) = −0.25 ± 0.07 (Table 6), from 12+log(O/H) = 8.44 ± 0.06. In linear units `Z_gas` = 0.562 −0.084 +0.098. I computed it again from the ratios, with both relations of Pilyugin & Grebel (2016): 8.45 and 8.44. Table 9 has an error of 0.05 and not 0.06, which makes no difference here. The relation is another one than in most papers: O3N2 and N2 of Pettini & Pagel (2004) both give 8.59.
+
+**4. Already in the JSON, and right:** `Mstar`, `SFR_photom` = 0.36, `SFR_nebular` = 0.033 (lower limit, as the slit covers only a part of the galaxy) and `AV_nebular` = 1.3 ± 0.2. From the fluxes of the last column the build would get `SFR_nebular` = 0.015 and `AV_nebular` = 0.9. The SFR is lower mainly because the paper has no Chabrier IMF (a factor of 0.63) and takes 20 Mpc, where the Repo gets 17.3 Mpc from the redshift (0.75).
+
+#### Bhardwaj2021b: questions
+
+- **QI53. The seven line fluxes.**
+  - **(a) Ingest the last column above,** corrected for the Milky Way only, with a note in the table on how it was made. I recommend this one. The numbers are not printed in the paper, but follow from it. The open point changes them by 25% (Hα) to 52% ([OII]), and the errors are 25 to 28%.
+  - **(b) Wait for the author,** as for Chen2025.
+  - **(c) Ingest them as printed.** I do not recommend it: they would be too high by 2.1 (Hα) to 4.2 ([OII]).
+>A. Agree, correct for Milky Way only and add a note.
+
+- **QI54. The errors of the lines: the ratio and the 0.11 dex of Hβ in quadrature?** I recommend yes, as a fraction of the flux: 25 to 28%. This is cautious, because the 0.11 dex also includes the error of A_V. The errors of the sheet would not be used.
+>A. Yes
+
+- **QI55. Keep the published `SFR_nebular` (0.033, lower limit) and `AV_nebular` (1.3)?** I recommend yes. They are not wrong, unlike those of QI31 and QI37, and the distance of 20 Mpc is better than one from such a low redshift. The drawback is that 1.3 probably includes 0.3 of the Milky Way. The other option is to empty both cells, and let the build compute 0.015 (lower limit) and 0.9.
+>A. Yes, keep the paper values
+
+- **QI56. Shall I add a question for M. Bhardwaj to `questions_to_ask.md`?** I recommend yes: was the spectrum corrected for the Milky Way before A_V was measured, and what are the measured fluxes? With (a), nothing waits for the answer.
+>A. Yes, add that question
+
+#### Bhardwaj2021b: answers to prompt 7.4 (2027-01-01, Claude Opus 5.6)
+
+**The trial is clean.** The host JSON of 20181030A passes the audit, with 25 expected changes, all of them new keys. There are no new questions.
+
+| Quantity | New value |
+|---|---|
+| Hα | 4.26e-14 ± 1.2e-14 |
+| Hβ | 1.08e-14 ± 2.7e-15 |
+| [NII] 6584 | 1.20e-14 ± 3.2e-15 |
+| [OII] total | 3.33e-14 ± 8.4e-15 |
+| [OIII] 5007 | 8.69e-15 ± 2.2e-15 |
+| [SII] 6716 | 9.20e-15 ± 2.4e-15 |
+| [SII] 6731 | 6.84e-15 ± 1.7e-15 |
+| `Z_gas` (linear, Z☉) | 0.562 +0.098 −0.084 |
+| `SFR_nebular`, `AV_nebular` | no change: 0.033 (lower limit) and 1.3 ± 0.2 (QI55) |
+
+- **The lines** are in `bhardwaj2021b_nebular.csv`, in erg/s/cm², corrected for the Milky Way only. The last column, `Note`, says how they were made (QI53). The build does not read it, so the note is in the table and not in the JSON.
+- **The metallicity** is in the table that was already there, `bhardwaj2021b_derived.csv`.
+- **Do not correct these lines with the `AV_nebular` of the JSON.** It probably includes the 0.3 of the Milky Way, which the lines no longer have. Use 1.0 for the host.
+- **The question for M. Bhardwaj (QI56)** is number 10 in `questions_to_ask.md`, ready to send.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of the host, without `--no-gdb` | 1 passed. 25 expected changes, 0 unexpected, 0 missing |
+| All 148 hosts, before and after the edit | Only this one differs |
+| Offline tests | 80 pass. One is new: a `Note` column does not reach the JSON |
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -2014,3 +2195,38 @@ For 20250227A and 20250515A the lines give 10 and 6 times less than the fit. Sta
 - **Updated** the 11 rows of `reconcile_ingest_decisions.csv`: 2 are `in table`, and the 9 lines are `drop`. Added a row for the stellar mass.
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI47 to QI49 are closed, and no question is open.
+
+### Prompt 7.3, Chen2025 (2027-01-01, Claude Opus 5.6)
+
+- **Compared** the nine sheet values with Table 1 of the published PDF, on the page image: all agree.
+- **Computed** A_V, the Hα luminosity, the SFR and the surface brightness again. The fluxes of Table 1 seem to be corrected for the dust of the host too, which the text does not say.
+- **Filled in** the nine rows of `reconcile_ingest_decisions.csv`.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI50 to QI52.
+
+### Prompt 7.4, Chen2025 (2027-01-01, Claude Opus 5.6)
+
+- **Ingested nothing**, by your answers: the line fluxes wait for the authors. I wrote no table, and made no build and no test run, because no data and no code changed.
+- **Added** question 9 to `questions_to_ask.md`.
+- **Updated** the nine rows of `reconcile_ingest_decisions.csv` to `wait: dust correction`.
+- **Changed** no data, no code and no JSON. QI50 to QI52 are closed, and no question is open.
+
+### Prompt 7.3, Bhardwaj2021b (2027-01-01, Claude Opus 5.6)
+
+- **Compared** the eight sheet values with the published PDF, with Table 9 on the page image: all values agree. The sheet errors of Hα and [OII] are ten times too small.
+- **Found** that the fluxes are corrected for the dust of the host too. Computed them with only the correction for the Milky Way, and checked Hβ with Figure 7.
+- **Computed** the metallicity again: 8.44 to 8.45, as in the paper.
+- **Filled in** the eight rows of `reconcile_ingest_decisions.csv`.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI53 to QI56.
+
+### Prompt 7.4, Bhardwaj2021b (2027-01-01, Claude Opus 5.6)
+
+- **Wrote** `bhardwaj2021b_nebular.csv`, with a `Note` column, and its entry in `all_refs.csv`. Added `Z_gas` to `bhardwaj2021b_derived.csv`.
+- **Added** 25 rows to `build_expected.csv`, and both tables to `build_expected.py`.
+- **Built** the host outside the Repo with the command of prompt 7.5: it passes the audit. Built all 148 too: no other host changes. 80 offline tests pass, with a new one for the `Note` column.
+- **The first build failed**, with `skip_surveys`: it needs the dust map from the network for the literature photometry. With `keep_photom` it does not, so prompt 7.5 uses that.
+- **Added** question 10 to `questions_to_ask.md`, and updated one comment in `defs.py`.
+- **Updated** the eight rows of `reconcile_ingest_decisions.csv` to `in table`.
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI53 to QI56 are closed, and no question is open.

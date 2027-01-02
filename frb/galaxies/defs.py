@@ -338,9 +338,11 @@ valid_derived_photom = [
     'Z_spec',          # Metallicity from spectra; pPXF
     'Z_stellar',        # Stellar metallicity; Prospector
     'Z_gas'            # Gas-phase metallicity, linear in Zsun; Prospector (or strong lines if
-                      #   Muller2026, Dong2026 or LeeWaddell2023, with 12+log(O/H) = 8.69 for
-                      #   the Sun). LeeWaddell2023 uses R23 (Kobulnicky & Kewley 2004) in one HII
-                      #   region, which gives about 0.2 dex more than the O3N2 of Dong2026
+                      #   Muller2026, Dong2026, LeeWaddell2023 or Bhardwaj2021b, with
+                      #   12+log(O/H) = 8.69 for the Sun). LeeWaddell2023 uses R23
+                      #   (Kobulnicky & Kewley 2004) in one HII region, which gives about
+                      #   0.2 dex more than the O3N2 of Dong2026. Bhardwaj2021b uses Pilyugin
+                      #   & Grebel (2016), about 0.15 dex less than O3N2 for that galaxy
     ]
 
 valid_derived_nebular = [

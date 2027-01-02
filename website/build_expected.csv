@@ -2049,6 +2049,31 @@ host,20190208A,redshift.z,redshift,remove,NaN,,exact,3.2,QB1: no NaN
 host,20190208A,redshift.z_FRB,redshift,remove,NaN,,exact,3.2,QB1: no NaN
 host,20190208A,redshift.z_spec,redshift,remove,NaN,,exact,3.2,QB1: no NaN
 host,20181030A,coord_ref,references: new keys,add,,"""Bhardwaj2021b""",exact,3.3,prompt 3.3: new key
+host,20181030A,derived.Z_gas,derived quantity,add,,0.5623,exact,,prompt 7.4: Bhardwaj2021b
+host,20181030A,derived.Z_gas_loerr,derived quantity,add,,0.0837,exact,,prompt 7.4: Bhardwaj2021b
+host,20181030A,derived.Z_gas_ref,references: codes,add,,"""Bhardwaj2021b""",exact,,prompt 7.4: Bhardwaj2021b
+host,20181030A,derived.Z_gas_uperr,derived quantity,add,,0.0984,exact,,prompt 7.4: Bhardwaj2021b
+host,20181030A,neb_lines.Halpha,line flux,add,,4.26e-14,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.Halpha_err,line flux,add,,1.2e-14,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.Halpha_ref,references: codes,add,,"""Bhardwaj2021b""",exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.Hbeta,line flux,add,,1.08e-14,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.Hbeta_err,line flux,add,,2.7e-15,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.Hbeta_ref,references: codes,add,,"""Bhardwaj2021b""",exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[NII] 6584,line flux,add,,1.2e-14,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[NII] 6584_err,line flux,add,,3.2e-15,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[NII] 6584_ref,references: codes,add,,"""Bhardwaj2021b""",exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[OIII] 5007,line flux,add,,8.69e-15,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[OIII] 5007_err,line flux,add,,2.2e-15,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[OIII] 5007_ref,references: codes,add,,"""Bhardwaj2021b""",exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[OII] total,line flux,add,,3.33e-14,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[OII] total_err,line flux,add,,8.4e-15,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[OII] total_ref,references: codes,add,,"""Bhardwaj2021b""",exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[SII] 6716,line flux,add,,9.2e-15,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[SII] 6716_err,line flux,add,,2.4e-15,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[SII] 6716_ref,references: codes,add,,"""Bhardwaj2021b""",exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[SII] 6731,line flux,add,,6.84e-15,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[SII] 6731_err,line flux,add,,1.7e-15,exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
+host,20181030A,neb_lines.[SII] 6731_ref,references: codes,add,,"""Bhardwaj2021b""",exact,,"prompt 7.4: Bhardwaj2021b (QI53, QI54)"
 host,20181030A,redshift.z_ref,references: new keys,add,,"""Bhardwaj2021b""",exact,3.2,prompt 3.2: new key
 host,20181030A,redshift.z_type,redshift type,add,,"""spec""",exact,3.2,prompt 3.2: new key
 host,20210912A,coord_ref,references: new keys,add,,"""Deller2026""",exact,3.3,prompt 3.3: new key
