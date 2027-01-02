@@ -5,7 +5,7 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 171.67636809952722
+        "value": 171.67636809952725
     },
     "DM_err": {
         "unit": "pc / cm3",
@@ -21,7 +21,7 @@
         "unit": "rad / m2",
         "value": 0.06
     },
-    "RM_ref": "Ng2024",
+    "RM_ref": "Ng2025",
     "coord_ref": "Marcote2020",
     "cosmo": "Planck18",
     "dec": 65.71675422,
@@ -66,7 +66,7 @@
     "ra": 29.50312571,
     "refs": [
         "Marcote2020",
-        "Ng2024"
+        "Ng2025"
     ],
     "repeater": true,
     "z": 0.0337
