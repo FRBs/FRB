@@ -1,0 +1,2 @@
+Name,ra,dec,Halpha,Halpha_err,Hbeta,Hbeta_err,[NII] 6548,[NII] 6548_err,[NII] 6584,[NII] 6584_err,[OII] 3726,[OII] 3726_err,[OII] 3729,[OII] 3729_err,[OIII] 4959,[OIII] 4959_err,[OIII] 5007,[OIII] 5007_err,[SII] 6716,[SII] 6716_err,Note
+HG20240114A,321.91600000,4.32938889,1.98e-16,3e-18,2.5e-17,4e-18,6e-18,1e-18,2.2e-17,3e-18,4.8e-17,4e-18,6.4e-17,4e-18,3.8e-17,4e-18,1.12e-16,6e-18,2.9e-17,3e-18,Table B.1. Corrected for the Milky Way only. The slit covers 40% of the galaxy

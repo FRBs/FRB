@@ -15,6 +15,7 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 | 9 | X.-L. Chen, C.-W. Tsai | Which dust correction the line fluxes of Chen2025 have (20190520B) | The nine line fluxes of 20190520B, and Hγ, which are left out (QI50 in `prompts_ingest.md`). `SFR_nebular` stays at the value of Niu2022 until then (QI51) |
 | 10 | M. Bhardwaj | The measured line fluxes of NGC 3252 in Bhardwaj2021b (20181030A) | Nothing: the fluxes go in with the dust correction of the host undone (QI53 in `prompts_ingest.md`), and are revised if needed |
 | 11 | J. Jahns-Schindler, N. Tejos | The Hα flux of the host of 20240312D in Jahns-Schindler2026 | Nothing: the flux goes in as printed (QI63 and QI65 in `prompts_ingest.md`), and is revised if needed |
+| 12 | V. Ravi | The Hα flux of the host of 20220912A in Ravi2023b | Nothing: the flux goes in as printed (QI72 in `prompts_ingest.md`), and is revised if needed |
 
 ## 1. The sign of the DSA-110 RMs
 
@@ -194,5 +195,16 @@ Questions for authors outside the FRB Repo. Xavier sends them. Each one can be c
 > 1. **Is this flux corrected for the extinction of the Milky Way?** With E(B−V) = 0.029 the correction would be about 7%.
 > 2. **Could you send us the Hβ flux of the whole galaxy,** summed over the same spaxels? With it we could correct the SFR for the dust in the host. The fluxes of [N II], [O III] and [S II] would be welcome too.
 > 3. **The SFR of 2 ± 0.06 Msun/yr from the GALEX near-UV flux:** is it corrected for dust, in the Milky Way or in the host?
+
+**Answer:**
+
+## 12. The Hα flux of the host of FRB 20220912A in Ravi et al. (2023)
+
+**For:** Vikram Ravi. **Status:** not asked.
+
+> This question is on the host of FRB 20220912A, PSO J347.2702+48.7066, in Ravi et al. (2023, ApJL 949, L3). We are adding its Hα flux, (1.23 ± 0.05)e-15 erg/s/cm² (Section 3.1), to the public FRB repository, which holds fluxes corrected for the extinction of the Milky Way only.
+>
+> 1. **Is this flux corrected for the extinction of the Milky Way?** With E(B−V) of about 0.2 the correction would be a factor of about 1.6.
+> 2. **Is it also corrected for the dust in the host** (A_V = 0.5)?
 
 **Answer:**

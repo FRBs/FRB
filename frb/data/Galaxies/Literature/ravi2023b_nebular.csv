@@ -1,0 +1,2 @@
+Name,ra,dec,Halpha,Halpha_err,Note
+HG20220912A,347.27020000,48.70660000,1.23e-15,5e-17,Central square arcsecond only. As printed. The paper does not say if it is corrected for the Milky Way (a factor of about 1.6)

@@ -807,6 +807,48 @@ Expected (d): `Promoted: 5`; then only the 5 FRB JSONs and the report. To undo (
 
 Do not run the audit again after the commit.
 
+**The last seven papers** (Panther2023, Ravi2023b, Caleb2023, Caleb2026, Rao2027, Bruni2025, Eftekhari2025: 7 host JSONs, no FRB JSON). On `profx`, in one terminal. Commit and push the edits of prompts 7.3 and 7.4 on the laptop first, **with the six new tables** in `frb/data/Galaxies/Literature/`.
+
+```bash
+# (a) Setup. git status must show nothing
+cd /mnt/tank/Astronomy/FRBs/FRB
+conda activate astro
+git pull
+git status --short
+
+# (b) Build into one staging folder (which must not exist yet). No survey query.
+#     keep_morphology is for 20200120E (M81), which has no Galfit file (QB6)
+export FRB_STAGE=/mnt/tank/Astronomy/FRBs/staging/last_seven
+export HOSTS=20190425A,20220912A,20210410D,20240304B,20200120E,20240114A,20240209A
+ls $FRB_STAGE
+frb_build Hosts --frb $HOSTS --options keep_photom,keep_morphology --out_path $FRB_STAGE
+ls $FRB_STAGE | wc -l
+
+# (c) Audit. Copies nothing. Do not use --no-gdb
+python website/build_audit.py $FRB_STAGE --kind host --names $HOSTS
+```
+
+Expected:
+- (a) Nothing from `git status`.
+- (b) `ls` says that the folder does not exist; then `All done!`, and `7`.
+- (c) `7 JSONs: 7 passed`. The report `website/build_reports/last_seven.md` has 61 expected changes, and 0 unexpected and missing. **If a JSON does not pass, do not promote.** Commit and push the report only, and tell Claude.
+
+```bash
+# (d) Promote, and look
+python website/build_audit.py $FRB_STAGE --kind host --names $HOSTS --promote
+git status --short
+git diff --stat -- frb/data | tail -1
+
+# (e) Commit and push
+git add frb/data/Galaxies website/build_reports/last_seven.md
+git commit -m "Lines, SFRs and metallicities of seven hosts (the last papers of the ingest)"
+git push
+```
+
+Expected (d): `Promoted: 7`; then only the 7 host JSONs and the report. To undo (d) before the commit: `git restore frb/data/Galaxies`.
+
+Do not run the audit again after the commit.
+
 Repeat 7.3 to 7.5 for each paper. RMs go to `FRBs_base.csv` with their `RM_ref`, and only those FRB JSONs are rebuilt, as in Part 2 of `prompts_build.md`.
 
 ### Finishing up
@@ -2265,6 +2307,94 @@ RMs in rad/m², as observed:
 | All 148 hosts, before and after the edit | None differs |
 | Offline tests | 80 pass. No new test: there is no new kind of value |
 
+#### The last seven papers: answers to prompt 7.3 (2027-01-01, Claude Opus 5.6)
+
+Panther2023, Ravi2023b, Caleb2023, Caleb2026 (`Caleb2025` in the sheet), Rao2027 (`Rao2026` in the sheet), Bruni2025 and Eftekhari2025.
+
+**Result.** All seven PDFs are the published versions. Of the 10 sheet values, I recommend to ingest 3 as they are, 4 with another number, to drop 2, and to hold 1. No data are changed.
+
+| FRB, quantity | Sheet | In the paper | Verdict | I recommend |
+|---|---|---|---|---|
+| 20190425A, Hα | 1.395e-14 ± 6e-17 | 1.395e-14, as the sum of four regions (Panther2023, Table 3) | agrees, as a sum | ingest, with a note (QI71) |
+| 20190425A, [NII] 6584 | 4.58e-15 ± 2e-17 | 4.58e-15, from the ratios of the same regions | agrees, as a sum | ingest, with a note (QI71) |
+| 20220912A, Hα | 1.23e-15 ± **5e-19** | 1.23e-15 ± **5e-17** (Ravi2023b, p. 6) | value agrees, error is 100 times too small | **hold**, ask V. Ravi (QI72) |
+| 20220912A, SFR (SED) | 0.1 ± 0.1 | about 0.1, from Hα, no error | not an SED value | **drop**: in the Repo already, as `SFR_nebular` |
+| 20210410D, Hα | 1.5e-16 | 1.5e-16, **not** corrected for the Milky Way, no error (Caleb2023, Table 1 and Sect. 4.6.1) | agrees | ingest **2.15e-16**, corrected (QI73) |
+| 20240304B, SFR (nebular) | 0.150 | **0.0908** +0.0041 −0.0031, averaged over 100 Myr (Caleb2026, Table 2) | differs: arXiv value | ingest 0.0908 as `SFR_photom` (QI74) |
+| 20240304B, log Z (gas) | −0.70 | Only for the **stars**: Z = 0.1091 +0.0036 −0.0032 | not in the paper | **drop**, and ingest `Z_stellar` (QI74) |
+| 20200120E, SFR (SED) | 1.06 ± 0.20 | 1.06 +0.18 −0.20, from resolved stars (Rao2027, Table 2) | agrees | ingest **0.80** +0.13 −0.15 as `SFR_photom` (QI75) |
+| 20240114A, log Z (gas) | −0.15 | 12+log(O/H) ~ 8.5, no error (Bruni2025, p. 4) | differs: −0.19 for a Sun of 8.69 | ingest `Z_gas` = 0.65 (QI76) |
+| 20240209A, log Z (gas) | −0.22 ± 0.06 | −0.22 ± 0.06 (Eftekhari2025, Table 2) | agrees | ingest `Z_gas` = 0.603 +0.089 −0.078 (QI77) |
+
+Line fluxes are in erg/s/cm², SFRs in Msun/yr.
+
+**20190425A (Panther2023).** The paper has no total flux. The sheet added the four regions of Figure 8: 1.64 + 7.76 + 1.64 + 2.91 = 13.95 (× 10⁻¹⁵). The fluxes are corrected for the Milky Way. They miss the light between the regions: the paper gives an SFR of 0.154 for their sum, and about 1 for the whole field. The SFR in the JSON stays 1.5 ± 0.5 (Bhardwaj2024, QI19). Hβ and [OIII] have only a ratio, so they cannot go in.
+
+**20220912A (Ravi2023b).**
+- The flux is for the central square arcsecond only.
+- The paper does not say if it is corrected for the Milky Way. At E(B−V) = 0.2 that is a factor of about 1.6, much more than the 7% of 20240312D. The SFR of 0.1 follows from the flux as printed, but this does not settle it.
+
+**20210410D (Caleb2023).** The paper turns the flux into a surface brightness of 4.65e-16, "by correcting the flux by Galactic extinction and surface brightness dimming". I reproduce that number with a correction of 0.39 mag, so the printed flux is the uncorrected one. The corrected one is 2.15e-16. The build would compute an SFR of about 0.06 from it, which you accepted in QI10.
+
+**20240304B (Caleb2026).** The Repo has the published stellar mass already. The Hα flux of the paper includes [NII], so I leave it out. The supplement, which has the details of the fit, is not in the folder. I do not need it for these values.
+
+**20200120E, M81 (Rao2027).** The SFR is an average over about 90 Myr, for the disk between 2.4 and 14 kpc. The paper has two values. 1.06 counts stars of all masses, from zero to infinity. 0.80 uses the usual mass limits, and the paper says that this correction is needed to compare with other SFRs. The Repo also has 0.6 ± 0.2 from Hα (Bhardwaj2021), which stays.
+
+**20240114A (Bruni2025).**
+- The paper has nine line fluxes in Table B.1, which neither the sheet nor the Repo has. They are corrected for the Milky Way only, as the Repo needs. The slit covers 40% of the galaxy.
+- Hα/Hβ gives A_V = 2.7, close to the 2.8 ± 0.3 of the paper. But [OIII]/Hβ from the table is 0.65 in log, and the text has 0.498. I cannot explain this.
+- With its dust correction, the SFR of the paper is 0.36 in the slit and about 0.9 in total. The Repo has 0.061 (Bhardwaj2025), which you chose to keep. It stays, but it will not match an A_V of 2.7.
+
+**20240209A (Eftekhari2025).**
+- The galaxy has no emission lines. So its gas metallicity comes from the Prospector fit, and depends mostly on the assumptions of the fit. The values of Gordon2023 in the Repo are of the same kind.
+- **The Repo has an SFR below 0.36, and the published paper has below 0.31.** The sheet is right (QI77).
+
+#### The last seven papers: questions
+
+- **QI71. 20190425A: ingest the sums of the four regions?** I recommend yes, with a `Note` that they are sums and not the whole galaxy. The errors are mine, from Table 3: 5e-17 for Hα, close to the sheet.
+>A. Ok, ingest the sums.
+- **QI72. 20220912A: hold the Hα flux, and ask V. Ravi if it is corrected for the Milky Way?** I recommend yes. I would add a question to `questions_to_ask.md`. The other option is to ingest it as printed, with a note, as for 20240312D.
+>A. Ingest as printed, with a note
+- **QI73. 20210410D: ingest the corrected flux, 2.15e-16, with no error (−999)?** I recommend yes.
+>A. Include the corrected flux.  Adopt no error
+- **QI74. 20240304B: ingest `SFR_photom` = 0.0908 and `Z_stellar` = 0.1091, and no gas metallicity?** I recommend yes. The fit does not use Prospector, so its SFR goes to `SFR_photom`, as for Lee-Waddell2023.
+>A. Agreed, do your recommendation
+- **QI75. 20200120E: 0.80 or 1.06?** I recommend 0.80 +0.13 −0.15, which can be compared with the other SFRs. It would go to `SFR_photom` with the code `Rao2027`, the year of publication. The sheet has 1.06.
+>A. Ok, use your recommendation
+- **QI76. 20240114A: ingest `Z_gas` = 0.65 with no error, and the nine line fluxes too?** I recommend yes to both.
+>A. Yes
+- **QI77. 20240209A: ingest `Z_gas`, and correct the limit on the SFR from 0.36 to 0.31?** I recommend yes to both.
+>A. Yes to both
+
+#### The last seven papers: answers to prompt 7.4 (2027-01-01, Claude Opus 5.6)
+
+**The trial is clean.** The seven host JSONs pass the audit, with 61 expected changes. No question is open.
+
+| Host | New in the JSON | Source |
+|---|---|---|
+| 20190425A | Hα 1.395e-14 ± 5e-17, [NII] 6584 4.58e-15 ± 2e-17 | Panther2023, sums of four regions (QI71) |
+| 20220912A | Hα 1.23e-15 ± 5e-17, as printed | Ravi2023b (QI72) |
+| 20210410D | Hα 2.15e-16, no error; `SFR_nebular` 0.061, computed from it | Caleb2023 (QI73) |
+| 20240304B | `SFR_photom` 0.0908 +0.0041 −0.0031; `Z_stellar` 0.1091 +0.0036 −0.0032 | Caleb2026 (QI74) |
+| 20200120E | `SFR_photom` 0.80 +0.13 −0.15 | Rao2027 (QI75) |
+| 20240114A | Nine lines; `Z_gas` 0.646, no error; `AV_nebular` 2.89, computed from Hα/Hβ | Bruni2025 (QI76) |
+| 20240209A | `Z_gas` 0.603 +0.089 −0.078; the limit on `SFR_SED` from 0.36 to **0.31** | Eftekhari2025 (QI77) |
+
+Line fluxes are in erg/s/cm², SFRs in Msun/yr, metallicities in solar units.
+
+- **Published SFRs stay:** `SFR_nebular` of 20190425A (1.5), 20220912A (> 0.1), 20200120E (0.6) and 20240114A (0.061).
+- **20240114A:** the SFR of 0.061 (Bhardwaj2025) now stands next to an A_V of 2.89. With that A_V, Bruni2025 finds 0.36 in the slit alone. You chose to keep 0.061, so I did not change it.
+- **The notes** on the sums, the slit and the correction for the Milky Way are in the `Note` columns of the tables. They do not go into the JSONs.
+- **For V. Ravi:** question 12 of `questions_to_ask.md` is ready to send. Nothing waits for it.
+- **The comparison script** knows that `Rao2027` is `Rao2026` of the sheet.
+
+| Trial, with the network blocked | Result |
+|---|---|
+| Audit of the 7 hosts, without `--no-gdb` | 7 passed. 61 expected changes, 0 unexpected, 0 missing |
+| All 236 FRBs, before and after the edit | None differs |
+| All 148 hosts, before and after the edit | Only these 7 differ |
+| Offline tests | 80 pass. No new test: lines without an error, `Note` columns and mixed errors are tested already |
+
 ### Values with no usable source, and close (7.6, 7.7)
 
 ## Logs
@@ -2648,3 +2778,23 @@ RMs in rad/m², as observed:
 - **Updated** the five rows of `reconcile_ingest_decisions.csv` to `in table`, and added one for the error of the DM.
 - **Wrote** the commands of prompt 7.5.
 - **Changed no JSON** in the Repo. QI66 to QI70 are closed, and no question is open.
+
+### Prompt 7.3, the last seven papers (2027-01-01, Claude Opus 5.6)
+
+- **Compared** the 10 sheet values of Panther2023, Ravi2023b, Caleb2023, Caleb2026, Rao2027, Bruni2025 and Eftekhari2025 with the published PDFs. The tables are read on the page images.
+- **Found** an error that is 100 times too small (Hα of 20220912A), an uncorrected flux (20210410D), and two values of 20240304B that are not in the published paper.
+- **Found** nine line fluxes of 20240114A that the sheet does not have, and a limit in the Repo that differs from the published paper (SFR of 20240209A).
+- **Filled in** the 10 rows of `reconcile_ingest_decisions.csv` as `ready to check`.
+- **Changed** no data, no code and no JSON.
+- **Open:** QI71 to QI77.
+
+### Prompt 7.4, the last seven papers (2027-01-01, Claude Opus 5.6)
+
+- **Wrote** six tables: `panther2023_nebular.csv`, `ravi2023b_nebular.csv`, `caleb2023_nebular.csv`, `bruni2025_nebular.csv`, `bruni2025_derived.csv` and `rao2027_derived.csv`, with their entries in `all_refs.csv`.
+- **Extended** `caleb2026_derived.csv` and `eftekhari2025_derived.csv`, and corrected the SFR limit in the second one.
+- **Updated** `build_expected.csv`: 61 new rows. Added the sources to `build_expected.py`, `Rao2027` to `reconcile_lib/common.py`, and three comments to `defs.py`.
+- **Built** the seven JSONs outside the Repo with the command of prompt 7.5: all pass the audit. Built all 236 FRBs and 148 hosts too: nothing else changes. 80 offline tests pass.
+- **Updated** the 10 rows of `reconcile_ingest_decisions.csv`: eight are `in table`, two are `drop`. Added 11, for values that the sheet does not have or that differ in the Repo.
+- **Added** question 12 to `questions_to_ask.md`.
+- **Wrote** the commands of prompt 7.5.
+- **Changed no JSON** in the Repo. QI71 to QI77 are closed, and no question is open.
