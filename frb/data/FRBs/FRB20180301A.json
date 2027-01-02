@@ -5,7 +5,7 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 133.01597418045495
+        "value": 133.01597418045492
     },
     "DM_err": {
         "unit": "pc / cm3",
@@ -13,6 +13,15 @@
     },
     "DM_ref": "Bhandari2022",
     "FRB": "FRB20180301A",
+    "RM": {
+        "unit": "rad / m2",
+        "value": -98.0
+    },
+    "RM_err": {
+        "unit": "rad / m2",
+        "value": 7.0
+    },
+    "RM_ref": "Kumar2023",
     "coord_ref": "Bhandari2022",
     "cosmo": "Planck18",
     "dec": 4.671055556,
@@ -36,7 +45,8 @@
     },
     "ra": 93.22683333,
     "refs": [
-        "Bhandari2022"
+        "Bhandari2022",
+        "Kumar2023"
     ],
     "repeater": true,
     "z": 0.33044

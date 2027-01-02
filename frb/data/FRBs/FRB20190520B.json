@@ -5,7 +5,7 @@
     },
     "DMISM": {
         "unit": "pc / cm3",
-        "value": 58.23325733059394
+        "value": 58.23325733059398
     },
     "DM_err": {
         "unit": "pc / cm3",
@@ -13,6 +13,15 @@
     },
     "DM_ref": "Niu2021",
     "FRB": "FRB20190520B",
+    "RM": {
+        "unit": "rad / m2",
+        "value": -16358.0
+    },
+    "RM_err": {
+        "unit": "rad / m2",
+        "value": 298.0
+    },
+    "RM_ref": "AnnaThomas2023",
     "coord_ref": "Niu2021",
     "cosmo": "Planck18",
     "dec": -11.288147,
@@ -24,7 +33,8 @@
     },
     "ra": 240.517775,
     "refs": [
-        "Niu2021"
+        "Niu2021",
+        "AnnaThomas2023"
     ],
     "repeater": true,
     "z": 0.241
