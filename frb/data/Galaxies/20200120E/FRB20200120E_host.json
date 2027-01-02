@@ -14,6 +14,10 @@
         "SFR_nebular": 0.6,
         "SFR_nebular_err": 0.2,
         "SFR_nebular_ref": "Bhardwaj2021",
+        "SFR_photom": 0.8,
+        "SFR_photom_loerr": 0.15,
+        "SFR_photom_ref": "Rao2027",
+        "SFR_photom_uperr": 0.13,
         "u-r": 2.773,
         "u-r_err": 0.004,
         "u-r_ref": "Bhardwaj2021"

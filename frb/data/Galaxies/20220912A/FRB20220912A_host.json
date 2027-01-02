@@ -13,6 +13,11 @@
         "SFR_nebular_err": -998.0,
         "SFR_nebular_ref": "Ravi2023b"
     },
+    "neb_lines": {
+        "Halpha": 1.23e-15,
+        "Halpha_err": 5e-17,
+        "Halpha_ref": "Ravi2023b"
+    },
     "offsets": {
         "ang_avg": 0.5242710003282615,
         "ang_avg_err": 0.004999849557806939,

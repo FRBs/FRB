@@ -8,7 +8,15 @@
         "Mstar": 8550700.0,
         "Mstar_loerr": 403620.0,
         "Mstar_ref": "Caleb2026",
-        "Mstar_uperr": 548470.0
+        "Mstar_uperr": 548470.0,
+        "SFR_photom": 0.09081,
+        "SFR_photom_loerr": 0.0031,
+        "SFR_photom_ref": "Caleb2026",
+        "SFR_photom_uperr": 0.0041,
+        "Z_stellar": 0.1091,
+        "Z_stellar_loerr": 0.0032,
+        "Z_stellar_ref": "Caleb2026",
+        "Z_stellar_uperr": 0.0036
     },
     "offsets": {
         "ang_avg": 0.5224413991136931,

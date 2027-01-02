@@ -25,6 +25,7 @@
         "SFR_SED_loerr": 0.01,
         "SFR_SED_ref": "Gordon2023",
         "SFR_SED_uperr": 0.03,
+        "SFR_nebular": 0.061221507965467416,
         "Z_gas": 1.071519305,
         "Z_gas_loerr": 0.4405619608,
         "Z_gas_ref": "Gordon2023",
@@ -45,6 +46,11 @@
         "z_SED_loerr": 0.0,
         "z_SED_ref": "Gordon2023",
         "z_SED_uperr": 0.0
+    },
+    "neb_lines": {
+        "Halpha": 2.15e-16,
+        "Halpha_err": -999.0,
+        "Halpha_ref": "Caleb2023"
     },
     "offsets": {
         "ang_avg": 1.0673090017500528,

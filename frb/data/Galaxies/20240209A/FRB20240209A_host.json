@@ -9,9 +9,13 @@
         "Mstar_loerr": 4979953444.731934,
         "Mstar_ref": "Eftekhari2025",
         "Mstar_uperr": 5095951461.878601,
-        "SFR_SED": 0.36,
+        "SFR_SED": 0.31,
         "SFR_SED_err": 999.0,
-        "SFR_SED_ref": "Eftekhari2025"
+        "SFR_SED_ref": "Eftekhari2025",
+        "Z_gas": 0.603,
+        "Z_gas_loerr": 0.078,
+        "Z_gas_ref": "Eftekhari2025",
+        "Z_gas_uperr": 0.089
     },
     "offsets": {
         "ang_avg": 15.778499419210583,
