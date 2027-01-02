@@ -8,23 +8,39 @@
         "Mstar": 48977900000.0,
         "Mstar_loerr": 24430800000.0,
         "Mstar_ref": "Gordon2025_Kband",
-        "Mstar_uperr": 48745900000.0
+        "Mstar_uperr": 48745900000.0,
+        "SFR_nebular": 1.652256503535782,
+        "SFR_photom": 2.0,
+        "SFR_photom_err": 0.06,
+        "SFR_photom_ref": "Jahns-Schindler2026"
+    },
+    "neb_lines": {
+        "Halpha": 5.281e-14,
+        "Halpha_err": 6e-17,
+        "Halpha_ref": "Jahns-Schindler2026"
     },
     "offsets": {
         "ang_avg": 6.592596038238858,
         "ang_avg_err": 1.3573903556764428,
         "ang_best": 6.4885189501065295,
         "ang_best_err": 1.3613745325800397,
-        "physical": 6.497383091160879,
-        "physical_err": 1.3632343431126714
+        "physical": 6.541826462838294,
+        "physical_err": 1.3725591327617221
+    },
+    "path": {
+        "P_Ox": 0.99,
+        "P_Ox_ref": "Jahns-Schindler2026"
     },
     "ra": 51.62280833333333,
     "ra_FRB": 51.623375,
     "redshift": {
-        "z": 0.0495,
-        "z_FRB": 0.0495,
-        "z_ref": "Gordon2025",
-        "z_spec": 0.0495,
+        "z": 0.04986,
+        "z_FRB": 0.04986,
+        "z_FRB_err": 2e-05,
+        "z_err": 2e-05,
+        "z_ref": "Jahns-Schindler2026",
+        "z_spec": 0.04986,
+        "z_spec_err": 2e-05,
         "z_type": "spec"
     }
 }
