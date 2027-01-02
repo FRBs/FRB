@@ -46,6 +46,15 @@
         "z_SED_ref": "Gordon2023",
         "z_SED_uperr": 0.0
     },
+    "morphology": {
+        "n": 1.33,
+        "n_err": -999.0,
+        "reff_ang": 0.89,
+        "reff_ang_err": -999.0,
+        "reff_kpc": 3.896007557559732,
+        "reff_kpc_err": -999.0,
+        "reff_ref": "Gordon2025"
+    },
     "offsets": {
         "ang_avg": 0.7465277302195691,
         "ang_avg_err": 0.37084820227023585,

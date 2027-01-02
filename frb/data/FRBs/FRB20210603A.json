@@ -11,7 +11,7 @@
         "unit": "pc / cm3",
         "value": 0.004
     },
-    "DM_ref": "Cassanelli2023",
+    "DM_ref": "Cassanelli2024",
     "FRB": "FRB20210603A",
     "RM": {
         "unit": "rad / m2",
@@ -21,8 +21,8 @@
         "unit": "rad / m2",
         "value": 0.01
     },
-    "RM_ref": "Cassanelli2023",
-    "coord_ref": "Cassanelli2023",
+    "RM_ref": "Cassanelli2024",
+    "coord_ref": "Cassanelli2024",
     "cosmo": "Planck18",
     "dec": 21.22627,
     "eellipse": {
@@ -41,7 +41,7 @@
     },
     "ra": 10.274058,
     "refs": [
-        "Cassanelli2023"
+        "Cassanelli2024"
     ],
     "repeater": false,
     "z": 0.1772

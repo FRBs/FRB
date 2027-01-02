@@ -16,6 +16,11 @@
         "SFR_nebular_err": 0.3,
         "SFR_nebular_ref": "Bhardwaj2024"
     },
+    "neb_lines": {
+        "Halpha": 2.16e-13,
+        "Halpha_err": 1.8e-14,
+        "Halpha_ref": "Bhardwaj2024"
+    },
     "offsets": {
         "ang_avg": 51.0060384083231,
         "ang_avg_err": 24.042714002249756,

@@ -17,6 +17,15 @@
         "Z_gas_ref": "Eftekhari2025",
         "Z_gas_uperr": 0.089
     },
+    "morphology": {
+        "n": 4.0,
+        "n_err": 0.2,
+        "reff_ang": 3.080803710593028,
+        "reff_ang_err": 0.011879705824908847,
+        "reff_kpc": 7.78,
+        "reff_kpc_err": 0.03,
+        "reff_ref": "Eftekhari2025"
+    },
     "offsets": {
         "ang_avg": 15.778499419210583,
         "ang_avg_err": 1.9514585598358116,

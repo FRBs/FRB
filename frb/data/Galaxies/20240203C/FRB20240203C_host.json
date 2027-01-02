@@ -10,6 +10,15 @@
         "Mstar_ref": "Gordon2025_Kband",
         "Mstar_uperr": 3147300000.0
     },
+    "morphology": {
+        "n": 0.94,
+        "n_err": -999.0,
+        "reff_ang": 1.69,
+        "reff_ang_err": -999.0,
+        "reff_kpc": 6.672988055101542,
+        "reff_kpc_err": -999.0,
+        "reff_ref": "Gordon2025"
+    },
     "offsets": {
         "ang_avg": 0.8561112079324226,
         "ang_avg_err": 0.4397248242721038,
